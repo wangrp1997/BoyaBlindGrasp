@@ -21,8 +21,8 @@ class TaskConfig:
     physics_dt: float = 0.001
     policy_steps: int = 84
     episode_seconds: float = 10.0
-    spawn: tuple = (-0.60, 0.17, 0.331)
-    reach_offset_world: tuple = (0.10, 0.0, 0.07)
+    spawn: tuple = (0.0, -0.025, 0.631)
+    reach_offset_world: tuple = (-0.10, 0.0, 0.10)
     lift_height: float = 0.20
     engage_distance: float = 0.18
     finger_speed: float = 1.5

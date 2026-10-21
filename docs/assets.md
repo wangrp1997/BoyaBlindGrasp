@@ -1,21 +1,51 @@
 # 资产与真机接口
 
-## 选用来源
+## 完整外观与来源
 
-机器人臂段来自 CanonDex `outputs/ur16e_boya.urdf` 的 UR16e 参数、惯量与 `arm_to_boya` 安装关系。
-UR16e 的部分基座/腕部网格由上游描述包共用 UR10e 网格；上臂与前臂使用 UR16e 网格。
-导入器用上游 collision STL 同时显示臂段，省去 DAE 材质依赖；这不影响保留的臂长、关节轴和惯量。
+UR16e 的关节、惯量和臂长来自 CanonDex `outputs/ur16e_boya.urdf`。
+显示改用 UR 官方 description 中的 DAE：基座、肩部、腕部共用 UR10e 网格，上臂和前臂用 UR16e 网格，
+与原 URDF 的 visual 引用一致。7 个臂段的全部表面转换成 20 个按材质分开的 OBJ，共 129620 个三角面。
+转换保留每个实例的变换、原始法线索引和材质颜色；应用逆转置法线变换，跳过无表面的 CAD 构造线。
+原 DAE 同时保存于 `assets/sources/ur_visual/`，可审计转换来源。
 
-手部选用 `botyard_ws/src/ros2_botyard/dexhand_description/mjcf/v3_2/right_dexhand.xml`。
-该文件按当前 V3.2/gs_s1 的右手 xacro 生成，保留 CAD 惯量、关节轴和限位、18 个位置执行器、
-4 个 1:1 mimic 约束及相邻碰撞排除。比 CanonDex 当前引用的旧 tendon-spin 手模型更贴近
-当前 ROS 描述。没有混入目录上层更旧的 MJCF，也没有混入已固定腕部的 grasp_baseline 场景。
+显示网格为 group 1、mass=0、contype=conaffinity=0。碰撞网格为 group 3，保留上游碰撞用途；
+常规截图和视频隐藏碰撞组。因此不会把碰撞凸包显示成机械臂外壳，也不会因增加外观而改变连杆质量。
+现有 STL 接触仍按 MuJoCo 凸包处理；这次修正不等于完成精细凹面接触或软材料建模。
 
-原手 MJCF 的 fabase 桌面摆放旋转 `euler=1.5708 0 -1.5708` 已移除，改为挂接在 UR wrist_3_link
-下并使用 CanonDex 的固定安装变换。实物法兰和适配器的最终尺寸/方向仍需现场对照确认。
+手部采用 `botyard_ws/src/ros2_botyard/dexhand_description/mjcf/v3_2/right_dexhand.xml`，
+按当前 V3.2/gs_s1 右手 xacro 生成，保留 CAD 惯量、关节轴和限位、18 个位置执行器、
+4 个 1:1 mimic 约束及相邻碰撞排除。没有混用 CanonDex 的旧 tendon-spin 手模型。
 
-所有复制文件及原始提交写入 `assets/manifest.json`。原源文件和新的 portable XML 分开保存，
-运行时不访问 CanonDex/botyard_ws；source URDF 中保留的绝对路径仅供审计，不用于加载。
+Boya 前臂用原始 `meshes/gs_s1/fabase.STL`，尺寸约 109.85 × 92.48 × 218 mm。
+源文件在 `meshes/fabase.STL` 的兼容链接最终指向该文件；快照保留原始字节。
+前臂、腕部和手掌均使用真实 CAD。原始纯黑材质仅在显示副本上调整为炭黑，并改善背景照明。
+Botyard `ur_with_dexhand.urdf.xacro` 中透明的 300 mm 圆柱是规划碰撞代理，没有把它当作真实外壳。
+
+## 安装链与临时调试工作台
+
+安装对照 CanonDex `third_party/ur_ros2/ur_by_description/urdf/ur_by.urdf.xacro`，
+并与 Botyard `dexhand_description/urdf/ur_with_dexhand.urdf.xacro` 交叉核对。
+两者均将手固定到 UR 的 `tool0`，绕其 Z 轴旋转 pi。
+原手 MJCF 用于独立桌面展示的 `euler=1.5708 0 -1.5708` 已移除。
+现在显式保留 `wrist_3_link → flange → tool0 → fabase` 固定帧，组合变换与 CanonDex 的
+`arm_to_boya` 一致，并在多个关节姿态下验证。实物适配器与现场安装方向仍需实际测量确认。
+
+复现目标是保留原论文环境、仅换机器人，详见 [环境来源核查](paper_environment.md)。
+下面工作台只用于机器人资产调试，不能作为最终复现环境验收。
+
+当前工作台选用 CanonDex 上述 ROS 场景的白色 box：1.6 × 1.6 × 0.6 m，桌面高度 0.6 m。
+机器人基座位于 (-0.6, 0.15, 0.6) m，总 yaw 为 pi（原 xacro 的两次 90 度旋转）。
+ROS 中该桌面只有 visual；本项目给同尺寸 box 增加接触，并添加地面和灯光。
+Botyard 另一装配文件使用 2 × 2 × 0.6 m 桌面、基座 (0,0,0.6)，本项目未混用两套世界坐标。
+
+**桌子不是《See to Reach, Feel to Grasp》原项目资产。** 手头论文没有给出准确尺寸/CAD，
+此前核查作者网站时源码仍未发布。当前选用本地 ROS 工作台作为可追溯的工程配置。
+物体初始中心 (0,-0.025,0.631) m、掌心相对物体偏移 (-0.10,0,0.10) m，属于本项目脚本调试设定。
+`palm_control` 仍位于 palm body 原点，不等同于 ROS 的额外 `palm_center` TCP；更改该控制参考点时
+必须同时重标预抓姿态与目标偏移。
+
+所有原始快照、转换结果和来源提交记录于 `assets/manifest.json`，当前验证 69 个文件的哈希。
+运行时无需访问 CanonDex/Botyard 或安装 COLLADA 解析器；重新构建资产需安装可选 `assets` 依赖。
 
 ## 关节与通信
 

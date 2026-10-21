@@ -11,3 +11,9 @@ This is an independent paper-based implementation, currently a simulation bootst
 - Run `ruff check .`, `pytest`, and the relevant dynamics smoke check for behavioral changes.
 - Label diagnostic closure separately from trained policy evaluation. Do not report paper
   reproduction success before PPO/online DAgger, datasets, and evaluation are implemented.
+
+- Target the original paper environment, including its support surface and scene layout;
+  replace only the robot model and necessary robot-specific mappings/control calibration.
+- The current ROS table is a temporary robot asset diagnostic, not an accepted paper scene.
+  Never replace unknown paper environment parameters with local ROS values and call them original.
+- Read `docs/paper_environment.md` for public evidence and unresolved original scene parameters.

@@ -10,6 +10,7 @@ import mujoco
 import numpy as np
 
 from .env import BlindGraspEnv, TaskConfig, scripted_action
+from .visualization import configure_camera, render_option
 
 
 def record_video(output: Path, seconds=10.0, fps=30):
@@ -21,14 +22,9 @@ def record_video(output: Path, seconds=10.0, fps=30):
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     env = BlindGraspEnv(config=TaskConfig(episode_seconds=seconds))
-    env.model.vis.global_.offwidth = 640
-    env.model.vis.global_.offheight = 480
-    env.model.vis.headlight.ambient[:] = 0.5
-    env.model.vis.headlight.diffuse[:] = 0.65
     overview, closeup = mujoco.MjvCamera(), mujoco.MjvCamera()
-    overview.lookat[:] = [-0.25, 0.0, 0.42]
-    overview.distance, overview.azimuth, overview.elevation = 1.7, 135, -25
-    closeup.distance, closeup.azimuth, closeup.elevation = 0.42, 145, -20
+    configure_camera(overview, env, "overview")
+    option = render_option()
     frames = 0
     trace = []
     max_speed = 0.0
@@ -55,7 +51,7 @@ def record_video(output: Path, seconds=10.0, fps=30):
                 "-pixel_format",
                 "rgb24",
                 "-video_size",
-                "1280x480",
+                "1920x720",
                 "-framerate",
                 str(fps),
                 "-i",
@@ -73,7 +69,7 @@ def record_video(output: Path, seconds=10.0, fps=30):
             ]
             encoder = subprocess.Popen(command, stdin=subprocess.PIPE, stderr=error_log)
             try:
-                with mujoco.Renderer(env.model, height=480, width=640) as renderer:
+                with mujoco.Renderer(env.model, height=720, width=960) as renderer:
 
                     def capture(current):
                         nonlocal frames, max_speed, max_palm_displacement, max_wrist_displacement
@@ -83,10 +79,10 @@ def record_video(output: Path, seconds=10.0, fps=30):
                         # Refresh render kinematics after integration; no pose/state rewrites.
                         mujoco.mj_forward(current.model, current.data)
                         palm_position = current.data.site_xpos[current.index.palm_site]
-                        closeup.lookat[:] = palm_position + [-0.045, 0, -0.025]
-                        renderer.update_scene(current.data, camera=overview)
+                        configure_camera(closeup, current, "assembly")
+                        renderer.update_scene(current.data, camera=overview, scene_option=option)
                         wide = renderer.render().copy()
-                        renderer.update_scene(current.data, camera=closeup)
+                        renderer.update_scene(current.data, camera=closeup, scene_option=option)
                         detail = renderer.render()
                         encoder.stdin.write(np.concatenate((wide, detail), axis=1).tobytes())
                         max_palm_displacement = max(
@@ -142,11 +138,11 @@ def record_video(output: Path, seconds=10.0, fps=30):
         font = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
         labels = (
             "drawbox=x=0:y=0:w=iw:h=62:color=black@0.75:t=fill,"
-            f"drawtext=fontfile={font}:text='UR16e + Boya V3.2 | Scripted diagnostic - untrained':"
+            f"drawtext=fontfile={font}:text='UR16e + Boya | Assembly check | ROS debug scene':"
             "fontcolor=white:fontsize=23:x=18:y=8,"
             f"drawtext=fontfile={font}:text='Overview':fontcolor=white:fontsize=18:x=18:y=38,"
-            f"drawtext=fontfile={font}:text='Hand and wrist close-up':"
-            "fontcolor=white:fontsize=18:x=658:y=38,"
+            f"drawtext=fontfile={font}:text='Flange - Boya forearm - active wrists - hand':"
+            "fontcolor=white:fontsize=18:x=978:y=38,"
             "drawbox=x=0:y=ih-34:w=iw:h=34:color=black@0.75:t=fill,"
             f"drawtext=fontfile={font}:"
             "text='Timed script - no learned grasp policy or grasp success':"
@@ -186,7 +182,9 @@ def record_video(output: Path, seconds=10.0, fps=30):
         "fps": fps,
         "video_seconds": frames / fps,
         "simulation_seconds": env.elapsed,
-        "resolution": [1280, 480],
+        "resolution": [1920, 720],
+        "scene_role": "ros_debug_only",
+        "scene_provenance": "CanonDex ROS workspace table and UR base; not paper assets",
         "physics_dt": env.config.physics_dt,
         "policy_dt": env.config.policy_dt,
         "max_palm_displacement_m": max_palm_displacement,

@@ -5,7 +5,7 @@ This is a local research repository, not the paper authors' official release.
 `assets/manifest.json` records copied files, original absolute source paths, commits,
 and SHA-256 hashes. Runtime meshes/XML are local snapshots, not symlinks.
 
-- UR description and collision meshes come from Universal_Robots_ROS2_Description
+- UR description, original DAE visuals, derived material-separated OBJ visuals, and collision meshes come from Universal_Robots_ROS2_Description
   through CanonDex. The supplied license is retained at
   `assets/sources/Universal_Robots_LICENSE`.
 - Boya V3.2 hand XML and STL meshes come from the local ros2_botyard workspace.
@@ -16,3 +16,7 @@ and SHA-256 hashes. Runtime meshes/XML are local snapshots, not symlinks.
 - Paper PDF and full DexYCB/YCB/GraspXL datasets are not redistributed here.
 
 No upstream robot model is represented as physically calibrated for the real hand.
+
+- `references/paper/apple.html` is an unmodified snapshot of the authors' public
+  interactive simulation replay, attributed by URL and hashes in the accompanying
+  audit JSON. It is a visual reference, not a released training environment.

@@ -1,19 +1,25 @@
-# Validated Python 3.12 Linux dependency snapshot; install project with -e . afterwards.
 absl-py==2.5.1
+# Editable Git install with no remote (boya-blind-grasp==0.1.0)
+-e /home/rw/Projects/BoyaBlindGrasp
 etils==1.14.0
 fsspec==2026.9.0
 glfw==2.11.0
 iniconfig==2.3.1
+msgpack==1.2.3
 mujoco==3.16.0
 mujoco-warp==3.16.0
 numpy==2.5.4
 packaging==26.3
 pluggy==1.7.0
+pycollada==0.9.3
 Pygments==2.21.0
 PyOpenGL==3.1.10
 pytest==9.1.1
+python-dateutil==2.9.0.post0
 ruff==0.17.1
+six==1.17.0
 typing_extensions==4.16.0
 warp-lang==1.18.0
 websockets==17.3
 zipp==4.1.1
+zstandard==0.25.0

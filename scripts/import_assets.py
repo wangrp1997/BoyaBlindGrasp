@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Snapshot local sources and build a portable UR16e + current Boya MJCF.
 
-Reads sources only. DAE visuals are deliberately replaced by vendor collision
-STLs for the arm; no xacro, ROS, Isaac or source checkout is needed afterwards.
+Reads sources only. Official DAE visual parts and their materials are converted
+to OBJ; collision geometry stays separate. Runtime needs no ROS or COLLADA reader.
 """
 
 import argparse
@@ -15,6 +15,76 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
+
+
+def convert_dae(source, directory, prefix):
+    """Bake every COLLADA instance transform; retain material and normal indices."""
+    import collada
+
+    document = collada.Collada(str(source))
+    if document.assetInfo.upaxis != "Z_UP" or document.assetInfo.unitmeter != 1:
+        raise ValueError(f"Unsupported DAE coordinates: {source}")
+    if document.images:
+        raise ValueError(f"Textured DAE needs an explicit texture conversion: {source}")
+    groups = {}
+    for geometry in document.scene.objects("geometry"):
+        for primitive in geometry.primitives():
+            if hasattr(primitive, "triangleset"):
+                primitive = primitive.triangleset()
+            if not isinstance(primitive, collada.triangleset.BoundTriangleSet):
+                # CAD construction lines have no surface and are not displayed by ROS either.
+                continue
+            material = primitive.material
+            key = material.id if material else "default"
+            rgba = material.effect.diffuse if material else (0.7, 0.7, 0.7, 1)
+            group = groups.setdefault(key, {"rgba": rgba, "parts": []})
+            vertices = np.asarray(primitive.vertex, dtype=float)
+            faces = np.asarray(primitive.vertex_index)
+            if primitive.original.normal is not None:
+                # Inverse transpose, including any non-uniform instance scale.
+                normals = primitive.original.normal @ np.linalg.inv(geometry.matrix[:3, :3])
+                normal_indices = primitive.normal_index
+            else:
+                triangles = vertices[faces]
+                normals = np.cross(
+                    triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+                )
+                normal_indices = np.repeat(np.arange(len(faces))[:, None], 3, axis=1)
+            lengths = np.linalg.norm(normals, axis=1, keepdims=True)
+            normals = normals / np.maximum(lengths, 1e-15)
+            group["parts"].append((vertices, normals, faces, normal_indices))
+    directory.mkdir(parents=True, exist_ok=True)
+    result = []
+    for number, (material, group) in enumerate(sorted(groups.items())):
+        path = directory / f"{prefix}_{number}.obj"
+        vertex_offset = normal_offset = 1
+        triangle_count = 0
+        bounds = []
+        with path.open("w") as stream:
+            stream.write(f"# Derived from {source.name}; material {material}\n")
+            for vertices, normals, faces, normal_indices in group["parts"]:
+                for v in vertices:
+                    stream.write(f"v {fmt(v)}\n")
+                for n in normals:
+                    stream.write(f"vn {fmt(n)}\n")
+                for f, n in zip(faces + vertex_offset, normal_indices + normal_offset):
+                    stream.write("f " + " ".join(f"{v}//{vn}" for v, vn in zip(f, n)) + "\n")
+                vertex_offset += len(vertices)
+                normal_offset += len(normals)
+                triangle_count += len(faces)
+                bounds.extend([vertices.min(axis=0), vertices.max(axis=0)])
+        result.append(
+            {
+                "file": path,
+                "material": material,
+                "rgba": fmt(group["rgba"]),
+                "triangles": triangle_count,
+                "bounds": [np.min(bounds, axis=0).tolist(), np.max(bounds, axis=0).tolist()],
+            }
+        )
+    if not result:
+        raise ValueError(f"DAE has no surfaces: {source}")
+    return result
 
 
 def rotation(rpy):
@@ -78,10 +148,18 @@ def main():
     manifest = {
         "sources": [],
         "repositories": {},
+        "visual_conversion": [],
+        "scene_role": "ros_debug_only",
+        "original_paper_environment": False,
         "adaptations": [
             "Current Botyard V3.2 right hand; not the older tendon-spin hand",
-            "Removed standalone desktop hand rotation; attached at CanonDex arm_to_boya",
-            "UR arm geometry rendered with vendor collision STLs; DAE visuals omitted",
+            "Removed standalone hand rotation; restored wrist_3 -> flange -> tool0 -> fabase",
+            "Official UR DAE surfaces converted to material-separated OBJ with baked transforms",
+            "Visual group 1: no collision/mass; collision group 3 hidden in normal renders",
+            "Boya CAD and 218 mm forearm preserved; black display material lifted to charcoal",
+            "Workspace: CanonDex ur_by.urdf.xacro; table 1.6 x 1.6 x 0.6 m; "
+            "base (-0.6,0.15,0.6), yaw pi",
+            "Local ROS table box also used for contact; not an original paper asset",
             "UR PD: kp=2000, kv=100, armature=0.1; engineering defaults",
             "Gravity compensation on all robot bodies; source hand servo law retained",
             "Hand CAD inertias, kp=10, damping=0.05 and limit=10 are uncalibrated",
@@ -101,6 +179,18 @@ def main():
     urdf = args.canondex / "outputs/ur16e_boya.urdf"
     hand_dir = args.botyard / "dexhand_description/mjcf/v3_2"
     snapshot(urdf, "sources/ur16e_boya.urdf")
+    snapshot(
+        args.canondex / "third_party/ur_ros2/ur_by_description/urdf/ur_by.urdf.xacro",
+        "sources/canondex_ur_by.urdf.xacro",
+    )
+    snapshot(
+        args.botyard / "dexhand_description/urdf/ur_with_dexhand.urdf.xacro",
+        "sources/botyard_ur_with_dexhand.urdf.xacro",
+    )
+    snapshot(
+        args.botyard / "dexhand_description/urdf/gs_s1/forearm_macro.xacro",
+        "sources/boya_forearm_macro.xacro",
+    )
     snapshot(hand_dir / "right_dexhand.xml", "sources/boya_v3_2_right.xml")
     for name in ("README.md", "generate_mjcf.py"):
         snapshot(hand_dir / name, f"sources/boya_{name}")
@@ -141,6 +231,7 @@ def main():
         solref="0.008 1",
         contype="2",
         conaffinity="3",
+        group="3",
     )
     assets = ET.SubElement(root, "asset")
     world = ET.SubElement(root, "worldbody")
@@ -157,7 +248,15 @@ def main():
         "wrist_2_link",
         "wrist_3_link",
     ]
-    bodies = {"base_link": ET.SubElement(world, "body", name="base_link")}
+    bodies = {
+        "base_link": ET.SubElement(
+            world,
+            "body",
+            name="base_link",
+            pos="-0.6 0.15 0.6",
+            quat=quaternion("0 0 3.141592653589793"),
+        )
+    }
     for name in order:
         link, joint = links[name], joints[name]
         parent = bodies[joint.find("parent").get("link")]
@@ -219,6 +318,48 @@ def main():
                 rgba="0.45 0.65 0.75 1",
                 **origin(collision),
             )
+        for visual in link.findall("visual"):
+            mesh = visual.find("geometry/mesh")
+            path = Path(mesh.get("filename"))
+            snapshot(path, f"sources/ur_visual/{path.parent.parent.name}_{path.name}")
+            parts = convert_dae(path, out / "meshes/ur_visual", name)
+            for index, part in enumerate(parts):
+                mesh_name = f"visual_{name}_{index}"
+                ET.SubElement(
+                    assets,
+                    "mesh",
+                    name=mesh_name,
+                    file=str(part["file"].relative_to(out / "meshes")),
+                    scale=mesh.get("scale", "1 1 1"),
+                )
+                ET.SubElement(
+                    body,
+                    "geom",
+                    name=mesh_name,
+                    type="mesh",
+                    mesh=mesh_name,
+                    rgba=part["rgba"],
+                    group="1",
+                    contype="0",
+                    conaffinity="0",
+                    mass="0",
+                    **origin(visual),
+                )
+                manifest["visual_conversion"].append(
+                    {
+                        **part,
+                        "file": str(part["file"].relative_to(out)),
+                        "link": name,
+                        "source": str(path.resolve()),
+                    }
+                )
+
+    # Keep the fixed tool frames visible in the model tree, rather than silently
+    # collapsing away the flange and using an unexplained hand rotation.
+    for name in ("flange", "tool0"):
+        joint = joints[name]
+        parent = bodies[joint.find("parent").get("link")]
+        bodies[name] = ET.SubElement(parent, "body", name=name, **origin(joint))
 
     hand = ET.parse(hand_dir / "right_dexhand.xml").getroot()
     for mesh in hand.findall("asset/mesh"):
@@ -229,16 +370,27 @@ def main():
     hand_root = hand.find("worldbody/body")
     for key in ("pos", "euler", "quat"):
         hand_root.attrib.pop(key, None)
-    hand_root.attrib.update(origin(joints["fabase"]))
+    hand_root.attrib.update(pos="0 0 0", quat=quaternion("0 0 3.141592653589793"))
     for body in hand_root.iter("body"):
         body.set("gravcomp", "1")
+    for number, geom in enumerate(list(hand_root.iter("geom"))):
+        # The original CAD remains the physical mesh. Only the duplicated visual
+        # gets a non-zero black level; it contributes neither mass nor contact.
+        geom.set("name", f"boya_collision_{number}")
+        geom.set("group", "3")
+        visual = copy.deepcopy(geom)
+        visual.set("name", f"boya_visual_{number}")
+        visual.attrib.update(group="1", contype="0", conaffinity="0", mass="0")
+        if geom.get("rgba") == "0 0 0 1":
+            visual.set("rgba", "0.075 0.08 0.09 1")
+        next(b for b in hand_root.iter("body") if geom in list(b)).append(visual)
     # The source compiler uses extrinsic XYZ; all internal source rotations are quaternions.
     if any("euler" in b.attrib for b in hand_root.iter("body")):
         raise ValueError("Unexpected source Euler frame; convert before attaching")
     hand_root.find(".//body[@name='palm']").append(
         ET.Element("site", name="palm_control", pos="0 0 0", size="0.005", rgba="1 0.3 0.1 1")
     )
-    bodies["wrist_3_link"].append(hand_root)
+    bodies["tool0"].append(hand_root)
     for tag in ("contact", "equality"):
         root.append(copy.deepcopy(hand.find(tag)))
     actuators.extend(copy.deepcopy(list(hand.find("actuator"))))
@@ -247,8 +399,46 @@ def main():
 
     scene = ET.Element("mujoco", model="boya_blind_grasp_primitive")
     ET.SubElement(scene, "include", file="robot.xml")
+    visual = ET.SubElement(scene, "visual")
+    ET.SubElement(visual, "global", offwidth="1280", offheight="960")
+    ET.SubElement(
+        visual, "headlight", ambient="0.4 0.4 0.4", diffuse="0.6 0.6 0.6", specular="0.2 0.2 0.2"
+    )
+    ET.SubElement(visual, "rgba", haze="0.8 0.85 0.9 1")
+    scene_assets = ET.SubElement(scene, "asset")
+    ET.SubElement(
+        scene_assets,
+        "texture",
+        name="sky",
+        type="skybox",
+        builtin="gradient",
+        rgb1="0.55 0.65 0.75",
+        rgb2="0.9 0.93 0.96",
+        width="512",
+        height="3072",
+    )
+    ET.SubElement(
+        scene_assets,
+        "material",
+        name="table_finish",
+        rgba="0.9 0.9 0.9 1",
+        specular="0.15",
+        shininess="0.15",
+    )
     world = ET.SubElement(scene, "worldbody")
-    ET.SubElement(world, "light", pos="-0.4 -0.3 2", dir="0 0 -1")
+    ET.SubElement(world, "light", pos="-1 -1 3", dir="0.3 0.3 -1", diffuse="0.7 0.7 0.7")
+    ET.SubElement(world, "light", pos="1 1 2.5", dir="-0.3 -0.3 -1", diffuse="0.4 0.4 0.4")
+    ET.SubElement(
+        world,
+        "geom",
+        name="floor",
+        type="plane",
+        size="3 3 0.05",
+        rgba="0.35 0.39 0.43 1",
+        group="0",
+        contype="1",
+        conaffinity="3",
+    )
     ET.SubElement(
         world, "camera", name="overview", pos="1.1 -1.6 1.2", xyaxes="0.8 0.6 0 -0.3 0.4 0.866"
     )
@@ -257,13 +447,14 @@ def main():
         "geom",
         name="table",
         type="box",
-        pos="-0.55 -0.2 0.275",
-        size="0.4 0.45 0.025",
-        rgba="0.45 0.36 0.26 1",
+        pos="0 0 0.3",
+        size="0.8 0.8 0.3",
+        material="table_finish",
+        group="0",
         contype="1",
         conaffinity="3",
     )
-    obj = ET.SubElement(world, "body", name="object", pos="-0.6 0.17 0.331")
+    obj = ET.SubElement(world, "body", name="object", pos="0 -0.025 0.631")
     ET.SubElement(obj, "freejoint", name="object_free")
     ET.SubElement(
         obj,
@@ -275,6 +466,7 @@ def main():
         rgba="0.8 0.3 0.15 1",
         contype="1",
         conaffinity="3",
+        group="0",
     )
     ET.indent(scene)
     ET.ElementTree(scene).write(out / "scene.xml", encoding="utf-8", xml_declaration=True)

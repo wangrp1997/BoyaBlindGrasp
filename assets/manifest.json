@@ -6,6 +6,21 @@
       "snapshot": "sources/ur16e_boya.urdf"
     },
     {
+      "source": "/home/rw/Projects/CanonDex/third_party/ur_ros2/ur_by_description/urdf/ur_by.urdf.xacro",
+      "sha256": "6cec01b3d4fe0f0338d5f3b568aed2c404a653bde8abc472e7ecf6c9ca1568b3",
+      "snapshot": "sources/canondex_ur_by.urdf.xacro"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/urdf/ur_with_dexhand.urdf.xacro",
+      "sha256": "8f9ebbf959979af05399e6a8ced48968eadd42d9aebf5f519bb77a78b000d96b",
+      "snapshot": "sources/botyard_ur_with_dexhand.urdf.xacro"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/urdf/gs_s1/forearm_macro.xacro",
+      "sha256": "f0bd832687568f706148eede2c0837c42dbfebc7995bd866b89cf260bf04cfe0",
+      "snapshot": "sources/boya_forearm_macro.xacro"
+    },
+    {
       "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/mjcf/v3_2/right_dexhand.xml",
       "sha256": "da20570474e72a0a26e525bb865e2d75d1529c56c6a3b9c84bafb1ae723a5591",
       "snapshot": "sources/boya_v3_2_right.xml"
@@ -41,9 +56,24 @@
       "snapshot": "sources/Universal_Robots_LICENSE"
     },
     {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/base.dae",
+      "sha256": "28226d95af8c1579a49fe69b62a00d9133a2a05258dad550bb9b583c80dc938f",
+      "snapshot": "sources/ur_visual/ur10e_base.dae"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/shoulder.dae",
+      "sha256": "1c38a6afedfb8f064117da87b60c2dcb9ccd107f957e4c5e0a198f4c2bb63d36",
+      "snapshot": "sources/ur_visual/ur10e_shoulder.dae"
+    },
+    {
       "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/collision/upperarm.stl",
       "sha256": "5c1eacd146739265039ccb0b75649b83719f67cb36cca42d1d11a8e4cd929175",
       "snapshot": "meshes/ur/ur16e_upperarm.stl"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/upperarm.dae",
+      "sha256": "9db55f568c57b3b10c424c133a14f66037b9060b4b3504d9d45e902747f6f961",
+      "snapshot": "sources/ur_visual/ur16e_upperarm.dae"
     },
     {
       "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/collision/forearm.stl",
@@ -51,9 +81,19 @@
       "snapshot": "meshes/ur/ur16e_forearm.stl"
     },
     {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/forearm.dae",
+      "sha256": "1088ae0f09e0ada13db3f776130918ae54bf264e3a94abea8b83c3fbd3a0100d",
+      "snapshot": "sources/ur_visual/ur16e_forearm.dae"
+    },
+    {
       "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist1.stl",
       "sha256": "1408c3a0a29385fefe30ed44fceca56d2254f51ea93c75c404976816992324cc",
       "snapshot": "meshes/ur/ur10e_wrist1.stl"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist1.dae",
+      "sha256": "643717d042920313dd9daa81511bd9afa66a877625967e6dd8d359ec851b4237",
+      "snapshot": "sources/ur_visual/ur10e_wrist1.dae"
     },
     {
       "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist2.stl",
@@ -61,9 +101,19 @@
       "snapshot": "meshes/ur/ur10e_wrist2.stl"
     },
     {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist2.dae",
+      "sha256": "b820e8c8a4488563c7a21fe73bf2fa4038ec9f882dcf9db12e2d1df928253793",
+      "snapshot": "sources/ur_visual/ur10e_wrist2.dae"
+    },
+    {
       "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist3.stl",
       "sha256": "7038904dd03dfea56212191ac61d26746b379dbddfd517b905e13c01e1c12e6a",
       "snapshot": "meshes/ur/ur10e_wrist3.stl"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist3.dae",
+      "sha256": "52ace7588f131dc43b49ba88d1c83c1f871e6d00659ea84b1f437e2a7f1ab7fe",
+      "snapshot": "sources/ur_visual/ur10e_wrist3.dae"
     },
     {
       "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/fabase.STL",
@@ -200,10 +250,416 @@
       "commit": "6662e15f32c23c12ece57d0050aee9a716e4fc41"
     }
   },
+  "visual_conversion": [
+    {
+      "file": "meshes/ur_visual/base_link_inertia_0.obj",
+      "material": "Black-material",
+      "rgba": "0.03310248 0.03310248 0.03310248 1",
+      "triangles": 2335,
+      "bounds": [
+        [
+          -0.07493561506271362,
+          -0.07499901950359344,
+          0.08493150025606155
+        ],
+        [
+          0.07494363933801651,
+          0.07499902695417404,
+          0.09929872304201126
+        ]
+      ],
+      "link": "base_link_inertia",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/base.dae"
+    },
+    {
+      "file": "meshes/ur_visual/base_link_inertia_1.obj",
+      "material": "JointGrey-material",
+      "rgba": "0.2784314 0.2784314 0.2784314 1",
+      "triangles": 2667,
+      "bounds": [
+        [
+          -0.09498253464698792,
+          -0.09498748928308487,
+          -4.1496899250148545e-09
+        ],
+        [
+          0.09498253464698792,
+          0.0949338898062706,
+          0.08494823426008224
+        ]
+      ],
+      "link": "base_link_inertia",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/base.dae"
+    },
+    {
+      "file": "meshes/ur_visual/shoulder_link_0.obj",
+      "material": "Black-material",
+      "rgba": "0.03310248 0.03310248 0.03310248 1",
+      "triangles": 2231,
+      "bounds": [
+        [
+          -0.07497900724411011,
+          0.08019495755434036,
+          -0.07530134916305542
+        ],
+        [
+          0.07499899715185165,
+          0.09459880739450455,
+          0.07469238340854645
+        ]
+      ],
+      "link": "shoulder_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/shoulder.dae"
+    },
+    {
+      "file": "meshes/ur_visual/shoulder_link_1.obj",
+      "material": "JointGrey-material",
+      "rgba": "0.2784314 0.2784314 0.2784314 1",
+      "triangles": 14364,
+      "bounds": [
+        [
+          -0.07499917596578598,
+          -0.07499902695417404,
+          -0.08170127123594284
+        ],
+        [
+          0.07499977946281433,
+          0.08019955456256866,
+          0.08407869189977646
+        ]
+      ],
+      "link": "shoulder_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/shoulder.dae"
+    },
+    {
+      "file": "meshes/ur_visual/shoulder_link_2.obj",
+      "material": "URBlue-material",
+      "rgba": "0.4901961 0.6784314 0.8 1",
+      "triangles": 13498,
+      "bounds": [
+        [
+          -0.0763702392578125,
+          -0.07637783885002136,
+          0.028277605772018433
+        ],
+        [
+          0.07637546211481094,
+          0.07639054208993912,
+          0.09389595687389374
+        ]
+      ],
+      "link": "shoulder_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/shoulder.dae"
+    },
+    {
+      "file": "meshes/ur_visual/upper_arm_link_0.obj",
+      "material": "Black-material",
+      "rgba": "0.03310248 0.03310248 0.03310248 1",
+      "triangles": 3860,
+      "bounds": [
+        [
+          -0.07488148659467697,
+          -0.07760276645421982,
+          0.07989565283060074
+        ],
+        [
+          0.07488136738538742,
+          0.07499385625123978,
+          0.5359890460968018
+        ]
+      ],
+      "link": "upper_arm_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/upperarm.dae"
+    },
+    {
+      "file": "meshes/ur_visual/upper_arm_link_1.obj",
+      "material": "JointGrey-material",
+      "rgba": "0.2784314 0.2784314 0.2784314 1",
+      "triangles": 15283,
+      "bounds": [
+        [
+          -0.0749991163611412,
+          -0.08140119910240173,
+          -0.07530134171247482
+        ],
+        [
+          0.07499899715185165,
+          0.08337903767824173,
+          0.5362049341201782
+        ]
+      ],
+      "link": "upper_arm_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/upperarm.dae"
+    },
+    {
+      "file": "meshes/ur_visual/upper_arm_link_2.obj",
+      "material": "LinkGrey-material",
+      "rgba": "0.8203922 0.8203922 0.8203922 1",
+      "triangles": 518,
+      "bounds": [
+        [
+          -0.0748823881149292,
+          -0.07488551735877991,
+          0.09319464862346649
+        ],
+        [
+          0.07488226890563965,
+          0.07491808384656906,
+          0.40439194440841675
+        ]
+      ],
+      "link": "upper_arm_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/upperarm.dae"
+    },
+    {
+      "file": "meshes/ur_visual/upper_arm_link_3.obj",
+      "material": "URBlue-material",
+      "rgba": "0.4901961 0.6784314 0.8 1",
+      "triangles": 21481,
+      "bounds": [
+        [
+          -0.0763726457953453,
+          0.008765606209635735,
+          -0.07667762786149979
+        ],
+        [
+          0.07635770738124847,
+          0.09319568425416946,
+          0.5380918383598328
+        ]
+      ],
+      "link": "upper_arm_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/upperarm.dae"
+    },
+    {
+      "file": "meshes/ur_visual/forearm_link_0.obj",
+      "material": "Black-material",
+      "rgba": "0.03310248 0.03310248 0.03310248 1",
+      "triangles": 4589,
+      "bounds": [
+        [
+          -0.05789291113615036,
+          -0.058158595114946365,
+          0.0626726746559143
+        ],
+        [
+          0.057996075600385666,
+          0.0667487159371376,
+          0.4040665030479431
+        ]
+      ],
+      "link": "forearm_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/forearm.dae"
+    },
+    {
+      "file": "meshes/ur_visual/forearm_link_1.obj",
+      "material": "JointGrey-material",
+      "rgba": "0.2784314 0.2784314 0.2784314 1",
+      "triangles": 1194,
+      "bounds": [
+        [
+          -0.05799712613224983,
+          -0.05806300416588783,
+          -0.05879870057106018
+        ],
+        [
+          0.057996731251478195,
+          0.05944612994790077,
+          0.4040710926055908
+        ]
+      ],
+      "link": "forearm_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/forearm.dae"
+    },
+    {
+      "file": "meshes/ur_visual/forearm_link_2.obj",
+      "material": "LinkGrey-material",
+      "rgba": "0.8203922 0.8203922 0.8203922 1",
+      "triangles": 459,
+      "bounds": [
+        [
+          -0.05789382755756378,
+          -0.05802968516945839,
+          0.07607165724039078
+        ],
+        [
+          0.05789457634091377,
+          0.057587698101997375,
+          0.2969207763671875
+        ]
+      ],
+      "link": "forearm_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/forearm.dae"
+    },
+    {
+      "file": "meshes/ur_visual/forearm_link_3.obj",
+      "material": "URBlue-material",
+      "rgba": "0.4901961 0.6784314 0.8 1",
+      "triangles": 11687,
+      "bounds": [
+        [
+          -0.04698270931839943,
+          -0.05732359364628792,
+          0.31206971406936646
+        ],
+        [
+          0.04697943106293678,
+          -0.01021858025342226,
+          0.40605223178863525
+        ]
+      ],
+      "link": "forearm_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/visual/forearm.dae"
+    },
+    {
+      "file": "meshes/ur_visual/wrist_1_link_0.obj",
+      "material": "Black-material",
+      "rgba": "0.03310248 0.03310248 0.03310248 1",
+      "triangles": 2278,
+      "bounds": [
+        [
+          -0.04498070105910301,
+          0.09014839679002762,
+          0.056495025753974915
+        ],
+        [
+          0.044998932629823685,
+          0.18014726042747498,
+          0.06656614691019058
+        ]
+      ],
+      "link": "wrist_1_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist1.dae"
+    },
+    {
+      "file": "meshes/ur_visual/wrist_1_link_1.obj",
+      "material": "JointGrey-material",
+      "rgba": "0.2784314 0.2784314 0.2784314 1",
+      "triangles": 988,
+      "bounds": [
+        [
+          -0.04506487771868706,
+          0.06674857437610626,
+          -0.04808973893523216
+        ],
+        [
+          0.04504205286502838,
+          0.18016666173934937,
+          0.056516531854867935
+        ]
+      ],
+      "link": "wrist_1_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist1.dae"
+    },
+    {
+      "file": "meshes/ur_visual/wrist_1_link_2.obj",
+      "material": "URBlue-material",
+      "rgba": "0.4901961 0.6784314 0.8 1",
+      "triangles": 12787,
+      "bounds": [
+        [
+          -0.04698409512639046,
+          0.08814167231321335,
+          -0.05750616639852524
+        ],
+        [
+          0.04698757827281952,
+          0.1821514219045639,
+          -0.01039576344192028
+        ]
+      ],
+      "link": "wrist_1_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist1.dae"
+    },
+    {
+      "file": "meshes/ur_visual/wrist_2_link_0.obj",
+      "material": "Black-material",
+      "rgba": "0.03310248 0.03310248 0.03310248 1",
+      "triangles": 3489,
+      "bounds": [
+        [
+          -0.04499949514865875,
+          0.05703715607523918,
+          0.07447799295186996
+        ],
+        [
+          0.04499933496117592,
+          0.06794697046279907,
+          0.16445286571979523
+        ]
+      ],
+      "link": "wrist_2_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist2.dae"
+    },
+    {
+      "file": "meshes/ur_visual/wrist_2_link_1.obj",
+      "material": "JointGrey-material",
+      "rgba": "0.2784314 0.2784314 0.2784314 1",
+      "triangles": 1110,
+      "bounds": [
+        [
+          -0.04501786828041077,
+          -0.04758843034505844,
+          0.06656597554683685
+        ],
+        [
+          0.045003682374954224,
+          0.057047098875045776,
+          0.16446787118911743
+        ]
+      ],
+      "link": "wrist_2_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist2.dae"
+    },
+    {
+      "file": "meshes/ur_visual/wrist_2_link_2.obj",
+      "material": "URBlue-material",
+      "rgba": "0.4901961 0.6784314 0.8 1",
+      "triangles": 13824,
+      "bounds": [
+        [
+          -0.046984247863292694,
+          -0.05697950720787048,
+          0.07244575023651123
+        ],
+        [
+          0.0470004603266716,
+          -0.009859547019004822,
+          0.16646744310855865
+        ]
+      ],
+      "link": "wrist_2_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist2.dae"
+    },
+    {
+      "file": "meshes/ur_visual/wrist_3_link_0.obj",
+      "material": "LinkGrey-material",
+      "rgba": "0.8203922 0.8203922 0.8203922 1",
+      "triangles": 978,
+      "bounds": [
+        [
+          -0.04484003037214279,
+          0.06794671714305878,
+          -0.04552305117249489
+        ],
+        [
+          0.044839877635240555,
+          0.11678437143564224,
+          0.05107397213578224
+        ]
+      ],
+      "link": "wrist_3_link",
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/visual/wrist3.dae"
+    }
+  ],
   "adaptations": [
     "Current Botyard V3.2 right hand; not the older tendon-spin hand",
-    "Removed standalone desktop hand rotation; attached at CanonDex arm_to_boya",
-    "UR arm geometry rendered with vendor collision STLs; DAE visuals omitted",
+    "Removed standalone hand rotation; restored wrist_3 -> flange -> tool0 -> fabase",
+    "Official UR DAE surfaces converted to material-separated OBJ with baked transforms",
+    "Visual group 1: no collision/mass; collision group 3 hidden in normal renders",
+    "Boya CAD and 218 mm forearm preserved; black display material lifted to charcoal",
+    "Workspace: CanonDex ur_by.urdf.xacro; table 1.6 x 1.6 x 0.6 m; base (-0.6,0.15,0.6), yaw pi",
+    "Local ROS table box also used for contact; not an original paper asset",
     "UR PD: kp=2000, kv=100, armature=0.1; engineering defaults",
     "Gravity compensation on all robot bodies; source hand servo law retained",
     "Hand CAD inertias, kp=10, damping=0.05 and limit=10 are uncalibrated",
@@ -239,15 +695,47 @@
     "meshes/ur/ur10e_wrist3.stl": "7038904dd03dfea56212191ac61d26746b379dbddfd517b905e13c01e1c12e6a",
     "meshes/ur/ur16e_forearm.stl": "fc1c07390183b3874d66e3005795063980bc4f4a786504999f2e86250dcbfe0f",
     "meshes/ur/ur16e_upperarm.stl": "5c1eacd146739265039ccb0b75649b83719f67cb36cca42d1d11a8e4cd929175",
-    "robot.xml": "40ce8d5e970a6789ae073d2a8dfb2f553bea8c93547ff2019a4b3af9d7802889",
-    "scene.xml": "ff5ea3683a6fe6840260f9d7082f3239a64edc3fda7fc3404ae88848ca87325f",
+    "meshes/ur_visual/base_link_inertia_0.obj": "1668e3aba98201b3dadf4c57daac134f625342e3eb2df140940a34729536ce3b",
+    "meshes/ur_visual/base_link_inertia_1.obj": "554811b81f6170b11b4819a320cce1f4dcf6a1532b8696253736a2ef9734da04",
+    "meshes/ur_visual/forearm_link_0.obj": "874c90e392426ee3f0c0fc2e1f34c1766bf0779b515241d329234fa6d55bbb62",
+    "meshes/ur_visual/forearm_link_1.obj": "b131539b29beee16a69a56213c646f4c029c0bc7ff256fc387049e3580ff9e11",
+    "meshes/ur_visual/forearm_link_2.obj": "9ca13c8149e081240f860ea897364edf42ea5382b95717d08b4132ae61c18535",
+    "meshes/ur_visual/forearm_link_3.obj": "2270d0a2b5d24637912088f6145fdb59107b2478c0b5f56520733eba9a511e81",
+    "meshes/ur_visual/shoulder_link_0.obj": "5f81067eb1e2967bb0d4e3dc30e56ce40ca0c31c17ad0bd7db4ad6edce00c570",
+    "meshes/ur_visual/shoulder_link_1.obj": "49b919aec1759b647d2c01882ace0a732df132b7ee4ecbb3927bf49a6dfbd2c0",
+    "meshes/ur_visual/shoulder_link_2.obj": "bc8b268e11e7a1bd1ee955b2cb0c281f9cc5cd04b93842d862ffcad6c344e59f",
+    "meshes/ur_visual/upper_arm_link_0.obj": "1883ee22ab2a87eb1f83c01544e8f31ca25f140c6d29cfe60b8f64f080535c0b",
+    "meshes/ur_visual/upper_arm_link_1.obj": "5665aae89b6ade7c8e38853283715f0bf3a7b812e1e208b50483fe98c2bdb62f",
+    "meshes/ur_visual/upper_arm_link_2.obj": "8ffb8c8fbd25fd14de15bd532f3449fd3708f3c50be2d4a56ebc1963dd8b4946",
+    "meshes/ur_visual/upper_arm_link_3.obj": "ee54b3628361d200ecb49d4dd817abe43f9e922672262fb03a0f8aa6edfdb2ee",
+    "meshes/ur_visual/wrist_1_link_0.obj": "c23ecbd6a4d752b10fca0c61dd23ce0e96c5ab9423a1ae28d1d97d985c281e77",
+    "meshes/ur_visual/wrist_1_link_1.obj": "ddd9108f79a48f27c40e0f903c573d3cd08a8534143cb392a831881a1180ac7f",
+    "meshes/ur_visual/wrist_1_link_2.obj": "bb6279b03ff2bb0bd20c37d48f077c37e24776b96fe39fbb2c1ac2766a88980b",
+    "meshes/ur_visual/wrist_2_link_0.obj": "2aaf1dab13a2792d73f0123163ae9734b4204a368bbaa9a3588427d364cdd8d9",
+    "meshes/ur_visual/wrist_2_link_1.obj": "546f1b0d7f007bd211d8c2bca27dc2cc0791e78f7d4157bcf621ab880418eefb",
+    "meshes/ur_visual/wrist_2_link_2.obj": "343b070ebb2469bf79b7cb74a290213d1ad5c6c2b09e1b28b8e50af392840239",
+    "meshes/ur_visual/wrist_3_link_0.obj": "f88a978e6faa0642727a41e18ed3be2290e23d83a9f870b0084a75b4e4bae584",
+    "robot.xml": "e328fc7188ab15aed015474ec35b2a18d77bc5ce9ec56e7dbc78102a8ef25c7f",
+    "scene.xml": "058a0dcd84497afb709738919166192139af4c287b49fdfa0cad5a502ea84412",
     "sources/Universal_Robots_LICENSE": "143077f9f6a8de5a99f78c2c2472801fb53cf240277ef661642f079b9acdfff8",
     "sources/arm_home.srdf": "f3eb636107851bacad3143f2b322debde7f9c3c561430ec8cdc453806798f2bc",
+    "sources/botyard_ur_with_dexhand.urdf.xacro": "8f9ebbf959979af05399e6a8ced48968eadd42d9aebf5f519bb77a78b000d96b",
     "sources/boya_README.md": "004e2c4798925bc9c8553457d213871562aada315120f1443f4625079947b084",
+    "sources/boya_forearm_macro.xacro": "f0bd832687568f706148eede2c0837c42dbfebc7995bd866b89cf260bf04cfe0",
     "sources/boya_generate_mjcf.py": "dc4841e20ac3b80d07083f433f07ab3e73a68da3e8a020301ca73dd1cc30f713",
     "sources/boya_package.xml": "7b4c2ad9d29de7dba5ea98b7e69bda197f88ce2247b5f307fa2ca74711fe366b",
     "sources/boya_v3_2_right.xml": "da20570474e72a0a26e525bb865e2d75d1529c56c6a3b9c84bafb1ae723a5591",
+    "sources/canondex_ur_by.urdf.xacro": "6cec01b3d4fe0f0338d5f3b568aed2c404a653bde8abc472e7ecf6c9ca1568b3",
     "sources/dexhand_controller.yaml": "063d1685dbc3cbe29dc45286ff18a46eeb7af7be5292b58ee47b8d998faf7478",
-    "sources/ur16e_boya.urdf": "efb0f46d42edd5907ef0dba3975ffcdb956a3d6528a61f8b333a423d6e6ecb4f"
-  }
+    "sources/ur16e_boya.urdf": "efb0f46d42edd5907ef0dba3975ffcdb956a3d6528a61f8b333a423d6e6ecb4f",
+    "sources/ur_visual/ur10e_base.dae": "28226d95af8c1579a49fe69b62a00d9133a2a05258dad550bb9b583c80dc938f",
+    "sources/ur_visual/ur10e_shoulder.dae": "1c38a6afedfb8f064117da87b60c2dcb9ccd107f957e4c5e0a198f4c2bb63d36",
+    "sources/ur_visual/ur10e_wrist1.dae": "643717d042920313dd9daa81511bd9afa66a877625967e6dd8d359ec851b4237",
+    "sources/ur_visual/ur10e_wrist2.dae": "b820e8c8a4488563c7a21fe73bf2fa4038ec9f882dcf9db12e2d1df928253793",
+    "sources/ur_visual/ur10e_wrist3.dae": "52ace7588f131dc43b49ba88d1c83c1f871e6d00659ea84b1f437e2a7f1ab7fe",
+    "sources/ur_visual/ur16e_forearm.dae": "1088ae0f09e0ada13db3f776130918ae54bf264e3a94abea8b83c3fbd3a0100d",
+    "sources/ur_visual/ur16e_upperarm.dae": "9db55f568c57b3b10c424c133a14f66037b9060b4b3504d9d45e902747f6f961"
+  },
+  "scene_role": "ros_debug_only",
+  "original_paper_environment": false
 }

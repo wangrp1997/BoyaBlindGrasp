@@ -11,6 +11,7 @@ import numpy as np
 
 from .env import BlindGraspEnv, TaskConfig, scripted_action
 from .robot import ARM_JOINTS, FINGER_JOINTS, HAND_JOINTS, MIMIC_JOINTS, repository_root
+from .visualization import configure_camera, render_option, write_png
 
 
 def inspect():
@@ -24,6 +25,8 @@ def inspect():
     return {
         "mujoco": mujoco.__version__,
         "asset_hashes_verified": len(manifest["snapshot_sha256"]),
+        "scene_role": manifest["scene_role"],
+        "original_paper_environment": manifest["original_paper_environment"],
         "nq": model.nq,
         "nv": model.nv,
         "actuators": model.nu,
@@ -82,35 +85,12 @@ def rollout(args):
 def render(args):
     os.environ.setdefault("MUJOCO_GL", "egl")
     env = BlindGraspEnv()
-    env.model.vis.global_.offwidth = 960
-    env.model.vis.global_.offheight = 720
-    with mujoco.Renderer(env.model, height=720, width=960) as renderer:
+    with mujoco.Renderer(env.model, height=960, width=1280) as renderer:
         camera = mujoco.MjvCamera()
-        camera.lookat[:] = [-0.35, 0, 0.45]
-        camera.distance, camera.azimuth, camera.elevation = 1.6, 135, -25
-        renderer.update_scene(env.data, camera=camera)
+        configure_camera(camera, env, args.view)
+        renderer.update_scene(env.data, camera=camera, scene_option=render_option())
         pixels = renderer.render()
-    # PNG without a Pillow dependency.
-    import struct
-    import zlib
-
-    def chunk(tag, payload):
-        return (
-            struct.pack(">I", len(payload))
-            + tag
-            + payload
-            + struct.pack(">I", zlib.crc32(tag + payload) & 0xFFFFFFFF)
-        )
-
-    header = struct.pack(">IIBBBBB", pixels.shape[1], pixels.shape[0], 8, 2, 0, 0, 0)
-    raw = b"".join(b"\x00" + row.tobytes() for row in pixels)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes(
-        b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", header)
-        + chunk(b"IDAT", zlib.compress(raw))
-        + chunk(b"IEND", b"")
-    )
+    write_png(args.output, pixels)
     return {"image": str(args.output)}
 
 
@@ -123,6 +103,9 @@ def main():
     run.add_argument("--output", type=Path)
     picture = sub.add_parser("render")
     picture.add_argument("--output", type=Path, default=Path("runs/initial_scene.png"))
+    picture.add_argument(
+        "--view", choices=("overview", "assembly", "hand", "reverse"), default="overview"
+    )
     video = sub.add_parser("record")
     video.add_argument("--seconds", type=float, default=10.0)
     video.add_argument("--fps", type=int, default=30)
