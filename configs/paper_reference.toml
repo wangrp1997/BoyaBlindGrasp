@@ -1,0 +1,28 @@
+# Literature facts, not an executable hyperparameter-complete training recipe.
+[source]
+arxiv = "2609.31323v1"
+method = "See to Reach, Feel to Grasp"
+
+[paper]
+physics_dt = 0.004
+policy_decimation = 21
+training_seconds = 10.0
+evaluation_seconds = 30.0
+history_frames = 5
+worlds = 4096
+pca_beta = 0.5
+gru_hidden = 256
+mlp_hidden = [256, 128, 64]
+goal_tolerance_m = 0.10
+hold_seconds = 2.0
+
+[adaptation]
+physics_dt = 0.001
+policy_decimation = 84
+arm_joints = 6
+extra_wrist_joints = 2
+policy_finger_joints = 16
+mimic_joints = 4
+student_observation_size = 160
+action_size = 17
+hardware_hand_command_size = 18

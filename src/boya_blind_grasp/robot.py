@@ -1,0 +1,92 @@
+"""Named robot contract; positional SDK masks are never policy joint indices."""
+
+from pathlib import Path
+
+import mujoco
+import numpy as np
+
+ARM_JOINTS = (
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint",
+)
+WRIST_JOINTS = ("FAJ3", "FAJ1")  # ROS command order, not kinematic chain order.
+FINGER_JOINTS = (
+    "THJ4",
+    "THJ3",
+    "THJ2",
+    "THJ1",
+    "FFJ4",
+    "FFJ3",
+    "FFJ2",
+    "MFJ4",
+    "MFJ3",
+    "MFJ2",
+    "RFJ4",
+    "RFJ3",
+    "RFJ2",
+    "LFJ4",
+    "LFJ3",
+    "LFJ2",
+)
+PALM_JOINTS = ARM_JOINTS + WRIST_JOINTS
+HAND_JOINTS = WRIST_JOINTS + FINGER_JOINTS
+MIMIC_JOINTS = tuple((f"{f}J1", f"{f}J2") for f in ("FF", "MF", "RF", "LF"))
+HOME = np.array([0, -1.12, -2.07, -3.08, -1.57, 0, 0, 0], dtype=float)
+
+
+def repository_root() -> Path:
+    """This research checkout keeps large model assets outside the Python wheel."""
+    root = Path(__file__).resolve().parents[2]
+    if not (root / "assets" / "robot.xml").is_file():
+        raise FileNotFoundError("Use an editable install from the repository with imported assets")
+    return root
+
+
+class RobotIndex:
+    def __init__(self, model: mujoco.MjModel):
+        self.model = model
+        self.palm_qpos, self.palm_dofs, self.palm_act = self._group(PALM_JOINTS)
+        self.finger_qpos, self.finger_dofs, self.finger_act = self._group(FINGER_JOINTS)
+        self.hand_qpos, self.hand_dofs, self.hand_act = self._group(HAND_JOINTS)
+        self.palm_site = model.site("palm_control").id
+        self.object_body = model.body("object").id
+        object_joint = model.joint("object_free").id
+        self.object_qpos = int(model.jnt_qposadr[object_joint])
+        self.object_dof = int(model.jnt_dofadr[object_joint])
+        self.finger_limits = model.jnt_range[
+            [model.joint(name).id for name in FINGER_JOINTS]
+        ].copy()
+        # Teacher contact input includes every collision-bearing palm/finger link.
+        palm = model.body("palm").id
+        bodies = set()
+        for geom_body in model.geom_bodyid:
+            body = int(geom_body)
+            ancestor = body
+            while ancestor and ancestor != palm:
+                ancestor = int(model.body_parentid[ancestor])
+            if ancestor == palm:
+                bodies.add(body)
+        self.contact_bodies = tuple(sorted(bodies))
+
+    def _group(self, names):
+        joints = np.array([self.model.joint(n).id for n in names])
+        return (
+            self.model.jnt_qposadr[joints].copy(),
+            self.model.jnt_dofadr[joints].copy(),
+            np.array([self.model.actuator(n).id for n in names]),
+        )
+
+
+def merge_hand_command(wrists, fingers):
+    """One publisher owns the combined 18-position Boya command."""
+    wrists, fingers = np.asarray(wrists), np.asarray(fingers)
+    if wrists.shape != (2,) or fingers.shape != (16,):
+        raise ValueError("Expected 2 wrist positions and 16 finger positions")
+    out = np.concatenate((wrists, fingers))
+    if not np.all(np.isfinite(out)):
+        raise ValueError("Joint commands must be finite")
+    return out

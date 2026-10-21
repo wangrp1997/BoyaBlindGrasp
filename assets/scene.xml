@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="boya_blind_grasp_primitive">
+  <include file="robot.xml" />
+  <worldbody>
+    <light pos="-0.4 -0.3 2" dir="0 0 -1" />
+    <camera name="overview" pos="1.1 -1.6 1.2" xyaxes="0.8 0.6 0 -0.3 0.4 0.866" />
+    <geom name="table" type="box" pos="-0.55 -0.2 0.275" size="0.4 0.45 0.025" rgba="0.45 0.36 0.26 1" contype="1" conaffinity="3" />
+    <body name="object" pos="-0.6 0.17 0.331">
+      <freejoint name="object_free" />
+      <geom name="object_geom" type="box" size="0.025 0.025 0.03" mass="0.08" rgba="0.8 0.3 0.15 1" contype="1" conaffinity="3" />
+    </body>
+  </worldbody>
+</mujoco>

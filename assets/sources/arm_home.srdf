@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="ur_with_dexhand">
+    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+    <group name="ur_arm">
+        <chain base_link="base_link" tip_link="tcp"/>
+    </group>
+    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
+    <group_state name="home" group="ur_arm">
+        <joint name="elbow_joint" value="-2.07"/>
+        <joint name="shoulder_lift_joint" value="-1.12"/>
+        <joint name="shoulder_pan_joint" value="0"/>
+        <joint name="wrist_1_joint" value="-3.08"/>
+        <joint name="wrist_2_joint" value="-1.57"/>
+        <joint name="wrist_3_joint" value="0"/>
+    </group_state>
+    <group_state name="xr_test_home" group="ur_arm">
+        <joint name="elbow_joint" value="-2.07"/>
+        <joint name="shoulder_lift_joint" value="-1.12"/>
+        <joint name="shoulder_pan_joint" value="1.5594077110290527"/>
+        <joint name="wrist_1_joint" value="-3.08"/>
+        <joint name="wrist_2_joint" value="-1.57"/>
+        <joint name="wrist_3_joint" value="0"/>
+    </group_state>
+    <group_state name="tube_home" group="ur_arm">
+        <joint name="shoulder_pan_joint" value="1.561215043067932"/>
+        <joint name="shoulder_lift_joint" value="-1.119338915949204"/>
+        <joint name="elbow_joint" value="-2.070777654647827"/>
+        <joint name="wrist_1_joint" value="-3.080627103845114"/>
+        <joint name="wrist_2_joint" value="-1.570359055195944"/>
+        <joint name="wrist_3_joint" value="-0.000216786061422"/>
+    </group_state>
+    <group_state name="cable_home" group="ur_arm">
+        <joint name="shoulder_pan_joint" value="-0.116113964711325"/>
+        <joint name="shoulder_lift_joint" value="-2.841066976586813"/>
+        <joint name="elbow_joint" value="-1.474947333335876"/>
+        <joint name="wrist_1_joint" value="-0.917485551243164"/>
+        <joint name="wrist_2_joint" value="-1.588036839162008"/>
+        <joint name="wrist_3_joint" value="0.054138179868460"/>
+    </group_state>
+    <group_state name="qsfp_home" group="ur_arm">
+        <joint name="shoulder_pan_joint" value="1.442342638969421"/>
+        <joint name="shoulder_lift_joint" value="-1.589592596093649"/>
+        <joint name="elbow_joint" value="-1.273367404937744"/>
+        <joint name="wrist_1_joint" value="-3.764151712457174"/>
+        <joint name="wrist_2_joint" value="-1.717654053364889"/>
+        <joint name="wrist_3_joint" value="-0.062900368367330"/>
+    </group_state>
+
+
+    
+
+    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <disable_collisions link1="base_link_inertia" link2="shoulder_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_inertia" link2="upper_arm_link" reason="Never"/>
+    <disable_collisions link1="base_link_inertia" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="base_link_inertia" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="fabase" link2="falink1" reason="Never"/>
+    <disable_collisions link1="fabase" link2="ffbase" reason="Never"/>
+    <disable_collisions link1="fabase" link2="ffdistal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="ffmiddle" reason="Never"/>
+    <disable_collisions link1="fabase" link2="ffproximal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="lfbase" reason="Never"/>
+    <disable_collisions link1="fabase" link2="lfdistal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="lfmiddle" reason="Never"/>
+    <disable_collisions link1="fabase" link2="lfproximal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="fabase" link2="mfdistal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="mfmiddle" reason="Never"/>
+    <disable_collisions link1="fabase" link2="mfproximal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="palm" reason="Never"/>
+    <disable_collisions link1="fabase" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="fabase" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="fabase" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="fabase" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="thbase" reason="Never"/>
+    <disable_collisions link1="fabase" link2="thdistal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="fabase" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="fabase" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="fabase" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="fabase" link2="wrist_3_link" reason="Adjacent"/>
+    <disable_collisions link1="falink1" link2="ffbase" reason="Never"/>
+    <disable_collisions link1="falink1" link2="ffdistal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="ffmiddle" reason="Never"/>
+    <disable_collisions link1="falink1" link2="ffproximal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="lfbase" reason="Never"/>
+    <disable_collisions link1="falink1" link2="lfdistal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="lfmiddle" reason="Never"/>
+    <disable_collisions link1="falink1" link2="lfproximal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="falink1" link2="mfdistal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="mfmiddle" reason="Never"/>
+    <disable_collisions link1="falink1" link2="mfproximal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="palm" reason="Never"/>
+    <disable_collisions link1="falink1" link2="pmbase" reason="Adjacent"/>
+    <disable_collisions link1="falink1" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="falink1" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="falink1" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="thbase" reason="Never"/>
+    <disable_collisions link1="falink1" link2="thdistal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="falink1" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="falink1" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="falink1" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="falink1" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="ffdistal" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="ffmiddle" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="ffproximal" reason="Adjacent"/>
+    <disable_collisions link1="ffbase" link2="forearm_link" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="lfbase" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="lfdistal" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="lfmiddle" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="lfproximal" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="mfdistal" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="mfmiddle" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="palm" reason="Adjacent"/>
+    <disable_collisions link1="ffbase" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="thbase" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="ffbase" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="ffmiddle" reason="Adjacent"/>
+    <disable_collisions link1="ffdistal" link2="ffproximal" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="lfbase" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="lfdistal" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="lfmiddle" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="lfproximal" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="thbase" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="ffdistal" link2="wrist_3_link" reason="Never"/>
+    <!-- 食指-中指相邻手指弯曲时几何接近，碰撞体易重叠；禁用 ff–mf 链间检测（与相邻指抓取一致） -->
+    <disable_collisions link1="ffdistal" link2="mfdistal" reason="Adjacent"/>
+    <disable_collisions link1="ffdistal" link2="mfmiddle" reason="Adjacent"/>
+    <disable_collisions link1="ffmiddle" link2="mfdistal" reason="Adjacent"/>
+    <disable_collisions link1="ffmiddle" link2="mfmiddle" reason="Adjacent"/>
+    <disable_collisions link1="ffmiddle" link2="mfproximal" reason="Adjacent"/>
+    <disable_collisions link1="ffproximal" link2="mfbase" reason="Adjacent"/>
+    <disable_collisions link1="ffproximal" link2="mfmiddle" reason="Adjacent"/>
+    <disable_collisions link1="ffproximal" link2="mfproximal" reason="Adjacent"/>
+    <disable_collisions link1="ffmiddle" link2="ffproximal" reason="Adjacent"/>
+    <disable_collisions link1="ffmiddle" link2="lfbase" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="lfdistal" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="lfmiddle" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="lfproximal" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="palm" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="thbase" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="ffmiddle" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="forearm_link" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="lfbase" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="lfdistal" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="lfmiddle" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="lfproximal" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="thbase" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="ffproximal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="lfbase" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="lfmiddle" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="lfproximal" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="mfdistal" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="mfmiddle" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="mfproximal" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="forearm_link" link2="upper_arm_link" reason="Adjacent"/>
+    <disable_collisions link1="forearm_link" link2="wrist_1_link" reason="Adjacent"/>
+    <disable_collisions link1="lfbase" link2="lfdistal" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="lfmiddle" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="lfproximal" reason="Adjacent"/>
+    <disable_collisions link1="lfbase" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="mfdistal" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="mfmiddle" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="mfproximal" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="palm" reason="Adjacent"/>
+    <disable_collisions link1="lfbase" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="thbase" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="thdistal" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="lfbase" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="lfmiddle" reason="Adjacent"/>
+    <disable_collisions link1="lfdistal" link2="lfproximal" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="mfproximal" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="thbase" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="lfdistal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="lfproximal" reason="Adjacent"/>
+    <disable_collisions link1="lfmiddle" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="palm" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="thbase" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="lfmiddle" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="mfbase" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="mfdistal" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="mfmiddle" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="mfproximal" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="palm" reason="User"/>
+    <disable_collisions link1="lfproximal" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="thbase" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="lfproximal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="mfdistal" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="mfmiddle" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="mfproximal" reason="Adjacent"/>
+    <disable_collisions link1="mfbase" link2="palm" reason="Adjacent"/>
+    <disable_collisions link1="mfbase" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="thbase" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="mfbase" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="mfdistal" link2="mfmiddle" reason="Adjacent"/>
+    <disable_collisions link1="mfdistal" link2="mfproximal" reason="Never"/>
+    <disable_collisions link1="mfdistal" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="mfdistal" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="mfdistal" link2="thbase" reason="Never"/>
+    <disable_collisions link1="mfdistal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="mfdistal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="mfdistal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="mfmiddle" link2="mfproximal" reason="Adjacent"/>
+    <disable_collisions link1="mfmiddle" link2="palm" reason="Never"/>
+    <disable_collisions link1="mfmiddle" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="mfmiddle" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="mfmiddle" link2="thbase" reason="Never"/>
+    <disable_collisions link1="mfmiddle" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="mfmiddle" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="mfmiddle" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="mfmiddle" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="mfproximal" link2="palm" reason="Never"/>
+    <disable_collisions link1="mfproximal" link2="pmbase" reason="Never"/>
+    <disable_collisions link1="mfproximal" link2="thbase" reason="Never"/>
+    <disable_collisions link1="mfproximal" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="mfproximal" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="mfproximal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="mfproximal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="mfproximal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="palm" link2="pmbase" reason="Adjacent"/>
+    <disable_collisions link1="palm" link2="rfbase" reason="Adjacent"/>
+    <disable_collisions link1="palm" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="palm" link2="thbase" reason="Adjacent"/>
+    <disable_collisions link1="palm" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="palm" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="palm" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="rfbase" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="thbase" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="thdistal" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="pmbase" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="rfbase" link2="rfdistal" reason="Never"/>
+    <disable_collisions link1="rfbase" link2="rfmiddle" reason="Never"/>
+    <disable_collisions link1="rfbase" link2="rfproximal" reason="Adjacent"/>
+    <disable_collisions link1="rfbase" link2="thbase" reason="Never"/>
+    <disable_collisions link1="rfbase" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="rfbase" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="rfbase" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="rfbase" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="rfbase" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="rfdistal" link2="rfmiddle" reason="Adjacent"/>
+    <disable_collisions link1="rfdistal" link2="rfproximal" reason="Never"/>
+    <disable_collisions link1="rfdistal" link2="thbase" reason="Never"/>
+    <disable_collisions link1="rfdistal" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="rfdistal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="rfdistal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="rfdistal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="rfmiddle" link2="rfproximal" reason="Adjacent"/>
+    <disable_collisions link1="rfmiddle" link2="thbase" reason="Never"/>
+    <disable_collisions link1="rfmiddle" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="rfmiddle" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="rfmiddle" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="rfmiddle" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="rfproximal" link2="thbase" reason="Never"/>
+    <disable_collisions link1="rfproximal" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="rfproximal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="rfproximal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="rfproximal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="shoulder_link" link2="upper_arm_link" reason="Adjacent"/>
+    <disable_collisions link1="shoulder_link" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="thbase" link2="thdistal" reason="Never"/>
+    <disable_collisions link1="thbase" link2="thmiddle" reason="Never"/>
+    <disable_collisions link1="thbase" link2="thproximal" reason="Adjacent"/>
+    <disable_collisions link1="thbase" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="thbase" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="thbase" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="thdistal" link2="thmiddle" reason="Adjacent"/>
+    <disable_collisions link1="thdistal" link2="thproximal" reason="Never"/>
+    <disable_collisions link1="thdistal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="thdistal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="thdistal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="thmiddle" link2="thproximal" reason="Adjacent"/>
+    <disable_collisions link1="thmiddle" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="thmiddle" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="thmiddle" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="thproximal" link2="wrist_1_link" reason="Never"/>
+    <disable_collisions link1="thproximal" link2="wrist_2_link" reason="Never"/>
+    <disable_collisions link1="thproximal" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="wrist_1_link" link2="wrist_2_link" reason="Adjacent"/>
+    <disable_collisions link1="wrist_1_link" link2="wrist_3_link" reason="Never"/>
+    <disable_collisions link1="wrist_2_link" link2="wrist_3_link" reason="Adjacent"/>
+</robot>

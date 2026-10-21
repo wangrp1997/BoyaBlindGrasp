@@ -1,0 +1,253 @@
+{
+  "sources": [
+    {
+      "source": "/home/rw/Projects/CanonDex/outputs/ur16e_boya.urdf",
+      "sha256": "efb0f46d42edd5907ef0dba3975ffcdb956a3d6528a61f8b333a423d6e6ecb4f",
+      "snapshot": "sources/ur16e_boya.urdf"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/mjcf/v3_2/right_dexhand.xml",
+      "sha256": "da20570474e72a0a26e525bb865e2d75d1529c56c6a3b9c84bafb1ae723a5591",
+      "snapshot": "sources/boya_v3_2_right.xml"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/mjcf/v3_2/README.md",
+      "sha256": "004e2c4798925bc9c8553457d213871562aada315120f1443f4625079947b084",
+      "snapshot": "sources/boya_README.md"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/mjcf/v3_2/generate_mjcf.py",
+      "sha256": "dc4841e20ac3b80d07083f433f07ab3e73a68da3e8a020301ca73dd1cc30f713",
+      "snapshot": "sources/boya_generate_mjcf.py"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/package.xml",
+      "sha256": "7b4c2ad9d29de7dba5ea98b7e69bda197f88ce2247b5f307fa2ca74711fe366b",
+      "snapshot": "sources/boya_package.xml"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_bringup/config/dexhand_controller.yaml",
+      "sha256": "063d1685dbc3cbe29dc45286ff18a46eeb7af7be5292b58ee47b8d998faf7478",
+      "snapshot": "sources/dexhand_controller.yaml"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/ur_ros2/ur_by_moveit_config/config/ur_with_dexhand.srdf",
+      "sha256": "f3eb636107851bacad3143f2b322debde7f9c3c561430ec8cdc453806798f2bc",
+      "snapshot": "sources/arm_home.srdf"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/LICENSE",
+      "sha256": "143077f9f6a8de5a99f78c2c2472801fb53cf240277ef661642f079b9acdfff8",
+      "snapshot": "sources/Universal_Robots_LICENSE"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/collision/upperarm.stl",
+      "sha256": "5c1eacd146739265039ccb0b75649b83719f67cb36cca42d1d11a8e4cd929175",
+      "snapshot": "meshes/ur/ur16e_upperarm.stl"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur16e/collision/forearm.stl",
+      "sha256": "fc1c07390183b3874d66e3005795063980bc4f4a786504999f2e86250dcbfe0f",
+      "snapshot": "meshes/ur/ur16e_forearm.stl"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist1.stl",
+      "sha256": "1408c3a0a29385fefe30ed44fceca56d2254f51ea93c75c404976816992324cc",
+      "snapshot": "meshes/ur/ur10e_wrist1.stl"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist2.stl",
+      "sha256": "4b9e74eab991af3dc9d38c3dfaad2c5bc69591fadc855f7966627ba4d0956579",
+      "snapshot": "meshes/ur/ur10e_wrist2.stl"
+    },
+    {
+      "source": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist3.stl",
+      "sha256": "7038904dd03dfea56212191ac61d26746b379dbddfd517b905e13c01e1c12e6a",
+      "snapshot": "meshes/ur/ur10e_wrist3.stl"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/fabase.STL",
+      "sha256": "45fa7c0a6c7740e7eddaebde0f7ebdad00ceaa52b19198335cace4096e083230",
+      "snapshot": "meshes/boya/fabase.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/falink1.STL",
+      "sha256": "2d0b052a89bdf12caa7bdf4dcad9700f4df4b3a350447e24e252355b82c8eccc",
+      "snapshot": "meshes/boya/falink1.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/pmbase.STL",
+      "sha256": "bd6293a1ef3f46b2cca3256b781327b84998e619fb67435e7269261be93a1b0e",
+      "snapshot": "meshes/boya/pmbase.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rh/palm.STL",
+      "sha256": "e20de01c6a55dc419d86cb5f94b83db2a16b341ff9f8c0f3431998b43f3329b6",
+      "snapshot": "meshes/boya/rh/palm.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rh/thbase.STL",
+      "sha256": "7d7b6317167073d3e98f0de94b2596a5d37ad52305f31a4f0fade153eb6dd3d9",
+      "snapshot": "meshes/boya/rh/thbase.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rh/thproximal.STL",
+      "sha256": "4b6af54b3d938c28addeb9697b96239056c34e15d4023f011c5656853400c07a",
+      "snapshot": "meshes/boya/rh/thproximal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rh/thmiddle.STL",
+      "sha256": "bdb9328ddd124d1855d0d89cbb49d810d0eb76936b0a8eada4219fae272c8391",
+      "snapshot": "meshes/boya/rh/thmiddle.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rh/thdistal.STL",
+      "sha256": "d6a3639576ed92f25bacdba830fa72928b752b909f7432f798cbedda2157a111",
+      "snapshot": "meshes/boya/rh/thdistal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/ffbase.STL",
+      "sha256": "ba77e740cf829bcecce1bceac0835229d18bbf0c645db88dd2ed0a01d14350bb",
+      "snapshot": "meshes/boya/ffbase.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/ffproximal.STL",
+      "sha256": "7d8f39bd649b700a7d9405ff74540b0f9c4e7d19e4fe80d6a61df3f0308814d9",
+      "snapshot": "meshes/boya/ffproximal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/ffmiddle.STL",
+      "sha256": "eaea40eb5dd9c21a8f20e4eb840748292e8240d2a2f127ddea13056a6acfbd53",
+      "snapshot": "meshes/boya/ffmiddle.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/ffdistal.STL",
+      "sha256": "55c99e7dd89d2725cd8c27a550065e2fad79273e5badd26c71efc7674852c630",
+      "snapshot": "meshes/boya/ffdistal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/mfbase.STL",
+      "sha256": "af179da71c38b28e81cc48ce4ee3d33a375c8a657ce53eb67691a2524b7572ce",
+      "snapshot": "meshes/boya/mfbase.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/mfproximal.STL",
+      "sha256": "ecd104d562d0e6b32428b2006acbabee0304428e3b6e3348dcaac5430881c9f4",
+      "snapshot": "meshes/boya/mfproximal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/mfmiddle.STL",
+      "sha256": "c8200dab19b90c01a491a2bffb1d378380ebf75c7a70e0a1843c71da4d9c0371",
+      "snapshot": "meshes/boya/mfmiddle.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/mfdistal.STL",
+      "sha256": "428d52b6cfcd4bc638890ee8e07e76775e9e7c7acd9649f6ef090401f086bf3f",
+      "snapshot": "meshes/boya/mfdistal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rfbase.STL",
+      "sha256": "74dd13a864bb3a157a371d0eb6687c82896783ec497c4e874449fda7cd81c33a",
+      "snapshot": "meshes/boya/rfbase.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rfproximal.STL",
+      "sha256": "3c871bb97066cda05145ca93b90e090c8dc5d8430c28906811d007c981cf4bd3",
+      "snapshot": "meshes/boya/rfproximal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rfmiddle.STL",
+      "sha256": "3c6ce167ab427a7d1fd3ebe5ead2003ed33f0e388296e9f98ecaaf38b59136f4",
+      "snapshot": "meshes/boya/rfmiddle.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/rfdistal.STL",
+      "sha256": "667cc40e2c5097fca8ccf2ec9ca2fa1f24b58d44b586ca6a4837440f30080d15",
+      "snapshot": "meshes/boya/rfdistal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/lfbase.STL",
+      "sha256": "b2b657b77e38f8e264186c4951f65605e168ba7f1b37fb6051ae3c6cdb510986",
+      "snapshot": "meshes/boya/lfbase.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/lfproximal.STL",
+      "sha256": "15c775c851f5e29d17c18523a3686d0251a11ca2b4a5e715a8271ba3c4307c6c",
+      "snapshot": "meshes/boya/lfproximal.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/lfmiddle.STL",
+      "sha256": "640f21ba6d56dd0267cbeef8ee6ae95d28afbef1cb7beb2ef88987a1dc6e1f5e",
+      "snapshot": "meshes/boya/lfmiddle.STL"
+    },
+    {
+      "source": "/home/rw/botyard_ws/src/ros2_botyard/dexhand_description/meshes/gs_s1/lfdistal.STL",
+      "sha256": "b6e80c18cc2cf3fd74762cc99c29ad782b00ebf89f1cc273b7b80b33f4b0c53a",
+      "snapshot": "meshes/boya/lfdistal.STL"
+    }
+  ],
+  "repositories": {
+    "CanonDex": {
+      "path": "/home/rw/Projects/CanonDex",
+      "commit": "ff5cc3c5369ce4aac083afd0cdb86f6af1ac0624"
+    },
+    "Botyard": {
+      "path": "/home/rw/botyard_ws/src/ros2_botyard",
+      "commit": "7a99f3f14b47b111a01cd0820bdbf4c25bebbef8"
+    },
+    "UR": {
+      "path": "/home/rw/Projects/CanonDex/third_party/Universal_Robots_ROS2_Description",
+      "commit": "6662e15f32c23c12ece57d0050aee9a716e4fc41"
+    }
+  },
+  "adaptations": [
+    "Current Botyard V3.2 right hand; not the older tendon-spin hand",
+    "Removed standalone desktop hand rotation; attached at CanonDex arm_to_boya",
+    "UR arm geometry rendered with vendor collision STLs; DAE visuals omitted",
+    "UR PD: kp=2000, kv=100, armature=0.1; engineering defaults",
+    "Gravity compensation on all robot bodies; source hand servo law retained",
+    "Hand CAD inertias, kp=10, damping=0.05 and limit=10 are uncalibrated",
+    "Added non-colliding palm_control site and free primitive object; no object weld"
+  ],
+  "snapshot_sha256": {
+    "meshes/boya/fabase.STL": "45fa7c0a6c7740e7eddaebde0f7ebdad00ceaa52b19198335cace4096e083230",
+    "meshes/boya/falink1.STL": "2d0b052a89bdf12caa7bdf4dcad9700f4df4b3a350447e24e252355b82c8eccc",
+    "meshes/boya/ffbase.STL": "ba77e740cf829bcecce1bceac0835229d18bbf0c645db88dd2ed0a01d14350bb",
+    "meshes/boya/ffdistal.STL": "55c99e7dd89d2725cd8c27a550065e2fad79273e5badd26c71efc7674852c630",
+    "meshes/boya/ffmiddle.STL": "eaea40eb5dd9c21a8f20e4eb840748292e8240d2a2f127ddea13056a6acfbd53",
+    "meshes/boya/ffproximal.STL": "7d8f39bd649b700a7d9405ff74540b0f9c4e7d19e4fe80d6a61df3f0308814d9",
+    "meshes/boya/lfbase.STL": "b2b657b77e38f8e264186c4951f65605e168ba7f1b37fb6051ae3c6cdb510986",
+    "meshes/boya/lfdistal.STL": "b6e80c18cc2cf3fd74762cc99c29ad782b00ebf89f1cc273b7b80b33f4b0c53a",
+    "meshes/boya/lfmiddle.STL": "640f21ba6d56dd0267cbeef8ee6ae95d28afbef1cb7beb2ef88987a1dc6e1f5e",
+    "meshes/boya/lfproximal.STL": "15c775c851f5e29d17c18523a3686d0251a11ca2b4a5e715a8271ba3c4307c6c",
+    "meshes/boya/mfbase.STL": "af179da71c38b28e81cc48ce4ee3d33a375c8a657ce53eb67691a2524b7572ce",
+    "meshes/boya/mfdistal.STL": "428d52b6cfcd4bc638890ee8e07e76775e9e7c7acd9649f6ef090401f086bf3f",
+    "meshes/boya/mfmiddle.STL": "c8200dab19b90c01a491a2bffb1d378380ebf75c7a70e0a1843c71da4d9c0371",
+    "meshes/boya/mfproximal.STL": "ecd104d562d0e6b32428b2006acbabee0304428e3b6e3348dcaac5430881c9f4",
+    "meshes/boya/pmbase.STL": "bd6293a1ef3f46b2cca3256b781327b84998e619fb67435e7269261be93a1b0e",
+    "meshes/boya/rfbase.STL": "74dd13a864bb3a157a371d0eb6687c82896783ec497c4e874449fda7cd81c33a",
+    "meshes/boya/rfdistal.STL": "667cc40e2c5097fca8ccf2ec9ca2fa1f24b58d44b586ca6a4837440f30080d15",
+    "meshes/boya/rfmiddle.STL": "3c6ce167ab427a7d1fd3ebe5ead2003ed33f0e388296e9f98ecaaf38b59136f4",
+    "meshes/boya/rfproximal.STL": "3c871bb97066cda05145ca93b90e090c8dc5d8430c28906811d007c981cf4bd3",
+    "meshes/boya/rh/palm.STL": "e20de01c6a55dc419d86cb5f94b83db2a16b341ff9f8c0f3431998b43f3329b6",
+    "meshes/boya/rh/thbase.STL": "7d7b6317167073d3e98f0de94b2596a5d37ad52305f31a4f0fade153eb6dd3d9",
+    "meshes/boya/rh/thdistal.STL": "d6a3639576ed92f25bacdba830fa72928b752b909f7432f798cbedda2157a111",
+    "meshes/boya/rh/thmiddle.STL": "bdb9328ddd124d1855d0d89cbb49d810d0eb76936b0a8eada4219fae272c8391",
+    "meshes/boya/rh/thproximal.STL": "4b6af54b3d938c28addeb9697b96239056c34e15d4023f011c5656853400c07a",
+    "meshes/ur/ur10e_wrist1.stl": "1408c3a0a29385fefe30ed44fceca56d2254f51ea93c75c404976816992324cc",
+    "meshes/ur/ur10e_wrist2.stl": "4b9e74eab991af3dc9d38c3dfaad2c5bc69591fadc855f7966627ba4d0956579",
+    "meshes/ur/ur10e_wrist3.stl": "7038904dd03dfea56212191ac61d26746b379dbddfd517b905e13c01e1c12e6a",
+    "meshes/ur/ur16e_forearm.stl": "fc1c07390183b3874d66e3005795063980bc4f4a786504999f2e86250dcbfe0f",
+    "meshes/ur/ur16e_upperarm.stl": "5c1eacd146739265039ccb0b75649b83719f67cb36cca42d1d11a8e4cd929175",
+    "robot.xml": "40ce8d5e970a6789ae073d2a8dfb2f553bea8c93547ff2019a4b3af9d7802889",
+    "scene.xml": "ff5ea3683a6fe6840260f9d7082f3239a64edc3fda7fc3404ae88848ca87325f",
+    "sources/Universal_Robots_LICENSE": "143077f9f6a8de5a99f78c2c2472801fb53cf240277ef661642f079b9acdfff8",
+    "sources/arm_home.srdf": "f3eb636107851bacad3143f2b322debde7f9c3c561430ec8cdc453806798f2bc",
+    "sources/boya_README.md": "004e2c4798925bc9c8553457d213871562aada315120f1443f4625079947b084",
+    "sources/boya_generate_mjcf.py": "dc4841e20ac3b80d07083f433f07ab3e73a68da3e8a020301ca73dd1cc30f713",
+    "sources/boya_package.xml": "7b4c2ad9d29de7dba5ea98b7e69bda197f88ce2247b5f307fa2ca74711fe366b",
+    "sources/boya_v3_2_right.xml": "da20570474e72a0a26e525bb865e2d75d1529c56c6a3b9c84bafb1ae723a5591",
+    "sources/dexhand_controller.yaml": "063d1685dbc3cbe29dc45286ff18a46eeb7af7be5292b58ee47b8d998faf7478",
+    "sources/ur16e_boya.urdf": "efb0f46d42edd5907ef0dba3975ffcdb956a3d6528a61f8b333a423d6e6ecb4f"
+  }
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boya-blind-grasp"
+version = "0.1.0"
+description = "Paper-based blind grasp reflex research with UR16e and Boya V3.2"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.4,<3", "mujoco==3.16.0"]
+
+[project.optional-dependencies]
+warp = ["mujoco-warp==3.16.0", "warp-lang==1.18.0"]
+learning = ["torch>=2.6,<3"]
+dev = ["pytest>=8,<10", "ruff>=0.17,<0.18"]
+
+[project.scripts]
+boya-blind-grasp = "boya_blind_grasp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["assets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
