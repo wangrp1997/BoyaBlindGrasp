@@ -71,11 +71,11 @@ def test_forearm_uses_complete_cad_not_planning_cylinder():
     assert np.all(env.model.geom_rgba[visible[0], :3] > 0)
 
 
-def test_workspace_table_and_base_follow_local_ros_reference():
+def test_trimmed_workspace_preserves_ros_mount_and_table_height():
     env = BlindGraspEnv()
     table = env.model.geom("table").id
-    np.testing.assert_allclose(env.model.geom_size[table], [0.8, 0.8, 0.3])
-    np.testing.assert_allclose(env.model.geom_pos[table], [0, 0, 0.3])
+    np.testing.assert_allclose(env.model.geom_size[table], [0.55, 0.8, 0.3])
+    np.testing.assert_allclose(env.model.geom_pos[table], [-0.25, 0, 0.3])
     np.testing.assert_allclose(env.data.xpos[env.model.body("base_link").id], [-0.6, 0.15, 0.6])
     assert env.config.spawn[2] - env.model.geom_size[env.model.geom("object_geom").id, 2] >= 0.6
     assert not any(c.dist < -1e-5 for c in env.data.contact)

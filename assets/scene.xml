@@ -15,7 +15,7 @@
     <light pos="1 1 2.5" dir="-0.3 -0.3 -1" diffuse="0.4 0.4 0.4" />
     <geom name="floor" type="plane" size="3 3 0.05" rgba="0.35 0.39 0.43 1" group="0" contype="1" conaffinity="3" />
     <camera name="overview" pos="1.1 -1.6 1.2" xyaxes="0.8 0.6 0 -0.3 0.4 0.866" />
-    <geom name="table" type="box" pos="0 0 0.3" size="0.8 0.8 0.3" material="table_finish" group="0" contype="1" conaffinity="3" />
+    <geom name="table" type="box" pos="-0.25 0 0.3" size="0.55 0.8 0.3" material="table_finish" group="0" contype="1" conaffinity="3" />
     <body name="object" pos="0 -0.025 0.631">
       <freejoint name="object_free" />
       <geom name="object_geom" type="box" size="0.025 0.025 0.03" mass="0.08" rgba="0.8 0.3 0.15 1" contype="1" conaffinity="3" group="0" />

@@ -160,6 +160,7 @@ def main():
             "Workspace: CanonDex ur_by.urdf.xacro; table 1.6 x 1.6 x 0.6 m; "
             "base (-0.6,0.15,0.6), yaw pi",
             "Local ROS table box also used for contact; not an original paper asset",
+            "Trimmed only far +X edge by 0.5 m: x=[-0.8,0.3], top z=0.6 m",
             "UR PD: kp=2000, kv=100, armature=0.1; engineering defaults",
             "Gravity compensation on all robot bodies; source hand servo law retained",
             "Hand CAD inertias, kp=10, damping=0.05 and limit=10 are uncalibrated",
@@ -447,8 +448,8 @@ def main():
         "geom",
         name="table",
         type="box",
-        pos="0 0 0.3",
-        size="0.8 0.8 0.3",
+        pos="-0.25 0 0.3",
+        size="0.55 0.8 0.3",
         material="table_finish",
         group="0",
         contype="1",
