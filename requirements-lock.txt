@@ -1,6 +1,6 @@
 absl-py==2.5.1
-# Editable Git install with no remote (boya-blind-grasp==0.1.0)
--e /home/rw/Projects/BoyaBlindGrasp
+# Run from the repository root; the project itself is installed in editable mode.
+-e .
 etils==1.14.0
 fsspec==2026.9.0
 glfw==2.11.0

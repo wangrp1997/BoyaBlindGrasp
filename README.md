@@ -5,6 +5,8 @@ Robotic Hands** 的独立实现，机器人采用 **UR16e + Boya V3.2 右手**�
 
 当前版本是可以运行的仿真与控制基础，尚未完成 PPO / 在线 DAgger 训练，也没有训练好的抓取策略。
 
+实验室部署和接手请先读根目录 [AGENTS.md](AGENTS.md)：先检查并复用服务器已有兼容环境，再安装项目。
+
 控制边界：
 
 - 掌心位姿控制：UR16e 的 6 个关节 + Boya 的 `FAJ3/FAJ1` 两个腕关节，共 8 个自由度。
@@ -14,7 +16,7 @@ Robotic Hands** 的独立实现，机器人采用 **UR16e + Boya V3.2 右手**�
 
 目标是保留原论文环境（包括桌面），仅替换机械臂与灵巧手及必要接口。
 作者当前未公开原始环境；下面是**机器人资产调试场景，使用临时 ROS 桌面**，不作为论文环境验收。
-[原环境公开资料核查](docs/paper_environment.md) · [作者官方仿真回放的本地原样快照](references/paper/apple.html)
+[原环境公开资料核查](docs/paper_environment.md) · [作者官方仿真回放](https://blindgraspreflex.github.io/assets/viser/apple.html)（按需下载，不纳入 Git）
 
 ![机器人资产调试场景，使用临时 ROS 桌面](docs/initial_scene.png)
 
@@ -26,7 +28,7 @@ Python 3.12+。已在本项目独立 `.venv` 安装 MuJoCo 3.16.0、MuJoCo Warp 
 不会更改 CanonDex 或 ROS 工作区环境。
 
 ```bash
-cd /home/rw/Projects/BoyaBlindGrasp
+cd /path/to/BoyaBlindGrasp
 source .venv/bin/activate
 boya-blind-grasp inspect
 boya-blind-grasp rollout --seconds 5 --output runs/cpu_smoke.json
@@ -43,11 +45,11 @@ pytest
 视频使用定时脚本：靠近/闭合、空手抬升、返回、张开；不代表学习策略或抓取成功。
 网络架构位于 `networks.py`；`learning` 依赖为可选项。
 
-新机器安装：
+新机器先按 [AGENTS.md](AGENTS.md) 检查可复用环境；没有合适环境时，从仓库根目录安装：
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -e '.[dev,warp]'
+.venv/bin/python -m pip install -r requirements-lock.txt
 # 需要网络训练模块时再安装：
 .venv/bin/python -m pip install -e '.[learning]'
 ```
@@ -70,3 +72,6 @@ python3.12 -m venv .venv
 
 论文：[arXiv:2609.31323](https://arxiv.org/abs/2609.31323) ·
 [项目网站](https://blindgraspreflex.github.io/)。本仓库不是作者官方源码。
+
+Git 不包含虚拟环境、数据集、权重、运行轨迹、视频和下载回放；服务器可用上面的命令重新生成预览和视频。
+必要的机器人 STL/OBJ/DAE 与来源元数据随仓库保留。

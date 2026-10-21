@@ -17,6 +17,7 @@ and SHA-256 hashes. Runtime meshes/XML are local snapshots, not symlinks.
 
 No upstream robot model is represented as physically calibrated for the real hand.
 
-- `references/paper/apple.html` is an unmodified snapshot of the authors' public
-  interactive simulation replay, attributed by URL and hashes in the accompanying
-  audit JSON. It is a visual reference, not a released training environment.
+- The authors' public interactive simulation replay is an optional download, excluded
+  from Git. Its URL and audited hashes remain in `references/paper/environment_audit.json`;
+  see `docs/paper_environment.md` for download instructions. It is a visual reference,
+  not a released training environment.

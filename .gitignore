@@ -1,12 +1,69 @@
-.venv/
+# Local Python environments and build/cache files
+/.venv*/
+/venv/
+/env/
 __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.cache/
 build/
 dist/
-runs/
-datasets/
-*.npz
-*.pt
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+*~
+*.swp
+
+# Generated runs, training data and artifacts
+/runs/
+/datasets/
+/data/
+/checkpoints/
+/outputs/
+/results/
+/artifacts/
+/logs/
+/wandb/
+/tensorboard/
+/downloads/
 MUJOCO_LOG.TXT
+*.log
+events.out.tfevents*
+
+# Videos, arrays, datasets, model weights and downloaded archives
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.parquet
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.zst
+
+# Optional author replay: keep URL/hash/audit JSON, download HTML on demand
+/references/paper/*.html
+
+# Keep required robot STL/OBJ/DAE assets and small documentation PNGs tracked.

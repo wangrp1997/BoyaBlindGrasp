@@ -13,8 +13,8 @@
   [项目网页仓库](https://github.com/blindgraspreflex/blindgraspreflex.github.io)。
   尚未找到公开的训练仓库或原始 MuJoCo 环境下载入口。
 - [官方 Apple 仿真回放](https://blindgraspreflex.github.io/assets/viser/apple.html)
-  提供独立的 Viser 录制。已原样保存为
-  [本地 HTML 快照](../references/paper/apple.html)，可在浏览器中查看。
+  提供独立的 Viser 录制，已在开发机原样下载并审计。HTML 按用户要求不纳入 Git，
+  新机器可按下方命令重新下载；来源与哈希保留在审计 JSON 中。
 - [解析结果](../references/paper/environment_audit.json) 记录原网页和嵌入录制的 SHA-256、
   Viser 版本、消息类型、网格列表与地面显示信息。
 
@@ -29,11 +29,15 @@
 实验使用 YCB 多尺度对象和 MuJoCo Warp。桌面 CAD、完整对象清单/尺度和随机化数值没有在手头论文中公开。
 不能将网页显示网格、真机视频中的实体桌面和训练中的物理支撑面当成同一个已知资产。
 
-复核命令（无需网络，不执行网页脚本）：
+新机器按需下载后复核（下载需要网络；解析不执行网页脚本）：
 
 ```bash
 .venv/bin/python -m pip install -e '.[assets]'
-.venv/bin/python scripts/audit_paper_environment.py
+mkdir -p references/paper
+curl -fL https://blindgraspreflex.github.io/assets/viser/apple.html -o references/paper/apple.html
+# 对比下载文件的 SHA-256 与 environment_audit.json；网站更新时保留新旧差异。
+sha256sum references/paper/apple.html
+.venv/bin/python scripts/audit_paper_environment.py --output runs/paper_environment_audit.json
 ```
 
 ## 当前实现的准确状态
