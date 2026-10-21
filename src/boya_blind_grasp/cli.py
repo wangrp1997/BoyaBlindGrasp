@@ -123,6 +123,10 @@ def main():
     run.add_argument("--output", type=Path)
     picture = sub.add_parser("render")
     picture.add_argument("--output", type=Path, default=Path("runs/initial_scene.png"))
+    video = sub.add_parser("record")
+    video.add_argument("--seconds", type=float, default=10.0)
+    video.add_argument("--fps", type=int, default=30)
+    video.add_argument("--output", type=Path, default=Path("runs/motion_demo.mp4"))
     warp = sub.add_parser("warp-smoke")
     warp.add_argument("--worlds", type=int, default=8)
     warp.add_argument("--steps", type=int, default=100)
@@ -135,6 +139,10 @@ def main():
         result = rollout(args)
     elif args.command == "render":
         result = render(args)
+    elif args.command == "record":
+        from .video import record_video
+
+        result = record_video(args.output, args.seconds, args.fps)
     else:
         from .warp_backend import smoke
 

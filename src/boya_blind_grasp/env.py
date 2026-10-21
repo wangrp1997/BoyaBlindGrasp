@@ -121,7 +121,7 @@ class BlindGraspEnv:
                         object_contacts[lookup[hand]] = 1
         return any_contacts, object_contacts
 
-    def step(self, action):
+    def step(self, action, *, observer=None):
         """Physical joint targets [rad] followed by grasp score in [0, 1]."""
         action = np.asarray(action, dtype=float)
         if action.shape != (17,) or not np.all(np.isfinite(action)) or not 0 <= action[-1] <= 1:
@@ -153,6 +153,8 @@ class BlindGraspEnv:
             self.data.ctrl[self.index.palm_act] = self.palm_command
             self.data.ctrl[self.index.finger_act] = qcmd
             mujoco.mj_step(self.model, self.data)
+            if observer is not None:
+                observer(self)
             near_goal = (
                 np.linalg.norm(
                     self.data.qpos[self.index.object_qpos : self.index.object_qpos + 3] - self.goal

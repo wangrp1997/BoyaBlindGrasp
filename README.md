@@ -23,12 +23,15 @@ source .venv/bin/activate
 boya-blind-grasp inspect
 boya-blind-grasp rollout --seconds 5 --output runs/cpu_smoke.json
 boya-blind-grasp render --output runs/initial_scene.png
+boya-blind-grasp record --seconds 10 --fps 30 --output runs/motion_demo.mp4
 boya-blind-grasp warp-smoke --worlds 8 --steps 100
 pytest
 ```
 
 `rollout` 使用脚本闭合和定时评分，只用于检查动力学与控制链路；其输出不代表学习抓取成功率。
 `warp-smoke` 验证完整模型的并行物理步进，尚不包含 GPU 上的掌心控制、观测和奖励计算。
+`record` 需要系统 FFmpeg，生成概览＋手腕手指特写的 MP4 和逐帧 JSON。
+视频使用定时脚本：靠近/闭合、空手抬升、返回、张开；不代表学习策略或抓取成功。
 网络架构位于 `networks.py`；`learning` 依赖为可选项。
 
 新机器安装：
