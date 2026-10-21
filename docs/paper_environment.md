@@ -40,7 +40,8 @@
 
 - 已修正的机器人资产保留：UR 官方完整外观，Boya 原始 218 mm 前臂 CAD，
   `wrist_3 → flange → tool0 → fabase` 安装链，两腕活动、16 个独立手指与 4 个从动关节。
-- `assets/scene.xml` 仍是临时 ROS 资产调试场景：从 ROS 工作台裁短为 1.1 × 1.6 × 0.6 m，仅收回远端 +X 边缘，桌面仍高 0.6 m。
+- `assets/scene.xml` 仍是临时 ROS 资产调试场景：按用户要求调整为 1.4 × 1.4 × 0.6 m，
+  机械臂基座位于宽度中心线，桌面仍高 0.6 m。
   manifest 和 `inspect` 明确返回 `scene_role=ros_debug_only`、`original_paper_environment=false`。
   该场景的成功加载、运行或视频均不代表原环境复现完成。
 - 获得原环境后保留其非机器人资产与物理/任务参数，对机器人基座帧、工具安装、关节映射和增益
