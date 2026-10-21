@@ -1,0 +1,3 @@
+# Imported snapshots retain their upstream bytes, including whitespace.
+assets/sources/** -text -whitespace
+assets/meshes/** -text -diff
