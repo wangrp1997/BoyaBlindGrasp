@@ -12,7 +12,14 @@ import numpy as np
 
 from .control import GraspFSM, PalmController, Phase, VelocityTarget
 from .observations import JointHistory, PosturePrior
-from .robot import FINGER_JOINTS, HOME, MIMIC_JOINTS, RobotIndex, repository_root
+from .robot import (
+    FINGER_JOINTS,
+    HOME,
+    MIMIC_JOINTS,
+    RobotIndex,
+    configure_wrist_constraints,
+    repository_root,
+)
 
 
 @dataclass(frozen=True)
@@ -50,6 +57,7 @@ class BlindGraspEnv:
             str(scene or repository_root() / "assets/scene.xml")
         )
         self.model.opt.timestep = config.physics_dt
+        configure_wrist_constraints(self.model)
         self.data = mujoco.MjData(self.model)
         self.index = RobotIndex(self.model)
         self.palm = PalmController(self.model, self.index, HOME)

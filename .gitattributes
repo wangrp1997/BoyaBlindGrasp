@@ -1,3 +1,2 @@
-# Imported snapshots retain their upstream bytes, including whitespace.
-assets/sources/** -text -whitespace
-assets/meshes/** -text -diff
+# Preserve generated CSV bytes and their audit hashes; CRLF is a valid CSV line ending.
+*.csv whitespace=cr-at-eol

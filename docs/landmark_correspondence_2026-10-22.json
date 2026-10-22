@@ -1,0 +1,44 @@
+{
+  "specimen_original_index": 185,
+  "specimen_record": {
+    "label": "20201002-subject-08/20201002_112300/836212060125/labels_000042.npz",
+    "sha256": "4b913d4c5d7416d5dbb4e20f810b32bd149d453464e9200fc79d6b5ad7dd604e",
+    "clip": "20201002-subject-08/20201002_112300",
+    "subject": "20201002-subject-08",
+    "split": "fit",
+    "object_id": 16,
+    "camera": "836212060125",
+    "frame": 42
+  },
+  "specimen_selection": "maximum four-finger source straightness in fit subjects 07/08",
+  "specimen_root_offset_after_mcp_alignment_m": 0.04807544752684842,
+  "examples": [
+    {
+      "reason": "\u6e90\u56db\u6307\u6700\u4f38\u76f4",
+      "audit_index": 50,
+      "original_index": 250
+    },
+    {
+      "reason": "\u6e90\u56db\u6307\u6700\u5f2f\u66f2",
+      "audit_index": 71,
+      "original_index": 306
+    },
+    {
+      "reason": "\u56fa\u5b9a\u6839\u6700\u6df1\u76f8\u4ea4",
+      "audit_index": 73,
+      "original_index": 318
+    },
+    {
+      "reason": "\u81ea\u7531\u6839\u6700\u6df1\u76f8\u4ea4",
+      "audit_index": 62,
+      "original_index": 337
+    }
+  ],
+  "main_image_sha256": "19d4444af9497e4ae876dd31e3968af8827e2a6b764a7f3e31051d8e040bd60a",
+  "pdf_sha256": "76cea2636b19b23f13c70a457a6e2e3ae946351915b31057d5f89670e2bcd8f8",
+  "comparison_sha256": "896b3472041c0267db6cdbb1d710f0afa8d3fec1f96559637c0aa5693c38dbea",
+  "report_sha256": "3e0902567cbf75afb446e50209610392348ea11ba5cb9497218336fe1633e155",
+  "renderer_script_sha256": "363988cf5ec0ffb6f280f0c6855292fe9576acad632dafa64941bfb28d5d0d15",
+  "human_surface_generated": false,
+  "physical_rollout": false
+}

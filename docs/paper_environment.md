@@ -42,6 +42,10 @@ sha256sum references/paper/apple.html
 
 ## 当前实现的准确状态
 
+最新算法、数据与服务器检查见 [reproduction.md](reproduction.md)。公开 YCB 和 GraspXL 已下载，
+新任务实现多对象 CPU/Warp 任务和 PPO/在线 DAgger；这些进展没有补齐作者原始环境的缺失证据。
+新任务沿用临时桌面并显式标记为 `paper_based_reconstruction`，原环境仍为 false。
+
 - 已修正的机器人资产保留：UR 官方完整外观，Boya 原始 218 mm 前臂 CAD，
   `wrist_3 → flange → tool0 → fabase` 安装链，两腕活动、16 个独立手指与 4 个从动关节。
 - `assets/scene.xml` 仍是临时 ROS 资产调试场景：按用户要求调整为 1.4 × 1.4 × 0.6 m，

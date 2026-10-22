@@ -1,0 +1,304 @@
+{
+  "date": "2026-10-22",
+  "kind": "Primary-source arm/hand environment audit; no physics or grasp performance test",
+  "repositories": {
+    "isaac-sim/IsaacGymEnvs": "aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3",
+    "wayrise/DexGarmentLab": "e4e298e696bae5d866ded3b31e0ae27becea5376",
+    "JYChen18/DexGraspBench": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+    "isaac-sim/IsaacLab": "8c9b995cb95c74ec81498ae948ce4c1d4e20ae00"
+  },
+  "downloaded_source_count": 13,
+  "sources": [
+    {
+      "repo": "isaac-sim/IsaacGymEnvs",
+      "commit": "aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3",
+      "path": "isaacgymenvs/tasks/allegro_kuka/allegro_kuka_base.py",
+      "url": "https://github.com/isaac-sim/IsaacGymEnvs/blob/aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3/isaacgymenvs/tasks/allegro_kuka/allegro_kuka_base.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/isaac-sim__IsaacGymEnvs/isaacgymenvs/tasks/allegro_kuka/allegro_kuka_base.py",
+      "git_blob_sha1": "7de278491114f6ed05e6cf22a41d9b21057de6ce",
+      "sha256": "367587172eb2d78834d20dbd0cf701322c8378368f48f9679765e3697aab331b",
+      "bytes": 73269
+    },
+    {
+      "repo": "isaac-sim/IsaacGymEnvs",
+      "commit": "aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3",
+      "path": "isaacgymenvs/tasks/allegro_kuka/allegro_kuka_utils.py",
+      "url": "https://github.com/isaac-sim/IsaacGymEnvs/blob/aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3/isaacgymenvs/tasks/allegro_kuka/allegro_kuka_utils.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/isaac-sim__IsaacGymEnvs/isaacgymenvs/tasks/allegro_kuka/allegro_kuka_utils.py",
+      "git_blob_sha1": "244dd6fc6368aaeed3b497f486de5c67068ea6bd",
+      "sha256": "a363db1eedd040f93c16b60381fea58833fc8b3c2f3493db2e33d7486217e257",
+      "bytes": 6689
+    },
+    {
+      "repo": "isaac-sim/IsaacGymEnvs",
+      "commit": "aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3",
+      "path": "isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "url": "https://github.com/isaac-sim/IsaacGymEnvs/blob/aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3/isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/isaac-sim__IsaacGymEnvs/isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "git_blob_sha1": "1027c3ae5135ea7541ff8bc8aa9eb5ee5dac5249",
+      "sha256": "66ac8a39727eeddb6cc779fed69efdc5fc8016ce894404996e293b8cf9e3e25d",
+      "bytes": 8558
+    },
+    {
+      "repo": "wayrise/DexGarmentLab",
+      "commit": "e4e298e696bae5d866ded3b31e0ae27becea5376",
+      "path": "Env_Config/Robot/DexRight_Ur10e.py",
+      "url": "https://github.com/wayrise/DexGarmentLab/blob/e4e298e696bae5d866ded3b31e0ae27becea5376/Env_Config/Robot/DexRight_Ur10e.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/wayrise__DexGarmentLab/Env_Config/Robot/DexRight_Ur10e.py",
+      "git_blob_sha1": "97817ef6238ccbe5222665c7a25753b54ab1632d",
+      "sha256": "fc6ff335b90905da8d5cb41a69de2e260fe154090db3b857bd30da560841e2ed",
+      "bytes": 16415
+    },
+    {
+      "repo": "wayrise/DexGarmentLab",
+      "commit": "e4e298e696bae5d866ded3b31e0ae27becea5376",
+      "path": "Env_Config/Robot/BimanualDex_Ur10e.py",
+      "url": "https://github.com/wayrise/DexGarmentLab/blob/e4e298e696bae5d866ded3b31e0ae27becea5376/Env_Config/Robot/BimanualDex_Ur10e.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/wayrise__DexGarmentLab/Env_Config/Robot/BimanualDex_Ur10e.py",
+      "git_blob_sha1": "8a59788094793c4f4e0ad7b87345401bdb42271a",
+      "sha256": "dbfc20cb34fa2a9113aae239a93c99a082a0b4131e55e7e27ef2ee5adb407524",
+      "bytes": 20262
+    },
+    {
+      "repo": "wayrise/DexGarmentLab",
+      "commit": "e4e298e696bae5d866ded3b31e0ae27becea5376",
+      "path": "README.md",
+      "url": "https://github.com/wayrise/DexGarmentLab/blob/e4e298e696bae5d866ded3b31e0ae27becea5376/README.md",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/wayrise__DexGarmentLab/README.md",
+      "git_blob_sha1": "d50cc417a161bcd1f4236d57a3136a139acf38e7",
+      "sha256": "b7d05874ccd47a6d5dabcef3ba00977010ed48b1e8fd57f11ead39fd7c76fbf0",
+      "bytes": 13849
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "assets/hand/ur10e_shadow/right.xml",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/assets/hand/ur10e_shadow/right.xml",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/assets/hand/ur10e_shadow/right.xml",
+      "git_blob_sha1": "4d96ad83ae47a2902676c49bdb74a34d481e8561",
+      "sha256": "a346e6c5eaec348c64261822453381ba8b02d14abcc25887903720de717dc994",
+      "bytes": 31150
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "config/hand/ur10e_shadow.yaml",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/config/hand/ur10e_shadow.yaml",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/config/hand/ur10e_shadow.yaml",
+      "git_blob_sha1": "fb0982bf4b5bf2aac6435592151bb2d71368c140",
+      "sha256": "c78241e00da54425365bb89e848f3e8542ce05e3047e7e3a2e1bcd172a6612ac",
+      "bytes": 738
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "src/util/hand_util.py",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/util/hand_util.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/src/util/hand_util.py",
+      "git_blob_sha1": "007e3175ad7bc7e6096d83e71e7c61d78041c24f",
+      "sha256": "baf127225319a539de611a776c10526f27fcd44fdc992384e447f928b6ff05a2",
+      "bytes": 14276
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "assets/hand/README.md",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/assets/hand/README.md",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/assets/hand/README.md",
+      "git_blob_sha1": "44e6e526ac9e27e56ab09c3900f422ea2b9ed805",
+      "sha256": "91b9b4c3e3343f18479139bf76b4d1f0240ea3e1d1b668073ae00f25a5c3e3ce",
+      "bytes": 474
+    },
+    {
+      "repo": "isaac-sim/IsaacLab",
+      "commit": "8c9b995cb95c74ec81498ae948ce4c1d4e20ae00",
+      "path": "source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py",
+      "url": "https://github.com/isaac-sim/IsaacLab/blob/8c9b995cb95c74ec81498ae948ce4c1d4e20ae00/source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/isaac-sim__IsaacLab/source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py",
+      "git_blob_sha1": "9d2d89ed60201bf7229237655071b20c2323b532",
+      "sha256": "191c5c8d9563017c63fe063102f923ecf2edab0a4693b9dc53266a967c1d3c64",
+      "bytes": 6304
+    },
+    {
+      "repo": "isaac-sim/IsaacLab",
+      "commit": "8c9b995cb95c74ec81498ae948ce4c1d4e20ae00",
+      "path": "source/isaaclab_assets/isaaclab_assets/robots/universal_robots.py",
+      "url": "https://github.com/isaac-sim/IsaacLab/blob/8c9b995cb95c74ec81498ae948ce4c1d4e20ae00/source/isaaclab_assets/isaaclab_assets/robots/universal_robots.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/isaac-sim__IsaacLab/source/isaaclab_assets/isaaclab_assets/robots/universal_robots.py",
+      "git_blob_sha1": "766434e238e5ea13cf588329e6340e3f47e522d7",
+      "sha256": "d067a24f6159a5a26a1e52157082336ce69ec431508081e1013133ad91ff1b42",
+      "bytes": 7445
+    },
+    {
+      "repo": "isaac-sim/IsaacLab",
+      "commit": "8c9b995cb95c74ec81498ae948ce4c1d4e20ae00",
+      "path": "source/isaaclab/isaaclab/actuators/actuator_cfg.py",
+      "url": "https://github.com/isaac-sim/IsaacLab/blob/8c9b995cb95c74ec81498ae948ce4c1d4e20ae00/source/isaaclab/isaaclab/actuators/actuator_cfg.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/isaac-sim__IsaacLab/source/isaaclab/isaaclab/actuators/actuator_cfg.py",
+      "git_blob_sha1": "5cacb8ffa4084c00fca41c6b106511d70a0c007c",
+      "sha256": "3869ad3658c06c90bbf80809870ff079e1f507fc22efc416055d9e41723216a1",
+      "bytes": 1301
+    }
+  ],
+  "facts": [
+    {
+      "id": "allegro_kuka_joint_properties",
+      "repo": "isaac-sim/IsaacGymEnvs",
+      "file": "isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "values": {
+        "allegroStiffness": 40,
+        "allegroDamping": 5,
+        "allegroEffort": 0.35,
+        "allegroArmature": 0,
+        "kukaArmature": 0,
+        "actionsMovingAverage": 1.0,
+        "dt": 0.01667,
+        "substeps": 2,
+        "physx_solver_type": 1,
+        "position_iterations": 8
+      },
+      "interpretation": "Zero armature alone does not establish a model bug; moving-average weight 1 does not filter targets",
+      "commit": "aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3",
+      "url": "https://github.com/isaac-sim/IsaacGymEnvs/blob/aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3/isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "supporting_lines": [
+        61,
+        64,
+        67,
+        70,
+        71
+      ]
+    },
+    {
+      "id": "allegro_kuka_asset_note",
+      "repo": "isaac-sim/IsaacGymEnvs",
+      "file": "isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "interpretation": "Author comments describe a heavier old URDF as smoother and a lighter alternate asset as too fast; not our independent measurement",
+      "commit": "aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3",
+      "url": "https://github.com/isaac-sim/IsaacGymEnvs/blob/aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3/isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "supporting_lines": [
+        98,
+        99
+      ]
+    },
+    {
+      "id": "dexgarment_ur10_shadow",
+      "repo": "wayrise/DexGarmentLab",
+      "file": "Env_Config/Robot/DexRight_Ur10e.py",
+      "interpretation": "UR10e+Shadow USD, robot gravity disabled, IK and drive targets, dense Cartesian path; RMPFlow initialization commented and path deprecated; USD physics not audited",
+      "commit": "e4e298e696bae5d866ded3b31e0ae27becea5376",
+      "url": "https://github.com/wayrise/DexGarmentLab/blob/e4e298e696bae5d866ded3b31e0ae27becea5376/Env_Config/Robot/DexRight_Ur10e.py",
+      "supporting_lines": [
+        109,
+        223,
+        274,
+        306
+      ]
+    },
+    {
+      "id": "mujoco_shadow_wrist",
+      "repo": "JYChen18/DexGraspBench",
+      "file": "assets/hand/ur10e_shadow/right.xml",
+      "values": {
+        "hand_armature": 0.0002,
+        "hand_default_passive_damping": 0.05,
+        "wrist_passive_damping": 0.5,
+        "wrist_position_gains": [
+          10,
+          8
+        ],
+        "wrist_motor_force_caps": [
+          10,
+          5
+        ],
+        "finger_default_force_cap": 3,
+        "integrator": "implicitfast"
+      },
+      "interpretation": "Same-engine modeling reference, not calibrated Boya values",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/assets/hand/ur10e_shadow/right.xml",
+      "supporting_lines": [
+        43,
+        46,
+        49,
+        53
+      ]
+    },
+    {
+      "id": "mujoco_physical_execution",
+      "repo": "JYChen18/DexGraspBench",
+      "file": "src/util/hand_util.py",
+      "values": {
+        "dt": 0.004
+      },
+      "interpretation": "Interpolates ctrl and calls mj_step; ur10e_shadow config has mocap=False",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/util/hand_util.py",
+      "supporting_lines": [
+        33,
+        274,
+        293
+      ]
+    },
+    {
+      "id": "isaaclab_shadow_import",
+      "repo": "isaac-sim/IsaacLab",
+      "file": "source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py",
+      "values": {
+        "restated_armature": 0.0002,
+        "direct_motor_wrist_damping": 0.5
+      },
+      "interpretation": "Import preservation and backend-specific profiles; Shadow tendons differ from Boya equal-angle mimics",
+      "commit": "8c9b995cb95c74ec81498ae948ce4c1d4e20ae00",
+      "url": "https://github.com/isaac-sim/IsaacLab/blob/8c9b995cb95c74ec81498ae948ce4c1d4e20ae00/source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py",
+      "supporting_lines": [
+        127,
+        129,
+        142
+      ]
+    }
+  ],
+  "official_documentation": [
+    {
+      "url": "https://docs.omniverse.nvidia.com/kit/docs/omni_physics/107.2/dev_guide/guides/articulation_stability_guide.html",
+      "accessed": "2026-10-22"
+    },
+    {
+      "url": "https://docs.omniverse.nvidia.com/kit/docs/omni_physics/107.3/dev_guide/guides/gripper_tuning_example.html",
+      "accessed": "2026-10-22"
+    },
+    {
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/robot_setup_tutorials/joint_tuning.html",
+      "accessed": "2026-10-22"
+    },
+    {
+      "url": "https://docs.nvidia.com/isaaclab/concepts/actuators",
+      "accessed": "2026-10-22"
+    },
+    {
+      "url": "https://mujoco.readthedocs.io/en/stable/computation/index.html#numerical-integration",
+      "accessed": "2026-10-22"
+    },
+    {
+      "url": "https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-joint-armature",
+      "accessed": "2026-10-22"
+    }
+  ],
+  "validation": {
+    "source_git_blob_and_sha256": "13/13 verified",
+    "production_core_unchanged": true
+  },
+  "conclusions": [
+    "Armature affects dynamics but is not a confirmed sole cause; official AllegroKuka defaults to zero",
+    "Assess motor inertia, drive stiffness/damping, effort caps, contact/mimic constraints and integration together",
+    "PhysX joint velocity constraints differ from command slew rate; backend values are not directly transferable",
+    "Prioritize same-engine UR10e+Shadow modeling and from-reset all-world response checks"
+  ],
+  "limitations": [
+    "No third-party repository installed or executed; no USD or extra mesh assets downloaded",
+    "Source settings do not independently prove stable physical performance",
+    "IsaacGym, current IsaacLab and documentation versions differ; APIs require validation",
+    "No default model or paper control/reward/student interfaces changed",
+    "No new GPU/CPU dynamics acceptance or learned grasp result"
+  ],
+  "local_report": "docs/arm_hand_reference_2026-10-22.md"
+}

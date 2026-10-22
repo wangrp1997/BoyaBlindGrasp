@@ -7,6 +7,39 @@ import mujoco
 import numpy as np
 
 
+def velocity_reference_correction(model, data, actuators, qpos, dofs, velocity):
+    """Complete Eq. 5 for unit-gear position servos, including force saturation.
+
+    MuJoCo position actuators supply Kp(qcmd-q)-Kd*qdot. Add only the difference
+    between the saturated full PD force and the existing saturated servo force.
+    ctrl remains the real position command used in the student's tracking error.
+    """
+    gain, bias = model.actuator_gainprm[actuators], model.actuator_biasprm[actuators]
+    low = np.where(
+        model.actuator_forcelimited[actuators], model.actuator_forcerange[actuators, 0], -np.inf
+    )
+    high = np.where(
+        model.actuator_forcelimited[actuators], model.actuator_forcerange[actuators, 1], np.inf
+    )
+    command = np.clip(
+        data.ctrl[actuators],
+        np.where(
+            model.actuator_ctrllimited[actuators], model.actuator_ctrlrange[actuators, 0], -np.inf
+        ),
+        np.where(
+            model.actuator_ctrllimited[actuators], model.actuator_ctrlrange[actuators, 1], np.inf
+        ),
+    )
+    servo = (
+        gain[:, 0] * command
+        + bias[:, 0]
+        + bias[:, 1] * data.qpos[qpos]
+        + bias[:, 2] * data.qvel[dofs]
+    )
+    desired = servo - bias[:, 2] * np.asarray(velocity)
+    data.qfrc_applied[dofs] = np.clip(desired, low, high) - np.clip(servo, low, high)
+
+
 class Phase(str, Enum):
     REACH = "reach"
     LIFT = "lift"
@@ -57,10 +90,36 @@ class VelocityTarget:
         return self.q.copy()
 
 
+def saturated_dls(jacobian, twist, reference, lower, upper, damping=0.05):
+    """Reallocate saturated axes, retaining damped least squares on free axes.
+
+    Three solves handle the two additional Boya wrists without a stateful active
+    set. Final clipping guarantees feasibility even if more axes saturate; this
+    is not a globally optimal box QP or a collision-avoidance controller.
+    """
+    free = np.ones(jacobian.shape[1], dtype=bool)
+    fixed = np.zeros(jacobian.shape[1])
+    regularizer = damping**2 * np.eye(jacobian.shape[0])
+    for _ in range(3):
+        available = jacobian * free
+        center = fixed + free * reference
+        velocity = center + available.T @ np.linalg.solve(
+            available @ available.T + regularizer, twist - jacobian @ center
+        )
+        clipped = np.clip(velocity, lower, upper)
+        saturated = (velocity < lower) | (velocity > upper)
+        if not np.any(saturated):
+            break
+        fixed = np.where(saturated, clipped, fixed)
+        free &= ~saturated
+    return clipped
+
+
 class PalmController:
     """DLS uses UR6 + FAJ3/FAJ1; finger columns never enter the Jacobian.
 
-    Position/velocity limits and null-space home preference are implemented.
+    Saturated axes are reallocated; position/velocity limits and home preference
+    are implemented.
     Collision-constrained QP and hardware transport remain future work.
     """
 
@@ -72,7 +131,7 @@ class PalmController:
         self.limits = model.jnt_range[joints].copy()
         self.speed = np.array([1.0] * 6 + [0.5, 0.5])  # rad/s; engineering default.
 
-    def velocity(self, data, target_position, target_rotation):
+    def velocity(self, data, target_position, target_rotation, *, command=None, dt=None):
         jacp = np.zeros((3, self.model.nv))
         jacr = np.zeros_like(jacp)
         mujoco.mj_jacSite(self.model, data, jacp, jacr, self.index.palm_site)
@@ -91,12 +150,15 @@ class PalmController:
         linear *= min(1, 0.15 / max(np.linalg.norm(linear), 1e-12))
         angular = 3 * angle_error
         angular *= min(1, 0.6 / max(np.linalg.norm(angular), 1e-12))
-        inverse = jac.T @ np.linalg.solve(jac @ jac.T + self.damping**2 * np.eye(6), np.eye(6))
-        null = np.eye(8) - inverse @ jac
-        velocity = inverse @ np.r_[linear, angular]
-        velocity += null @ (0.2 * (self.home - data.qpos[self.index.palm_qpos]))
-        return np.clip(velocity, -self.speed, self.speed)
+        lower, upper = -self.speed, self.speed
+        if command is not None:
+            if dt is None or dt <= 0:
+                raise ValueError("Positive dt required for command position limits")
+            lower = np.maximum(lower, (self.limits[:, 0] - command) / dt)
+            upper = np.minimum(upper, (self.limits[:, 1] - command) / dt)
+        reference = 0.2 * (self.home - data.qpos[self.index.palm_qpos])
+        return saturated_dls(jac, np.r_[linear, angular], reference, lower, upper, self.damping)
 
     def command(self, data, previous, position, rotation, dt):
-        q = previous + self.velocity(data, position, rotation) * dt
-        return np.clip(q, self.limits[:, 0], self.limits[:, 1])
+        velocity = self.velocity(data, position, rotation, command=previous, dt=dt)
+        return np.clip(previous + velocity * dt, self.limits[:, 0], self.limits[:, 1])

@@ -1,0 +1,13 @@
+{
+  "dataset": "GraspXL processed object meshes",
+  "selection": {
+    "count": 3028,
+    "seed": 0,
+    "group": "all"
+  },
+  "archive_sha256": "d4f2948df64455d6e8eb4ebb71cd3940287e802f9aca937114a2683261d0e0bf",
+  "available_mesh_instances": 450862,
+  "selected_meshes": 3028,
+  "paper_evaluation_split": "unpublished; this deterministic list is a reconstruction",
+  "object_list": "graspxl_eval_seed0.csv"
+}

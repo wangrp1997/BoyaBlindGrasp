@@ -1,0 +1,318 @@
+{
+  "date": "2026-10-21",
+  "claim": "Boya V3 wrist hardware-description audit, numerical stop adaptation, and limited CPU/GPU regression checks; not hardware calibration or learned grasp validation",
+  "hardware_source": "references/hardware/boya_gs_s1.json",
+  "hardware_source_read_only": true,
+  "original_paper_environment": false,
+  "project_head": "582c8b6ba93557626ad10d52e1aa06dd9d8a3de6",
+  "source_is_uncommitted": true,
+  "source_sha256": {
+    "configs/reproduction.toml": "65c71117f26d61098f84ec1791a8cd4d5de9b1342afd8f730e8407a4dc10b94e",
+    "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+    "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+    "src/boya_blind_grasp/control.py": "0638369b0c708a56ccc92a80d81996ec5efb7fb68bbf6db068d99b046b7e2280",
+    "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+    "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+    "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+    "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+    "src/boya_blind_grasp/learning.py": "53f2df7147a6914ee6ec6ee35014703063e9c07fbda8e7d9fa8cbfc2fee5c605",
+    "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+    "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+    "src/boya_blind_grasp/prior.py": "3cea7813cced5849ad215650d81d6f9ba6c03d86f0da31538393cbc03ae40bf6",
+    "src/boya_blind_grasp/robot.py": "7e9887b135c34ce9545230ba7cda11c8af001f6f44a74f205804e59f91378ac8",
+    "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+    "src/boya_blind_grasp/task.py": "5e32856a157a39dc06439167ca5b9c9c0fbe0befe0be67d8e927aa63c2a026a2",
+    "src/boya_blind_grasp/tensor_math.py": "1c478ff197eaeadfac12beeb264deda65a4931a8e84a7d32b47e73b3abfb49da",
+    "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+    "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+    "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+    "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+    "src/boya_blind_grasp/warp_task.py": "59864a588b1691f7b6d02a0ac9f7dab6db01c1214b47b8e9ddb1d1381a0a09d3",
+    "tests/conftest.py": "96145289b75ac93413814a34247e86895ea6324bc5ac227a28ea7a53f1102417",
+    "tests/test_contracts.py": "5ce5ab003bede1952754a1ccee53e477e2363095a20af175fcf7f76b517be18c",
+    "tests/test_learning.py": "fe7c1dac601a0a1108d551a9d8f4b7cca4786190142416e3bcec281011ce2b3a",
+    "tests/test_networks.py": "f0ecf8615b0b5365a3d06773f9831643ba1837daae47071b5859da87ab776c2f",
+    "tests/test_paper_task.py": "fb2a2f8cb7e31ae310228f24d26a8144069b2f811aa8cefba28115d713687d01",
+    "tests/test_prior.py": "fde8a229b4a1fe1b3617e91b78f60de185f6f90ed4cc79998430fa63a627e896",
+    "tests/test_simulation.py": "5eae2a405037e03cf7f68ae3250935963a92d70f1f6ec81ca55a0accb64db192",
+    "tests/test_visual_assets.py": "eb88b2da309525509cd5336524252c0cc1ce639248ba0efccc3aca39436ed53f",
+    "tests/test_warp_task.py": "c196b7f9f2eceab4ec7e15bb419952f4432794d29dfcc070f7f888efeaebeb42"
+  },
+  "versions": {
+    "mujoco": "3.16.0",
+    "mujoco-warp": "3.16.0",
+    "warp-lang": "1.18.0",
+    "numpy": "2.5.4",
+    "torch": "2.14.1",
+    "pytest": "9.1.1",
+    "ruff": "0.17.1"
+  },
+  "baseline_5s_script": {
+    "case": "baseline",
+    "limit_solref": null,
+    "limit_solimp": null,
+    "wrist_actual_min_deg": [
+      -0.04126112511523538,
+      -40.06399514896462
+    ],
+    "wrist_actual_max_deg": [
+      2.224323387238764,
+      1.1460268047835255e-16
+    ],
+    "wrist_command_min_deg": [
+      2.0387730200039533e-18,
+      -14.99997778074544
+    ],
+    "maximum_boya_limit_violation_deg": 25.064017368219183,
+    "violations": {
+      "FAJ1": 25.064017368219183,
+      "THJ2": 0.007278320116194038,
+      "THJ1": 0.0019427515010079833,
+      "FFJ3": 0.03971573904732296,
+      "FFJ2": 0.017040023098730084,
+      "FFJ1": 0.020173718523624925,
+      "MFJ3": 0.041208922909422525,
+      "MFJ2": 0.01761455450420617,
+      "MFJ1": 0.02045493672766556,
+      "RFJ3": 0.039719527758278354,
+      "RFJ2": 0.017028852980290977,
+      "RFJ1": 0.020139647691227676,
+      "LFJ3": 0.03822606928717929,
+      "LFJ2": 0.016443902203702267,
+      "LFJ1": 0.019859344401540933
+    },
+    "warnings": 0
+  },
+  "gpu_mug_parameter_comparison": {
+    "seconds": 5.04,
+    "object_id": "025_mug",
+    "cases": [
+      {
+        "solimp": [
+          0.99,
+          0.999,
+          0.001,
+          0.5,
+          2
+        ],
+        "margin_deg": 1,
+        "wrist_min_deg": [
+          -6.655424118041992,
+          -16.640798568725586
+        ],
+        "wrist_max_deg": [
+          7.5659379959106445,
+          -0.0023001867812126875
+        ],
+        "maximum_violation_deg": [
+          0.0,
+          1.640819787979126
+        ]
+      },
+      {
+        "solimp": [
+          0.999,
+          0.9999,
+          0.001,
+          0.5,
+          2
+        ],
+        "margin_deg": 1,
+        "wrist_min_deg": [
+          -6.541231632232666,
+          -16.603435516357422
+        ],
+        "wrist_max_deg": [
+          7.451473712921143,
+          -0.002305883215740323
+        ],
+        "maximum_violation_deg": [
+          0.0,
+          1.603456974029541
+        ]
+      },
+      {
+        "solimp": [
+          0.9999,
+          0.99999,
+          0.001,
+          0.5,
+          2
+        ],
+        "margin_deg": 1,
+        "wrist_min_deg": [
+          -6.660290241241455,
+          -16.6135196685791
+        ],
+        "wrist_max_deg": [
+          7.57456111907959,
+          -0.002306207548826933
+        ],
+        "maximum_violation_deg": [
+          0.0,
+          1.6135417222976685
+        ]
+      },
+      {
+        "solimp": [
+          0.99,
+          0.999,
+          0.001,
+          0.5,
+          2
+        ],
+        "margin_deg": 2,
+        "wrist_min_deg": [
+          -2.876718521118164,
+          -13.475593566894531
+        ],
+        "wrist_max_deg": [
+          5.841810703277588,
+          -0.002305906265974045
+        ],
+        "maximum_violation_deg": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "fault_guard_events": [
+      {
+        "seconds": 2.940001138687134,
+        "maximum_overrun_deg": 1.5777156352996826
+      },
+      {
+        "seconds": 3.0240012493133546,
+        "maximum_overrun_deg": 1.640819787979126
+      },
+      {
+        "seconds": 3.1080013599395753,
+        "maximum_overrun_deg": 1.640819787979126
+      }
+    ],
+    "every_physics_substep": true
+  },
+  "selected_wrist_constraints": {
+    "version": 1,
+    "joints": [
+      "FAJ3",
+      "FAJ1"
+    ],
+    "position_limits_rad": [
+      [
+        -0.261799,
+        0.261799
+      ],
+      [
+        -0.261799,
+        0.698132
+      ]
+    ],
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "margin_rad": 0.03490658503988659,
+    "violation_tolerance_rad": 0.008726646259971648,
+    "source": "references/hardware/boya_gs_s1.json",
+    "provenance": "numerical stop adaptation; not measured hardware stiffness"
+  },
+  "tests": {
+    "passed": 38,
+    "warnings": 1,
+    "warning": "Warp RuntimeWarning: overflow encountered in cast during GPU hold-deadline test; test states remained finite",
+    "seconds": 29.93,
+    "cuda_included": true,
+    "command": "CUDA_VISIBLE_DEVICES=1 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q",
+    "stdout_sha256": "de95f301d22d146d082794819ea4865b3f2af5114bbd235365a14241e726af49",
+    "loaded_boundary_test": "2 N m external simulated load, both sides of both wrists, 500 x 1 ms; overrun < 0.1 deg",
+    "transient_fault_test": "CPU and GPU reject substep overrun even when final joint angle has recovered"
+  },
+  "cpu_10s_video": {
+    "kind": "scripted_wrist_limit_diagnostic",
+    "trained_policy": false,
+    "frames": 300,
+    "fps": 30,
+    "seconds": 10.079999999999975,
+    "wrist_min_deg": [
+      -2.4011873808869484,
+      -13.841229880481444
+    ],
+    "wrist_max_deg": [
+      3.742287853998186,
+      8.122074667215314
+    ],
+    "max_wrist_violation_deg": 0.0,
+    "warning_count": 0,
+    "video_sha256": "a27ebce27c16ba89526ab58c6ced04ded34465456f1b43a3525e5499e1ad10f6",
+    "decode_verified": true
+  },
+  "video_path": "runs/wrist_limit_audit/wrist_checked.mp4",
+  "video_trace_sha256": "1d1fed5ef1c86bcd5deda74462b4dd489f830648b5352d776f0dea2875359c4f",
+  "gpu_final_trajectory": {
+    "kind": "scripted_task_diagnostic",
+    "trained_policy": false,
+    "worlds": 8,
+    "simulation_seconds": 5.04,
+    "physics_steps_per_world": 5040,
+    "objects": [
+      "013_apple",
+      "025_mug",
+      "005_tomato_soup_can",
+      "006_mustard_bottle",
+      "013_apple",
+      "025_mug",
+      "005_tomato_soup_can",
+      "006_mustard_bottle"
+    ],
+    "scales": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "maximum_wrist_violation_deg": 0.0,
+    "violation_measured_every_physics_substep": true,
+    "maximum_inner_contact_links": 6.0,
+    "finite": true,
+    "wall_seconds_including_compilation": 279.97573169507086
+  },
+  "gpu_final_log_sha256": "2809a402cf1ac8554d8da9d38ce544114fd4831ddf13170a54abcedf944eb4ec",
+  "gpu_final_trace_sha256": "6f099284cbd081948dac07ba62fec705139b7f309c7a8861558daaed147e77c1",
+  "initial_gpu_failure": {
+    "reason": "1 deg numerical margin insufficient in real mug contact; retained as failed diagnostic",
+    "policy_boundary_time_seconds": 3.024,
+    "policy_boundary_max_overrun_deg": 0.9858404994010925,
+    "subsequent_diagnostic_substep_max_overrun_deg": 1.640819787979126,
+    "trace_sha256": "2df6626d2be5e21d0d5e645a219a3b27587fd8d8c4a76f87bd4cdfa9189a1682"
+  },
+  "robot_assets": {
+    "sha256_verified_files": 69,
+    "source_snapshots_modified": false,
+    "inspect_sha256": "c3623fb3a35b560dcc6c690be1262075410c48e286bfb03d12fc672808c2eea8"
+  },
+  "other_checks": {
+    "ruff": "passed",
+    "pip_check": "No broken requirements found",
+    "git_diff_check": "passed"
+  },
+  "historical_reproduction_record": "references/reproduction_validation_2026-10-21.json",
+  "limitations": [
+    "8-world 5.04 s scripted GPU contact diagnostic only; not a large-scale/long-run training result",
+    "2 deg margin is a numerical engineering adaptation, not measured mechanical stop stiffness",
+    "Actual wrist overrun guard has 0.5 deg fault tolerance and monitors every 1 ms substep; it is not permission to expand hardware joint ranges",
+    "Old checkpoints with missing/different wrist-constraint metadata are rejected",
+    "No trained grasp success or real hardware motion is demonstrated"
+  ]
+}

@@ -1,0 +1,497 @@
+"""Paper task semantics with explicitly identified, unpublished reconstruction settings.
+
+The old ROS diagnostic environment stays in env.py. This module implements the
+training task, including settled objects, palm-frame offsets, the fixed home lift
+target, real CAD inner surfaces, domain randomization, and separate evaluation time.
+"""
+
+import copy
+import hashlib
+import json
+import tomllib
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass
+from pathlib import Path
+
+import mujoco
+import numpy as np
+
+from .control import GraspFSM, PalmController, Phase, VelocityTarget, velocity_reference_correction
+from .datasets import sha256
+from .observations import JointHistory, PosturePrior
+from .robot import (
+    FINGER_JOINTS,
+    HOME,
+    MIMIC_JOINTS,
+    RobotIndex,
+    configure_wrist_constraints,
+    repository_root,
+)
+from .surfaces import InnerSurfaces
+
+
+def load_config(path=None):
+    path = Path(path or repository_root() / "configs/reproduction.toml")
+    with path.open("rb") as stream:
+        config = tomllib.load(stream)
+    task = config["task"]
+    if not np.isclose(task["physics_dt"] * task["policy_steps"], 0.084):
+        raise ValueError("Reproduction must preserve the paper's 84 ms policy period")
+    if task["history_frames"] != 5:
+        raise ValueError("Paper student requires H=5")
+    if not 0 <= task["gamma_low"] < task["gamma_high"] <= 1:
+        raise ValueError("Invalid score hysteresis")
+    if config["provenance"]["original_paper_environment"]:
+        raise ValueError(
+            "Original MJCF has not been obtained; do not label reconstruction original"
+        )
+    for section, key in (
+        ("randomization", "mass_multiplier"),
+        ("randomization", "gain_multiplier"),
+        ("randomization", "speed_multiplier"),
+    ):
+        low, high = config[section][key]
+        if not 0 < low <= high:
+            raise ValueError(f"Invalid {key}")
+    if any(scale <= 0 for scale in config["objects"]["scales"]):
+        raise ValueError("Object scales must be positive")
+    return config
+
+
+GEOM_FIELDS = ("geom_pos", "geom_quat", "geom_size", "geom_aabb", "geom_rbound")
+BODY_FIELDS = (
+    "body_ipos",
+    "body_iquat",
+    "body_mass",
+    "body_inertia",
+    "body_invweight0",
+    "body_subtreemass",
+)
+
+
+@dataclass
+class ObjectVariant:
+    object_id: str
+    scale: float
+    mesh_name: str
+    vertices: np.ndarray
+    geom: dict
+    body: dict
+    dof_invweight: np.ndarray
+    source_sha256: str
+    source_center: np.ndarray
+    mesh_id: int = -1
+    material_id: int = -1
+
+
+class ObjectBank:
+    """One topology, all audited object meshes, swappable parameters per world."""
+
+    def __init__(self, data_root, config=None, object_ids=None, scales=None, dataset="ycb"):
+        self.config = config or load_config()
+        data_root = Path(data_root).resolve()
+        if dataset not in ("ycb", "graspxl"):
+            raise ValueError("Supported object datasets are YCB and GraspXL")
+        root = data_root / dataset
+        manifest = json.loads((root / "manifest.json").read_text())
+        available = {entry["id"]: entry for entry in manifest["objects"] if entry.get("mesh")}
+        wanted = object_ids or self.config["objects"]["ids"] or sorted(available)
+        if not wanted or any(name not in available for name in wanted):
+            raise ValueError("Requested object absent from the verified YCB manifest")
+        self.variants = []
+        source = repository_root() / "assets"
+        robot = ET.parse(source / "robot.xml").getroot()
+        robot.set("model", "boya_paper_reconstruction")
+        robot.find("compiler").set("meshdir", str(source / "meshes"))
+        scene = ET.parse(source / "scene.xml").getroot()
+        for element in scene:
+            if element.tag == "include":
+                continue
+            existing = robot.find(element.tag)
+            if existing is not None and element.tag in ("asset", "worldbody"):
+                existing.extend(copy.deepcopy(list(element)))
+            else:
+                robot.append(copy.deepcopy(element))
+        assets = robot.find("asset")
+        for object_id in wanted:
+            entry = available[object_id]
+            path = root / entry["mesh"]
+            if sha256(path) != entry["mesh_sha256"]:
+                raise ValueError(f"Object hash mismatch: {path}")
+            texture = path.parent / "texture_map.png"
+            material_name = "ycb_material_" + object_id
+            if texture.is_file():
+                texture_key = str(texture.relative_to(root))
+                if sha256(texture) != entry["files_sha256"][texture_key]:
+                    raise ValueError(f"Texture hash mismatch: {texture}")
+                ET.SubElement(
+                    assets, "texture", name="ycb_texture_" + object_id, type="2d", file=str(texture)
+                )
+                ET.SubElement(
+                    assets, "material", name=material_name, texture="ycb_texture_" + object_id
+                )
+            else:
+                ET.SubElement(assets, "material", name=material_name, rgba="0.7 0.5 0.2 1")
+            for scale in scales or self.config["objects"]["scales"]:
+                mesh_name = f"ycb_{len(self.variants)}"
+                scale_text = " ".join([str(scale)] * 3)
+                ET.SubElement(assets, "mesh", name=mesh_name, file=str(path), scale=scale_text)
+                minimal = ET.Element("mujoco")
+                ET.SubElement(minimal, "compiler", angle="radian")
+                asset = ET.SubElement(minimal, "asset")
+                ET.SubElement(asset, "mesh", name="mesh", file=str(path), scale=scale_text)
+                body = ET.SubElement(ET.SubElement(minimal, "worldbody"), "body", name="object")
+                ET.SubElement(body, "freejoint")
+                mass = self.config["objects"]["nominal_mass"] * scale**3
+                template_geom = ET.SubElement(
+                    body, "geom", type="mesh", mesh="mesh", mass=str(mass)
+                )
+                template = mujoco.MjModel.from_xml_string(ET.tostring(minimal, encoding="unicode"))
+                source_center = template.body_ipos[1].copy()
+                # Keep every source vertex and its orientation. Translate the local
+                # object frame to the mesh-derived COM so object position/velocity
+                # and a fixed palm offset have the same meaning across datasets.
+                template_geom.set("pos", " ".join(str(-value) for value in source_center))
+                template = mujoco.MjModel.from_xml_string(ET.tostring(minimal, encoding="unicode"))
+                rotation = np.empty(9)
+                mujoco.mju_quat2Mat(rotation, template.geom_quat[0])
+                vertices = template.mesh_vert @ rotation.reshape(3, 3).T + template.geom_pos[0]
+                self.variants.append(
+                    ObjectVariant(
+                        object_id,
+                        scale,
+                        mesh_name,
+                        vertices,
+                        {
+                            field: np.array(getattr(template, field)[0], copy=True)
+                            for field in GEOM_FIELDS
+                        },
+                        {
+                            field: np.array(getattr(template, field)[1], copy=True)
+                            for field in BODY_FIELDS
+                        },
+                        template.dof_invweight0.copy(),
+                        entry["mesh_sha256"],
+                        source_center,
+                    )
+                )
+        object_body = robot.find("worldbody/body[@name='object']")
+        collision = object_body.find("geom")
+        collision.attrib.update(
+            type="mesh",
+            mesh=self.variants[0].mesh_name,
+            group="3",
+            mass=str(self.config["objects"]["nominal_mass"] * self.variants[0].scale ** 3),
+        )
+        collision.attrib.pop("size", None)
+        collision.set("pos", " ".join(str(-value) for value in self.variants[0].source_center))
+        visual = ET.SubElement(
+            object_body,
+            "geom",
+            name="object_visual",
+            type="mesh",
+            mesh=self.variants[0].mesh_name,
+            group="1",
+            contype="0",
+            conaffinity="0",
+            mass="0",
+        )
+        material = "ycb_material_" + self.variants[0].object_id
+        visual.set("material", material)
+        visual.set("pos", collision.get("pos"))
+        xml = ET.tostring(robot, encoding="unicode")
+        self.model = mujoco.MjModel.from_xml_string(xml)
+        self.model.opt.timestep = self.config["task"]["physics_dt"]
+        wrist_constraints = configure_wrist_constraints(self.model)
+        self.index = RobotIndex(self.model)
+        weights = self.config["coverage_weights"]
+        names = [self.model.body(body).name for body in self.index.contact_bodies]
+        if set(weights) != set(names) or any(not np.isfinite(v) or v < 0 for v in weights.values()):
+            raise ValueError("Coverage weights must explicitly cover the Boya contact links")
+        self.link_weights = np.array([weights[name] for name in names])
+        self.object_geoms = (self.model.geom("object_geom").id, self.model.geom("object_visual").id)
+        for variant in self.variants:
+            variant.mesh_id = self.model.mesh(variant.mesh_name).id
+            variant.material_id = self.model.material("ycb_material_" + variant.object_id).id
+        self.fingerprint = hashlib.sha256(
+            (xml + json.dumps(wrist_constraints, sort_keys=True)).encode()
+        ).hexdigest()
+        self.metadata = {
+            "object_dataset": dataset,
+            "wrist_constraints": wrist_constraints,
+            "object_frame": "mesh_com_v1",
+            "frame_source": "mesh-derived COM; physical mass distribution is unpublished",
+            "source_frame_centers": [
+                {"id": v.object_id, "scale": v.scale, "translation": v.source_center.tolist()}
+                for v in self.variants
+            ],
+            "dataset_selection": manifest.get("selection"),
+            "scene_role": "paper_based_reconstruction",
+            "original_paper_environment": False,
+            "fingerprint": self.fingerprint,
+            "objects": [
+                {"id": v.object_id, "scale": v.scale, "source_sha256": v.source_sha256}
+                for v in self.variants
+            ],
+            "mass_source": "configured nominal mass; original paper masses unpublished",
+            "collision": "MuJoCo convex hull of source mesh; author's decomposition unknown",
+            "table_source": "user-specified ROS table; original paper geometry unknown",
+        }
+
+
+class PaperTaskEnv:
+    def __init__(self, bank, *, evaluation=False, seed=0, prior=None):
+        self.bank, self.config = bank, bank.config
+        self.task, self.randomization = self.config["task"], self.config["randomization"]
+        self.evaluation = evaluation
+        self.model = copy.copy(bank.model)
+        self.model.opt.timestep = self.task["physics_dt"]
+        self.data = mujoco.MjData(self.model)
+        self.index = RobotIndex(self.model)
+        self.link_weights = bank.link_weights.copy()
+        self.robot_act = np.r_[self.index.palm_act, self.index.finger_act]
+        self.robot_qpos = np.r_[self.index.palm_qpos, self.index.finger_qpos]
+        self.robot_dofs = np.r_[self.index.palm_dofs, self.index.finger_dofs]
+        if not (
+            np.all(self.model.actuator_gear[self.robot_act, 0] == 1)
+            and np.all(self.model.actuator_gear[self.robot_act, 1:] == 0)
+        ):
+            raise ValueError("Velocity reference correction requires the audited unit-gear robot")
+        self.palm = PalmController(self.model, self.index, HOME)
+        pregrasp = self.config.get("pregrasp", {})
+        if set(pregrasp) != set(FINGER_JOINTS):
+            raise ValueError("Pregrasp must specify exactly the 16 named Boya finger joints")
+        self.open_pose = np.array([pregrasp[name] for name in FINGER_JOINTS], dtype=float)
+        if (
+            not np.all(np.isfinite(self.open_pose))
+            or np.any(self.open_pose < self.index.finger_limits[:, 0])
+            or np.any(self.open_pose > self.index.finger_limits[:, 1])
+        ):
+            raise ValueError("Pregrasp must be finite and within Boya finger joint limits")
+        self.prior = prior
+        if self.prior is None and self.config["prior"]["path"]:
+            self.prior = PosturePrior.load(
+                self.config["prior"]["path"], self.config["prior"]["beta"]
+            )
+        self.history = JointHistory()
+        self.rng = np.random.default_rng(seed)
+        self.base_gain = self.model.actuator_gainprm.copy()
+        self.base_bias = self.model.actuator_biasprm.copy()
+        self.reset()
+        self.surfaces = InnerSurfaces(
+            self.model,
+            self.data,
+            self.index,
+            self.task["surface_tolerance"],
+            self.task["surface_normal_cosine"],
+        )
+
+    @property
+    def policy_dt(self):
+        return self.task["physics_dt"] * self.task["policy_steps"]
+
+    def reset(self, *, seed=None, variant=None, randomize=True):
+        if seed is not None:
+            self.rng = np.random.default_rng(seed)
+        self.variant_index = (
+            int(self.rng.integers(len(self.bank.variants))) if variant is None else variant
+        )
+        item = self.bank.variants[self.variant_index]
+        self.variant = item
+        randomized = randomize and not self.evaluation
+
+        def sample(key):
+            return self.rng.uniform(*self.randomization[key]) if randomized else 1.0
+
+        self.mass_multiplier = sample("mass_multiplier")
+        self.gain_multiplier = sample("gain_multiplier")
+        self.speed_multiplier = sample("speed_multiplier")
+        for geom in self.bank.object_geoms:
+            self.model.geom_dataid[geom] = item.mesh_id
+            self.model.geom_matid[geom] = item.material_id
+            for field in GEOM_FIELDS:
+                getattr(self.model, field)[geom] = item.geom[field]
+        for field in BODY_FIELDS:
+            value = item.body[field]
+            if field in ("body_mass", "body_inertia", "body_subtreemass"):
+                value = value * self.mass_multiplier
+            getattr(self.model, field)[self.index.object_body] = value
+        self.model.actuator_gainprm[:] = self.base_gain
+        self.model.actuator_biasprm[:] = self.base_bias
+        self.model.actuator_gainprm[self.index.finger_act] *= self.gain_multiplier
+        self.model.actuator_biasprm[self.index.finger_act] *= self.gain_multiplier
+        mujoco.mj_resetData(self.model, self.data)
+        mujoco.mj_setConst(self.model, self.data)
+        self.data.qpos[self.index.palm_qpos] = HOME
+        self.data.qpos[self.index.finger_qpos] = self.open_pose
+        for child, parent in MIMIC_JOINTS:
+            self.data.qpos[self.model.joint(child).qposadr] = self.data.qpos[
+                self.model.joint(parent).qposadr
+            ]
+        self.data.ctrl[self.index.palm_act] = HOME
+        self.data.ctrl[self.index.finger_act] = self.open_pose
+        xy = np.array(self.task["spawn_xy"], dtype=float)
+        if randomized:
+            xy += self.rng.uniform(-1, 1, 2) * self.task["spawn_halfwidth"]
+        euler = np.zeros(3)
+        if randomized:
+            euler[:2] = self.rng.uniform(-1, 1, 2) * self.randomization["roll_pitch_halfwidth"]
+            euler[2] = self.rng.uniform(-1, 1) * self.randomization["object_yaw_halfwidth"]
+        quat, rotation = np.empty(4), np.empty(9)
+        mujoco.mju_euler2Quat(quat, euler, "xyz")
+        mujoco.mju_quat2Mat(rotation, quat)
+        table = self.model.geom("table").id
+        table_top = self.model.geom_pos[table, 2] + self.model.geom_size[table, 2]
+        bottom = float(np.min((item.vertices @ rotation.reshape(3, 3).T)[:, 2]))
+        address = self.index.object_qpos
+        self.data.qpos[address : address + 3] = [*xy, table_top - bottom + 0.001]
+        self.data.qpos[address + 3 : address + 7] = quat
+        mujoco.mj_forward(self.model, self.data)
+        # Settling is part of reset only. No object teleports or welds during the episode.
+        for _ in range(round(self.task["settle_seconds"] / self.task["physics_dt"])):
+            mujoco.mj_step(self.model, self.data)
+        mujoco.mj_forward(self.model, self.data)
+        self.data.time = 0
+        self.elapsed = self.hold_time = 0.0
+        self.physics_steps = self.hold_steps = 0
+        self.success = self.engaged = False
+        self.attempts = 0
+        self.fsm = GraspFSM(self.task["gamma_low"], self.task["gamma_high"])
+        self.palm_command = self.data.ctrl[self.index.palm_act].copy()
+        self.finger_target = VelocityTarget(
+            self.data.ctrl[self.index.finger_act],
+            self.task["finger_speed"] * self.speed_multiplier,
+            self.task["slowdown_distance"],
+        )
+        self.history.reset(self.data.qpos[self.index.finger_qpos], self.finger_target.q)
+        self.reach_rotation = self.data.site_xmat[self.index.palm_site].reshape(3, 3).copy()
+        self.home_palm = self.data.site_xpos[self.index.palm_site].copy()
+        self.object_estimate = self.data.xpos[self.index.object_body].copy()
+        offset = np.array(self.task["object_in_palm"], dtype=float)
+        if randomized:
+            offset += self.rng.uniform(-1, 1, 3) * self.randomization["palm_offset_halfwidth"]
+        self.reach_position = self.object_estimate - self.reach_rotation @ offset
+        # III-C specifies a fixed lift pose above HOME, independent of sampled spawn.
+        self.lift_position = self.home_palm + [0, 0, self.task["lift_height"]]
+        self.goal = self.lift_position + self.reach_rotation @ self.task["object_in_palm"]
+        self.rest_height = float(self.object_estimate[2])
+        return self.observations() if hasattr(self, "surfaces") else None
+
+    def observations(self):
+        contact, _ = self.surfaces.contacts(self.model, self.data, self.index)
+        rotation = self.data.site_xmat[self.index.palm_site].reshape(3, 3)
+        relative = rotation.T @ (
+            self.data.xpos[self.index.object_body] - self.data.site_xpos[self.index.palm_site]
+        )
+        teacher = np.r_[contact, relative, self.data.qpos[self.index.finger_qpos]].astype(
+            np.float32
+        )
+        return {
+            "student": self.history.observation(),
+            "teacher": teacher,
+            "critic": np.r_[
+                teacher,
+                self.data.xpos[self.index.object_body],
+                self.data.qvel[self.index.object_dof : self.index.object_dof + 3],
+            ].astype(np.float32),
+        }
+
+    def step(self, action, *, observer=None):
+        action = np.asarray(action, dtype=float)
+        if action.shape != (17,) or not np.all(np.isfinite(action)) or not 0 <= action[-1] <= 1:
+            raise ValueError("Expected 16 physical finger targets and a score in [0,1]")
+        duration = (
+            self.task["evaluation_seconds"] if self.evaluation else self.task["episode_seconds"]
+        )
+        if self.elapsed >= duration:
+            raise RuntimeError("Episode ended; reset before stepping")
+        reward_dt = min(self.policy_dt, duration - self.elapsed)
+        target = self.prior.project(action[:16]) if self.prior else action[:16]
+        target = np.clip(target, self.index.finger_limits[:, 0], self.index.finger_limits[:, 1])
+        previous = self.fsm.phase
+        phase = self.fsm.update(float(action[-1])) if self.engaged else Phase.REACH
+        self.attempts += int(previous != Phase.LIFT and phase == Phase.LIFT)
+        goal = self.lift_position if phase == Phase.LIFT else self.reach_position
+        if (
+            not self.evaluation
+            and self.rng.random() < self.randomization["disturbance_probability"]
+        ):
+            self.data.qvel[self.index.object_dof : self.index.object_dof + 3] += (
+                self.rng.normal(size=3) * self.randomization["disturbance_velocity"]
+            )
+        wrist_violation = 0.0
+        wrist_bounds = self.palm.limits[-2:]
+        for _ in range(self.task["policy_steps"]):
+            distance = np.linalg.norm(
+                self.data.site_xpos[self.index.palm_site] - self.object_estimate
+            )
+            self.engaged |= distance < self.task["engage_distance"]
+            previous_command = self.palm_command
+            self.palm_command = self.palm.command(
+                self.data, self.palm_command, goal, self.reach_rotation, self.task["physics_dt"]
+            )
+            palm_velocity = (self.palm_command - previous_command) / self.task["physics_dt"]
+            command = self.finger_target.step(
+                target if self.engaged else self.open_pose, self.task["physics_dt"]
+            )
+            self.data.ctrl[self.index.palm_act] = self.palm_command
+            self.data.ctrl[self.index.finger_act] = command
+            velocity_reference_correction(
+                self.model,
+                self.data,
+                self.robot_act,
+                self.robot_qpos,
+                self.robot_dofs,
+                np.r_[palm_velocity, self.finger_target.velocity],
+            )
+            mujoco.mj_step(self.model, self.data)
+            wrist = self.data.qpos[self.index.palm_qpos[-2:]]
+            wrist_violation = max(
+                wrist_violation,
+                float(np.maximum(wrist_bounds[:, 0] - wrist, wrist - wrist_bounds[:, 1]).max()),
+            )
+            position = self.data.qpos[self.index.object_qpos : self.index.object_qpos + 3]
+            near = np.linalg.norm(position - self.goal) < self.task["goal_tolerance"]
+            self.physics_steps += 1
+            # A final action can straddle the nominal deadline. Late holds do not count.
+            if self.physics_steps <= round(duration / self.task["physics_dt"]):
+                self.hold_steps = self.hold_steps + 1 if near else 0
+                self.hold_time = self.hold_steps * self.task["physics_dt"]
+                self.success |= self.hold_steps >= round(
+                    self.task["hold_seconds"] / self.task["physics_dt"]
+                )
+            if observer is not None:
+                observer(self)
+        mujoco.mj_forward(self.model, self.data)
+        self.elapsed += self.policy_dt
+        if not (np.all(np.isfinite(self.data.qpos)) and np.all(np.isfinite(self.data.qvel))):
+            raise FloatingPointError("Non-finite task state")
+        tolerance = self.bank.metadata["wrist_constraints"]["violation_tolerance_rad"]
+        if wrist_violation > tolerance:
+            raise FloatingPointError(
+                f"Actual Boya wrist angle exceeds hardware description bounds: "
+                f"{np.rad2deg(wrist_violation):.3f} deg overrun during policy step"
+            )
+        self.history.append(self.data.qpos[self.index.finger_qpos], self.finger_target.q)
+        _, inner = self.surfaces.contacts(self.model, self.data, self.index)
+        position = self.data.xpos[self.index.object_body]
+        terms = {
+            "coverage": float(inner @ self.link_weights),
+            "height": float(np.clip(position[2] - self.rest_height, 0, self.task["height_cap"])),
+            "hold": float(np.linalg.norm(position - self.goal) < self.task["goal_tolerance"]),
+        }
+        reward = reward_dt * sum(terms[key] * self.task[key + "_weight"] for key in terms)
+        # Success is an outcome, not an early terminal: sustained-hold rewards continue.
+        info = {
+            "success": bool(self.success),
+            "attempts": self.attempts,
+            "phase": phase.value,
+            "engaged": bool(self.engaged),
+            "reward_terms": terms,
+            "object_id": self.variant.object_id,
+            "object_scale": self.variant.scale,
+            "prior": "retargeted_pca" if self.prior else "no_pca_ablation",
+            "wrist_limit_violation_rad": wrist_violation,
+            **self.config["provenance"],
+        }
+        return self.observations(), reward, False, self.elapsed >= duration, info

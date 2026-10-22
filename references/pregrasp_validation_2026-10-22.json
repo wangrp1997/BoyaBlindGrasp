@@ -1,0 +1,1563 @@
+{
+  "date": "2026-10-22",
+  "scope": "Boya fixed pregrasp and limit-aware DLS calibration; not learned-grasp evaluation; read-only partial DexYCB readiness pilot and missing-joint filter",
+  "trained_policy": false,
+  "learned_grasp_success": false,
+  "original_paper_environment": false,
+  "python": {
+    "executable": "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+    "version": "3.12.14 (main, Sep 29 2026, 15:01:18) [Clang 22.1.3 ]"
+  },
+  "packages": {
+    "mujoco": "3.16.0",
+    "mujoco-warp": "3.16.0",
+    "warp-lang": "1.18.0",
+    "numpy": "2.5.4",
+    "torch": "2.14.1",
+    "pytest": "9.1.1",
+    "ruff": "0.17.1"
+  },
+  "source_sha256": {
+    "configs/reproduction.toml": "6e9a719858de0d71b1e63d939937262703df0548656b0ad123b4cf39be801a3b",
+    "src/boya_blind_grasp/control.py": "a9b1da820705896b68c48e12f2d14d090fc85955471a9962eba2cdacd11a0d41",
+    "src/boya_blind_grasp/task.py": "df5c7fcf96309ee1f4ec82e57b3b9a706f3bfd9e2852373a909c28c78622ff26",
+    "src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+    "src/boya_blind_grasp/warp_task.py": "c1f3952d3fc51c6339d2168766aa787c200843763feef5960a6b4db173d06154",
+    "scripts/check_pregrasp.py": "0c8b182f7e6d72d3c093aaa4349a1743c990bdc1b8a55e499491ae2696c02c04",
+    "tests/test_control_limits.py": "05ae50df6a8a274d6e880576dd3662b5b21c962d6984035f7cc974abc77c9826",
+    "tests/test_paper_task.py": "6c9cec3f3bc2ce09d3aaebd3ae82a0dbd67d43727b3f3dca863026ff45014162",
+    "tests/test_warp_task.py": "a8dd7c5a0eacce6ff5c15b6d31c4be22384039cb2d0a8039b4b06d924ff4e7e6",
+    "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+    "tests/test_prior.py": "d3722bdb48409118d08342143b151b839e6702b7c97b06c3aa38f2c614669345"
+  },
+  "final_robot_adaptation": {
+    "pregrasp": {
+      "THJ4": -0.75,
+      "THJ3": 0.75,
+      "THJ2": 0.0,
+      "THJ1": 0.0,
+      "FFJ4": 0.0,
+      "FFJ3": 0.0,
+      "FFJ2": 0.0,
+      "MFJ4": 0.0,
+      "MFJ3": 0.0,
+      "MFJ2": 0.0,
+      "RFJ4": 0.0,
+      "RFJ3": 0.0,
+      "RFJ2": 0.0,
+      "LFJ4": 0.0,
+      "LFJ3": 0.0,
+      "LFJ2": 0.0
+    },
+    "object_in_palm_m": [
+      0.0,
+      0.065,
+      0.13
+    ],
+    "engage_distance_m": 0.27,
+    "dls": "three saturation-reallocation solves, final clipping; not a global box QP or collision avoidance"
+  },
+  "validation": {
+    "command": "CUDA_VISIBLE_DEVICES=1 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q",
+    "passed": 51,
+    "warnings": 0,
+    "seconds": 59.23,
+    "ruff": "passed",
+    "warning_scope": "Final run emitted no warning summary; prior complete run emitted four existing Warp type-cast warnings. No dependency warning fix was applied."
+  },
+  "cpu_baseline": {
+    "seconds_per_case": 10.08,
+    "pregrasp_thumb_rad": [
+      0.15,
+      0.15
+    ],
+    "object_in_palm_m": [
+      0,
+      0.035,
+      0.11
+    ],
+    "cases": [
+      {
+        "object": "013_apple",
+        "mode": "open_hand_reach_only",
+        "first_engaged": {
+          "time": 2.788999999999804,
+          "palm_target_error_m": 0.07883462153371062,
+          "palm_object_distance_m": 0.17981569900233402
+        },
+        "max_self_penetration_m": 0.0,
+        "max_table_penetration_m": 0.008975786171836808,
+        "wrist_min_deg": [
+          -13.034984448601877,
+          -14.60036115345872
+        ],
+        "wrist_max_deg": [
+          -0.00039759657456596583,
+          0.005225218427864264
+        ],
+        "warnings": 0
+      },
+      {
+        "object": "005_tomato_soup_can",
+        "mode": "open_hand_reach_only",
+        "first_engaged": {
+          "time": 2.7189999999998116,
+          "palm_target_error_m": 0.07836223721952246,
+          "palm_object_distance_m": 0.17978729922688114
+        },
+        "max_self_penetration_m": 0.0,
+        "max_table_penetration_m": 0.004350544344384422,
+        "wrist_min_deg": [
+          -13.089213041738658,
+          -13.06623624539309
+        ],
+        "wrist_max_deg": [
+          -0.0004241309593609361,
+          0.005791448539023475
+        ],
+        "warnings": 0
+      },
+      {
+        "object": "025_mug",
+        "mode": "open_hand_reach_only",
+        "first_engaged": {
+          "time": 2.7849999999998043,
+          "palm_target_error_m": 0.07878475410161698,
+          "palm_object_distance_m": 0.17972728883954905
+        },
+        "max_self_penetration_m": 0.0,
+        "max_table_penetration_m": 0.007771011752919277,
+        "wrist_min_deg": [
+          -13.092447327112787,
+          -13.92535208497369
+        ],
+        "wrist_max_deg": [
+          -0.0004279305949717918,
+          0.00518150244142405
+        ],
+        "warnings": 0
+      },
+      {
+        "object": "006_mustard_bottle",
+        "mode": "open_hand_reach_only",
+        "first_engaged": {
+          "time": 2.5929999999998254,
+          "palm_target_error_m": 0.07745884184843688,
+          "palm_object_distance_m": 0.17974403064364572
+        },
+        "max_self_penetration_m": 0.0,
+        "max_table_penetration_m": 0.003744874345140148,
+        "wrist_min_deg": [
+          -12.170245187560361,
+          -13.045536811034625
+        ],
+        "wrist_max_deg": [
+          -0.00046886666943331935,
+          0.007434673683117023
+        ],
+        "warnings": 0
+      }
+    ]
+  },
+  "cpu_multiscale": {
+    "source": "runs/pregrasp_2026-10-22/multiscale_open.json",
+    "source_sha256": "159289710accbb66da94d25b6f491fbfd9295d07e31859a5227a9d7a1b8eb4a5",
+    "engage_distance_m": 0.18,
+    "cases": [
+      {
+        "object": "013_apple",
+        "scale": 0.8,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.25003998357634977,
+          0.15003387125007997,
+          0.6293396689524269
+        ],
+        "first_engaged": {
+          "time": 2.9359999999997877,
+          "palm_target_error_m": 0.04239518557437392
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.0
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.034523808964552,
+          -13.07067941867403
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.004088883993859904
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 6.053364526413085e-05,
+        "peak_object_lift_m": 0.0,
+        "peak_inner_coverage": 0.0,
+        "object_goal_error_m": 0.6425535707645322,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0007785322010059416,
+          "orientation_error_deg": 0.31024991922971995,
+          "object_position": [
+            0.25006599458564155,
+            0.1500885311672509,
+            0.629339461444709
+          ],
+          "object_in_palm": [
+            0.0005975503121063568,
+            0.06567194758312866,
+            0.1299475688005231
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "013_apple",
+        "scale": 1.0,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.24998518838551848,
+          0.14991852797761282,
+          0.6365675896880398
+        ],
+        "first_engaged": {
+          "time": 2.894999999999792,
+          "palm_target_error_m": 0.04230118065685444
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.0
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.026166794714593,
+          -13.057972221952099
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.0043712270346125195
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.00028667515242592026,
+        "peak_object_lift_m": 3.6420870902498237e-06,
+        "peak_inner_coverage": 0.0,
+        "object_goal_error_m": 0.6359983441984639,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0007607360789081736,
+          "orientation_error_deg": 0.2842077674816329,
+          "object_position": [
+            0.24999674616420856,
+            0.1499147399118342,
+            0.6365635872961148
+          ],
+          "object_in_palm": [
+            0.0006013912403875888,
+            0.0657362247926987,
+            0.1299220540888673
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "013_apple",
+        "scale": 1.2,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.24995051510619093,
+          0.14981887336871857,
+          0.6439068556206002
+        ],
+        "first_engaged": {
+          "time": 2.8549999999997966,
+          "palm_target_error_m": 0.04205755097075049
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.0
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.018803499941884,
+          -13.069959528244613
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.004666233218036635
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.00036751039764054125,
+        "peak_object_lift_m": 1.925463792917803e-05,
+        "peak_inner_coverage": 0.0,
+        "object_goal_error_m": 0.629458303734071,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0007394324582156287,
+          "orientation_error_deg": 0.2124775420858863,
+          "object_position": [
+            0.25003956699836294,
+            0.14998344229014074,
+            0.6439063655151647
+          ],
+          "object_in_palm": [
+            0.0002567267118407875,
+            0.06572826763001237,
+            0.13001544372642457
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "005_tomato_soup_can",
+        "scale": 0.8,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.24993596542372623,
+          0.1499740435454397,
+          0.6410823897180326
+        ],
+        "first_engaged": {
+          "time": 2.869999999999795,
+          "palm_target_error_m": 0.042218510804749435
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.0
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.022745827199412,
+          -13.070427062556966
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.0045466336342699755
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.00015315103779519481,
+        "peak_object_lift_m": 6.1045436779982865e-06,
+        "peak_inner_coverage": 0.0,
+        "object_goal_error_m": 0.6318926473341113,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0007438890537733368,
+          "orientation_error_deg": 0.25976256462719016,
+          "object_position": [
+            0.24980691610822697,
+            0.1499368170903426,
+            0.6410796499442682
+          ],
+          "object_in_palm": [
+            0.0005663176742004882,
+            0.06568243823562797,
+            0.1298076298939623
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "005_tomato_soup_can",
+        "scale": 1.0,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.24990294119936438,
+          0.14998958517401992,
+          0.6514050223773307
+        ],
+        "first_engaged": {
+          "time": 2.813999999999801,
+          "palm_target_error_m": 0.04194949298235819
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.0
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.013729007810815,
+          -13.06608828979248
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.0049671318349483965
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.00015223314106947082,
+        "peak_object_lift_m": 1.2218335832092642e-05,
+        "peak_inner_coverage": 0.0,
+        "object_goal_error_m": 0.6226695890788586,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0007170442708683426,
+          "orientation_error_deg": 0.17481487232191778,
+          "object_position": [
+            0.2498102789561577,
+            0.1499388968141915,
+            0.6514040702948192
+          ],
+          "object_in_palm": [
+            0.0003763025212249067,
+            0.06570857383978894,
+            0.129850778962396
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "005_tomato_soup_can",
+        "scale": 1.2,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.24992955651246343,
+          0.14996701802458254,
+          0.6617302061627393
+        ],
+        "first_engaged": {
+          "time": 2.7579999999998073,
+          "palm_target_error_m": 0.041786729545241104
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.0014925376068240055
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.02770851604672,
+          -13.083365296109607
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.005408250576879257
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.006641567313976675,
+        "peak_object_lift_m": 0.00030998117762481847,
+        "peak_inner_coverage": 4.0,
+        "object_goal_error_m": 0.6169753200700774,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.003009629521777041,
+          "orientation_error_deg": 0.21564845536648233,
+          "object_position": [
+            0.2557897525149813,
+            0.1498092356353469,
+            0.6602023619208046
+          ],
+          "object_in_palm": [
+            0.000192118973195716,
+            0.06994875771936608,
+            0.1346331897366114
+          ],
+          "inner_coverage": 2.0,
+          "inner_links": [
+            "mfbase",
+            "rfbase"
+          ],
+          "success": false
+        }
+      },
+      {
+        "object": "025_mug",
+        "scale": 0.8,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.24935879552215423,
+          0.1504003670127003,
+          0.6297811354960511
+        ],
+        "first_engaged": {
+          "time": 2.931999999999788,
+          "palm_target_error_m": 0.04244230120141168
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 7.835258479710806e-05
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.040396274540713,
+          -13.051618396129602
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.004039751539376847
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.019264201174407868,
+        "peak_object_lift_m": 0.0001370357371904829,
+        "peak_inner_coverage": 1.0,
+        "object_goal_error_m": 0.6391791618899997,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0007823844406598395,
+          "orientation_error_deg": 0.34678047281714763,
+          "object_position": [
+            0.23287111517164952,
+            0.1598767389377474,
+            0.6297905873100068
+          ],
+          "object_in_palm": [
+            -0.008809425537804623,
+            0.06547351960367742,
+            0.11347534920425477
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "025_mug",
+        "scale": 1.0,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.24931579218832334,
+          0.15052047711760724,
+          0.6373120224781484
+        ],
+        "first_engaged": {
+          "time": 2.8919999999997925,
+          "palm_target_error_m": 0.042506527309530966
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.004140572770323528
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.327515631680246,
+          -13.543791831314644
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.004329228606868285
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.037336127047697655,
+        "peak_object_lift_m": 0.010388220122748648,
+        "peak_inner_coverage": 6.0,
+        "object_goal_error_m": 0.6320270401705306,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0005344099248667544,
+          "orientation_error_deg": 0.036602916465686086,
+          "object_position": [
+            0.26082023054625286,
+            0.12154878039451406,
+            0.6373115420278718
+          ],
+          "object_in_palm": [
+            0.028731462210905823,
+            0.06559767603910804,
+            0.14159316383148748
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "025_mug",
+        "scale": 1.2,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.24933002650906402,
+          0.1504786513602308,
+          0.6448420399498933
+        ],
+        "first_engaged": {
+          "time": 2.8569999999997964,
+          "palm_target_error_m": 0.043230589614338906
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.006037329229592137
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -12.861972946997211,
+          -14.004100875605433
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.004634681696487723
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.0543965198045414,
+        "peak_object_lift_m": 0.009107171308378126,
+        "peak_inner_coverage": 4.0,
+        "object_goal_error_m": 0.6084213030122998,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0025003918782879643,
+          "orientation_error_deg": 1.8097047020144286,
+          "object_position": [
+            0.2346204660159764,
+            0.09817721903039887,
+            0.6475197952027257
+          ],
+          "object_in_palm": [
+            0.04641265856645735,
+            0.06059036002603451,
+            0.11814777726452426
+          ],
+          "inner_coverage": 4.0,
+          "inner_links": [
+            "palm",
+            "mfproximal",
+            "rfmiddle",
+            "lfmiddle"
+          ],
+          "success": false
+        }
+      },
+      {
+        "object": "006_mustard_bottle",
+        "scale": 0.8,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.25003241729660947,
+          0.14996141337735425,
+          0.6628726599330904
+        ],
+        "first_engaged": {
+          "time": 2.752999999999808,
+          "palm_target_error_m": 0.04198046667685779
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.000503386523691351,
+          "robot_object": 0.004533118423373103
+        },
+        "worst_self_contact": {
+          "bodies": [
+            "mfdistal",
+            "rfdistal"
+          ],
+          "time": 3.495999999999726
+        },
+        "wrist_min_deg": [
+          -13.214556469816522,
+          -13.194323653070327
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.0054668337553063434
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.11118343049543788,
+        "peak_object_lift_m": 0.00019449158620932216,
+        "peak_inner_coverage": 3.0,
+        "object_goal_error_m": 0.699184845867125,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.0006199157605665278,
+          "orientation_error_deg": 0.02891844241743731,
+          "object_position": [
+            0.33694260625669703,
+            0.20699243079807594,
+            0.62343290978244
+          ],
+          "object_in_palm": [
+            -0.05735344006296773,
+            0.10616309242457236,
+            0.2163305679958213
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "006_mustard_bottle",
+        "scale": 1.0,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.2499998495052754,
+          0.14995331366432757,
+          0.6786163367568041
+        ],
+        "first_engaged": {
+          "time": 2.706999999999813,
+          "palm_target_error_m": 0.0455185125031185
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.007438003495560926
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.515939815614757,
+          -13.784562056978343
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.006319059400025555
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.19087490745081132,
+        "peak_object_lift_m": 0.001674865698858663,
+        "peak_inner_coverage": 3.0,
+        "object_goal_error_m": 0.7383355810925735,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.000634286889851131,
+          "orientation_error_deg": 0.01956156516850827,
+          "object_position": [
+            0.38939546522469687,
+            0.25885301065819927,
+            0.6281800960607131
+          ],
+          "object_in_palm": [
+            -0.10905912064767294,
+            0.11783207567531372,
+            0.2686910013101544
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      },
+      {
+        "object": "006_mustard_bottle",
+        "scale": 1.2,
+        "seconds": 6.047999999999993,
+        "trained_policy": false,
+        "failure": null,
+        "initial_object": [
+          0.2500503281420856,
+          0.14996005850282962,
+          0.6943584332035955
+        ],
+        "first_engaged": {
+          "time": 2.5939999999998253,
+          "palm_target_error_m": 0.040364255307314655
+        },
+        "max_penetration_m": {
+          "robot_table": 0.0,
+          "robot_self": 0.0,
+          "robot_object": 0.0024725284588046396
+        },
+        "worst_self_contact": {},
+        "wrist_min_deg": [
+          -13.091880022590757,
+          -13.31193639056364
+        ],
+        "wrist_max_deg": [
+          -3.082376391875281e-18,
+          0.007492356206869865
+        ],
+        "max_wrist_violation_deg": 0.0,
+        "max_object_displacement_m": 0.15042067186986574,
+        "peak_object_lift_m": 0.004037406864737081,
+        "peak_inner_coverage": 2.0,
+        "object_goal_error_m": 0.7056602519176747,
+        "hold_seconds": 0.0,
+        "scripted_task_success": false,
+        "warnings": 0,
+        "final_pose": {
+          "time": 6.047999999999993,
+          "phase": "reach",
+          "reach_position_error_m": 0.000590269090382283,
+          "orientation_error_deg": 0.011204253647083804,
+          "object_position": [
+            0.3165148067001225,
+            0.27041155756791885,
+            0.6339103582345584
+          ],
+          "object_in_palm": [
+            -0.12061826960335137,
+            0.1268556697025125,
+            0.195630440666742
+          ],
+          "inner_coverage": 0.0,
+          "inner_links": [],
+          "success": false
+        }
+      }
+    ]
+  },
+  "engage_timing": {
+    "before": {
+      "object": "006_mustard_bottle",
+      "scale": 1.2,
+      "seconds": 3.0240000000000014,
+      "trained_policy": false,
+      "failure": null,
+      "initial_object": [
+        0.2500281036779369,
+        0.14995040493464276,
+        0.6944385164348247
+      ],
+      "first_engaged": {
+        "time": 2.598999999999825,
+        "palm_target_error_m": 0.040040816002275395
+      },
+      "first_robot_object_contact": {
+        "time": 2.1279999999998767,
+        "engaged": false,
+        "palm_object_distance_m": 0.23987080604455502,
+        "bodies": [
+          "ffdistal",
+          "object"
+        ]
+      },
+      "max_penetration_m": {
+        "robot_table": 0.0,
+        "robot_self": 0.0,
+        "robot_object": 0.0016677294271940373
+      },
+      "worst_self_contact": {},
+      "wrist_min_deg": [
+        -13.176754296450733,
+        -13.32870007218744
+      ],
+      "wrist_max_deg": [
+        -3.082376391875281e-18,
+        0.007495754465654495
+      ],
+      "max_wrist_violation_deg": 0.0,
+      "max_object_displacement_m": 0.13926324496554626,
+      "peak_object_lift_m": 0.004947803355097702,
+      "peak_inner_coverage": 2.0,
+      "object_goal_error_m": 0.6889806519593178,
+      "hold_seconds": 0.0,
+      "scripted_task_success": false,
+      "warnings": 0,
+      "final_pose": {
+        "time": 3.0240000000000014,
+        "phase": "reach",
+        "reach_position_error_m": 0.012050785960603575,
+        "orientation_error_deg": 0.24888274260231172,
+        "object_position": [
+          0.30135327270132206,
+          0.24817075862061264,
+          0.6357800599502478
+        ],
+        "object_in_palm": [
+          -0.10399775730368553,
+          0.1323711338163493,
+          0.18716694703737904
+        ],
+        "inner_coverage": 0.0,
+        "inner_links": [],
+        "success": false
+      }
+    },
+    "after": {
+      "object": "006_mustard_bottle",
+      "scale": 1.2,
+      "seconds": 3.0240000000000014,
+      "trained_policy": false,
+      "failure": null,
+      "initial_object": [
+        0.2500281036779369,
+        0.14995040493464276,
+        0.6944385164348247
+      ],
+      "first_engaged": {
+        "time": 1.9079999999999007,
+        "palm_target_error_m": 0.13927062338548077
+      },
+      "first_robot_object_contact": {
+        "time": 2.1279999999998767,
+        "engaged": true,
+        "palm_object_distance_m": 0.23987080604455502,
+        "bodies": [
+          "ffdistal",
+          "object"
+        ]
+      },
+      "max_penetration_m": {
+        "robot_table": 0.0,
+        "robot_self": 0.0,
+        "robot_object": 0.0016677294271940373
+      },
+      "worst_self_contact": {},
+      "wrist_min_deg": [
+        -13.176754296450733,
+        -13.32870007218744
+      ],
+      "wrist_max_deg": [
+        -3.082376391875281e-18,
+        0.007495754465654495
+      ],
+      "max_wrist_violation_deg": 0.0,
+      "max_object_displacement_m": 0.13926324496554626,
+      "peak_object_lift_m": 0.004947803355097702,
+      "peak_inner_coverage": 2.0,
+      "object_goal_error_m": 0.6889806519593178,
+      "hold_seconds": 0.0,
+      "scripted_task_success": false,
+      "warnings": 0,
+      "final_pose": {
+        "time": 3.0240000000000014,
+        "phase": "reach",
+        "reach_position_error_m": 0.012050785960603575,
+        "orientation_error_deg": 0.24888274260231172,
+        "object_position": [
+          0.30135327270132206,
+          0.24817075862061264,
+          0.6357800599502478
+        ],
+        "object_in_palm": [
+          -0.10399775730368553,
+          0.1323711338163493,
+          0.18716694703737904
+        ],
+        "inner_coverage": 0.0,
+        "inner_links": [],
+        "success": false
+      }
+    },
+    "before_distance_m": 0.18,
+    "after_distance_m": 0.27,
+    "after_lead_seconds": 0.219999999999976
+  },
+  "gpu": {
+    "kind": "open_hand_pregrasp_gpu_physics_diagnostic",
+    "trained_policy": false,
+    "worlds": 8,
+    "seconds": 6.048005104064941,
+    "wall_seconds": 695.3817825084552,
+    "max_wrist_violation_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_object_displacement_m": [
+      4.6362303692149e-05,
+      0.0003526297805365175,
+      0.00023501718533225358,
+      0.006558003835380077,
+      0.01926662027835846,
+      0.05002323538064957,
+      0.10089102387428284,
+      0.14899049699306488
+    ],
+    "finite": true,
+    "collision_sampling": "GPU contact penetration not monitored at every physics substep; CPU report covers per-substep penetration",
+    "trace": [
+      {
+        "steps": 24,
+        "position_error_m": [
+          0.17466415464878082,
+          0.16278153657913208,
+          0.16516061127185822,
+          0.14863964915275574,
+          0.1741620898246765,
+          0.1619587242603302,
+          0.147828608751297,
+          0.12356629967689514
+        ],
+        "orientation_error_deg": [
+          0.3382813036441803,
+          0.34417328238487244,
+          0.37900179624557495,
+          0.41984274983406067,
+          0.3311428427696228,
+          0.3449694812297821,
+          0.4065406024456024,
+          0.5002604722976685
+        ]
+      },
+      {
+        "steps": 48,
+        "position_error_m": [
+          0.002440219046548009,
+          0.002042628824710846,
+          0.0021173034328967333,
+          0.004990673158317804,
+          0.00242376490496099,
+          0.01787477917969227,
+          0.001953768078237772,
+          0.0011783904628828168
+        ],
+        "orientation_error_deg": [
+          0.04340186342597008,
+          0.015417231246829033,
+          0.01590358093380928,
+          0.38088366389274597,
+          0.0366189107298851,
+          2.0443389415740967,
+          0.3707001507282257,
+          0.007867894135415554
+        ]
+      },
+      {
+        "steps": 72,
+        "position_error_m": [
+          0.0007798184524290264,
+          0.0007386456127278507,
+          0.0007438676548190415,
+          0.0031225180719047785,
+          0.0007801864412613213,
+          0.0025814396794885397,
+          0.0006126993685029447,
+          0.0005924142897129059
+        ],
+        "orientation_error_deg": [
+          0.3084566593170166,
+          0.21732226014137268,
+          0.2549625337123871,
+          0.2235058844089508,
+          0.34699389338493347,
+          0.7259901165962219,
+          0.041865646839141846,
+          0.004051928874105215
+        ]
+      }
+    ]
+  },
+  "gpu_scope": {
+    "device": "physical GPU 1 via CUDA_VISIBLE_DEVICES=1",
+    "engage_distance_m": 0.18,
+    "scales": [
+      0.8,
+      1.2
+    ],
+    "note": "Open action equals fixed pregrasp; timing changed afterward, so this is not validation of closed-hand behavior at the final threshold. Wall time includes capture and concurrent shared-device validation, not steady training throughput."
+  },
+  "video": {
+    "path": "runs/pregrasp_2026-10-22/pregrasp.mp4",
+    "kind": "scripted_pregrasp_diagnostic",
+    "trained_policy": false,
+    "frames": 180,
+    "fps": 30,
+    "sha256": "1bb2f8af525c14349941fd2135ec9c414feb4e3e30fad6d435740b92489ace1f",
+    "decode_verified": true,
+    "kinematics": "render uses existing transforms; no forward pass or state updates",
+    "case": {
+      "object": "013_apple",
+      "scale": 1.0,
+      "seconds": 6.047999999999993,
+      "trained_policy": false,
+      "failure": null,
+      "initial_object": [
+        0.250026737868069,
+        0.14999711519717135,
+        0.6366821525997782
+      ],
+      "first_engaged": {
+        "time": 2.207999999999868,
+        "palm_target_error_m": 0.14115791341173553
+      },
+      "first_robot_object_contact": null,
+      "max_penetration_m": {
+        "robot_table": 0.0,
+        "robot_self": 0.0,
+        "robot_object": 0.0
+      },
+      "worst_self_contact": {},
+      "wrist_min_deg": [
+        -13.026997044076072,
+        -13.069554329712098
+      ],
+      "wrist_max_deg": [
+        -3.082376391875281e-18,
+        0.00437745565769091
+      ],
+      "max_wrist_violation_deg": 0.0,
+      "max_object_displacement_m": 5.096784504512935e-05,
+      "peak_object_lift_m": 1.2505881885616077e-09,
+      "peak_inner_coverage": 0.0,
+      "object_goal_error_m": 0.6359456068343513,
+      "hold_seconds": 0.0,
+      "scripted_task_success": false,
+      "warnings": 0,
+      "final_pose": {
+        "time": 6.047999999999993,
+        "phase": "reach",
+        "reach_position_error_m": 0.0007594335001565975,
+        "orientation_error_deg": 0.27152325510476105,
+        "object_position": [
+          0.2500487454576225,
+          0.15004308608081673,
+          0.6366818974773545
+        ],
+        "object_in_palm": [
+          0.0005186120052501151,
+          0.0657139077591923,
+          0.12994030592364536
+        ],
+        "inner_coverage": 0.0,
+        "inner_links": [],
+        "success": false
+      }
+    }
+  },
+  "failed_scripted_lift_attempts": [
+    {
+      "object": "013_apple",
+      "scale": 1.0,
+      "seconds": 15.035999999999953,
+      "trained_policy": false,
+      "failure": null,
+      "initial_object": [
+        0.250026737868069,
+        0.14999711519717135,
+        0.6366821525997782
+      ],
+      "first_engaged": {
+        "time": 2.894999999999792,
+        "palm_target_error_m": 0.04225623131716623
+      },
+      "max_penetration_m": {
+        "robot_table": 0.0,
+        "robot_self": 0.002406267987445408,
+        "robot_object": 0.0014214415376189603
+      },
+      "wrist_min_deg": [
+        -13.139381152774572,
+        -13.127156893243603
+      ],
+      "wrist_max_deg": [
+        -3.082376391875281e-18,
+        22.140654690811516
+      ],
+      "max_wrist_violation_deg": 0.0,
+      "max_object_displacement_m": 0.35551640680638924,
+      "peak_object_lift_m": 0.005491910560132984,
+      "peak_inner_coverage": 2.0,
+      "object_goal_error_m": 0.5727021836098409,
+      "hold_seconds": 0.0,
+      "scripted_task_success": false,
+      "warnings": 0,
+      "final_pose": {
+        "time": 15.035999999999953,
+        "phase": "lift",
+        "reach_position_error_m": 0.6358106324905279,
+        "orientation_error_deg": 0.0030612693384271007,
+        "object_position": [
+          -0.012133149416206504,
+          -0.06664547560612968,
+          0.6370216817319801
+        ],
+        "object_in_palm": [
+          0.042162168373107475,
+          0.6339768495557431,
+          0.08172301638719087
+        ],
+        "inner_coverage": 0.0,
+        "success": false
+      }
+    },
+    {
+      "flex": 0.7,
+      "thumb_delay": 0.8,
+      "max_object_lift_m": 0.0025858168552483907,
+      "self_depth": 0.0015333267793528986,
+      "table_depth": 0.0,
+      "success": false,
+      "final_goal_distance": 0.6201737399537918,
+      "failure": null
+    },
+    {
+      "flex": 0.9,
+      "thumb_delay": 0.8,
+      "max_object_lift_m": 0.0020575531331201713,
+      "self_depth": 0.0029308503491115765,
+      "table_depth": 0.0,
+      "success": false,
+      "final_goal_distance": 0.6127826601873334,
+      "failure": null
+    },
+    {
+      "flex": 0.7,
+      "thumb_delay": 1.3,
+      "max_object_lift_m": 0.002731292607487723,
+      "self_depth": 0.0015103539961501902,
+      "table_depth": 0.0,
+      "success": false,
+      "final_goal_distance": 0.620169056572533,
+      "failure": null
+    }
+  ],
+  "remaining_failures": [
+    "Mug/mustard are displaced during open approach",
+    "0.8 mustard has 0.503 mm self penetration in CPU diagnostic",
+    "Scripted closures did not hold or lift the object successfully",
+    "Dataset collision/mass/contact fidelity and full-object randomized task feasibility remain unverified"
+  ],
+  "dexycb_directory_present": true,
+  "validation_previous_run": {
+    "command": "CUDA_VISIBLE_DEVICES=1 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q",
+    "passed": 50,
+    "warnings": 4,
+    "seconds": 86.3,
+    "warning": "Warp _src/types.py RuntimeWarning: overflow encountered in cast",
+    "ruff": "passed"
+  },
+  "dexycb_readiness": {
+    "producer_report": "/mnt/public/datasets/BoyaBlindGrasp/dexycb/FINAL_REPORT.json",
+    "producer_report_sha256": "4968edb32904a116781d139109e9d0e17c40dc02bbcd829083a105133eeb3177",
+    "producer_reported_label_count": 233136,
+    "producer_archive_hashes_independently_recomputed": false,
+    "complete_official_dataset": false,
+    "local_pilot": {
+      "kind": "read_only_partial_dexycb_readiness_and_retarget_pilot",
+      "complete_official_dataset": false,
+      "subset": "subjects 07-10; first sequence, first camera, first/middle/last frame per subject",
+      "count": 12,
+      "archive_hashes_independently_recomputed": false,
+      "pca_fitted": false,
+      "training_started": false,
+      "note": "Reports current retargeter coordinate RMS, not proof of a validated prior. No dataset files modified.",
+      "records": [
+        {
+          "subject": "20200928-subject-07",
+          "label": "20200928-subject-07/20200928_143249/836212060125/labels_000000.npz",
+          "sha256": "e44a17fe556d922249da70f8982059414cc94e32722f43802c6aaa2c69f0f9b9",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 21,
+          "bone_length_min_m": 0.0,
+          "bone_length_max_m": 0.0,
+          "rejected": "Degenerate human palm frame",
+          "dataset_reader": {
+            "accepted": false,
+            "reason": "Missing DexYCB joint_3d annotation (-1 sentinel)"
+          }
+        },
+        {
+          "subject": "20200928-subject-07",
+          "label": "20200928-subject-07/20200928_143249/836212060125/labels_000037.npz",
+          "sha256": "06c52edc3b095c4607c3741d697a7af9cf64414ea2e37e449366ddf49595dd05",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.01990485951175118,
+          "bone_length_max_m": 0.03618033227089151,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.013840411105243885,
+            "final_rms_m": 0.005570378259552204
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20200928-subject-07",
+          "label": "20200928-subject-07/20200928_143249/836212060125/labels_000073.npz",
+          "sha256": "16621ce375cd1567e9f62f090bb412286dc479b74e1853729621031bd9aa9c6d",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.019904816824035172,
+          "bone_length_max_m": 0.03656734901962271,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.021892129754888724,
+            "final_rms_m": 0.001451422668045334
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20201002-subject-08",
+          "label": "20201002-subject-08/20201002_104620/836212060125/labels_000000.npz",
+          "sha256": "d282aa61eb2049ac4fb5187c58ee1a2b1205b683012b85d7eb75f34e71d1144e",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 21,
+          "bone_length_min_m": 0.0,
+          "bone_length_max_m": 0.0,
+          "rejected": "Degenerate human palm frame",
+          "dataset_reader": {
+            "accepted": false,
+            "reason": "Missing DexYCB joint_3d annotation (-1 sentinel)"
+          }
+        },
+        {
+          "subject": "20201002-subject-08",
+          "label": "20201002-subject-08/20201002_104620/836212060125/labels_000037.npz",
+          "sha256": "255b7a5ccf02bf64a8d942f11b3b145e41ed9dc7d9689bb422a1be5b29c5bd05",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.01975969711298493,
+          "bone_length_max_m": 0.03637536439480999,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.014008314909426656,
+            "final_rms_m": 0.008643540420280094
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20201002-subject-08",
+          "label": "20201002-subject-08/20201002_104620/836212060125/labels_000073.npz",
+          "sha256": "760ab57aa7693c80201e4dd3c22dc8889df918d63dd1cbc221ee4d2dd3be1e8e",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.019759679418530542,
+          "bone_length_max_m": 0.037048153805818766,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.023689331584411093,
+            "final_rms_m": 0.004679626487734934
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20201015-subject-09",
+          "label": "20201015-subject-09/20201015_142601/836212060125/labels_000000.npz",
+          "sha256": "849725ae92e05af25e6864776530b04baa20bf2ab218ee75efb6d286322b7484",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.019311330968470902,
+          "bone_length_max_m": 0.03529162481676825,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.02613975660342548,
+            "final_rms_m": 0.0018858614326682434
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20201015-subject-09",
+          "label": "20201015-subject-09/20201015_142601/836212060125/labels_000037.npz",
+          "sha256": "e81f9b163cdd396627890a33b84fce3a9db7b6bde192af42845ea53b088ff236",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.019311287982061685,
+          "bone_length_max_m": 0.03506555824289834,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.016543537185768783,
+            "final_rms_m": 0.002837886627640248
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20201015-subject-09",
+          "label": "20201015-subject-09/20201015_142601/836212060125/labels_000073.npz",
+          "sha256": "6ab8fdb74849291c627b7f00e30059dd2f5e6d573f51796a13bfb2d0aa8680da",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.0193113007160868,
+          "bone_length_max_m": 0.035008801495300376,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.016602723521841046,
+            "final_rms_m": 0.002773070128491906
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20201022-subject-10",
+          "label": "20201022-subject-10/20201022_110806/836212060125/labels_000000.npz",
+          "sha256": "406004a6b161cfe4f7f5926aaf523e71a4f88598ea7d3cb4894e6684b8a3aa42",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.019984843541005364,
+          "bone_length_max_m": 0.03683276971021823,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.02902084443800742,
+            "final_rms_m": 0.0015599557960319557
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20201022-subject-10",
+          "label": "20201022-subject-10/20201022_110806/836212060125/labels_000036.npz",
+          "sha256": "e9fe76bf4e225425c1d95b05a58e1135f96174c51452ae0dc0b6162f33115700",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.019984859328326693,
+          "bone_length_max_m": 0.03664375821826268,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.026954886651257295,
+            "final_rms_m": 0.003927744033352142
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        },
+        {
+          "subject": "20201022-subject-10",
+          "label": "20201022-subject-10/20201022_110806/836212060125/labels_000071.npz",
+          "sha256": "d9872dcb6b92863ea1c3317e9a77d7631d928f4c5e62222230cb53152d4dd748",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true,
+          "negative_one_sentinels": 0,
+          "bone_length_min_m": 0.019984837589413898,
+          "bone_length_max_m": 0.03612980200015052,
+          "retarget_coordinate_rms": {
+            "initial_rms_m": 0.01928270107469111,
+            "final_rms_m": 0.004835341220308092
+          },
+          "within_boya_limits": true,
+          "dataset_reader": {
+            "accepted": true
+          }
+        }
+      ],
+      "sampled_sequence_hand_sides": [
+        "right"
+      ]
+    }
+  }
+}

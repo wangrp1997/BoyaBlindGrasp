@@ -1,0 +1,19 @@
+{
+  "dataset": "GraspXL processed object geometry",
+  "directory": "graspxl",
+  "license": "CC-BY-NC-4.0",
+  "source": "https://huggingface.co/datasets/ethHuiZhang/GraspXL",
+  "checksum_source": "https://huggingface.co/datasets/ethHuiZhang/GraspXL/blob/main/object_dataset.zip",
+  "paper_evaluation_split": "Original Blind Grasp Reflex 3028 object IDs unpublished; no equivalence claimed",
+  "files": [
+    {
+      "filename": "object_dataset.zip",
+      "url": "https://huggingface.co/datasets/ethHuiZhang/GraspXL/resolve/main/object_dataset.zip",
+      "download_url": "https://hf-mirror.com/datasets/ethHuiZhang/GraspXL/resolve/main/object_dataset.zip",
+      "bytes": 19776001955,
+      "sha256": "d4f2948df64455d6e8eb4ebb71cd3940287e802f9aca937114a2683261d0e0bf",
+      "xet_hash": "faec49629318c5af3e05d5e7da7046ab323a797497ba064d5c7c45b6c70e12e4",
+      "purpose": "Object geometry for held-out generalization; motion labels are not teacher training data"
+    }
+  ]
+}

@@ -1,0 +1,960 @@
+{
+  "date": "2026-10-22",
+  "scope": "Read-only CanonDex comparison and controlled fixed-state dynamics ablation",
+  "canon_root": "/home/wangrenpeng/CanonDex",
+  "canon_commit": "45950e2c2209c85c3d68b66819659d084253e621",
+  "canon_sources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "bfecaefd22b2c447faeb2ad924b5a0f76da83780d79e650dab33dcb970238686",
+      "bytes": 27316
+    },
+    {
+      "path": "canondex/robots/ur16e_boya.py",
+      "sha256": "61533dec91ae7d98293b46279d4bb666c1459abfb2a3935a29006799f97a78a7",
+      "bytes": 6466
+    },
+    {
+      "path": "canondex/robots/hand_actuation.py",
+      "sha256": "a927c6ae8330d9c4c6e0444edecb4b751bc0e2d583b7dc583ef708bf85edddbe",
+      "bytes": 4488
+    },
+    {
+      "path": "canondex/robots/arm_actuation.py",
+      "sha256": "1fd8d897bfe8852d6560e89ed0ef8eb3b279b5e6d605cbed28dc44d4720fc03b",
+      "bytes": 6692
+    },
+    {
+      "path": "canondex/planning/motion.py",
+      "sha256": "143d2f2af15fbee0469dc4a59b23442b91ede9673bf4ab8fce5afae372d56e98",
+      "bytes": 55964
+    },
+    {
+      "path": "canondex/planning/model.py",
+      "sha256": "3d0469d645fa882c26e83eb70879cc1b29b57063e4bf27c5fb7aa2f0214a1e33",
+      "bytes": 9215
+    },
+    {
+      "path": "canondex/scene/runtime.py",
+      "sha256": "83076daa2ee49a56a6647ffdd828ac80c6f18bd618306d4d2e93f6ca066f844b",
+      "bytes": 6677
+    },
+    {
+      "path": "scripts/research/direct_open_close_arm.py",
+      "sha256": "0c1b8d571595b557232e389d3958935b285afdca3111a699b87b3fe94d238987",
+      "bytes": 27757
+    }
+  ],
+  "canon_existing_motion_evidence": [
+    {
+      "case": "dynamic_closure_free_space_02",
+      "source": {
+        "path": "docs/dev/grasp/closure_evidence/dynamic_closure_free_space_02/joint_diagnostics.npz",
+        "sha256": "9019a3322e30e5cd7952fd5b099b01746fa3a8f03cb67c33d5537befa5f7cda7",
+        "bytes": 890525
+      },
+      "joint_order": [
+        "FAJ3",
+        "FAJ1"
+      ],
+      "recorded_span_seconds": 12.436,
+      "maximum_actual_speed_rad_s": [
+        0.16169917583465576,
+        0.5144166946411133
+      ],
+      "angle_min_deg": [
+        -14.713024139404297,
+        -14.835193634033203
+      ],
+      "angle_max_deg": [
+        3.6783131918127765e-07,
+        8.702986633579712e-07
+      ],
+      "target_min_rad": [
+        -0.2568451762199402,
+        -0.2568533718585968
+      ],
+      "target_max_rad": [
+        0.0,
+        0.0
+      ],
+      "native_wrist_parameters": {
+        "stiffness_nm_per_rad": [
+          40.0,
+          40.0
+        ],
+        "damping_nm_s_per_rad": [
+          0.5,
+          0.5
+        ],
+        "effort_limit_nm": [
+          1.0,
+          1.0
+        ]
+      },
+      "recorded_metadata": {
+        "schema_version": 1,
+        "dt_s": 0.004,
+        "native_drive_parameters": {
+          "stiffness_nm_per_rad": {
+            "shoulder_pan_joint": 1320.0,
+            "shoulder_lift_joint": 1320.0,
+            "elbow_joint": 600.0,
+            "wrist_1_joint": 216.0,
+            "wrist_2_joint": 216.0,
+            "wrist_3_joint": 216.0,
+            "FAJ1": 40.0,
+            "FAJ3": 40.0,
+            "THJ4": 10.0,
+            "FFJ4": 10.0,
+            "MFJ4": 10.0,
+            "RFJ4": 10.0,
+            "LFJ4": 10.0,
+            "THJ3": 10.0,
+            "FFJ3": 10.0,
+            "MFJ3": 10.0,
+            "RFJ3": 10.0,
+            "LFJ3": 10.0,
+            "THJ2": 10.0,
+            "FFJ2": 10.0,
+            "MFJ2": 10.0,
+            "RFJ2": 10.0,
+            "LFJ2": 10.0,
+            "THJ1": 10.0,
+            "FFJ1": 0.0,
+            "MFJ1": 0.0,
+            "RFJ1": 0.0,
+            "LFJ1": 0.0
+          },
+          "damping_nm_s_per_rad": {
+            "shoulder_pan_joint": 72.66360473632812,
+            "shoulder_lift_joint": 72.66360473632812,
+            "elbow_joint": 34.64101791381836,
+            "wrist_1_joint": 29.393877029418945,
+            "wrist_2_joint": 29.393877029418945,
+            "wrist_3_joint": 29.393877029418945,
+            "FAJ1": 0.5,
+            "FAJ3": 0.5,
+            "THJ4": 0.05000000074505806,
+            "FFJ4": 0.05000000074505806,
+            "MFJ4": 0.05000000074505806,
+            "RFJ4": 0.05000000074505806,
+            "LFJ4": 0.05000000074505806,
+            "THJ3": 0.05000000074505806,
+            "FFJ3": 0.05000000074505806,
+            "MFJ3": 0.05000000074505806,
+            "RFJ3": 0.05000000074505806,
+            "LFJ3": 0.05000000074505806,
+            "THJ2": 0.05000000074505806,
+            "FFJ2": 0.05000000074505806,
+            "MFJ2": 0.05000000074505806,
+            "RFJ2": 0.05000000074505806,
+            "LFJ2": 0.05000000074505806,
+            "THJ1": 0.05000000074505806,
+            "FFJ1": 0.0,
+            "MFJ1": 0.0,
+            "RFJ1": 0.0,
+            "LFJ1": 0.0
+          },
+          "effort_limit_nm": {
+            "shoulder_pan_joint": 330.0,
+            "shoulder_lift_joint": 330.0,
+            "elbow_joint": 150.0,
+            "wrist_1_joint": 56.0,
+            "wrist_2_joint": 56.0,
+            "wrist_3_joint": 56.0,
+            "FAJ1": 1.0,
+            "FAJ3": 1.0,
+            "THJ4": 0.30000001192092896,
+            "FFJ4": 0.30000001192092896,
+            "MFJ4": 0.30000001192092896,
+            "RFJ4": 0.30000001192092896,
+            "LFJ4": 0.30000001192092896,
+            "THJ3": 0.30000001192092896,
+            "FFJ3": 0.30000001192092896,
+            "MFJ3": 0.30000001192092896,
+            "RFJ3": 0.30000001192092896,
+            "LFJ3": 0.30000001192092896,
+            "THJ2": 0.30000001192092896,
+            "FFJ2": 0.30000001192092896,
+            "MFJ2": 0.30000001192092896,
+            "RFJ2": 0.30000001192092896,
+            "LFJ2": 0.30000001192092896,
+            "THJ1": 0.30000001192092896,
+            "FFJ1": 10.0,
+            "MFJ1": 10.0,
+            "RFJ1": 10.0,
+            "LFJ1": 10.0
+          }
+        },
+        "public_joint_order": [
+          "shoulder_pan_joint",
+          "shoulder_lift_joint",
+          "elbow_joint",
+          "wrist_1_joint",
+          "wrist_2_joint",
+          "wrist_3_joint",
+          "FAJ1",
+          "FAJ3",
+          "THJ4",
+          "FFJ4",
+          "MFJ4",
+          "RFJ4",
+          "LFJ4",
+          "THJ3",
+          "FFJ3",
+          "MFJ3",
+          "RFJ3",
+          "LFJ3",
+          "THJ2",
+          "FFJ2",
+          "MFJ2",
+          "RFJ2",
+          "LFJ2",
+          "THJ1",
+          "FFJ1",
+          "MFJ1",
+          "RFJ1",
+          "LFJ1"
+        ],
+        "native_joint_paths": [
+          "/World/Robot/Physics/shoulder_pan_joint",
+          "/World/Robot/Physics/shoulder_lift_joint",
+          "/World/Robot/Physics/elbow_joint",
+          "/World/Robot/Physics/wrist_1_joint",
+          "/World/Robot/Physics/wrist_2_joint",
+          "/World/Robot/Physics/wrist_3_joint",
+          "/World/Robot/Physics/FAJ1",
+          "/World/Robot/Physics/FAJ3",
+          "/World/Robot/Physics/THJ4",
+          "/World/Robot/Physics/FFJ4",
+          "/World/Robot/Physics/MFJ4",
+          "/World/Robot/Physics/RFJ4",
+          "/World/Robot/Physics/LFJ4",
+          "/World/Robot/Physics/THJ3",
+          "/World/Robot/Physics/FFJ3",
+          "/World/Robot/Physics/MFJ3",
+          "/World/Robot/Physics/RFJ3",
+          "/World/Robot/Physics/LFJ3",
+          "/World/Robot/Physics/THJ2",
+          "/World/Robot/Physics/FFJ2",
+          "/World/Robot/Physics/MFJ2",
+          "/World/Robot/Physics/RFJ2",
+          "/World/Robot/Physics/LFJ2",
+          "/World/Robot/Physics/THJ1",
+          "/World/Robot/Physics/FFJ1",
+          "/World/Robot/Physics/MFJ1",
+          "/World/Robot/Physics/RFJ1",
+          "/World/Robot/Physics/LFJ1"
+        ],
+        "public_direction_signs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "effort_semantics": {
+          "pd_estimate_before_step_nm": "Kp*(command-q_before)-Kd*v_before; not actual solver torque",
+          "lab_applied_estimate_nm": "Lab implicit actuator clipped estimate before step; not actual solver torque",
+          "explicit_effort_input_nm": "native get_dof_actuation_forces; explicit input, excludes implicit drive",
+          "projected_joint_force_nm": "native get_dof_projected_joint_forces; includes active joint reactions, not isolated motor torque",
+          "normal_contact_load_nm": "J^T times native normal contact wrenches; excludes friction/torsion"
+        },
+        "native_base_dofs": 6,
+        "state_writes": 0
+      }
+    },
+    {
+      "case": "dynamic_closure_nominal_02",
+      "source": {
+        "path": "docs/dev/grasp/closure_evidence/dynamic_closure_nominal_02/joint_diagnostics.npz",
+        "sha256": "9c422662e3136077b3eb016a57092f0d2be26044bd494a83a22ee5d133f63566",
+        "bytes": 956505
+      },
+      "joint_order": [
+        "FAJ3",
+        "FAJ1"
+      ],
+      "recorded_span_seconds": 12.436,
+      "maximum_actual_speed_rad_s": [
+        0.7024766206741333,
+        0.6323559880256653
+      ],
+      "angle_min_deg": [
+        -14.713035583496094,
+        -14.835199356079102
+      ],
+      "angle_max_deg": [
+        3.6812775761063676e-07,
+        8.704553806637705e-07
+      ],
+      "target_min_rad": [
+        -0.2568451762199402,
+        -0.2568533718585968
+      ],
+      "target_max_rad": [
+        0.0,
+        0.0
+      ],
+      "native_wrist_parameters": {
+        "stiffness_nm_per_rad": [
+          40.0,
+          40.0
+        ],
+        "damping_nm_s_per_rad": [
+          0.5,
+          0.5
+        ],
+        "effort_limit_nm": [
+          1.0,
+          1.0
+        ]
+      },
+      "recorded_metadata": {
+        "schema_version": 1,
+        "dt_s": 0.004,
+        "native_drive_parameters": {
+          "stiffness_nm_per_rad": {
+            "shoulder_pan_joint": 1320.0,
+            "shoulder_lift_joint": 1320.0,
+            "elbow_joint": 600.0,
+            "wrist_1_joint": 216.0,
+            "wrist_2_joint": 216.0,
+            "wrist_3_joint": 216.0,
+            "FAJ1": 40.0,
+            "FAJ3": 40.0,
+            "THJ4": 10.0,
+            "FFJ4": 10.0,
+            "MFJ4": 10.0,
+            "RFJ4": 10.0,
+            "LFJ4": 10.0,
+            "THJ3": 10.0,
+            "FFJ3": 10.0,
+            "MFJ3": 10.0,
+            "RFJ3": 10.0,
+            "LFJ3": 10.0,
+            "THJ2": 10.0,
+            "FFJ2": 10.0,
+            "MFJ2": 10.0,
+            "RFJ2": 10.0,
+            "LFJ2": 10.0,
+            "THJ1": 10.0,
+            "FFJ1": 0.0,
+            "MFJ1": 0.0,
+            "RFJ1": 0.0,
+            "LFJ1": 0.0
+          },
+          "damping_nm_s_per_rad": {
+            "shoulder_pan_joint": 72.66360473632812,
+            "shoulder_lift_joint": 72.66360473632812,
+            "elbow_joint": 34.64101791381836,
+            "wrist_1_joint": 29.393877029418945,
+            "wrist_2_joint": 29.393877029418945,
+            "wrist_3_joint": 29.393877029418945,
+            "FAJ1": 0.5,
+            "FAJ3": 0.5,
+            "THJ4": 0.05000000074505806,
+            "FFJ4": 0.05000000074505806,
+            "MFJ4": 0.05000000074505806,
+            "RFJ4": 0.05000000074505806,
+            "LFJ4": 0.05000000074505806,
+            "THJ3": 0.05000000074505806,
+            "FFJ3": 0.05000000074505806,
+            "MFJ3": 0.05000000074505806,
+            "RFJ3": 0.05000000074505806,
+            "LFJ3": 0.05000000074505806,
+            "THJ2": 0.05000000074505806,
+            "FFJ2": 0.05000000074505806,
+            "MFJ2": 0.05000000074505806,
+            "RFJ2": 0.05000000074505806,
+            "LFJ2": 0.05000000074505806,
+            "THJ1": 0.05000000074505806,
+            "FFJ1": 0.0,
+            "MFJ1": 0.0,
+            "RFJ1": 0.0,
+            "LFJ1": 0.0
+          },
+          "effort_limit_nm": {
+            "shoulder_pan_joint": 330.0,
+            "shoulder_lift_joint": 330.0,
+            "elbow_joint": 150.0,
+            "wrist_1_joint": 56.0,
+            "wrist_2_joint": 56.0,
+            "wrist_3_joint": 56.0,
+            "FAJ1": 1.0,
+            "FAJ3": 1.0,
+            "THJ4": 0.30000001192092896,
+            "FFJ4": 0.30000001192092896,
+            "MFJ4": 0.30000001192092896,
+            "RFJ4": 0.30000001192092896,
+            "LFJ4": 0.30000001192092896,
+            "THJ3": 0.30000001192092896,
+            "FFJ3": 0.30000001192092896,
+            "MFJ3": 0.30000001192092896,
+            "RFJ3": 0.30000001192092896,
+            "LFJ3": 0.30000001192092896,
+            "THJ2": 0.30000001192092896,
+            "FFJ2": 0.30000001192092896,
+            "MFJ2": 0.30000001192092896,
+            "RFJ2": 0.30000001192092896,
+            "LFJ2": 0.30000001192092896,
+            "THJ1": 0.30000001192092896,
+            "FFJ1": 10.0,
+            "MFJ1": 10.0,
+            "RFJ1": 10.0,
+            "LFJ1": 10.0
+          }
+        },
+        "public_joint_order": [
+          "shoulder_pan_joint",
+          "shoulder_lift_joint",
+          "elbow_joint",
+          "wrist_1_joint",
+          "wrist_2_joint",
+          "wrist_3_joint",
+          "FAJ1",
+          "FAJ3",
+          "THJ4",
+          "FFJ4",
+          "MFJ4",
+          "RFJ4",
+          "LFJ4",
+          "THJ3",
+          "FFJ3",
+          "MFJ3",
+          "RFJ3",
+          "LFJ3",
+          "THJ2",
+          "FFJ2",
+          "MFJ2",
+          "RFJ2",
+          "LFJ2",
+          "THJ1",
+          "FFJ1",
+          "MFJ1",
+          "RFJ1",
+          "LFJ1"
+        ],
+        "native_joint_paths": [
+          "/World/Robot/Physics/shoulder_pan_joint",
+          "/World/Robot/Physics/shoulder_lift_joint",
+          "/World/Robot/Physics/elbow_joint",
+          "/World/Robot/Physics/wrist_1_joint",
+          "/World/Robot/Physics/wrist_2_joint",
+          "/World/Robot/Physics/wrist_3_joint",
+          "/World/Robot/Physics/FAJ1",
+          "/World/Robot/Physics/FAJ3",
+          "/World/Robot/Physics/THJ4",
+          "/World/Robot/Physics/FFJ4",
+          "/World/Robot/Physics/MFJ4",
+          "/World/Robot/Physics/RFJ4",
+          "/World/Robot/Physics/LFJ4",
+          "/World/Robot/Physics/THJ3",
+          "/World/Robot/Physics/FFJ3",
+          "/World/Robot/Physics/MFJ3",
+          "/World/Robot/Physics/RFJ3",
+          "/World/Robot/Physics/LFJ3",
+          "/World/Robot/Physics/THJ2",
+          "/World/Robot/Physics/FFJ2",
+          "/World/Robot/Physics/MFJ2",
+          "/World/Robot/Physics/RFJ2",
+          "/World/Robot/Physics/LFJ2",
+          "/World/Robot/Physics/THJ1",
+          "/World/Robot/Physics/FFJ1",
+          "/World/Robot/Physics/MFJ1",
+          "/World/Robot/Physics/RFJ1",
+          "/World/Robot/Physics/LFJ1"
+        ],
+        "public_direction_signs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "effort_semantics": {
+          "pd_estimate_before_step_nm": "Kp*(command-q_before)-Kd*v_before; not actual solver torque",
+          "lab_applied_estimate_nm": "Lab implicit actuator clipped estimate before step; not actual solver torque",
+          "explicit_effort_input_nm": "native get_dof_actuation_forces; explicit input, excludes implicit drive",
+          "projected_joint_force_nm": "native get_dof_projected_joint_forces; includes active joint reactions, not isolated motor torque",
+          "normal_contact_load_nm": "J^T times native normal contact wrenches; excludes friction/torsion"
+        },
+        "native_base_dofs": 6,
+        "state_writes": 0
+      },
+      "evaluation": {
+        "source": {
+          "path": "docs/dev/grasp/closure_evidence/dynamic_closure_nominal_02/evaluation.json.gz",
+          "sha256": "853a6f8ff84b3965b86767ab8dba19b6d045e704df46cbe136b4106942fce483",
+          "bytes": 72392
+        },
+        "grasp_success": false,
+        "engine": "PhysX",
+        "control": "nominal",
+        "source_sha256_at_recording": {
+          "canondex/scene/evaluate_grasp.py": "5f9deba5a70c8b2b61323f8fb11a47e0ef1e9ab6cb65313d816af761bf1249ad",
+          "canondex/scene/grasp_object.py": "c1f70ade4f7eaba2b8d0865b1688c60c3b8f1a8e6ae96a8a1e6ffac236898753",
+          "canondex/scene/robot_collision.py": "661e8dbfa7bde74d70115081a60ea8756143dbc7fe23e785c247f66ab1bb6830",
+          "canondex/grasp/evaluation.py": "cf402cb1de9120f2848062aabb868e47e0c9e39fbea70af8d396dd981502be63",
+          "canondex/grasp/physics.py": "281171c7097e9ac5c6def83b12923402e22f2e10b0b2aff85b8b9cf5203517e4",
+          "canondex/scene/convex_cooking.py": "99d3b63ec972402cf44c4d6f0652f89821cdaa20aeef0a4a872760b3277de5a8",
+          "canondex/grasp/objects.py": "f63eb1b568d82b3ee9064818d98f14cbc79364fce71647f9134d26a75b044c39",
+          "canondex/grasp/settling.py": "2b915af94a85ecdcf047360662381e4ac572affebbaa92f36421e234daaa42ad",
+          "canondex/scene/object_contacts.py": "468edc36fe05a82ecbb8ab10c35d7fe2f00a1ff7810f57f988736fe3273c4612",
+          "canondex/scene/runtime.py": "c8330ac17194d42a93c7a10c401e6ec70e436e4f0b112217f43e05d7ba1677de",
+          "canondex/scene/floor.py": "5ff134e8e6fc1a018613ec1cec8a0b5967809fc237db98b5453522c19c77bdc6",
+          "canondex/scene/joint_diagnostics.py": "7204e935a663828ae11150669a00fe1eab36e3e59d737cf342d7d0af9ee5c672",
+          "canondex/grasp/contact_recording.py": "04d898a72e3687760e813e5e648ff80978e7d9dd599e8d01f050e2ae1d620ae9"
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "kind": "CanonDex-inspired armature ablation; not engine or hardware parity",
+    "source_snapshot": "runs/wrist_dynamics_2026-10-22/before_fault.npz",
+    "snapshot_sha256": "1263fdec78cc8001cec2e7233b15529ff4349db40c8d0adb3570683ca84e534d",
+    "script_sha256": "3291b77aba689a2923df556552f3fbc507b9ec54c7142693a98bf1abca4856af",
+    "armature_source": "../CanonDex/canondex/robots/ur16e_boya.py FINGER_ARMATURE=2e-4",
+    "wrist_dofs_active": true,
+    "defaults_changed": false,
+    "physics_dt": 0.001,
+    "policy_steps": 84,
+    "recompute_model_constants": "mujoco_warp.set_const; then restore recorded data arrays",
+    "results": {
+      "current_2ms_a": {
+        "maximum_overrun_deg": 0.0,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 7,
+        "peak_sample": {
+          "q_before": -0.24492448568344116,
+          "velocity_before": -7.430049896240234,
+          "command": -0.26179900765419006,
+          "command_velocity": 0.0,
+          "q_after": -0.24758565425872803,
+          "velocity_after": -2.6611623764038086,
+          "acceleration": 11917.984375,
+          "actuator_torque": -0.16874510049819946,
+          "applied_torque": 0.0,
+          "passive_torque": 0.18256822228431702,
+          "bias_torque": -0.17976127564907074,
+          "constraint_torque": 6.371511459350586,
+          "limit_torque": 23.72002601623535
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.175700664520264,
+          -9.43900203704834
+        ],
+        "maximum_absolute_velocity_rad_s": 10.645037651062012,
+        "settings": {
+          "timeconstant": 0.002,
+          "armature": 0.0
+        },
+        "fraction_wrist_samples_above_3p14": 0.008742559523809524,
+        "rms_actual_wrist_speed_rad_s": 0.6395701169967651,
+        "source_fault_world_max_wrist_speed_rad_s": 10.645037651062012
+      },
+      "current_2ms_b": {
+        "maximum_overrun_deg": 0.0,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 7,
+        "peak_sample": {
+          "q_before": -0.24492448568344116,
+          "velocity_before": -7.430019378662109,
+          "command": -0.26179900765419006,
+          "command_velocity": 0.0,
+          "q_after": -0.2475854456424713,
+          "velocity_after": -2.6609606742858887,
+          "acceleration": 11917.953125,
+          "actuator_torque": -0.16874510049819946,
+          "applied_torque": 0.0,
+          "passive_torque": 0.18256668746471405,
+          "bias_torque": -0.17976045608520508,
+          "constraint_torque": 6.371775150299072,
+          "limit_torque": 23.720510482788086
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.176719665527344,
+          -9.43900203704834
+        ],
+        "maximum_absolute_velocity_rad_s": 10.645069122314453,
+        "settings": {
+          "timeconstant": 0.002,
+          "armature": 0.0
+        },
+        "fraction_wrist_samples_above_3p14": 0.0078125,
+        "rms_actual_wrist_speed_rad_s": 0.6238964796066284,
+        "source_fault_world_max_wrist_speed_rad_s": 10.645069122314453
+      },
+      "canondex_armature_2ms": {
+        "maximum_overrun_deg": 0.0,
+        "world": 23,
+        "joint": "FAJ3",
+        "substep": 16,
+        "peak_sample": {
+          "q_before": -0.22668786346912384,
+          "velocity_before": -4.075860500335693,
+          "command": -0.26172083616256714,
+          "command_velocity": 0.03552436828613281,
+          "q_after": -0.23081591725349426,
+          "velocity_after": -4.128058910369873,
+          "acceleration": -62.50526428222656,
+          "actuator_torque": -0.35032975673675537,
+          "applied_torque": 0.0,
+          "passive_torque": 0.20456795394420624,
+          "bias_torque": 0.009450784884393215,
+          "constraint_torque": -0.07237538695335388,
+          "limit_torque": 0.0
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.1769280433654785,
+          -9.439061164855957
+        ],
+        "maximum_absolute_velocity_rad_s": 4.128058910369873,
+        "settings": {
+          "timeconstant": 0.002,
+          "armature": 0.0002
+        },
+        "fraction_wrist_samples_above_3p14": 0.0013020833333333333,
+        "rms_actual_wrist_speed_rad_s": 0.3275156617164612,
+        "source_fault_world_max_wrist_speed_rad_s": 1.0192406177520752
+      },
+      "canondex_armature_4ms": {
+        "maximum_overrun_deg": 0.0,
+        "world": 23,
+        "joint": "FAJ3",
+        "substep": 18,
+        "peak_sample": {
+          "q_before": -0.23303000628948212,
+          "velocity_before": -2.085664987564087,
+          "command": -0.2616153359413147,
+          "command_velocity": 0.057697296142578125,
+          "q_after": -0.23380053043365479,
+          "velocity_after": -0.7705259919166565,
+          "acceleration": 1425.92431640625,
+          "actuator_torque": -0.2858532667160034,
+          "applied_torque": 0.0,
+          "passive_torque": 0.10510852932929993,
+          "bias_torque": 0.00937641505151987,
+          "constraint_torque": 3.200153112411499,
+          "limit_torque": 4.151553153991699
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.179424285888672,
+          -9.439061164855957
+        ],
+        "maximum_absolute_velocity_rad_s": 4.134497165679932,
+        "settings": {
+          "timeconstant": 0.004,
+          "armature": 0.0002
+        },
+        "fraction_wrist_samples_above_3p14": 0.0013020833333333333,
+        "rms_actual_wrist_speed_rad_s": 0.3291166126728058,
+        "source_fault_world_max_wrist_speed_rad_s": 0.08241935074329376
+      },
+      "recorded_wrist_pd": {
+        "maximum_overrun_deg": 0.0,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 52,
+        "peak_sample": {
+          "q_before": -0.2464921772480011,
+          "velocity_before": -8.751691818237305,
+          "command": -0.26179900765419006,
+          "command_velocity": 0.0,
+          "q_after": -0.2498556226491928,
+          "velocity_after": -3.3634400367736816,
+          "acceleration": 13630.7099609375,
+          "actuator_torque": 1.0,
+          "applied_torque": 0.0,
+          "passive_torque": -0.1884433925151825,
+          "bias_torque": -0.15773072838783264,
+          "constraint_torque": 6.0073466300964355,
+          "limit_torque": 25.610872268676758
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.403859615325928,
+          -9.448861122131348
+        ],
+        "maximum_absolute_velocity_rad_s": 11.680961608886719,
+        "settings": {
+          "timeconstant": 0.002,
+          "armature": 0.0,
+          "servo": "wrist"
+        },
+        "fraction_wrist_samples_above_3p14": 0.01050967261904762,
+        "rms_actual_wrist_speed_rad_s": 0.6340721845626831,
+        "source_fault_world_max_wrist_speed_rad_s": 11.680961608886719
+      },
+      "armature_recorded_wrist_pd": {
+        "maximum_overrun_deg": 0.0,
+        "world": 18,
+        "joint": "FAJ1",
+        "substep": 0,
+        "peak_sample": {
+          "q_before": -0.22991199791431427,
+          "velocity_before": 0.37430718541145325,
+          "command": -0.26179900765419006,
+          "command_velocity": 0.0,
+          "q_after": -0.2292177826166153,
+          "velocity_after": 0.6942112445831299,
+          "acceleration": 375.67974853515625,
+          "actuator_torque": -1.0,
+          "applied_torque": 0.0,
+          "passive_torque": -0.1850777566432953,
+          "bias_torque": -0.18467918038368225,
+          "constraint_torque": 1.3892031908035278,
+          "limit_torque": 14.263325691223145
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.3227434158325195,
+          -9.448944091796875
+        ],
+        "maximum_absolute_velocity_rad_s": 4.178187370300293,
+        "settings": {
+          "timeconstant": 0.002,
+          "armature": 0.0002,
+          "servo": "wrist"
+        },
+        "fraction_wrist_samples_above_3p14": 0.002139136904761905,
+        "rms_actual_wrist_speed_rad_s": 0.32361042499542236,
+        "source_fault_world_max_wrist_speed_rad_s": 0.39249172806739807
+      },
+      "armature_recorded_hand_pd": {
+        "maximum_overrun_deg": 0.0,
+        "world": 18,
+        "joint": "FAJ1",
+        "substep": 0,
+        "peak_sample": {
+          "q_before": -0.22991199791431427,
+          "velocity_before": 0.37430718541145325,
+          "command": -0.26179900765419006,
+          "command_velocity": 0.0,
+          "q_after": -0.2291194051504135,
+          "velocity_after": 0.7925986051559448,
+          "acceleration": 378.621337890625,
+          "actuator_torque": -1.0,
+          "applied_torque": 0.0,
+          "passive_torque": -0.18507777154445648,
+          "bias_torque": -0.18467918038368225,
+          "constraint_torque": 2.054656505584717,
+          "limit_torque": 6.328486919403076
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.798259258270264,
+          -9.449030876159668
+        ],
+        "maximum_absolute_velocity_rad_s": 6.282341480255127,
+        "settings": {
+          "timeconstant": 0.002,
+          "armature": 0.0002,
+          "servo": "hand"
+        },
+        "fraction_wrist_samples_above_3p14": 0.006510416666666667,
+        "rms_actual_wrist_speed_rad_s": 0.45793265104293823,
+        "source_fault_world_max_wrist_speed_rad_s": 2.7311794757843018
+      },
+      "armature_recorded_robot_pd": {
+        "maximum_overrun_deg": 0.0,
+        "world": 18,
+        "joint": "FAJ1",
+        "substep": 0,
+        "peak_sample": {
+          "q_before": -0.22991199791431427,
+          "velocity_before": 0.37430718541145325,
+          "command": -0.26179900765419006,
+          "command_velocity": 0.0,
+          "q_after": -0.22918619215488434,
+          "velocity_after": 0.725807785987854,
+          "acceleration": 379.14398193359375,
+          "actuator_torque": -1.0,
+          "applied_torque": 0.0,
+          "passive_torque": -0.18507778644561768,
+          "bias_torque": -0.18467918038368225,
+          "constraint_torque": 1.322096824645996,
+          "limit_torque": 4.918795585632324
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.798798561096191,
+          -9.448347091674805
+        ],
+        "maximum_absolute_velocity_rad_s": 6.268631458282471,
+        "settings": {
+          "timeconstant": 0.002,
+          "armature": 0.0002,
+          "servo": "robot"
+        },
+        "fraction_wrist_samples_above_3p14": 0.006417410714285714,
+        "rms_actual_wrist_speed_rad_s": 0.4517100751399994,
+        "source_fault_world_max_wrist_speed_rad_s": 1.5117998123168945
+      }
+    }
+  },
+  "initial_qpos_qvel_identical_across_all_branches": true,
+  "current_core_source_unchanged_from_wrist_v2_audit": true,
+  "current_sources": {
+    "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+    "src/boya_blind_grasp/warp_task.py": "40923b754bbf06c81f52ab645b09d6de137d476c75aab27111fb8eb56f32f148",
+    "src/boya_blind_grasp/diagnostics.py": "7a481fc1831ea3d0cac62a49950d57342dc897597651f895bf2ac5561dc61114",
+    "scripts/compare_canondex_wrist.py": "3291b77aba689a2923df556552f3fbc507b9ec54c7142693a98bf1abca4856af",
+    "scripts/render_canondex_wrist.py": "24a21bff79f48a85a962367f6d63d4873f05b8260345cdfa6cebaf2994b6bfe6"
+  },
+  "artifacts": [
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/report.json",
+      "sha256": "2e5fd1d1a50d63a400c24875afcf69c306fd09498e10280ee6f668168c06f699",
+      "bytes": 10807
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22.log",
+      "sha256": "44073e4b5dd3b3cf1a1f2f43be1e6f62243413c848a0def100da123c22da3751",
+      "bytes": 12879
+    },
+    {
+      "path": "docs/canondex_wrist_2026-10-22.png",
+      "sha256": "c4d6f0e6f0510a8b714509cec3125a475bad1bcf35ec6c7a83240f7e78732055",
+      "bytes": 262484
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/current_2ms_a.npz",
+      "sha256": "66592db649c2749ba5fd0042a60ec8a8035e34e61ec9c39ec3a6b735f38e0433",
+      "bytes": 420593
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/current_2ms_b.npz",
+      "sha256": "5ff347964ee4a15d0cdbb0be04fe6f3dc22332cbd4f42cb11994b9e92f1c97a7",
+      "bytes": 420669
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/canondex_armature_2ms.npz",
+      "sha256": "8e0c7325c942203396725ca6baf6d6488e33e81622c4e56edb2764fd75694d0e",
+      "bytes": 415922
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/canondex_armature_4ms.npz",
+      "sha256": "d99ec566af6c272f4a5ad37fe5e86fa76c685da9b624f3fb274145e58838d614",
+      "bytes": 417712
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/recorded_wrist_pd.npz",
+      "sha256": "7331ed9afc4a3e58c1be037cae9182b638d8117949641ffc00a80535fb30e465",
+      "bytes": 424833
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/armature_recorded_wrist_pd.npz",
+      "sha256": "f92810a90d7802205aec4bc961f8dd40233b5cacf7cac0b2930dfb37dcc2148b",
+      "bytes": 421922
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/armature_recorded_hand_pd.npz",
+      "sha256": "39953cf745d41f66eb087d811529bbbba9830a3e53dda13dcf17f1057c70a8a0",
+      "bytes": 423865
+    },
+    {
+      "path": "runs/canondex_wrist_servo_comparison_2026-10-22/armature_recorded_robot_pd.npz",
+      "sha256": "55a07f00f1a8233a203a8a99417b0f74f2e2bddb8b56041800848babfc2b272e",
+      "bytes": 423394
+    }
+  ],
+  "validation": {
+    "ruff": "passed",
+    "actual_cuda_branches_completed": 8,
+    "full_pytest_not_repeated": "Production core and default configuration unchanged"
+  },
+  "limitations": [
+    "Only one 84 ms fixed-action fragment, not a from-reset rollout or learned policy evaluation",
+    "CanonDex uses PhysX and a different asset/control pipeline; parameter transfer does not prove engine parity",
+    "Historical native gains are distinct evidence from current CanonDex source, whose referenced hand scene XML is absent",
+    "Current CanonDex code specifies 2e-4 armature; historical motion NPZ does not independently record armature",
+    "Full-world speed still exceeds 3.14 rad/s; defaults remain unchanged",
+    "No new successful grasp or real hardware calibration"
+  ]
+}

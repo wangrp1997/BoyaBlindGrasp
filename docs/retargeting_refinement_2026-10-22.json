@@ -1,0 +1,22 @@
+{
+  "examples": [
+    {
+      "reason": "\u62c7\u6307/\u4e2d\u6307\u53cd\u4f8b",
+      "audit_index": 50,
+      "original_index": 50
+    },
+    {
+      "reason": "\u65e0\u540d\u6307/\u5c0f\u6307\u53cd\u4f8b",
+      "audit_index": 337,
+      "original_index": 337
+    },
+    {
+      "reason": "\u78b0\u649e\u9879\u5019\u9009\u6700\u5dee\u9a8c\u8bc1\u6837\u672c",
+      "audit_index": 374,
+      "original_index": 374
+    }
+  ],
+  "image_sha256": "ba2c0f371e46afba6f6d069c8e643d422e9bdf1db91888765775c49e9151e223",
+  "report_sha256": "c9e5d091e0e06c80fea881ca07ed0b1f7008eb4bc9f90e18b50ae41e95b6e347",
+  "script_sha256": "ef5c88e852f1db3dd45137e0d562c98373f42152f346f2200c61582fd0e4b5e0"
+}

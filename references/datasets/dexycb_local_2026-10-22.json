@@ -1,0 +1,227 @@
+{
+  "date": "2026-10-22T20:29:04.934913+08:00",
+  "kind": "Read-only handoff data refresh; completion report plus independent label spotchecks",
+  "root": "/mnt/public/datasets/BoyaBlindGrasp/dexycb",
+  "download_completion": {
+    "source": "OpenDataLab/DexYCB raw/dex-ycb-20210415.tar.gz",
+    "resolve": "https://openxlab.org.cn/datasets/resolve/2582/main/raw/dex-ycb-20210415.tar.gz",
+    "expected_bytes": 127611213470,
+    "downloaded": true,
+    "attempts": 1,
+    "updated": "2026-10-22T19:14:18+0800",
+    "have_bytes": 127611213470,
+    "sha256": "f5b8d68cefde1cba71590ce1f2ed15ff611e0bf6001faea7e4396b5684942f8e",
+    "last_error": null,
+    "extract_member_count": 6947759,
+    "extracted_missing": true,
+    "spotcheck_missing": {
+      "present": {
+        "20200709-subject-01": true,
+        "20200813-subject-02": true,
+        "20200820-subject-03": true,
+        "20200903-subject-04": true,
+        "20200908-subject-05": true,
+        "20200918-subject-06": true,
+        "bop": true
+      },
+      "samples": [
+        {
+          "path": "20200709-subject-01/20200709_141754/836212060125/labels_000000.npz",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true
+        },
+        {
+          "path": "20200813-subject-02/20200813_145341/836212060125/labels_000000.npz",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true
+        },
+        {
+          "path": "20200820-subject-03/20200820_135250/836212060125/labels_000000.npz",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true
+        },
+        {
+          "path": "20200903-subject-04/20200903_103554/836212060125/labels_000000.npz",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true
+        },
+        {
+          "path": "20200908-subject-05/20200908_143301/836212060125/labels_000000.npz",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true
+        },
+        {
+          "path": "20200918-subject-06/20200918_112947/836212060125/labels_000000.npz",
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "finite": true
+        }
+      ],
+      "ok": true
+    }
+  },
+  "completion_report_sha256": "97f07d0c7e6175759fde27beb80ef15a581348e69e9c0a2669cb2aa18e4210d2",
+  "archive_files": [
+    {
+      "name": "dex-ycb-20210415.tar.gz",
+      "bytes": 127611213470
+    }
+  ],
+  "full_archive_hash_status": "Copied from downloader completion report; entire 127.6 GB archive was not independently rehashed this turn",
+  "samples": [
+    {
+      "subject": "20200709-subject-01",
+      "path": "extracted/20200709-subject-01/20200709_145132/836212060125/labels_000053.npz",
+      "sha256": "d78af169257ce4febb1b4106b1a8e5c47cf6797b06ac1fa17bc8dea42eade1b9",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": false
+    },
+    {
+      "subject": "20200813-subject-02",
+      "path": "extracted/20200813-subject-02/20200813_145532/932122060861/labels_000061.npz",
+      "sha256": "8f29abfd2c023f6ab6a08d708a15e31f31be0343050beef78de8bb9790f40a3d",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": false
+    },
+    {
+      "subject": "20200820-subject-03",
+      "path": "extracted/20200820-subject-03/20200820_142833/932122060861/labels_000021.npz",
+      "sha256": "73905c0ccf58600242472bd1be9e7f3960962dfd7d4911468fa3660bbc779cf5",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": false
+    },
+    {
+      "subject": "20200903-subject-04",
+      "path": "extracted/20200903-subject-04/20200903_112103/840412060917/labels_000044.npz",
+      "sha256": "452662cb32467061950bfa9257572554cb13c6ed404f9ba9745424443a104c6b",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": false
+    },
+    {
+      "subject": "20200908-subject-05",
+      "path": "extracted/20200908-subject-05/20200908_144102/841412060263/labels_000061.npz",
+      "sha256": "77f215d566a53aef219722fa143cdd955d59226fc01cebfe1a5d78b8b3351fca",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": false
+    },
+    {
+      "subject": "20200918-subject-06",
+      "path": "extracted/20200918-subject-06/20200918_113405/932122060861/labels_000042.npz",
+      "sha256": "4879267c79ad36627fefe2f77207f10747bac1d0797176c0320d532abe909952",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": false
+    },
+    {
+      "subject": "20200928-subject-07",
+      "path": "extracted/20200928-subject-07/20200928_154125/932122061900/labels_000012.npz",
+      "sha256": "5cf138e13232bbff853d79856bb7ce140a2f4293a6f90475f488ee68adc592b8",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": true
+    },
+    {
+      "subject": "20201002-subject-08",
+      "path": "extracted/20201002-subject-08/20201002_111422/840412060917/labels_000009.npz",
+      "sha256": "326d93d36e973530fd09d8985bc1e9ce6ea539c4c32fe0ba6ab14405a2870cc5",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": true
+    },
+    {
+      "subject": "20201015-subject-09",
+      "path": "extracted/20201015-subject-09/20201015_144721/841412060263/labels_000026.npz",
+      "sha256": "52cf786ffe1a47103b177fe9136bc9ba27a0a942cb569e95760433026d2607ed",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": false
+    },
+    {
+      "subject": "20201022-subject-10",
+      "path": "extracted/20201022-subject-10/20201022_111414/836212060125/labels_000056.npz",
+      "sha256": "49c71f3f0117c4f69de995f1a64f406a8351ce622053c65f6f6aec6cdb3a16ad",
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "finite": true,
+      "all_invalid_minus_one": false
+    }
+  ],
+  "subjects_present": 10,
+  "calibration_models_bop_present": {
+    "calibration": true,
+    "models": true,
+    "bop": true
+  },
+  "limitations": [
+    "Directory presence and ten label spotchecks do not prove every archive member is intact",
+    "Existing retargeting fit/validation experiments used the previous frozen 07-10 subset and were not rerun",
+    "A finite all-minus-one label is still invalid; normal training-data filtering remains required"
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "date": "2026-10-21",
+  "claim": "Implementation/numerical checks only; no learned grasp performance reproduction",
+  "paper": "2609.31323v1",
+  "original_paper_environment": false,
+  "prior": "no_pca_ablation; real DexYCB download unavailable",
+  "versions": {
+    "mujoco": "3.16.0",
+    "mujoco-warp": "3.16.0",
+    "warp-lang": "1.18.0",
+    "numpy": "2.5.4",
+    "torch": "2.14.1",
+    "pytest": "9.1.1",
+    "ruff": "0.17.1"
+  },
+  "source_sha256": {
+    "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+    "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+    "src/boya_blind_grasp/control.py": "0638369b0c708a56ccc92a80d81996ec5efb7fb68bbf6db068d99b046b7e2280",
+    "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+    "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+    "src/boya_blind_grasp/env.py": "823924d7b4a0ab87a59b7ba121fd7d42c43338e5e7e99fb550187a49bb66400e",
+    "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+    "src/boya_blind_grasp/learning.py": "51e7931f00b56308a4d68b7f29d0994a57a51361a7ad3e78f6c8392ff07dbc12",
+    "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+    "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+    "src/boya_blind_grasp/prior.py": "3cea7813cced5849ad215650d81d6f9ba6c03d86f0da31538393cbc03ae40bf6",
+    "src/boya_blind_grasp/robot.py": "1bcc9cedd7e9d9b9d78d3077e9b724757b5a9aaa32c757ab1284812b0acd35bb",
+    "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+    "src/boya_blind_grasp/task.py": "4d00913cbbeabccce16786c3918ee7a852c48fc09f2b8580b664d4df5d075550",
+    "src/boya_blind_grasp/tensor_math.py": "1c478ff197eaeadfac12beeb264deda65a4931a8e84a7d32b47e73b3abfb49da",
+    "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+    "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+    "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+    "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+    "src/boya_blind_grasp/warp_task.py": "b14e641cb33550995cc6dfa659bc4d17d3df08a08804e6c22d977068971fa8a7",
+    "tests/conftest.py": "96145289b75ac93413814a34247e86895ea6324bc5ac227a28ea7a53f1102417",
+    "tests/test_contracts.py": "5ce5ab003bede1952754a1ccee53e477e2363095a20af175fcf7f76b517be18c",
+    "tests/test_learning.py": "fe7c1dac601a0a1108d551a9d8f4b7cca4786190142416e3bcec281011ce2b3a",
+    "tests/test_networks.py": "f0ecf8615b0b5365a3d06773f9831643ba1837daae47071b5859da87ab776c2f",
+    "tests/test_paper_task.py": "0596e8b95da56d9acec052eaca74d530127d052a10413d2eb7227ad1f385f384",
+    "tests/test_prior.py": "fde8a229b4a1fe1b3617e91b78f60de185f6f90ed4cc79998430fa63a627e896",
+    "tests/test_simulation.py": "5eae2a405037e03cf7f68ae3250935963a92d70f1f6ec81ca55a0accb64db192",
+    "tests/test_visual_assets.py": "eb88b2da309525509cd5336524252c0cc1ce639248ba0efccc3aca39436ed53f",
+    "tests/test_warp_task.py": "a19646a146392cb66c2976b3c02702a33998bb37e658853ded13dbbdf60e562c",
+    "configs/paper_reference.toml": "db4f04d4b6ffa6b531c6e2e79b0a0503fc49a8cbe07d7974386a11a5aacd72af",
+    "configs/reproduction.toml": "65c71117f26d61098f84ec1791a8cd4d5de9b1342afd8f730e8407a4dc10b94e"
+  },
+  "tests": {
+    "passed": 31,
+    "cuda_included": true,
+    "pytest_log_sha256": "1de5b8769e91792aa10e2ac04bc40bb7c803d187665a3cd18a6714c708bd7cb9"
+  },
+  "all_ycb_compile": {
+    "object_count": 79,
+    "variants": 237,
+    "compile_seconds": 12.930995300412178,
+    "nq": 35,
+    "nv": 34,
+    "nu": 24,
+    "neq": 4,
+    "original_paper_environment": false,
+    "object_frame": "mesh_com_v1"
+  },
+  "gpu_capacity": [
+    {
+      "worlds": 64,
+      "simulation_seconds": 0.084,
+      "finite": true,
+      "observation_shapes": {
+        "student": [
+          64,
+          160
+        ],
+        "teacher": [
+          64,
+          40
+        ],
+        "critic": [
+          64,
+          46
+        ]
+      }
+    },
+    {
+      "worlds": 512,
+      "simulation_seconds": 0.084,
+      "finite": true,
+      "observation_shapes": {
+        "student": [
+          512,
+          160
+        ],
+        "teacher": [
+          512,
+          40
+        ],
+        "critic": [
+          512,
+          46
+        ]
+      }
+    },
+    {
+      "worlds": 4096,
+      "simulation_seconds": 0.084,
+      "finite": true,
+      "observation_shapes": {
+        "student": [
+          4096,
+          160
+        ],
+        "teacher": [
+          4096,
+          40
+        ],
+        "critic": [
+          4096,
+          46
+        ]
+      }
+    }
+  ],
+  "training": {
+    "final_teacher": [
+      {
+        "iterations": 1,
+        "transitions": 64,
+        "episodes": 0,
+        "successful_episodes": 0,
+        "policy_loss": -0.0009127184748649597,
+        "value_loss": 0.00030550427618436515,
+        "entropy": 15.62210464477539,
+        "gradient_norm": 1.5825281143188477,
+        "approx_kl": 0.0003638332709670067,
+        "wall_seconds": 31.124918706715107
+      }
+    ],
+    "final_student": [
+      {
+        "iterations": 1,
+        "transitions": 64,
+        "episodes": 0,
+        "successful_episodes": 0,
+        "full_action_mse": 0.004463572520762682,
+        "replay_samples": 64,
+        "wall_seconds": 31.74155017361045
+      }
+    ]
+  },
+  "evaluation": {
+    "final_teacher_eval": {
+      "policy": "teacher",
+      "episodes": [
+        {
+          "episode": 0,
+          "world": 0,
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.0,
+          "success": false,
+          "attempts": 0,
+          "seconds_to_success_or_timeout": 30.0
+        },
+        {
+          "episode": 1,
+          "world": 0,
+          "object_id": "005_tomato_soup_can",
+          "scale": 0.8,
+          "success": false,
+          "attempts": 0,
+          "seconds_to_success_or_timeout": 30.0
+        }
+      ],
+      "success_rate": 0.0,
+      "window_seconds": 30,
+      "goal_tolerance_m": 0.1,
+      "continuous_hold_seconds": 2
+    },
+    "final_graspxl_eval": {
+      "policy": "student",
+      "episodes": [
+        {
+          "episode": 0,
+          "world": 0,
+          "object_id": "large_001fe76523954a87b4c94ded007c0c4b",
+          "scale": 1.0,
+          "success": false,
+          "attempts": 0,
+          "seconds_to_success_or_timeout": 30.0
+        },
+        {
+          "episode": 1,
+          "world": 0,
+          "object_id": "large_001fe76523954a87b4c94ded007c0c4b",
+          "scale": 1.0,
+          "success": false,
+          "attempts": 0,
+          "seconds_to_success_or_timeout": 30.0
+        }
+      ],
+      "success_rate": 0.0,
+      "window_seconds": 30,
+      "goal_tolerance_m": 0.1,
+      "continuous_hold_seconds": 2
+    }
+  },
+  "jobs": [
+    {
+      "name": "final_teacher",
+      "command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-m",
+        "boya_blind_grasp.train",
+        "teacher",
+        "--objects",
+        "013_apple",
+        "025_mug",
+        "005_tomato_soup_can",
+        "006_mustard_bottle",
+        "--scales",
+        "0.8",
+        "1",
+        "1.2",
+        "--worlds",
+        "8",
+        "--iterations",
+        "1",
+        "--rollout-steps",
+        "8",
+        "--sequence-length",
+        "8",
+        "--epochs",
+        "1",
+        "--minibatch-worlds",
+        "4",
+        "--no-prior-ablation",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/final_teacher"
+      ],
+      "returncode": 0,
+      "wall_seconds": 48.08034961950034
+    },
+    {
+      "name": "final_student",
+      "command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-m",
+        "boya_blind_grasp.train",
+        "student",
+        "--objects",
+        "013_apple",
+        "025_mug",
+        "005_tomato_soup_can",
+        "006_mustard_bottle",
+        "--scales",
+        "0.8",
+        "1",
+        "1.2",
+        "--worlds",
+        "8",
+        "--iterations",
+        "1",
+        "--rollout-steps",
+        "8",
+        "--checkpoint",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/final_teacher/latest.pt",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/final_student"
+      ],
+      "returncode": 0,
+      "wall_seconds": 48.190097561106086
+    },
+    {
+      "name": "final_teacher_eval",
+      "command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-m",
+        "boya_blind_grasp.train",
+        "evaluate",
+        "--objects",
+        "013_apple",
+        "025_mug",
+        "005_tomato_soup_can",
+        "006_mustard_bottle",
+        "--scales",
+        "0.8",
+        "1",
+        "1.2",
+        "--backend",
+        "cpu",
+        "--worlds",
+        "1",
+        "--episodes",
+        "2",
+        "--checkpoint",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/final_teacher/latest.pt",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/final_teacher_eval"
+      ],
+      "returncode": 0,
+      "wall_seconds": 14.829606455750763
+    },
+    {
+      "name": "final_graspxl_eval",
+      "command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-m",
+        "boya_blind_grasp.train",
+        "evaluate",
+        "--dataset",
+        "graspxl",
+        "--objects",
+        "large_001ad8cdc02840c1a9e25157b07746d2",
+        "large_001fe76523954a87b4c94ded007c0c4b",
+        "--backend",
+        "cpu",
+        "--worlds",
+        "1",
+        "--episodes",
+        "2",
+        "--checkpoint",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/final_student/latest.pt",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/final_graspxl_eval"
+      ],
+      "returncode": 0,
+      "wall_seconds": 10.70161010324955
+    },
+    {
+      "name": "capacity_64",
+      "command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-m",
+        "boya_blind_grasp.train",
+        "task-smoke",
+        "--objects",
+        "013_apple",
+        "025_mug",
+        "005_tomato_soup_can",
+        "006_mustard_bottle",
+        "--scales",
+        "0.8",
+        "1",
+        "1.2",
+        "--worlds",
+        "64",
+        "--seconds",
+        "0.084",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/capacity_64"
+      ],
+      "returncode": 0,
+      "wall_seconds": 26.15249672625214
+    },
+    {
+      "name": "capacity_512",
+      "command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-m",
+        "boya_blind_grasp.train",
+        "task-smoke",
+        "--objects",
+        "013_apple",
+        "025_mug",
+        "005_tomato_soup_can",
+        "006_mustard_bottle",
+        "--scales",
+        "0.8",
+        "1",
+        "1.2",
+        "--worlds",
+        "512",
+        "--seconds",
+        "0.084",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/capacity_512"
+      ],
+      "returncode": 0,
+      "wall_seconds": 27.390978124924004
+    },
+    {
+      "name": "capacity_4096",
+      "command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-m",
+        "boya_blind_grasp.train",
+        "task-smoke",
+        "--objects",
+        "013_apple",
+        "025_mug",
+        "005_tomato_soup_can",
+        "006_mustard_bottle",
+        "--scales",
+        "0.8",
+        "1",
+        "1.2",
+        "--worlds",
+        "4096",
+        "--seconds",
+        "0.084",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/reproduction/capacity_4096"
+      ],
+      "returncode": 0,
+      "wall_seconds": 34.730759031139314
+    }
+  ],
+  "video": {
+    "kind": "scripted_contact_video",
+    "trained_policy": false,
+    "frames": 150,
+    "fps": 30,
+    "video_seconds": 5.0,
+    "simulation_seconds": 5.039999999999997,
+    "warning_count": 0,
+    "sha256": "10ef931aca2db3740cf85bf8443723db4f4090cfeaf4bf2e30f4aa0c8e3961cf",
+    "decode_verified": true
+  },
+  "gpu_contact_trajectory": {
+    "worlds": 512,
+    "simulation_seconds": 5.04,
+    "finite": true,
+    "maximum_inner_contact_links": 8.0,
+    "wall_seconds_including_compilation": 397.4952284684405,
+    "observation_shapes": {
+      "student": [
+        512,
+        160
+      ],
+      "teacher": [
+        512,
+        40
+      ],
+      "critic": [
+        512,
+        46
+      ]
+    }
+  },
+  "all_graspxl_compile": {
+    "dataset": "graspxl",
+    "object_count": 3028,
+    "scale": 1.0,
+    "nq": 35,
+    "nv": 34,
+    "nu": 24,
+    "neq": 4,
+    "mesh_count": 3077,
+    "compile_seconds": 210.4782356377691,
+    "selection": {
+      "count": 3028,
+      "seed": 0,
+      "group": "all"
+    },
+    "original_paper_environment": false,
+    "claim": "mesh/model compilation only; not full evaluation"
+  },
+  "superseded_for_hardware_motion_validation": {
+    "date": "2026-10-21",
+    "reason": "Actual FAJ1 angles reached -40.064 deg despite commands clipped to -15 deg; prior finite-state and warning checks missed the limit violation. Original results/source hashes remain historical.",
+    "current_record": "references/hardware/wrist_validation_2026-10-21.json",
+    "current_documentation": "docs/wrist_limits.md",
+    "old_checkpoints": "Rejected by current loader due to different/missing wrist constraint model metadata."
+  }
+}

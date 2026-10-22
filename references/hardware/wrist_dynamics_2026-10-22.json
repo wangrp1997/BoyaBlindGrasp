@@ -1,0 +1,793 @@
+{
+  "schema": 1,
+  "date": "2026-10-22",
+  "scope": "Actual wrist angle fault diagnosis and bounded runtime validation; not grasp performance",
+  "environment": {
+    "interpreter": "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+    "python": "3.12.14 (main, Sep 29 2026, 15:01:18) [Clang 22.1.3 ]",
+    "packages": {
+      "mujoco": "3.16.0",
+      "mujoco-warp": "3.16.0",
+      "warp-lang": "1.18.0",
+      "numpy": "2.5.4",
+      "torch": "2.14.1",
+      "pytest": "9.1.1",
+      "ruff": "0.17.1"
+    },
+    "gpu_physical_index": 0,
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "580.159.03",
+    "shared_gpu": true
+  },
+  "minimal_change": {
+    "constraint_version_before": 1,
+    "constraint_version_after": 2,
+    "timeconstant_seconds_before": 0.004,
+    "timeconstant_seconds_after": 0.002,
+    "timeconstant_lower_bound": "2 * model.opt.timestep",
+    "physics_dt": 0.001,
+    "policy_substeps": 84,
+    "margin_deg": 2,
+    "violation_tolerance_deg": 0.5,
+    "ranges_changed": false,
+    "qpos_clipped": false,
+    "wrist_dofs_active": true,
+    "hardware_stiffness_calibrated": false
+  },
+  "same_state_comparison": {
+    "kind": "same-full-state wrist dynamics comparison",
+    "source_failure": "runs/prior_pilot_2026-10-22/no_prior_seed0",
+    "source_actions_sha256": "2358dbb91e4a221511791307af15bf6152e70b6c553697627aebca73adc32eb7",
+    "script_sha256": "e5d4e62b0f8b7fb1614c745239274ee985dc47e51cd47c17113eb8b3442e4eda",
+    "snapshot_sha256": "1263fdec78cc8001cec2e7233b15529ff4349db40c8d0adb3570683ca84e534d",
+    "worlds": 64,
+    "source_policy_step": 31,
+    "new_capture_overrun_deg": 0.5610488057136536,
+    "initial_qpos_difference_from_historical_run": 0.00408435333520174,
+    "historical_trajectory_is_not_exactly_reproduced": true,
+    "all_branches_restore_same_full_snapshot": true,
+    "baseline_repeat_qpos_max_difference": 0.0367453470826149,
+    "physics_dt": 0.001,
+    "policy_steps": 84,
+    "hardware_ranges_changed": false,
+    "qpos_clipped_during_step": false,
+    "wrist_constraints_at_capture": {
+      "version": 1,
+      "joints": [
+        "FAJ3",
+        "FAJ1"
+      ],
+      "position_limits_rad": [
+        [
+          -0.261799,
+          0.261799
+        ],
+        [
+          -0.261799,
+          0.698132
+        ]
+      ],
+      "solref": [
+        0.004,
+        1.0
+      ],
+      "solimp": [
+        0.99,
+        0.999,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_rad": 0.03490658503988659,
+      "violation_tolerance_rad": 0.008726646259971648,
+      "source": "references/hardware/boya_gs_s1.json",
+      "provenance": "numerical stop adaptation; not measured hardware stiffness"
+    },
+    "snapshot_fields": 265,
+    "snapshot_bytes": 12243992,
+    "results": {
+      "baseline_4ms_a": {
+        "maximum_overrun_deg": 0.5610761046409607,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 39,
+        "peak_sample": {
+          "q_before": -0.2715759575366974,
+          "velocity_before": -3.754166603088379,
+          "command": -0.26179569959640503,
+          "command_velocity": 0.0033080577850341797,
+          "q_after": -0.2715916335582733,
+          "velocity_after": -0.01566569320857525,
+          "acceleration": 4642.10888671875,
+          "actuator_torque": 0.09780251979827881,
+          "applied_torque": 0.0,
+          "passive_torque": -0.00023993849754333496,
+          "bias_torque": -0.1966044306755066,
+          "constraint_torque": 9.259284019470215,
+          "limit_torque": 23.96995735168457
+        },
+        "failure": "Actual Boya wrist angle exceeds hardware description bounds: 0.561 deg overrun during policy step",
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.153964996337891,
+          -9.43900203704834
+        ],
+        "maximum_absolute_velocity_rad_s": 11.9381742477417,
+        "settings": {
+          "timeconstant": 0.004
+        }
+      },
+      "baseline_4ms_b": {
+        "maximum_overrun_deg": 0.5610249042510986,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 39,
+        "peak_sample": {
+          "q_before": -0.27157509326934814,
+          "velocity_before": -3.754117488861084,
+          "command": -0.26179569959640503,
+          "command_velocity": 0.0033080577850341797,
+          "q_after": -0.2715907394886017,
+          "velocity_after": -0.015644898638129234,
+          "acceleration": 4642.02978515625,
+          "actuator_torque": 0.09779393672943115,
+          "applied_torque": 0.0,
+          "passive_torque": -0.00024250149726867676,
+          "bias_torque": -0.19660280644893646,
+          "constraint_torque": 9.259288787841797,
+          "limit_torque": 23.97001075744629
+        },
+        "failure": "Actual Boya wrist angle exceeds hardware description bounds: 0.561 deg overrun during policy step",
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.153965950012207,
+          -9.43900203704834
+        ],
+        "maximum_absolute_velocity_rad_s": 11.937881469726562,
+        "settings": {
+          "timeconstant": 0.004
+        }
+      },
+      "stop_2ms": {
+        "maximum_overrun_deg": 0.0,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 7,
+        "peak_sample": {
+          "q_before": -0.24492895603179932,
+          "velocity_before": -7.430369853973389,
+          "command": -0.26179900765419006,
+          "command_velocity": 0.0,
+          "q_after": -0.24757325649261475,
+          "velocity_after": -2.6443042755126953,
+          "acceleration": 11919.38671875,
+          "actuator_torque": -0.16870051622390747,
+          "applied_torque": 0.0,
+          "passive_torque": 0.18258404731750488,
+          "bias_torque": -0.1797690987586975,
+          "constraint_torque": 6.407778263092041,
+          "limit_torque": 23.746994018554688
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.113266944885254,
+          -9.43900203704834
+        ],
+        "maximum_absolute_velocity_rad_s": 10.647229194641113,
+        "settings": {
+          "timeconstant": 0.002
+        }
+      },
+      "damping_0p1": {
+        "maximum_overrun_deg": 0.5287914872169495,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 39,
+        "peak_sample": {
+          "q_before": -0.2705097496509552,
+          "velocity_before": -3.9011967182159424,
+          "command": -0.2617988586425781,
+          "command_velocity": 0.00014901161193847656,
+          "q_after": -0.27102816104888916,
+          "velocity_after": -0.5184211730957031,
+          "acceleration": 4649.07861328125,
+          "actuator_torque": 0.08710885047912598,
+          "applied_torque": 0.0,
+          "passive_torque": 0.20213253796100616,
+          "bias_torque": -0.19736593961715698,
+          "constraint_torque": 7.929943084716797,
+          "limit_torque": 23.907026290893555
+        },
+        "failure": "Actual Boya wrist angle exceeds hardware description bounds: 0.529 deg overrun during policy step",
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.123767852783203,
+          -9.426153182983398
+        ],
+        "maximum_absolute_velocity_rad_s": 11.584235191345215,
+        "settings": {
+          "timeconstant": 0.004,
+          "damping": 0.1
+        }
+      }
+    },
+    "source_sha256": {
+      "src/boya_blind_grasp/robot.py": "7e9887b135c34ce9545230ba7cda11c8af001f6f44a74f205804e59f91378ac8",
+      "src/boya_blind_grasp/warp_task.py": "40923b754bbf06c81f52ab645b09d6de137d476c75aab27111fb8eb56f32f148",
+      "src/boya_blind_grasp/diagnostics.py": "f55ebc04c177ba373f4c93c109d6609c8f9e695bfbbb37b5e099d5d4e370a48d",
+      "scripts/diagnose_wrist_dynamics.py": "e5d4e62b0f8b7fb1614c745239274ee985dc47e51cd47c17113eb8b3442e4eda"
+    },
+    "baseline_repeat_by_field": {
+      "q_before": {
+        "all_worlds_max_abs_difference": 0.01502448320388794,
+        "fault_world_max_abs_difference": 0.0006773322820663452
+      },
+      "velocity_before": {
+        "all_worlds_max_abs_difference": 4.376613140106201,
+        "fault_world_max_abs_difference": 0.4315928816795349
+      },
+      "command": {
+        "all_worlds_max_abs_difference": 0.0001421421766281128,
+        "fault_world_max_abs_difference": 6.407499313354492e-07
+      },
+      "command_velocity": {
+        "all_worlds_max_abs_difference": 0.011369585990905762,
+        "fault_world_max_abs_difference": 0.0009238719940185547
+      },
+      "q_after": {
+        "all_worlds_max_abs_difference": 0.01502448320388794,
+        "fault_world_max_abs_difference": 0.0008505731821060181
+      },
+      "velocity_after": {
+        "all_worlds_max_abs_difference": 4.376613140106201,
+        "fault_world_max_abs_difference": 0.4315928816795349
+      },
+      "acceleration": {
+        "all_worlds_max_abs_difference": 9638.6591796875,
+        "fault_world_max_abs_difference": 237.82025146484375
+      },
+      "actuator_torque": {
+        "all_worlds_max_abs_difference": 0.15024495124816895,
+        "fault_world_max_abs_difference": 0.006779611110687256
+      },
+      "applied_torque": {
+        "all_worlds_max_abs_difference": 0.0,
+        "fault_world_max_abs_difference": 0.0
+      },
+      "passive_torque": {
+        "all_worlds_max_abs_difference": 0.21897689998149872,
+        "fault_world_max_abs_difference": 0.02158340997993946
+      },
+      "bias_torque": {
+        "all_worlds_max_abs_difference": 0.031073158606886864,
+        "fault_world_max_abs_difference": 0.0013548012357205153
+      },
+      "constraint_torque": {
+        "all_worlds_max_abs_difference": 7.818367958068848,
+        "fault_world_max_abs_difference": 1.9207420349121094
+      },
+      "limit_torque": {
+        "all_worlds_max_abs_difference": 8.342819213867188,
+        "fault_world_max_abs_difference": 0.5801934003829956
+      }
+    },
+    "replay_scope": "Identical restored allocated state and RNG; GPU contact computation is not bitwise deterministic. Report both repeated baseline trajectories and fault-world errors."
+  },
+  "independent_process_replay": {
+    "kind": "same-full-state wrist dynamics comparison",
+    "source_failure": "runs/prior_pilot_2026-10-22/no_prior_seed0",
+    "source_snapshot": "runs/wrist_dynamics_2026-10-22/before_fault.npz",
+    "source_actions_sha256": "2358dbb91e4a221511791307af15bf6152e70b6c553697627aebca73adc32eb7",
+    "script_sha256": "1115a0bb6c8b2f72950f43d1091dc7b80eee40de026a051bce372364eadf5c7f",
+    "snapshot_sha256": "1263fdec78cc8001cec2e7233b15529ff4349db40c8d0adb3570683ca84e534d",
+    "worlds": 64,
+    "source_policy_step": 31,
+    "new_capture_overrun_deg": 0.5610488057136536,
+    "initial_qpos_difference_from_historical_run": null,
+    "historical_trajectory_is_not_exactly_reproduced": true,
+    "all_branches_restore_same_full_snapshot": true,
+    "baseline_repeat_qpos_max_difference": 0.0066576264798641205,
+    "physics_dt": 0.001,
+    "policy_steps": 84,
+    "hardware_ranges_changed": false,
+    "qpos_clipped_during_step": false,
+    "wrist_constraints_at_capture": {
+      "version": 1,
+      "joints": [
+        "FAJ3",
+        "FAJ1"
+      ],
+      "position_limits_rad": [
+        [
+          -0.261799,
+          0.261799
+        ],
+        [
+          -0.261799,
+          0.698132
+        ]
+      ],
+      "solref": [
+        0.004,
+        1.0
+      ],
+      "solimp": [
+        0.99,
+        0.999,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_rad": 0.03490658503988659,
+      "violation_tolerance_rad": 0.008726646259971648,
+      "source": "references/hardware/boya_gs_s1.json",
+      "provenance": "numerical stop adaptation; not measured hardware stiffness"
+    },
+    "snapshot_fields": 265,
+    "snapshot_bytes": 12243992,
+    "results": {
+      "baseline_4ms_a": {
+        "maximum_overrun_deg": 0.5610060691833496,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 39,
+        "peak_sample": {
+          "q_before": -0.27157482504844666,
+          "velocity_before": -3.7541213035583496,
+          "command": -0.26179569959640503,
+          "command_velocity": 0.0033080577850341797,
+          "q_after": -0.2715904116630554,
+          "velocity_after": -0.0155906081199646,
+          "acceleration": 4642.015625,
+          "actuator_torque": 0.09779131412506104,
+          "applied_torque": 0.0,
+          "passive_torque": -0.00024232268333435059,
+          "bias_torque": -0.1966031938791275,
+          "constraint_torque": 9.259300231933594,
+          "limit_torque": 23.970075607299805
+        },
+        "failure": "Actual Boya wrist angle exceeds hardware description bounds: 0.561 deg overrun during policy step",
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.153957843780518,
+          -9.43900203704834
+        ],
+        "maximum_absolute_velocity_rad_s": 11.93787956237793,
+        "settings": {
+          "timeconstant": 0.004
+        }
+      },
+      "baseline_4ms_b": {
+        "maximum_overrun_deg": 0.560992419719696,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 39,
+        "peak_sample": {
+          "q_before": -0.27157482504844666,
+          "velocity_before": -3.753957509994507,
+          "command": -0.26179569959640503,
+          "command_velocity": 0.0033080577850341797,
+          "q_after": -0.2715901732444763,
+          "velocity_after": -0.01536016445606947,
+          "acceleration": 4641.93310546875,
+          "actuator_torque": 0.09779131412506104,
+          "applied_torque": 0.0,
+          "passive_torque": -0.000250399112701416,
+          "bias_torque": -0.1966037154197693,
+          "constraint_torque": 9.259516716003418,
+          "limit_torque": 23.97043800354004
+        },
+        "failure": "Actual Boya wrist angle exceeds hardware description bounds: 0.561 deg overrun during policy step",
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.153967380523682,
+          -9.43900203704834
+        ],
+        "maximum_absolute_velocity_rad_s": 11.937947273254395,
+        "settings": {
+          "timeconstant": 0.004
+        }
+      },
+      "stop_2ms": {
+        "maximum_overrun_deg": 0.0,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 7,
+        "peak_sample": {
+          "q_before": -0.2449241727590561,
+          "velocity_before": -7.429810523986816,
+          "command": -0.26179900765419006,
+          "command_velocity": 0.0,
+          "q_after": -0.24758511781692505,
+          "velocity_after": -2.6609392166137695,
+          "acceleration": 11917.666015625,
+          "actuator_torque": -0.16874843835830688,
+          "applied_torque": 0.0,
+          "passive_torque": 0.18255627155303955,
+          "bias_torque": -0.17976263165473938,
+          "constraint_torque": 6.371665000915527,
+          "limit_torque": 23.72022819519043
+        },
+        "failure": null,
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.1754679679870605,
+          -9.43900203704834
+        ],
+        "maximum_absolute_velocity_rad_s": 10.644973754882812,
+        "settings": {
+          "timeconstant": 0.002
+        }
+      },
+      "damping_0p1": {
+        "maximum_overrun_deg": 0.5288188457489014,
+        "world": 11,
+        "joint": "FAJ1",
+        "substep": 39,
+        "peak_sample": {
+          "q_before": -0.2705102264881134,
+          "velocity_before": -3.9014029502868652,
+          "command": -0.2617988586425781,
+          "command_velocity": 0.00014901161193847656,
+          "q_after": -0.27102863788604736,
+          "velocity_after": -0.5183971524238586,
+          "acceleration": 4649.21044921875,
+          "actuator_torque": 0.08711361885070801,
+          "applied_torque": 0.0,
+          "passive_torque": 0.20215322077274323,
+          "bias_torque": -0.19736401736736298,
+          "constraint_torque": 7.930352210998535,
+          "limit_torque": 23.907358169555664
+        },
+        "failure": "Actual Boya wrist angle exceeds hardware description bounds: 0.529 deg overrun during policy step",
+        "command_min_deg": [
+          -14.999977111816406,
+          -14.999977111816406
+        ],
+        "command_max_deg": [
+          -6.123763084411621,
+          -9.426153182983398
+        ],
+        "maximum_absolute_velocity_rad_s": 11.584266662597656,
+        "settings": {
+          "timeconstant": 0.004,
+          "damping": 0.1
+        }
+      }
+    }
+  },
+  "runtime": {
+    "protocol": {
+      "worlds": 64,
+      "objects": [
+        "004_sugar_box",
+        "006_mustard_bottle",
+        "013_apple",
+        "025_mug"
+      ],
+      "scales": [
+        0.8,
+        1.0,
+        1.2
+      ],
+      "training_iterations": 4,
+      "prior_sha256": "d2468cd29179a6973052fdd25caa597dd14904fa3086e3a44b87d8484fe92faa",
+      "script_sha256": "5cc808a3036d34d169f2c1cf3302919f3ba5a504576d3774ed750dfdc4d8dd29",
+      "grasp_performance_study": false
+    },
+    "results": {
+      "random_no_prior_seed0": {
+        "policy_steps": 120,
+        "maximum_overrun_deg": 0.0,
+        "completed_episodes": 64,
+        "successes": 0,
+        "physics_steps_per_world": 10080,
+        "wrist_constraints": {
+          "version": 2,
+          "joints": [
+            "FAJ3",
+            "FAJ1"
+          ],
+          "position_limits_rad": [
+            [
+              -0.261799,
+              0.261799
+            ],
+            [
+              -0.261799,
+              0.698132
+            ]
+          ],
+          "solref": [
+            0.002,
+            1.0
+          ],
+          "solimp": [
+            0.99,
+            0.999,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin_rad": 0.03490658503988659,
+          "violation_tolerance_rad": 0.008726646259971648,
+          "source": "references/hardware/boya_gs_s1.json",
+          "provenance": "numerical stop adaptation; not measured hardware stiffness"
+        }
+      },
+      "random_position_prior_seed1": {
+        "policy_steps": 120,
+        "maximum_overrun_deg": 0.0,
+        "completed_episodes": 64,
+        "successes": 0,
+        "physics_steps_per_world": 10080,
+        "wrist_constraints": {
+          "version": 2,
+          "joints": [
+            "FAJ3",
+            "FAJ1"
+          ],
+          "position_limits_rad": [
+            [
+              -0.261799,
+              0.261799
+            ],
+            [
+              -0.261799,
+              0.698132
+            ]
+          ],
+          "solref": [
+            0.002,
+            1.0
+          ],
+          "solimp": [
+            0.99,
+            0.999,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin_rad": 0.03490658503988659,
+          "violation_tolerance_rad": 0.008726646259971648,
+          "source": "references/hardware/boya_gs_s1.json",
+          "provenance": "numerical stop adaptation; not measured hardware stiffness"
+        }
+      },
+      "ppo_no_prior_seed0": {
+        "policy_steps": 128,
+        "maximum_overrun_deg": 0.0,
+        "progress": {
+          "iterations": 4,
+          "transitions": 8192,
+          "episodes": 64,
+          "successful_episodes": 0
+        },
+        "wrist_constraints": {
+          "version": 2,
+          "joints": [
+            "FAJ3",
+            "FAJ1"
+          ],
+          "position_limits_rad": [
+            [
+              -0.261799,
+              0.261799
+            ],
+            [
+              -0.261799,
+              0.698132
+            ]
+          ],
+          "solref": [
+            0.002,
+            1.0
+          ],
+          "solimp": [
+            0.99,
+            0.999,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin_rad": 0.03490658503988659,
+          "violation_tolerance_rad": 0.008726646259971648,
+          "source": "references/hardware/boya_gs_s1.json",
+          "provenance": "numerical stop adaptation; not measured hardware stiffness"
+        },
+        "checkpoint_sha256": "6f7aaaae59c7cce06162ee1f74265298f4960121595312632a94c02d20fa6fde"
+      }
+    }
+  },
+  "validation": {
+    "pytest_passed": 89,
+    "pytest_warnings": 3,
+    "pytest_seconds": 40.2,
+    "warning": "Existing warp/_src/types.py:3728 overflow encountered in cast",
+    "runtime_log_notice": "Warp ignored kernel cache artifacts from a previous version",
+    "ruff": "passed",
+    "asset_hashes_verified": 69,
+    "nq_nv_nu_neq": [
+      35,
+      34,
+      24,
+      4
+    ],
+    "student_input_output": [
+      160,
+      17
+    ],
+    "final_cuda_diagnostics": {
+      "passed": 2,
+      "seconds": 13.42,
+      "warnings": 0
+    }
+  },
+  "limitations": [
+    "GPU contact replay is not bitwise deterministic; repeated per-field errors are retained",
+    "Historical 1.010 degree PPO trajectory lacked a complete initial state and is not exactly replayed",
+    "Actual wrist speed still peaks at about 10.65 rad/s in the 2 ms trace, above the 3.14 rad/s description",
+    "Snapshots reproduce fixed-action task dynamics, not PPO/RNN/optimizer state",
+    "Only listed seeds, objects, action distributions and episode lengths were validated",
+    "Different random seeds and short PPO are not a causal posture-prior performance comparison",
+    "No learned grasp success or hardware response validation"
+  ],
+  "artifacts": [
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/report.json",
+      "sha256": "c75e04cd7247721d4b58799494f7b65a18e00f531cfa451d4fcfe61c1da98a9c",
+      "bytes": 8740
+    },
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/before_fault.npz",
+      "sha256": "1263fdec78cc8001cec2e7233b15529ff4349db40c8d0adb3570683ca84e534d",
+      "bytes": 1876799
+    },
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/action.npy",
+      "sha256": "03561dac08b4c162ccf0aadcd92ea86196ac5b129d19fa6bfdb993afe27b83c9",
+      "bytes": 4480
+    },
+    {
+      "path": "runs/wrist_dynamics_cold_replay_2026-10-22/report.json",
+      "sha256": "e90acafd3719f1f5ffefd714a003fe79586286f6b4f0172e86770838a286917e",
+      "bytes": 6202
+    },
+    {
+      "path": "runs/wrist_dynamics_cold_replay_2026-10-22/before_fault.npz",
+      "sha256": "1263fdec78cc8001cec2e7233b15529ff4349db40c8d0adb3570683ca84e534d",
+      "bytes": 1876799
+    },
+    {
+      "path": "runs/wrist_runtime_v2_2026-10-22/summary.json",
+      "sha256": "8db97c90d6422754833a0da0fc7117a15041c73084aac45540a28801360a11f4",
+      "bytes": 3347
+    },
+    {
+      "path": "runs/wrist_runtime_v2_2026-10-22/protocol.json",
+      "sha256": "738cdc6b8f1ba05b78c6fc102e39a247ddf2a17bd90d34edf3a6fd2a16894cc8",
+      "bytes": 399
+    },
+    {
+      "path": "runs/wrist_runtime_v2_2026-10-22/ppo_no_prior_seed0/metrics.jsonl",
+      "sha256": "8ce666446a6cc7b2089a808d59a1236574aeb22d331eadab2066d6f197435e13",
+      "bytes": 1229
+    },
+    {
+      "path": "runs/wrist_runtime_v2_2026-10-22/ppo_no_prior_seed0/latest.pt",
+      "sha256": "6f7aaaae59c7cce06162ee1f74265298f4960121595312632a94c02d20fa6fde",
+      "bytes": 8165521
+    },
+    {
+      "path": "runs/wrist_fix_pytest_2026-10-22.log",
+      "sha256": "1c815f0003c0c3ce6c55ba793205837bbf67558103f68552eeacd3e762fe261a",
+      "bytes": 805
+    },
+    {
+      "path": "runs/wrist_runtime_v2_2026-10-22.log",
+      "sha256": "62e032a284cf813492fd1ec8ae4ab39e283feb83dba234fe64b3103c312fe977",
+      "bytes": 6929
+    },
+    {
+      "path": "runs/wrist_dynamics_cold_replay_2026-10-22.log",
+      "sha256": "8781277b78fd6440b2f1e4b927914243fbc315bb0d6c9cdaccf73a84d6e49a0c",
+      "bytes": 7926
+    },
+    {
+      "path": "docs/wrist_dynamics_2026-10-22.png",
+      "sha256": "398b18c7a347e9925acd853aee90b3931a3ca5d6e01b32b2ad6d2099163de19b",
+      "bytes": 430828
+    },
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/wrist_dynamics.pdf",
+      "sha256": "e687a0d9cccefea711290ab46313e04353943edb8d356b16e5be03a38ec92c5b",
+      "bytes": 75501
+    },
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/wrist_dynamics.json",
+      "sha256": "deb918b610cacad6124ef6f3d9c6cb47749e1c37ee2364c988dc844ba7b8b5aa",
+      "bytes": 297
+    },
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/baseline_4ms_a.npz",
+      "sha256": "2d92a981affa8d4197ed73175c6483a3067ddb688d58826821b3d2db653f83a9",
+      "bytes": 403590
+    },
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/baseline_4ms_b.npz",
+      "sha256": "01196e83078db04ed92cad44d16a1a69816347c6956b8fa9e9b23c0c19ee7434",
+      "bytes": 403564
+    },
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/stop_2ms.npz",
+      "sha256": "ac530cbe2222087ac20dd9966fef43f6e46b9a71d5c70607f3e3184b8ad5d9f2",
+      "bytes": 402470
+    },
+    {
+      "path": "runs/wrist_dynamics_2026-10-22/damping_0p1.npz",
+      "sha256": "f292d47af78921e534cad42df4b377638d262ffe0d8e3574ffc1d9a9bf6f6a3e",
+      "bytes": 403349
+    },
+    {
+      "path": "runs/wrist_dynamics_cold_replay_2026-10-22/baseline_4ms_a.npz",
+      "sha256": "d8a5b8290c904d5b5b462627de6041443522805ae2bc8f4a821d1bd14fa676e6",
+      "bytes": 403588
+    },
+    {
+      "path": "runs/wrist_dynamics_cold_replay_2026-10-22/baseline_4ms_b.npz",
+      "sha256": "6a8397ff47d1a99b3a81c589187b2c4893cc568ef8a1431a0e8d7c78cc363574",
+      "bytes": 403558
+    },
+    {
+      "path": "runs/wrist_dynamics_cold_replay_2026-10-22/stop_2ms.npz",
+      "sha256": "3540e627d1b0b18f63a253910cef2313d66d9efea58a26f2f60994e462dcb7be",
+      "bytes": 402553
+    },
+    {
+      "path": "runs/wrist_dynamics_cold_replay_2026-10-22/damping_0p1.npz",
+      "sha256": "2aebffbfcef216b93732915aa47014facf711cb702a4ffc2f0e0e1dc27e23f3b",
+      "bytes": 403407
+    },
+    {
+      "path": "runs/wrist_final_diagnostics_2026-10-22.log",
+      "sha256": "60d3556979e7026f8c0f846a5aa89223d977bbdaa65dced815d4da45095db4ca",
+      "bytes": 99
+    }
+  ],
+  "source_at_audit": {
+    "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+    "src/boya_blind_grasp/warp_task.py": "40923b754bbf06c81f52ab645b09d6de137d476c75aab27111fb8eb56f32f148",
+    "src/boya_blind_grasp/diagnostics.py": "7a481fc1831ea3d0cac62a49950d57342dc897597651f895bf2ac5561dc61114",
+    "tests/test_diagnostics.py": "26cd7b74abb3afa5a82d5e9f20319a49893da11809bdf75344da1dcd5206a2de",
+    "scripts/diagnose_wrist_dynamics.py": "ac2f20bd0c7e630c85963be1fb8c0078fcb286e633849aa75408a2a986db350e",
+    "scripts/validate_wrist_runtime.py": "5cc808a3036d34d169f2c1cf3302919f3ba5a504576d3774ed750dfdc4d8dd29",
+    "scripts/render_wrist_dynamics.py": "19b433a269c3a4cbb543693351c9019b5de5095dfcb6191c1be4dbd6736fd177"
+  },
+  "executed_script_hashes": {
+    "initial_diagnosis": "e5d4e62b0f8b7fb1614c745239274ee985dc47e51cd47c17113eb8b3442e4eda",
+    "independent_replay": "1115a0bb6c8b2f72950f43d1091dc7b80eee40de026a051bce372364eadf5c7f",
+    "runtime": "5cc808a3036d34d169f2c1cf3302919f3ba5a504576d3774ed750dfdc4d8dd29"
+  }
+}

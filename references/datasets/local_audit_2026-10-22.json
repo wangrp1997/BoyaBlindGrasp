@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-22",
+  "data_root": "/mnt/public/datasets/BoyaBlindGrasp",
+  "repository_symlink_target": "/mnt/public/datasets/BoyaBlindGrasp",
+  "checks": {
+    "ycb": {
+      "archive_count": 80,
+      "total_archive_bytes": 569367894,
+      "verified_meshes": 79,
+      "statuses": {
+        "verified_mesh": 79,
+        "upstream_empty_archive": 1
+      },
+      "errors": []
+    },
+    "graspxl": {
+      "archive_bytes": 19776001955,
+      "archive_sha256": "d4f2948df64455d6e8eb4ebb71cd3940287e802f9aca937114a2683261d0e0bf",
+      "archive_matches_official_sha256": true,
+      "extracted_mesh_count": 3028,
+      "selection": {
+        "count": 3028,
+        "seed": 0,
+        "group": "all"
+      },
+      "available_mesh_instances": 450862,
+      "original_paper_split": false,
+      "errors": []
+    },
+    "dexycb": {
+      "directory_exists": false,
+      "downloaded": false,
+      "checked_date": "2026-10-22",
+      "official_download_host": "drive.usercontent.google.com",
+      "head_request_result": "curl exit 28: TCP port 443 connection timed out after about 8 s",
+      "large_download_started": false
+    }
+  },
+  "seconds": 16.918385561555624,
+  "note": "Local file and source-checksum audit. Dataset family availability does not establish equality to original paper object selection/splits.",
+  "paper_alignment": {
+    "paper": "2609.31323v1",
+    "source": "downloads/papers/2609.31323v1.txt",
+    "ycb_evaluation_count": 78,
+    "graspxl_evaluation_count": 3028,
+    "exact_original_object_lists_obtained": false,
+    "graspxl_current_selection": "Local deterministic reconstruction, seed=0; count equality does not establish original split equality",
+    "dexycb_prior": "Required for faithful method; real data and fitted Boya prior still missing"
+  }
+}

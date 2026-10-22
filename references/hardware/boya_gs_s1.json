@@ -1,0 +1,56 @@
+{
+  "source_repository": "ros2_botyard",
+  "source_commit": "54b34d126c9f2a66909c3fd9137f4f7f862f6a04",
+  "read_only": true,
+  "model": "gs_s1 (V3; source README mapping)",
+  "wrist_order": [
+    "FAJ3",
+    "FAJ1"
+  ],
+  "wrist_position_limits_deg": [
+    [
+      -15,
+      15
+    ],
+    [
+      -15,
+      40
+    ]
+  ],
+  "description_velocity_limit_rad_s": 3.14,
+  "description_acceleration_limit_rad_s2": 3.14,
+  "urdf_effort_value": 10,
+  "effort_caveat": "URDF value is not measured actuator torque; driver effort units must be calibrated separately",
+  "simulation_wrist_speed_rad_s": 0.5,
+  "simulation_speed_provenance": "engineering cap, not a paper/hardware calibration value",
+  "source_files": [
+    {
+      "path": "dexhand_description/README.md",
+      "sha256": "52b96ff7c6164bccc4e83b0c517ef0191afd011bd8d1622e0999dc01586251f0"
+    },
+    {
+      "path": "dexhand_description/urdf/gs_s1/forearm_macro.xacro",
+      "sha256": "f0bd832687568f706148eede2c0837c42dbfebc7995bd866b89cf260bf04cfe0"
+    },
+    {
+      "path": "dexhand_description/config/gs_s1/joint_limits.yaml",
+      "sha256": "1a3cfbcea7a42757b44fefd6aec38f0d84eff51a42634cc448ce9c4d50d3310f"
+    },
+    {
+      "path": "dexhand_description/config/dexhand.ros2_control.xacro",
+      "sha256": "eef6d24ebd20cb9b04da0dbd9ab21e7a4610b93d63138b97b3e9a7aeb3c9bea1"
+    },
+    {
+      "path": "dexhand_control/hardwares/dexhand_hardware_interface/src/dexhand_hardware_interface.cpp",
+      "sha256": "12992d2159b801dbd657c9848c09c3c5532b1f5c67fe55b77dbfc15df77eb68f"
+    },
+    {
+      "path": "dexhand_bringup/config/dexhand_controller.yaml",
+      "sha256": "fc960a4fcd9ec756b09c8a853c62d8f9bf07c5e1d811f1c9e53dd4a18360e1b3"
+    }
+  ],
+  "original_import_source_commit": "7a99f3f14b47b111a01cd0820bdbf4c25bebbef8",
+  "original_snapshot": "assets/sources/boya_v3_2_right.xml",
+  "comparison": "Current gs_s1 wrist angle limits match original imported v3_2 snapshot",
+  "driver_observation": "write_joint_command passes finite position directly to DofData.angle_rad; this function contains no position clamp. Invalid/zero velocity can be replaced by 3.14 rad/s. Firmware enforcement has not been verified."
+}

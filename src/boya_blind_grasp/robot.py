@@ -14,6 +14,7 @@ ARM_JOINTS = (
     "wrist_3_joint",
 )
 WRIST_JOINTS = ("FAJ3", "FAJ1")  # ROS command order, not kinematic chain order.
+WRIST_LIMIT_TOLERANCE_RAD = float(np.deg2rad(0.5))
 FINGER_JOINTS = (
     "THJ4",
     "THJ3",
@@ -79,6 +80,38 @@ class RobotIndex:
             self.model.jnt_dofadr[joints].copy(),
             np.array([self.model.actuator(n).id for n in names]),
         )
+
+
+def configure_wrist_constraints(model):
+    """Preserve Botyard angle bounds, with a numerical stop inside the boundary.
+
+    Hardware source: references/hardware/boya_gs_s1.json. These constraint
+    parameters are a simulation adaptation, not calibrated hardware stiffness.
+    No integration state is clipped or rewritten by this function.
+    """
+    joints = np.array([model.joint(name).id for name in WRIST_JOINTS])
+    expected = np.deg2rad([[-15.0, 15.0], [-15.0, 40.0]])
+    if not np.all(model.jnt_limited[joints]) or not np.allclose(
+        model.jnt_range[joints], expected, atol=1e-6
+    ):
+        raise ValueError("Boya wrist bounds differ from the audited gs_s1 hardware description")
+    solref = [max(0.002, 2 * model.opt.timestep), 1.0]
+    solimp = [0.99, 0.999, 0.001, 0.5, 2.0]
+    margin = float(np.deg2rad(2.0))
+    model.jnt_solref[joints] = solref
+    model.jnt_solimp[joints] = solimp
+    model.jnt_margin[joints] = margin
+    return {
+        "version": 2,
+        "joints": list(WRIST_JOINTS),
+        "position_limits_rad": model.jnt_range[joints].tolist(),
+        "solref": solref,
+        "solimp": solimp,
+        "margin_rad": margin,
+        "violation_tolerance_rad": WRIST_LIMIT_TOLERANCE_RAD,
+        "source": "references/hardware/boya_gs_s1.json",
+        "provenance": "numerical stop adaptation; not measured hardware stiffness",
+    }
 
 
 def merge_hand_command(wrists, fingers):

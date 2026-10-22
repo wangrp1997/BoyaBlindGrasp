@@ -1,0 +1,1601 @@
+{
+  "dataset": "YCB Google 16k",
+  "source": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "license": "CC-BY-4.0",
+  "retrieved_utc": "2026-10-21T10:14:41.134644+00:00",
+  "paper_evaluation_split": "unknown; public availability is not the paper's 78-instance list",
+  "upstream_checksum": "S3 ETag; multipart ETags are not file MD5 or SHA-256",
+  "objects": [
+    {
+      "id": "002_master_chef_can",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/002_master_chef_can_google_16k.tgz",
+      "bytes": 11741544,
+      "etag": "5c61f063d894d3d0f3d8541e19500c00-2",
+      "last_modified": "2016-04-27T07:21:25.000Z",
+      "sha256": "2f8dcc63e243911c546058476c35276448601997f5e658296ccdf4a83af24c10",
+      "mesh": "models/002_master_chef_can/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "2d179b0ae197312e8868a8eb08de11231b79c9aaa0e289799b6b56b2cf4ecd56",
+      "files_sha256": {
+        "models/002_master_chef_can/google_16k/kinbody.xml": "c582aaaccd2be41162c9964bfb012b562d90eaa8f4d8b55ce62925be994ec4bb",
+        "models/002_master_chef_can/google_16k/nontextured.ply": "f59763d5f5a066f857bb222b5ae5568e03f49382320c56abf2f5d666635a24cb",
+        "models/002_master_chef_can/google_16k/nontextured.stl": "dd5a833d47cb70181df26095cdeb3e0b899659c908f85e4de171d5298113a6d4",
+        "models/002_master_chef_can/google_16k/texture_map.png": "32509400a987734820265ee42f376d1bbdf5385bfd8fd172060120767035dfc4",
+        "models/002_master_chef_can/google_16k/textured.dae": "e59aae5076e93488df524088e05261889d87d07c29c0bab4e0815acb2d7f38d4",
+        "models/002_master_chef_can/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/002_master_chef_can/google_16k/textured.obj": "2d179b0ae197312e8868a8eb08de11231b79c9aaa0e289799b6b56b2cf4ecd56"
+      }
+    },
+    {
+      "id": "003_cracker_box",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/003_cracker_box_google_16k.tgz",
+      "bytes": 11434893,
+      "etag": "e7b81ed593c08d77abb94c6308d37d2d-2",
+      "last_modified": "2016-04-27T07:21:51.000Z",
+      "sha256": "0f084b0212274700d416384b9bc290521257d2b15ab66f68768a6a22806226b6",
+      "mesh": "models/003_cracker_box/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a",
+      "files_sha256": {
+        "models/003_cracker_box/google_16k/kinbody.xml": "1a8ad21f6270522b21cf96872ea8a4185c86a5be57560ee5655e2200c8ccc9de",
+        "models/003_cracker_box/google_16k/nontextured.ply": "30db9dbb964cbe9d743f591aef6f5ce5674b01a13e02980e5f802eb0f15daf44",
+        "models/003_cracker_box/google_16k/nontextured.stl": "f444854086ce333fa75ddafe378abb51c20572df9818a94aabbc99b461d9d5a0",
+        "models/003_cracker_box/google_16k/texture_map.png": "da2226ae7ad287df691ccbfb4643bceeb3b29331a11c746cce7cac6a2177ada2",
+        "models/003_cracker_box/google_16k/textured.dae": "3a8b8a55846a14d6e8cef2a453cf4dd5019940c957edfe67c19989716af36f5b",
+        "models/003_cracker_box/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/003_cracker_box/google_16k/textured.obj": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+      }
+    },
+    {
+      "id": "004_sugar_box",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/004_sugar_box_google_16k.tgz",
+      "bytes": 12636314,
+      "etag": "c6e7720a4f7392b3061f5e13f55309d3-2",
+      "last_modified": "2016-04-27T07:22:16.000Z",
+      "sha256": "38e5820b942e7db501ba105cfb42ba8b470f27540dbab95324105a52de8617c6",
+      "mesh": "models/004_sugar_box/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9",
+      "files_sha256": {
+        "models/004_sugar_box/google_16k/kinbody.xml": "eba365f562f3eee0099736440997fdff213ebce1c18901623c3e87cf0f849c4e",
+        "models/004_sugar_box/google_16k/nontextured.ply": "4a18369563522de2734448baee56b924f7b5f479501c5a87caaae1529611847c",
+        "models/004_sugar_box/google_16k/nontextured.stl": "ab38a368a2de500f57b005ed6b2a8e0ef00193c70f1945638e68f46f8a96615c",
+        "models/004_sugar_box/google_16k/texture_map.png": "c91695e7efdf219dbf6310f827a329bd2f1e0b15524fce82ca41f27394ae77d9",
+        "models/004_sugar_box/google_16k/textured.dae": "eab9ebf2f8634c5d89b8fcb5f9ad99de6390c7e8ac883a0ba2d62fb42b30d0d6",
+        "models/004_sugar_box/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/004_sugar_box/google_16k/textured.obj": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9"
+      }
+    },
+    {
+      "id": "005_tomato_soup_can",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/005_tomato_soup_can_google_16k.tgz",
+      "bytes": 10606298,
+      "etag": "0470dd14a5d0c1d5568454e756a9c8cc-2",
+      "last_modified": "2016-04-27T07:22:39.000Z",
+      "sha256": "264f28559475e8e548b20420a7b6db944b4b27471039a73733d2c08a4ba2cc3d",
+      "mesh": "models/005_tomato_soup_can/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d",
+      "files_sha256": {
+        "models/005_tomato_soup_can/google_16k/kinbody.xml": "8ae6b29525db361ec9ae9e807e7a1df1fd182a6677996ac5b71d985f3ce9c95e",
+        "models/005_tomato_soup_can/google_16k/nontextured.ply": "23004c5ddd2a9da1b26b2602e5acc2313eb1e73a723457b6985f3c27c0da6343",
+        "models/005_tomato_soup_can/google_16k/nontextured.stl": "20a064af917028f8875a08a10000eeec057c08f6334531af24ab9988aece6249",
+        "models/005_tomato_soup_can/google_16k/texture_map.png": "221306ee224fa52e7d768999179c2442354ed8afd0475b89b463261dc6fc7990",
+        "models/005_tomato_soup_can/google_16k/textured.dae": "1ede94b69a78295566928ca6669a5f50bd26819506fc956e3d3855a366f01dcd",
+        "models/005_tomato_soup_can/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/005_tomato_soup_can/google_16k/textured.obj": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d"
+      }
+    },
+    {
+      "id": "006_mustard_bottle",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/006_mustard_bottle_google_16k.tgz",
+      "bytes": 10703139,
+      "etag": "36d5d7cea8336172a8cdc34b253459d8-2",
+      "last_modified": "2016-04-27T07:23:08.000Z",
+      "sha256": "992621f78a4fa6267da71418e530cd547bd066775da0242e578ddfb561d7cb5d",
+      "mesh": "models/006_mustard_bottle/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+      "files_sha256": {
+        "models/006_mustard_bottle/google_16k/kinbody.xml": "144a3707f5a85e91538e6e9b635a28f0833c4db466ba2906146988b0891ed958",
+        "models/006_mustard_bottle/google_16k/nontextured.ply": "0630e10cc921a98627c3f9baf79fb0e1236824b6a28bad1340a4f92f250e31c8",
+        "models/006_mustard_bottle/google_16k/nontextured.stl": "a4a0742635cf53dd55c19a4808dca2e121493bf37209d522c3a674812a7ca58e",
+        "models/006_mustard_bottle/google_16k/texture_map.png": "1e0114f5ce3c98fbf7e14f7bd8c46a995b992d0a92b7370cb5fbd046e0e2c63d",
+        "models/006_mustard_bottle/google_16k/textured.dae": "44bde2fe3daa7e5b0a94b37f2aa903d80becc09c843f88629bfd0f0950ae7f43",
+        "models/006_mustard_bottle/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/006_mustard_bottle/google_16k/textured.obj": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19"
+      }
+    },
+    {
+      "id": "007_tuna_fish_can",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/007_tuna_fish_can_google_16k.tgz",
+      "bytes": 8938529,
+      "etag": "ca3491a8f523e5732a369638969abfbe-2",
+      "last_modified": "2016-04-27T07:23:42.000Z",
+      "sha256": "b44bde265f9ebab879680ad843fafedb9c6549c7414f7325c66faa49207cd502",
+      "mesh": "models/007_tuna_fish_can/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "b1c1e69b902d29b7b5a9c056fdd7f6daee6e1b9a116bcadbdb98c92999571076",
+      "files_sha256": {
+        "models/007_tuna_fish_can/google_16k/kinbody.xml": "837d36252468933f8793fec4afcda8d97cbcba7cb803f87cd93484aa4bff3172",
+        "models/007_tuna_fish_can/google_16k/nontextured.ply": "c1ceacfeaf0f4c4a37259695f9cb05f413f6e21a42ca4d4237f81e300c8a5638",
+        "models/007_tuna_fish_can/google_16k/nontextured.stl": "65de0676f2c9492aacb76c093632c51686fe5881310e34af6e5d567e4f35c822",
+        "models/007_tuna_fish_can/google_16k/texture_map.png": "47cf7c530087b86b6e7822e48234ef34af98b5c6bad4cff2a5a7055340d3c6dc",
+        "models/007_tuna_fish_can/google_16k/textured.dae": "68115eac87ee656bd0b81bb9b293d1cddbb0e11f28da4f2727409a6b77063087",
+        "models/007_tuna_fish_can/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/007_tuna_fish_can/google_16k/textured.obj": "b1c1e69b902d29b7b5a9c056fdd7f6daee6e1b9a116bcadbdb98c92999571076"
+      }
+    },
+    {
+      "id": "008_pudding_box",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/008_pudding_box_google_16k.tgz",
+      "bytes": 10164954,
+      "etag": "2be4ac6b48cd33ae6e99219744f3954e-2",
+      "last_modified": "2016-04-27T07:24:05.000Z",
+      "sha256": "3c7ea25076552304a570abef26146ee5621e0a7b432ec435b42d0aabe8273440",
+      "mesh": "models/008_pudding_box/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40",
+      "files_sha256": {
+        "models/008_pudding_box/google_16k/kinbody.xml": "403d1ac768b0df576d9726f151c0110a1254ba6d6251f26b857e2de3ca5805af",
+        "models/008_pudding_box/google_16k/nontextured.ply": "719ca007771f870c090166ce40c17065a24c5a74e088004629be810cfae18d4e",
+        "models/008_pudding_box/google_16k/nontextured.stl": "c6310bd9dfc3d0d052d6a6f7b104725467d4deb33cf9c874a7520f5a8af4deda",
+        "models/008_pudding_box/google_16k/texture_map.png": "c3a2f19f329b25396dbfbb253c18bca93cc56498720fb9ccb90353da5bfbf41d",
+        "models/008_pudding_box/google_16k/textured.dae": "1952dfd91e3313ee911bf427f06e7859311f17537575ad9bc17ff1e203c77c27",
+        "models/008_pudding_box/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/008_pudding_box/google_16k/textured.obj": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40"
+      }
+    },
+    {
+      "id": "009_gelatin_box",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/009_gelatin_box_google_16k.tgz",
+      "bytes": 9815773,
+      "etag": "3b700ed2ffc1adbf0eb18630a0b0ed00-2",
+      "last_modified": "2016-04-27T07:24:25.000Z",
+      "sha256": "426b76c4a63c7ec719d0c78a9570871c2cdad7671a47b3a831b303740083c5b5",
+      "mesh": "models/009_gelatin_box/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "85ed671e61720e722b3e283afb5843666b76c89c7788d32ab8fc1baad718dc51",
+      "files_sha256": {
+        "models/009_gelatin_box/google_16k/kinbody.xml": "5d9468a518f3a01440e205db65ddfd72c9461ea7ae21d78c860dac5e853a9cc1",
+        "models/009_gelatin_box/google_16k/nontextured.ply": "2d5d2f54240edbff775038b7785cbcb626e6748e2e21ef1b082c9cad2b7a5496",
+        "models/009_gelatin_box/google_16k/nontextured.stl": "ad9ece1a80b097a7a2980bc14e639abeed7d5aad2de627ea46647ab74238f288",
+        "models/009_gelatin_box/google_16k/texture_map.png": "3eab55fd6e4cc2a15d522bcbba63022bd778ea660c2a65c3215392912cb8e59e",
+        "models/009_gelatin_box/google_16k/textured.dae": "4d0b01aebabc87d8ffa414227f8f42a40cc93faf2194510af9b862a2d583e872",
+        "models/009_gelatin_box/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/009_gelatin_box/google_16k/textured.obj": "85ed671e61720e722b3e283afb5843666b76c89c7788d32ab8fc1baad718dc51"
+      }
+    },
+    {
+      "id": "010_potted_meat_can",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/010_potted_meat_can_google_16k.tgz",
+      "bytes": 9656325,
+      "etag": "99235eed899b26ccfe952958696e5272-2",
+      "last_modified": "2016-04-27T07:24:44.000Z",
+      "sha256": "197f0741d40c740e94bccb11dec6be7a4d6473dd3d140f500a0b4357efcab604",
+      "mesh": "models/010_potted_meat_can/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff",
+      "files_sha256": {
+        "models/010_potted_meat_can/google_16k/kinbody.xml": "3123853e3dacbdb73ca1b0b45a6a3a1241abab656642eb135f0458245d4dc774",
+        "models/010_potted_meat_can/google_16k/nontextured.ply": "dc1430f090b24a30199473df3476332b9d22d3cb9b0187e8564695e8d24d010f",
+        "models/010_potted_meat_can/google_16k/nontextured.stl": "c7bfe7c5dc29eb0a9e84134dc684c077c3dbdc9d1cd95fa0addc356692e2714c",
+        "models/010_potted_meat_can/google_16k/texture_map.png": "f5f3957a6ed349a75b7e257dab544188bad4fcb85ecfe09d12cb16e2ec628337",
+        "models/010_potted_meat_can/google_16k/textured.dae": "b1179d4d071941668380c8af8358a4e755432f1af487e90bbd884ee16b110668",
+        "models/010_potted_meat_can/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/010_potted_meat_can/google_16k/textured.obj": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff"
+      }
+    },
+    {
+      "id": "011_banana",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/011_banana_google_16k.tgz",
+      "bytes": 5715660,
+      "etag": "275ba05bfb2d9b173cf6517d8c004764",
+      "last_modified": "2016-04-27T07:25:08.000Z",
+      "sha256": "bad03e98066dec02ea1536ff2fa58f068efa97e9dbc89fceb4418f1ec633c881",
+      "mesh": "models/011_banana/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "6f9bc2218bf6ff483e8397c664ddb6c25603a37d9ffb7f4127ea66ee99e61619",
+      "files_sha256": {
+        "models/011_banana/google_16k/kinbody.xml": "603a31070fd97eb82fa85024071fb880105c9bf5f044085b50b7bef9609d111f",
+        "models/011_banana/google_16k/nontextured.ply": "755b5e6a71823c105537ce6afc4c810f6d5e95cc7d567efe130fb7c72b761d11",
+        "models/011_banana/google_16k/nontextured.stl": "6566c0077e31aaa7f5c915020cefc9393675cd3eabac8ac7c71327507324ae19",
+        "models/011_banana/google_16k/texture_map.png": "a5d70629ee8cff461e25f5c0aa87651746e3c9e405674dc6a20446f824d9d97a",
+        "models/011_banana/google_16k/textured.dae": "05d13831f1e41e58c5e525d3e94ac5c56c3fda6f3830bf5f98f503e5f0e9b6bb",
+        "models/011_banana/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/011_banana/google_16k/textured.obj": "6f9bc2218bf6ff483e8397c664ddb6c25603a37d9ffb7f4127ea66ee99e61619"
+      }
+    },
+    {
+      "id": "012_strawberry",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/012_strawberry_google_16k.tgz",
+      "bytes": 6888074,
+      "etag": "bd8f26a2eab2592fb6f6307c0ff3f98b",
+      "last_modified": "2016-04-27T07:25:36.000Z",
+      "sha256": "377955b6d931541fd5dc082eefbdd686ea835cbea7f5e3ab6c1bfb8c60499012",
+      "mesh": "models/012_strawberry/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a",
+      "files_sha256": {
+        "models/012_strawberry/google_16k/kinbody.xml": "897175c3451a9e0919f8cbd420b1f4d862ab505ee0069e601312e46c6661104f",
+        "models/012_strawberry/google_16k/nontextured.ply": "a3dd123cb6f08ec174d193a5d813cf1787e1695c72a1a0a26ab69908c06af98e",
+        "models/012_strawberry/google_16k/nontextured.stl": "2f2ab82f61bf6c1be6854c62cd5369a65707c0ac3a02811cc9f32fd351bcab56",
+        "models/012_strawberry/google_16k/texture_map.png": "3dc2027dbc259959ae1c84b0e34257fdf2aa5a9ebef332fad74a7ede63cf8e8c",
+        "models/012_strawberry/google_16k/textured.dae": "7075ec8f5905798a2b577f1888b685556e85d3363be1417915b75b400a394cf9",
+        "models/012_strawberry/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/012_strawberry/google_16k/textured.obj": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a"
+      }
+    },
+    {
+      "id": "013_apple",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/013_apple_google_16k.tgz",
+      "bytes": 5950199,
+      "etag": "00dd0ef498ee16073ff6cbc4fbb87437",
+      "last_modified": "2016-04-27T07:25:57.000Z",
+      "sha256": "46249b76379bae26a6f78861b5568ceed25cf1e397530a313430b1d94d57320c",
+      "mesh": "models/013_apple/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df",
+      "files_sha256": {
+        "models/013_apple/google_16k/kinbody.xml": "c2be742b7371d69644c3206e96d6f3e4f81f887f19620ae93c7fcb38f0016c63",
+        "models/013_apple/google_16k/nontextured.ply": "77cedc89cd96af684d5afca912390f32a446e73e7706261ed529de908fa25d1f",
+        "models/013_apple/google_16k/nontextured.stl": "1412ebe8c1e721db67145d5fc4789c5fa3c54c096be788ef6906dd365162296c",
+        "models/013_apple/google_16k/texture_map.png": "6fa13963ac7fec6d4819b6ebf0e4c5d54c6f339d5d7174ae5230f36abec30d56",
+        "models/013_apple/google_16k/textured.dae": "78e57195db47abbb8aa83f5dace9163e2dddcc35bb12c8f504af3a1238a3d44f",
+        "models/013_apple/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/013_apple/google_16k/textured.obj": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df"
+      }
+    },
+    {
+      "id": "014_lemon",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/014_lemon_google_16k.tgz",
+      "bytes": 5501313,
+      "etag": "6ed9371242738f68c6ef7734312e4864",
+      "last_modified": "2016-04-27T07:26:16.000Z",
+      "sha256": "5b18a5c7b097893cbd1a5c12ef8ee03aa0b62d300a9610377f1b131575da5a45",
+      "mesh": "models/014_lemon/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "3c70b40ef12a5fad1da5701b8c49df3ffbf964b5a2f23ae4bd8008dcc3b6a1b1",
+      "files_sha256": {
+        "models/014_lemon/google_16k/kinbody.xml": "767ff04cda5fe28f758deaa4dd539dc374ade849376ca199ebbc9e8ef009ef3c",
+        "models/014_lemon/google_16k/nontextured.ply": "87e598e2242ded3dd2ff611e4dcd0bf2ae422c0087e6aab3551e8286c2e9e80d",
+        "models/014_lemon/google_16k/nontextured.stl": "3e2a72d724bc91201cf1c2857a354318c530416cd5fa9076ee8241e812748b58",
+        "models/014_lemon/google_16k/texture_map.png": "f294a437412cc1189ea92f32666c329da748ddfeaac22b9e472b8d47fb711eaa",
+        "models/014_lemon/google_16k/textured.dae": "15652b8343c4f55376c3230a949a8388f50e4b368125b454d856929dfad3af93",
+        "models/014_lemon/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/014_lemon/google_16k/textured.obj": "3c70b40ef12a5fad1da5701b8c49df3ffbf964b5a2f23ae4bd8008dcc3b6a1b1"
+      }
+    },
+    {
+      "id": "015_peach",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/015_peach_google_16k.tgz",
+      "bytes": 4789671,
+      "etag": "2c15077ca2c64050d0a98a0f2dccc9d8",
+      "last_modified": "2016-04-27T07:26:49.000Z",
+      "sha256": "f0079b7f6ca8b8413cf38e6859a059453c2d12c76e5089c0c2dff6c68f9718bd",
+      "mesh": "models/015_peach/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece",
+      "files_sha256": {
+        "models/015_peach/google_16k/kinbody.xml": "eb3cc27e4731f807cf1b4ac95a695c203df9d7d208447b8f4c0a24ff79a28f65",
+        "models/015_peach/google_16k/nontextured.ply": "61de8dc051470c1cb9f219fdcf88fcca72e2f342fef624688d4dfbe844ec8b12",
+        "models/015_peach/google_16k/nontextured.stl": "7c3b39d60c032a73f6906b20e42985ccac911b6f98d7e36705631acef3f70f98",
+        "models/015_peach/google_16k/texture_map.png": "727447ee12987673571b3712c2a577a36b621814789a873fd98e95fa55f6ddad",
+        "models/015_peach/google_16k/textured.dae": "a9ff3d9a2009f0143e6d5bb821fd7d30d4f76cfd40a22aadaab5521a2afd7736",
+        "models/015_peach/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/015_peach/google_16k/textured.obj": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece"
+      }
+    },
+    {
+      "id": "016_pear",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/016_pear_google_16k.tgz",
+      "bytes": 5905739,
+      "etag": "793048145136755fb63266377eef618d",
+      "last_modified": "2016-04-27T07:27:08.000Z",
+      "sha256": "9847a4a7f21b821538ffb4881edc0569d546bbf8360b1583f04c1f1c617639c6",
+      "mesh": "models/016_pear/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871",
+      "files_sha256": {
+        "models/016_pear/google_16k/kinbody.xml": "28cd79cf380a92e63bbfc866ae79435166f3e2ad9f7763798f1a1200e38a852a",
+        "models/016_pear/google_16k/nontextured.ply": "07d6b9c57ce62336614d3316e1eb994a39cdaa2965bf4af3c454668c5a41e89a",
+        "models/016_pear/google_16k/nontextured.stl": "2cd7010f4b8ffdbaea7138f490a6c1991a69ef84e496b942dfbcf21aabf321b3",
+        "models/016_pear/google_16k/texture_map.png": "e40fa29cd2dbd6e21f07d444b33be7165a22a903d8ce1b882faaa9a98c89d1fb",
+        "models/016_pear/google_16k/textured.dae": "cf387407b440531541426841fd33ade16146b6e61a1d356a07243ba8f39f43d4",
+        "models/016_pear/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/016_pear/google_16k/textured.obj": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871"
+      }
+    },
+    {
+      "id": "017_orange",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/017_orange_google_16k.tgz",
+      "bytes": 5221002,
+      "etag": "9362586305b988f8700c6ebc1e1790d8",
+      "last_modified": "2016-04-27T07:27:32.000Z",
+      "sha256": "74d70a3d338d03f9c6afd4a8e1d3f8ec7a6f0e52fd0771c33c497e05920b4631",
+      "mesh": "models/017_orange/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f",
+      "files_sha256": {
+        "models/017_orange/google_16k/kinbody.xml": "44aeb770d390474e60380eaeb0024d945e4d182b6647b4a424f4179e40b97aa3",
+        "models/017_orange/google_16k/nontextured.ply": "5a1e445796a4d76c15aacc4dcc8bd51d9b572bc99b986c1cc4d7c177337500a4",
+        "models/017_orange/google_16k/nontextured.stl": "6cba40ceb477cd87eafb7c504974948367431f9cbc76a66750e4ed9c43bcb793",
+        "models/017_orange/google_16k/texture_map.png": "1883140124b124c0f9ff5856049efdb20d5bf570b9eb66beb502af6b589bee0a",
+        "models/017_orange/google_16k/textured.dae": "c990e8aaa64cefe9329ef7f50dc2ca080eac39b61d4bb841798dd5246697b3c3",
+        "models/017_orange/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/017_orange/google_16k/textured.obj": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f"
+      }
+    },
+    {
+      "id": "018_plum",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/018_plum_google_16k.tgz",
+      "bytes": 4779356,
+      "etag": "c6e81eec7dd6ff9367ae22a9d6b15f5d",
+      "last_modified": "2016-04-27T07:27:54.000Z",
+      "sha256": "f9cf1e4c6b7a1106d1635d8ec9fd6e21fe453e6e71ea7f4ef5b794ab0cb93d34",
+      "mesh": "models/018_plum/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d",
+      "files_sha256": {
+        "models/018_plum/google_16k/kinbody.xml": "2a3fa3d9c935399214aefb8201f285fce1b51c069078d10b9412026443566fd2",
+        "models/018_plum/google_16k/nontextured.ply": "99075ddfe164b723c2e8e8451f95646c1400073c992ca795592583f40f38d773",
+        "models/018_plum/google_16k/nontextured.stl": "8db465e79d90668ba8b64b3cce54d06bcc96d261c7228d60960c17f28805ce3d",
+        "models/018_plum/google_16k/texture_map.png": "16dc04791daa9984fbc02b252619b882eb25ad595db2def10698e11098132d57",
+        "models/018_plum/google_16k/textured.dae": "d12602408e44625c4446b9d9a4408765482174912a898cc7eadc14c85c0519bd",
+        "models/018_plum/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/018_plum/google_16k/textured.obj": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d"
+      }
+    },
+    {
+      "id": "019_pitcher_base",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/019_pitcher_base_google_16k.tgz",
+      "bytes": 7017301,
+      "etag": "a2dbdbdf8c29b61b456900fd10b1028e",
+      "last_modified": "2016-04-27T07:28:17.000Z",
+      "sha256": "cba78f0521f38b98d43b648bf68fd788373b43628f1941f476a5adb35819a8aa",
+      "mesh": "models/019_pitcher_base/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "0642b636f2e7e80d8f0f8f573754e7347dfaec28f4bfb936fb6531db70873c20",
+      "files_sha256": {
+        "models/019_pitcher_base/google_16k/kinbody.xml": "c0df5e411d6578752721eb3031d5dc4ef10757f1d517e6754699a0b212d87d6c",
+        "models/019_pitcher_base/google_16k/nontextured.ply": "09deea0852279407b3cf50a0695f952162af4ff79f870e2ec79f3bd37739d286",
+        "models/019_pitcher_base/google_16k/nontextured.stl": "d188a4150a4bf038922878ed697df40e87300cca6302f53e1d6248336eb9e36c",
+        "models/019_pitcher_base/google_16k/texture_map.png": "12759d1be4f0c045e77e67702f337746c9fac0260d6d5c01a1bad5eee448b52b",
+        "models/019_pitcher_base/google_16k/textured.dae": "59b3d516a718f589b9751aec93fc085d9f6481f15a8d49a075baa98be5b3f379",
+        "models/019_pitcher_base/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/019_pitcher_base/google_16k/textured.obj": "0642b636f2e7e80d8f0f8f573754e7347dfaec28f4bfb936fb6531db70873c20"
+      }
+    },
+    {
+      "id": "021_bleach_cleanser",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/021_bleach_cleanser_google_16k.tgz",
+      "bytes": 10668522,
+      "etag": "f79a9159dbd124e4f75d1fcaffeb71fe-2",
+      "last_modified": "2016-04-27T07:28:46.000Z",
+      "sha256": "2d71162158f5b51089a08ea12180d47a6480f4ba986af0c887a93ad5fc867588",
+      "mesh": "models/021_bleach_cleanser/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "79c290ba3a53067082d3fcfd439c2085869a7fa0d77f5c075817ad4d8310fad0",
+      "files_sha256": {
+        "models/021_bleach_cleanser/google_16k/kinbody.xml": "6187b36de5ba99821180b308885466660822d4a5c0f0b1ee5270b9aa0887ca2c",
+        "models/021_bleach_cleanser/google_16k/nontextured.ply": "e3c43d250fb3656b09ea42ea2798bcd0bab477adca17de63ec44bcd401879da7",
+        "models/021_bleach_cleanser/google_16k/nontextured.stl": "bcf3e108a19c20f636dec8580dc32eaed4b6a87ac994ee2112e7fafd5052a78b",
+        "models/021_bleach_cleanser/google_16k/texture_map.png": "c019fd56f1cf4f9de680d427b00e311194923c1477845cb9c118cb7bb020a2db",
+        "models/021_bleach_cleanser/google_16k/textured.dae": "246ff76355e42c8f0f19a3a7cd5fa69c9e4bae173f302ac0c14ce05c43a7c1cf",
+        "models/021_bleach_cleanser/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/021_bleach_cleanser/google_16k/textured.obj": "79c290ba3a53067082d3fcfd439c2085869a7fa0d77f5c075817ad4d8310fad0"
+      }
+    },
+    {
+      "id": "022_windex_bottle",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/022_windex_bottle_google_16k.tgz",
+      "bytes": 7944427,
+      "etag": "64b2ed75a8939d2ccbf2a00f47ce70b5",
+      "last_modified": "2016-04-27T07:29:12.000Z",
+      "sha256": "f2c77fbeb1a0f348b89317dda7ee9c1648134f92146da2d3c86740ff734c4f80",
+      "mesh": "models/022_windex_bottle/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "05385642010c619c11a11b745e0654d7c9756b382d7654089ccec5cd8415187a",
+      "files_sha256": {
+        "models/022_windex_bottle/google_16k/kinbody.xml": "f911f4e282102f1744feec07e651ff6fee300e24d5a1162bbc77896a5e1c0bda",
+        "models/022_windex_bottle/google_16k/nontextured.ply": "b1e01593a4113072b02c3726545cda5a2260dc0307ba1f5f04c63075e42f9a0c",
+        "models/022_windex_bottle/google_16k/nontextured.stl": "1e929688c2516182f38424800478b0392fdc2ba3553308a1bb7071eca00de4c3",
+        "models/022_windex_bottle/google_16k/texture_map.png": "17daa8548fc3d192b296d7bc0f79f67f627704812df87fc698a79877f28dfc4f",
+        "models/022_windex_bottle/google_16k/textured.dae": "8a0db1f410e78bf65399530ba76f38cb9fab5f6e1963d8943dfea8462baf7701",
+        "models/022_windex_bottle/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/022_windex_bottle/google_16k/textured.obj": "05385642010c619c11a11b745e0654d7c9756b382d7654089ccec5cd8415187a"
+      }
+    },
+    {
+      "id": "024_bowl",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/024_bowl_google_16k.tgz",
+      "bytes": 7253020,
+      "etag": "a9eb74f3a3d45c51c00507ee8cbf4ca2",
+      "last_modified": "2016-04-27T07:29:33.000Z",
+      "sha256": "ac73b566d4f17c3cd5956684875c3a20dd4c8777821df62f5fee81f6b7751868",
+      "mesh": "models/024_bowl/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35",
+      "files_sha256": {
+        "models/024_bowl/google_16k/kinbody.xml": "0b52e2f7cf09dcdc2eb7f6d58e22dbaeda3a6b8e8ab2c09fa0747e84bb32a7a0",
+        "models/024_bowl/google_16k/nontextured.ply": "54536a22b829effa4fa770c4b462caed45e7e0f4ac0b2f37674cd9a06dee7700",
+        "models/024_bowl/google_16k/nontextured.stl": "b369df0fa110ba3156358ce48efc51142e07527aa55e359462770699252f76e1",
+        "models/024_bowl/google_16k/texture_map.png": "5f54ed5a1569e3d2d3e475feacba51340f65b40cdb77420bcd1cb943d451ed9b",
+        "models/024_bowl/google_16k/textured.dae": "799db3ee669824e69144716b9e76a9eb1b86715c895b53b2c331a46e25088cd1",
+        "models/024_bowl/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/024_bowl/google_16k/textured.obj": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35"
+      }
+    },
+    {
+      "id": "025_mug",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/025_mug_google_16k.tgz",
+      "bytes": 7658239,
+      "etag": "497494d2da0461518572badbc8fe10a0",
+      "last_modified": "2016-04-27T07:29:54.000Z",
+      "sha256": "4b640afc1baaa940b66948d1e59426d8da2c5a16558c7c7a118bbe28d0737de5",
+      "mesh": "models/025_mug/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+      "files_sha256": {
+        "models/025_mug/google_16k/kinbody.xml": "602710ac679f8a3f8d562a808017d9a7dd8cd8a4167cad233fa707f2e555f90c",
+        "models/025_mug/google_16k/nontextured.ply": "54d3d9ac42fe488888c62cc4469e6dfe0be5a4867a20b0090e378f2adb2141c6",
+        "models/025_mug/google_16k/nontextured.stl": "0372292ea626695a7a1cfe9b98ebd1fac89dc2ac8542eeb839d97d7e928a1082",
+        "models/025_mug/google_16k/texture_map.png": "1131a0ee591d59e0a77e55ff9d72aeac07af76a0f9ed09cbd01489498649ef1f",
+        "models/025_mug/google_16k/textured.dae": "c5e287b1846583800ff467399476f2c79d657eb5cbfa97007a2cdfd7be876262",
+        "models/025_mug/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/025_mug/google_16k/textured.obj": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57"
+      }
+    },
+    {
+      "id": "026_sponge",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/026_sponge_google_16k.tgz",
+      "bytes": 11853906,
+      "etag": "daea9c54a197d4caecb6a510fcb95e24-2",
+      "last_modified": "2016-04-27T07:30:54.000Z",
+      "sha256": "9ebf0bf63212e195a50ad844db910ec1fd2506b1289c2e50c704dcffbc35931a",
+      "mesh": "models/026_sponge/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "e2e8f16d74c479898bf88471ab6d7fff963f12d3b5d85d5b80cb2d2f1fc5bd8a",
+      "files_sha256": {
+        "models/026_sponge/google_16k/kinbody.xml": "6f98596f46ab68bc1be7cdfe4cfaff1580e80213cd91100a460007fdb3b72ce5",
+        "models/026_sponge/google_16k/nontextured.ply": "4652e010739eb1f3dd43b2bc756fe0c7e6423d7d26a3752b355fec91cbefd890",
+        "models/026_sponge/google_16k/nontextured.stl": "18389127e0c0a3ff84d726823cb7ef56e6e529f404f266817881ee815674d508",
+        "models/026_sponge/google_16k/texture_map.png": "6142ea452b074fa976ed29e0836af0e1ba2216720d483fe9efaa529c78a001f5",
+        "models/026_sponge/google_16k/textured.dae": "dc11261f18fbf3f2642400b8d5bdeb426c540b435f3256900a11c1abbd65fab9",
+        "models/026_sponge/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/026_sponge/google_16k/textured.obj": "e2e8f16d74c479898bf88471ab6d7fff963f12d3b5d85d5b80cb2d2f1fc5bd8a"
+      }
+    },
+    {
+      "id": "027_skillet",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/027_skillet_google_16k.tgz",
+      "bytes": 11043323,
+      "etag": "03e4cd8f10cd6cd07026f5a88abf5684",
+      "last_modified": "2016-06-27T21:25:33.000Z",
+      "sha256": "75208c4a130b76e034774bfeeb03e20fc02550ec37886c5c5575c43f80a1c5da",
+      "mesh": "models/027_skillet/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0",
+      "files_sha256": {
+        "models/027_skillet/google_16k/kinbody.xml": "9ba208f714e9497d2d2c137f98879db66c90c9bb5be0fc31f5af36a3a7013ece",
+        "models/027_skillet/google_16k/nontextured.ply": "33fa0aba3a5a7342e8e0124710902803edcc7f8ee05c487ffd7179e53415de34",
+        "models/027_skillet/google_16k/nontextured.stl": "3be1b8dd8901310b8cbdaba8902fb9cfeee346aa09f6a4b26c4f10f678245bdc",
+        "models/027_skillet/google_16k/texture_map.png": "0731fb82798374538fe83de496b558c1ba334a3207f117e3773ac424778188b7",
+        "models/027_skillet/google_16k/textured.dae": "2997884f1cf357e61fe885fef24b1f506d5855b93a955170cc7b1f305e53403e",
+        "models/027_skillet/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/027_skillet/google_16k/textured.obj": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+      }
+    },
+    {
+      "id": "028_skillet_lid",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/028_skillet_lid_google_16k.tgz",
+      "bytes": 3966997,
+      "etag": "383201e08f0e0e1719f587af092baffd",
+      "last_modified": "2016-04-27T07:32:03.000Z",
+      "sha256": "c69c125b031200cadb7758c1fd3f2959a40bdbc509ae8dc971b2e2b728625585",
+      "mesh": "models/028_skillet_lid/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48",
+      "files_sha256": {
+        "models/028_skillet_lid/google_16k/kinbody.xml": "d86656e0b37fb6fe9c1b86f90dbb8464fb30a350bba10292f72c10ebbc4537f3",
+        "models/028_skillet_lid/google_16k/nontextured.ply": "64a7d1a546d458883b358d9809b539a479e306cbb2727fc5fd5b7f9ed47257de",
+        "models/028_skillet_lid/google_16k/nontextured.stl": "2c4af79e2a374d7a12673234c7ae7518c8beeba232fdbade42ad2f1eb4c47d85",
+        "models/028_skillet_lid/google_16k/texture_map.png": "630e5eaec3f3edc9bebd9cad5dae8a212d77268261ca0946e27d3cb4d2a6b6df",
+        "models/028_skillet_lid/google_16k/textured.dae": "1d068836c109a5b02d624585bc9177e7d10e6c9d838cfae005b9dfeccf20da4c",
+        "models/028_skillet_lid/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/028_skillet_lid/google_16k/textured.obj": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+      }
+    },
+    {
+      "id": "029_plate",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/029_plate_google_16k.tgz",
+      "bytes": 10003217,
+      "etag": "b9b0841fcb358bd509c5f9c7679e1fdf-2",
+      "last_modified": "2016-04-27T07:32:22.000Z",
+      "sha256": "1604d51aa6b7950a1491e7ffab0f8336a625d0a109e4cfb33b7debc94d670255",
+      "mesh": "models/029_plate/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "8b296a2dc7587b590d0dea3fee3ed5fe37b7cacb9d00344bfbbe470bda3337b3",
+      "files_sha256": {
+        "models/029_plate/google_16k/kinbody.xml": "f546376e6f6b43454a53a37326b6b3ce7c1a644b0efb9b98c6166f85875bfe0e",
+        "models/029_plate/google_16k/nontextured.ply": "af549b4c2ce11ede5cc6766ac116839ca07f2f26766b014ce732224cbaa74d1d",
+        "models/029_plate/google_16k/nontextured.stl": "28e61056b2fc5338b70f2eff7a39fa72f74f6254efe8d56525b1dfa1bbddd752",
+        "models/029_plate/google_16k/texture_map.png": "ed409e2f2ed119900534bd82b22da981fd07730eedfb6deb926980ca3067d8af",
+        "models/029_plate/google_16k/textured.dae": "ba9883d1304d98616e523d9848c0b828815aca8d45cbba65562194e701ac53f0",
+        "models/029_plate/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/029_plate/google_16k/textured.obj": "8b296a2dc7587b590d0dea3fee3ed5fe37b7cacb9d00344bfbbe470bda3337b3"
+      }
+    },
+    {
+      "id": "030_fork",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/030_fork_google_16k.tgz",
+      "bytes": 4361138,
+      "etag": "a86404c701bd6f9aeb282c1cb2e81294",
+      "last_modified": "2016-04-27T07:32:41.000Z",
+      "sha256": "6e0ccafeaeb7c1ca112b3b523e9050a9aa22e98a35845ad0964b6ea42f6505a4",
+      "mesh": "models/030_fork/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "a90b5d64e51cf3fb8203004a15c0a3e6cd25566875ecad8fb60cbab4dc6c6d01",
+      "files_sha256": {
+        "models/030_fork/google_16k/kinbody.xml": "edc6fa56eb43a0e52320dc54679c50a6359e31a32f6a6297c47349c511cb50b9",
+        "models/030_fork/google_16k/nontextured.ply": "93a4157ba2986dd68642170218ba3fb08ab36628f2af68261c9bf1e0ec4fc150",
+        "models/030_fork/google_16k/nontextured.stl": "6d58340cab51ed6b4745416e27c1028bd7fad07b1f49ac5b0de9b14d872353e8",
+        "models/030_fork/google_16k/texture_map.png": "a1fa4f1f826b102b0335f04279e6c9ec53273b2d0ff4fcc048e8b685d95a3d05",
+        "models/030_fork/google_16k/textured.dae": "5b6645ee9cf074ffa2b6dfede88e03bcaf246821c8396a1b8ab03f35994110ec",
+        "models/030_fork/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/030_fork/google_16k/textured.obj": "a90b5d64e51cf3fb8203004a15c0a3e6cd25566875ecad8fb60cbab4dc6c6d01"
+      }
+    },
+    {
+      "id": "031_spoon",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/031_spoon_google_16k.tgz",
+      "bytes": 4515365,
+      "etag": "d6c3f392f34a92c9302c0323fff4e45c",
+      "last_modified": "2016-04-27T07:32:46.000Z",
+      "sha256": "cb1b73e9fcd2d40076ac051d954c2979fc7dedc988a7ff3434159d7db93b2de8",
+      "mesh": "models/031_spoon/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f",
+      "files_sha256": {
+        "models/031_spoon/google_16k/kinbody.xml": "202c84ba48585cd943c5cc7d32d8960e6b5e87c6277a9f4386a5f81ca320af46",
+        "models/031_spoon/google_16k/nontextured.ply": "de368e08928fb91362e4c34d1b2d9711cda73e16cb63be6179fdb0d9c38d2c8c",
+        "models/031_spoon/google_16k/nontextured.stl": "a1b9faea20742504f7b100bdaba71fbe9ea6ddf8c7528467bb4a110e8931e440",
+        "models/031_spoon/google_16k/texture_map.png": "119f29b0ea54b7e8d2d865a1c4f7d16954efdcd60c5ca2b58604e90abdb46c8b",
+        "models/031_spoon/google_16k/textured.dae": "bb723746a4c16c5e4fbf9a4dc5791b727fe63fd22d2a3b32323bb81cd35f2c1b",
+        "models/031_spoon/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/031_spoon/google_16k/textured.obj": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f"
+      }
+    },
+    {
+      "id": "032_knife",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/032_knife_google_16k.tgz",
+      "bytes": 4172608,
+      "etag": "bcf328c75620e2de71abff47b7cfedfe",
+      "last_modified": "2016-04-27T07:32:53.000Z",
+      "sha256": "d169640d6bb61945c43a02f3966b617d273044f78892d8ab6c0e1d6e69e09f94",
+      "mesh": "models/032_knife/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "06014b267125eb3226bbfad77d32d2030b860b136b206dac7a5b14753e5a8ab4",
+      "files_sha256": {
+        "models/032_knife/google_16k/kinbody.xml": "fc2f80a021f8f8746571929766faf9e527de538fb3e2afc272875fb4573014f7",
+        "models/032_knife/google_16k/nontextured.ply": "edc588e20fe04f6a51060efe577bbaddb03afd1bc2345c18fc15d8abfcc5f9b2",
+        "models/032_knife/google_16k/nontextured.stl": "b77702fac0581a4881a88d1c20db712209f8f6493d4ec364ec2ebe1d191e0415",
+        "models/032_knife/google_16k/texture_map.png": "15f051774798b5583d2125f99ce3fdf0c4ea3eeaf71ef7a09ea39dcddb164226",
+        "models/032_knife/google_16k/textured.dae": "b8adb78c78d80d3546d73824f737d3de3e4e3a18582409b977bd2fcf7988b0c6",
+        "models/032_knife/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/032_knife/google_16k/textured.obj": "06014b267125eb3226bbfad77d32d2030b860b136b206dac7a5b14753e5a8ab4"
+      }
+    },
+    {
+      "id": "033_spatula",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/033_spatula_google_16k.tgz",
+      "bytes": 5372446,
+      "etag": "3c0f4364d38cc3449af1417b8a14c4e5",
+      "last_modified": "2016-04-27T07:32:59.000Z",
+      "sha256": "0e1e538e1d27c3fbb911841c4696cf6044f9f7f55925499fd0371b5d5b1a1344",
+      "mesh": "models/033_spatula/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
+      "files_sha256": {
+        "models/033_spatula/google_16k/kinbody.xml": "008e4f369a3ac112436fdaaa07cd6e730887e0612efb85fe136ec9f0ee85fcc7",
+        "models/033_spatula/google_16k/nontextured.ply": "df42c495cfcfef3ad68ee7ff04f4302b6677bb920352b71e5f46157283add6c5",
+        "models/033_spatula/google_16k/nontextured.stl": "b20dd99090c152923984c9574c0e6ed3b5d4c5da6c8427810f878b6f01fdbe63",
+        "models/033_spatula/google_16k/texture_map.png": "118d5aa0c705aa1c67beab3d13580738b669fd356db1734a2e4a3ee065150b65",
+        "models/033_spatula/google_16k/textured.dae": "9cf466ed25c767d1ba155377ebddc756226e18333c105247c92004a5a65e7040",
+        "models/033_spatula/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/033_spatula/google_16k/textured.obj": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1"
+      }
+    },
+    {
+      "id": "035_power_drill",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/035_power_drill_google_16k.tgz",
+      "bytes": 7352747,
+      "etag": "a6463c4b44bbe3ab62d9d72719cccbd3",
+      "last_modified": "2016-04-27T07:33:17.000Z",
+      "sha256": "23d00071cab2161b99f21d8d317c516977e32f1f893e37d8bc4edc71a3ffe02c",
+      "mesh": "models/035_power_drill/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "35d0cc4e55366c363f1fe9da2339895ee1e513f053e1525126db00538b729732",
+      "files_sha256": {
+        "models/035_power_drill/google_16k/kinbody.xml": "5b8c8d40e872615a1811b9915ccc40a43d7bc402248378984676ddcec6b84900",
+        "models/035_power_drill/google_16k/nontextured.ply": "08966f6d4ed17cb09ea0dbf2631e4f42a9b6f52709a24bfcccf1003e3d35e208",
+        "models/035_power_drill/google_16k/nontextured.stl": "a9ed5adcf223a459722568592d74e184ec43285112bee3a17a290d72ef44ea83",
+        "models/035_power_drill/google_16k/texture_map.png": "560a86feabd78ff435980d7a545fd8c3f1445ea95148ed37a174e49a6b9718f3",
+        "models/035_power_drill/google_16k/textured.dae": "8910b9e270845c65df07b8a45efabd8c67329fec29610c00ed2285b4620f3d37",
+        "models/035_power_drill/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/035_power_drill/google_16k/textured.obj": "35d0cc4e55366c363f1fe9da2339895ee1e513f053e1525126db00538b729732"
+      }
+    },
+    {
+      "id": "036_wood_block",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/036_wood_block_google_16k.tgz",
+      "bytes": 11493368,
+      "etag": "537030007fe3b6a23c96124255324d10-2",
+      "last_modified": "2016-04-27T07:33:38.000Z",
+      "sha256": "df2d86634812e5d3aeecfbfc18f134921538c0093176eaa8247524ea0e684075",
+      "mesh": "models/036_wood_block/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "a1cccc1d4be3fa5ef3b12b780edf15d4f8978bfae93ecfb0265314ce1d7c4e0c",
+      "files_sha256": {
+        "models/036_wood_block/google_16k/kinbody.xml": "f6cf2c40bfffd8fd4b3c329fcae2652f01201024521cab462a15825977e925b9",
+        "models/036_wood_block/google_16k/nontextured.ply": "8c653731426cf73b5b5d4ffbfa3bdd4ebb14cb82d413da82559bce1b5ee3ab37",
+        "models/036_wood_block/google_16k/nontextured.stl": "3df2a7e474aba924e5516ac93e75ab7424884ac864d8c3cce62136db965d4ae5",
+        "models/036_wood_block/google_16k/texture_map.png": "29cdea6c8149304d539d2d2c65d699a350fa0b99781d1da1c77d96abe15e0bb2",
+        "models/036_wood_block/google_16k/textured.dae": "ab179635d585201bbf41fc41ee26e6c7b24df2d386d6b3366ab5d3de1cdcda15",
+        "models/036_wood_block/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/036_wood_block/google_16k/textured.obj": "a1cccc1d4be3fa5ef3b12b780edf15d4f8978bfae93ecfb0265314ce1d7c4e0c"
+      }
+    },
+    {
+      "id": "037_scissors",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/037_scissors_google_16k.tgz",
+      "bytes": 4725522,
+      "etag": "abc88c10ab6a649656a8e99e75b9e4d2",
+      "last_modified": "2016-06-27T21:33:20.000Z",
+      "sha256": "a70d2be8fae0d79c398ffd360385c885eff32ac5eb608ff4f2ada4f585a994b8",
+      "mesh": "models/037_scissors/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b",
+      "files_sha256": {
+        "models/037_scissors/google_16k/kinbody.xml": "775bcb73d2edb49d3315a5c5a5d22e9e9daebcbd07114bf13f82ad582c03301e",
+        "models/037_scissors/google_16k/nontextured.ply": "08cfaaeb2fb6392d59fc3440bef9e4274520cd2672019dd400835aa49b30f99f",
+        "models/037_scissors/google_16k/nontextured.stl": "66a1cb5c9e20761ef1872e0d1cc3fec955b4e121d8aa35307986ef7b02cdcd22",
+        "models/037_scissors/google_16k/texture_map.png": "924291c14ead270c4afb7331b692658df738fb80e0d2df9ddb6f888c2cb77e85",
+        "models/037_scissors/google_16k/textured.dae": "81e8be03ae4af88284cc8e59ec14cce15685cd54dcbf32e0e68d9b5678bc5559",
+        "models/037_scissors/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/037_scissors/google_16k/textured.obj": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b"
+      }
+    },
+    {
+      "id": "038_padlock",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/038_padlock_google_16k.tgz",
+      "bytes": 8334460,
+      "etag": "3ec2a9e727f67f4deb2db1e4d27feb0b",
+      "last_modified": "2016-04-27T07:34:47.000Z",
+      "sha256": "db41098f2477804659e1b2b6deaeb53659bc932e2aad73edc15e6205aacaec80",
+      "mesh": "models/038_padlock/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc",
+      "files_sha256": {
+        "models/038_padlock/google_16k/kinbody.xml": "b6a2ec21ebd340f488662e8f4b7f98b42a76c8042e64961627ee78dd47a91843",
+        "models/038_padlock/google_16k/nontextured.ply": "60366baf892493d9376159477382d20149d344671e801fe289a28e8bec6aa9eb",
+        "models/038_padlock/google_16k/nontextured.stl": "7d3dfc5bfe0deae50d3994991b7c02134f4504e6761d54742c06c3c2acbc69c1",
+        "models/038_padlock/google_16k/texture_map.png": "f07a9bd113903ebc91f3c26c684ddda9cb4f2472992cc25a9cfaf7ce7a6e9c3f",
+        "models/038_padlock/google_16k/textured.dae": "7f22b2395bb8934dc1e2a3c07854cbc73ceae78f0ba31b050c29b0d620179faf",
+        "models/038_padlock/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/038_padlock/google_16k/textured.obj": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc"
+      }
+    },
+    {
+      "id": "040_large_marker",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/040_large_marker_google_16k.tgz",
+      "bytes": 4902250,
+      "etag": "510a3627516375d99140eabc86453709",
+      "last_modified": "2016-04-27T07:35:12.000Z",
+      "sha256": "393d956da5f6cfe50614829faf4755bdb786c7db95abc1488f3b60505b1e2740",
+      "mesh": "models/040_large_marker/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+      "files_sha256": {
+        "models/040_large_marker/google_16k/kinbody.xml": "cd2ef312c32f3039a1cc08c61d597335288410cf8285464c0ba5215777af2e03",
+        "models/040_large_marker/google_16k/nontextured.ply": "e15b5295876d232ff11360d96b6a1f729cfd167592883eef4b9a83e0163f71eb",
+        "models/040_large_marker/google_16k/nontextured.stl": "779243801c3083f9061a2ebc311aca8401282263bedb871cdd19c97bb551b660",
+        "models/040_large_marker/google_16k/texture_map.png": "beff8661ad871417c5beb6623a99fcf4d9b8646657e1267b3ce8d06ad72fb6cf",
+        "models/040_large_marker/google_16k/textured.dae": "547fb6963e1d0bdee44424a549cd68941705a615758b4102ca819c7e53bc7a8c",
+        "models/040_large_marker/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/040_large_marker/google_16k/textured.obj": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037"
+      }
+    },
+    {
+      "id": "042_adjustable_wrench",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/042_adjustable_wrench_google_16k.tgz",
+      "bytes": 6744461,
+      "etag": "f021f79c1a124cbe78a8d7cc76ac76ce",
+      "last_modified": "2016-04-27T07:35:42.000Z",
+      "sha256": "160596775fab6f1a63c271b561a4f60bdbde57cc30601506fb28174610238f9c",
+      "mesh": "models/042_adjustable_wrench/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "254ee81d5f461cb4ad16e0b7ee6a299329263cc44bbd9171a518c0a3c8afd0ce",
+      "files_sha256": {
+        "models/042_adjustable_wrench/google_16k/kinbody.xml": "d08d5390604e09b827c083d956b2748a094ad2b3ad6b8c4444d314873bfdb14e",
+        "models/042_adjustable_wrench/google_16k/nontextured.ply": "21b47e76bfa4229bea4505e95f5f1bbaea6c421b976ad8d12ba5c4a0f97c57e1",
+        "models/042_adjustable_wrench/google_16k/nontextured.stl": "a93dfe0a98a778352531ae77bc39e91ebbeb89c352ea65cd239b899bd416910b",
+        "models/042_adjustable_wrench/google_16k/texture_map.png": "869ce3bb046dc7349e0a9408c76ca82a04e48ff433bba6b057696171bc9ed296",
+        "models/042_adjustable_wrench/google_16k/textured.dae": "3645c4e1f42770c6a5cd7a8c73d1fdd9a8881a1e5845ccd2ad037ac0670b3904",
+        "models/042_adjustable_wrench/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/042_adjustable_wrench/google_16k/textured.obj": "254ee81d5f461cb4ad16e0b7ee6a299329263cc44bbd9171a518c0a3c8afd0ce"
+      }
+    },
+    {
+      "id": "043_phillips_screwdriver",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/043_phillips_screwdriver_google_16k.tgz",
+      "bytes": 5287317,
+      "etag": "213729a7a1b67713383351dd367a6925",
+      "last_modified": "2016-04-27T07:36:01.000Z",
+      "sha256": "74db04d49c13cd7cb79a29dd4e25d497970cdaebecd78e34bd6263d8b281b26c",
+      "mesh": "models/043_phillips_screwdriver/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+      "files_sha256": {
+        "models/043_phillips_screwdriver/google_16k/kinbody.xml": "6fd76d1cd3888dba71fd074b69904aa584348e3ef41e799d3bd4c971c1243abc",
+        "models/043_phillips_screwdriver/google_16k/nontextured.ply": "30a82ff47fd30851331be2688366ba3431ad83573e88a84cade645068a40d710",
+        "models/043_phillips_screwdriver/google_16k/nontextured.stl": "fea4e3bae7b139650e966e5e71dbf313039754c1f30ce22e9544a7e7146179f7",
+        "models/043_phillips_screwdriver/google_16k/texture_map.png": "1d7036713920d3d4780ad1194e18bbcf14d852b35900bdf146640cc5f4e63b89",
+        "models/043_phillips_screwdriver/google_16k/textured.dae": "1e80acdd9606519a91128547b3bff3592a5a5e4c3e535fccf6b8860285003d63",
+        "models/043_phillips_screwdriver/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/043_phillips_screwdriver/google_16k/textured.obj": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314"
+      }
+    },
+    {
+      "id": "044_flat_screwdriver",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/044_flat_screwdriver_google_16k.tgz",
+      "bytes": 5147902,
+      "etag": "9d20b6d0fd596e15c45927b046b772ba",
+      "last_modified": "2016-04-27T07:36:22.000Z",
+      "sha256": "145589358015d641b1b0998dd8685dc01ed1b6a40535dd18f2063df84f69af91",
+      "mesh": "models/044_flat_screwdriver/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "fb7c48e65cad5c8d4a93405c0d16ea4386026d8fc51e0c082a2de9941f6549e3",
+      "files_sha256": {
+        "models/044_flat_screwdriver/google_16k/kinbody.xml": "eed97a05461e69725c9eed75599d24b08aebc8944f57361213f14949b09bbd46",
+        "models/044_flat_screwdriver/google_16k/nontextured.ply": "b225bec27c96286a140826c02dee384a2c42a5f8482b7ed484cc16c932f690e1",
+        "models/044_flat_screwdriver/google_16k/nontextured.stl": "1fef3ad28feb04c3f9c27704512889fed1a5034f7cef242e38985b6790ff3f5c",
+        "models/044_flat_screwdriver/google_16k/texture_map.png": "c2d2e71467606b9fbad43ebe3574c4df5006fd8eaee23639113dfd023409440a",
+        "models/044_flat_screwdriver/google_16k/textured.dae": "57d41c44b3b6f26c91e2c0413d3e93fcc6524d07ef4f059018dbb211816a5df4",
+        "models/044_flat_screwdriver/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/044_flat_screwdriver/google_16k/textured.obj": "fb7c48e65cad5c8d4a93405c0d16ea4386026d8fc51e0c082a2de9941f6549e3"
+      }
+    },
+    {
+      "id": "048_hammer",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/048_hammer_google_16k.tgz",
+      "bytes": 6172350,
+      "etag": "7254fac4bb7b74945517a6f0d82c3ffc",
+      "last_modified": "2016-04-27T07:36:48.000Z",
+      "sha256": "4745093ebe83e71e4ec80f5fa438a42a7175a0df6e5e2c6964a23085bc6ae195",
+      "mesh": "models/048_hammer/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
+      "files_sha256": {
+        "models/048_hammer/google_16k/kinbody.xml": "5ff09548bbc5a34612f64746cddb13b172d9487754be89cf23648fa08e5a77a2",
+        "models/048_hammer/google_16k/nontextured.ply": "f726e0ad90e86da9c10d627eccf2954f58116ad135cbc53016d269c2086dc0e3",
+        "models/048_hammer/google_16k/nontextured.stl": "2519a9eb1f78079ade8e342c2c8818f1f28066c314656afe5b54f9aa093f585f",
+        "models/048_hammer/google_16k/texture_map.png": "e43d661b221f620e0f87f542682694ce34bb0651a9a9c7c979c4000d8abf1a8c",
+        "models/048_hammer/google_16k/textured.dae": "86926b29eeb0e4a5d5d8970e3ddffa92da1655c7f6b6963782868878a43fdaac",
+        "models/048_hammer/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/048_hammer/google_16k/textured.obj": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430"
+      }
+    },
+    {
+      "id": "050_medium_clamp",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/050_medium_clamp_google_16k.tgz",
+      "bytes": 4618509,
+      "etag": "5ab2c5818d980f28295ea0f468066199",
+      "last_modified": "2016-04-27T07:37:06.000Z",
+      "sha256": "3819dc3db7b11b8df434801c3af926250807a9ba96e0a1e5114e6230174ebd69",
+      "mesh": "models/050_medium_clamp/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "c65fc8ea66ac67c6d1188d045bd4ec9567200a51b25468ec0a884f5b8e9ab1c2",
+      "files_sha256": {
+        "models/050_medium_clamp/google_16k/kinbody.xml": "42a9a89b9ee8012c3a873ae4bc55fbb7202267bcea8592ec6100de79dd69d831",
+        "models/050_medium_clamp/google_16k/nontextured.ply": "d0bd363bb33b6a33f161e688122966f969643c2c55a23c155afb81773d10698b",
+        "models/050_medium_clamp/google_16k/nontextured.stl": "be1251bdc44487921039fbc067502eeb192906309f3bd81a45012b606edb7812",
+        "models/050_medium_clamp/google_16k/texture_map.png": "8a390045833165e74c50f225f2f76ec1cd3d292dadaa91106bcb84f4b40bdcb5",
+        "models/050_medium_clamp/google_16k/textured.dae": "7c1eaea40bebba79e66c676ba010fda0e314d6d7245d0b94d9bae72cea5283e4",
+        "models/050_medium_clamp/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/050_medium_clamp/google_16k/textured.obj": "c65fc8ea66ac67c6d1188d045bd4ec9567200a51b25468ec0a884f5b8e9ab1c2"
+      }
+    },
+    {
+      "id": "051_large_clamp",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/051_large_clamp_google_16k.tgz",
+      "bytes": 5665272,
+      "etag": "cd03464106669e5a4f7db556af618218",
+      "last_modified": "2016-04-27T07:37:27.000Z",
+      "sha256": "c032105498949c61b71a7c9893d2bed9ce617ed62b89085808ab3deff1311f62",
+      "mesh": "models/051_large_clamp/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "114e4394390e0faae3b913c9fe6086b7e741bd3aaeb6add8d95a86332e492773",
+      "files_sha256": {
+        "models/051_large_clamp/google_16k/kinbody.xml": "03456865bc3276c6d71f9eff2e9e5156b8407ef2d67e18fd9ff6fbbd44e8d145",
+        "models/051_large_clamp/google_16k/nontextured.ply": "0480a4c7650871e9747c395d9441ad7ab35646ed6d7efe43f402178903777353",
+        "models/051_large_clamp/google_16k/nontextured.stl": "d936e0860acaa4591bc2d8cd2f169da5e562064c6b7811bfedbb8e9139803633",
+        "models/051_large_clamp/google_16k/texture_map.png": "54c231099ed34c199914bcb3f8956e8eb635a71757ceb75225c5674988b29bcb",
+        "models/051_large_clamp/google_16k/textured.dae": "c393ebb70269174f98ab0bc431724880576a68fefe18561de470d32cfa62efc4",
+        "models/051_large_clamp/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/051_large_clamp/google_16k/textured.obj": "114e4394390e0faae3b913c9fe6086b7e741bd3aaeb6add8d95a86332e492773"
+      }
+    },
+    {
+      "id": "052_extra_large_clamp",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/052_extra_large_clamp_google_16k.tgz",
+      "bytes": 7603758,
+      "etag": "9a6cfaec1a76f9c012e76aef4164187c",
+      "last_modified": "2016-04-27T07:37:49.000Z",
+      "sha256": "326015ef227c0eb21e9bd4080449f442335f26cbd3c2cc09929984804a5b796c",
+      "mesh": "models/052_extra_large_clamp/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "c2274b0a1053bab2259da20945bd0109d08cfcbfb1083196ed81d8c76cd66c9b",
+      "files_sha256": {
+        "models/052_extra_large_clamp/google_16k/kinbody.xml": "f035706c8540578e6b13a57dca97072c912a4cc81776e7235c807e994a8c8ded",
+        "models/052_extra_large_clamp/google_16k/nontextured.ply": "8912f8499c7f6a5f30b89c8aacdeda64a2b8780a308b81d93f7ff5052d4ca54d",
+        "models/052_extra_large_clamp/google_16k/nontextured.stl": "87ab20b96d4c4bb9badafb95d124fe0bef79ae7ed3bc356a82713c7e6d016210",
+        "models/052_extra_large_clamp/google_16k/texture_map.png": "2d5285752100ab614d9723271f6975e01d33aeb1ac5874db7341102d8b76a5f2",
+        "models/052_extra_large_clamp/google_16k/textured.dae": "994c2094588060947373edcb5fa6412e1667b0e5000205b2565008ccee2cf56c",
+        "models/052_extra_large_clamp/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/052_extra_large_clamp/google_16k/textured.obj": "c2274b0a1053bab2259da20945bd0109d08cfcbfb1083196ed81d8c76cd66c9b"
+      }
+    },
+    {
+      "id": "053_mini_soccer_ball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/053_mini_soccer_ball_google_16k.tgz",
+      "bytes": 8117344,
+      "etag": "39e67381b37ff767940306b83eb33b4c",
+      "last_modified": "2016-04-27T07:38:20.000Z",
+      "sha256": "0b89a2eda0103a7c1cd2370145c8307ba949e18d31b5cf566087e544182b7cf6",
+      "mesh": "models/053_mini_soccer_ball/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "fad7fd1bb4fbc700a6b3a72854b488b7560d5155c8fb5954f6d06e4e49c64bf8",
+      "files_sha256": {
+        "models/053_mini_soccer_ball/google_16k/kinbody.xml": "aaea8319267de35cc5f38cf6e184178e1e557e24c4f903aa15df2e6b4cef2b97",
+        "models/053_mini_soccer_ball/google_16k/nontextured.ply": "60d887d502af464ee32be2da88fffcbbe21d906e84d6b1030f95c9aaaa733b89",
+        "models/053_mini_soccer_ball/google_16k/nontextured.stl": "fbd3a3043c4ac01da38e5ad54dee318ee597d41079ad8bb7fe466dcd7c491f8a",
+        "models/053_mini_soccer_ball/google_16k/texture_map.png": "b146adbcb6098b91f4f5a38de909e8b7998d0aac63d469d18262046e05096d60",
+        "models/053_mini_soccer_ball/google_16k/textured.dae": "dab79bf14553cf05e1d3b14ceb78e6ef6e0e51e2e55891bafd2085b61f857287",
+        "models/053_mini_soccer_ball/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/053_mini_soccer_ball/google_16k/textured.obj": "fad7fd1bb4fbc700a6b3a72854b488b7560d5155c8fb5954f6d06e4e49c64bf8"
+      }
+    },
+    {
+      "id": "054_softball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/054_softball_google_16k.tgz",
+      "bytes": 7454537,
+      "etag": "0c399f59770cd016c90f0d3362176073",
+      "last_modified": "2016-04-27T07:38:49.000Z",
+      "sha256": "c8d87659ebc2f6fa7111c455cceb0e8c918a50bd55d1a5201202d19493ce85cc",
+      "mesh": "models/054_softball/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a",
+      "files_sha256": {
+        "models/054_softball/google_16k/kinbody.xml": "fc379cf351c4f35d703aec0858bf33a74c569a81bb7988d03cdb9c2ea3e6b94b",
+        "models/054_softball/google_16k/nontextured.ply": "80555bfac8cfdc8142d8d3f52ca3daeadc9dffa290489223b9158c0dbbe2e120",
+        "models/054_softball/google_16k/nontextured.stl": "6afddb440951214e7f5213f2a35455a394fe00457aa1d4753aa915e5c2d05acd",
+        "models/054_softball/google_16k/texture_map.png": "3948960360dd39ae3e23c0a5e495c583c271a0dfc184d574df9236f2d85f29cb",
+        "models/054_softball/google_16k/textured.dae": "c00393d4d2b8cd20593ea0fad256e25e989f90d39e7aa17b68faa717f65847db",
+        "models/054_softball/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/054_softball/google_16k/textured.obj": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a"
+      }
+    },
+    {
+      "id": "055_baseball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/055_baseball_google_16k.tgz",
+      "bytes": 6820355,
+      "etag": "7482e29d4e5f113d21e1f7a406f62b33",
+      "last_modified": "2016-04-27T07:39:17.000Z",
+      "sha256": "46d0fcd1b8b10622b0adde9fe4eb064dcd37dd236af87fc095dfaf1d85419bd7",
+      "mesh": "models/055_baseball/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "f9b719a13329aafdd5cd9e42717a9420af0b8e0d609670e0132529d4210c8696",
+      "files_sha256": {
+        "models/055_baseball/google_16k/kinbody.xml": "02603e280d6fe6f5728d5cbf5ea85b547e59a9cadae8d95e490a5a9c69fd4716",
+        "models/055_baseball/google_16k/nontextured.ply": "16bf2133992a5ccafbd2ed7fa1ce08428427292a1911a73262bb2381820de1b1",
+        "models/055_baseball/google_16k/nontextured.stl": "c45d15e67963b3c740938f1f286fce63e68fc3235b439acef5b4058d9f88b090",
+        "models/055_baseball/google_16k/texture_map.png": "4441bf4cc4a0836ce90fa0509f8fe9fb6af7bfab6d4ccb4bd9bcd7f842512237",
+        "models/055_baseball/google_16k/textured.dae": "598c36ee0ae67daf5b6b1eece9efb6995b1b15edff828ddda1dc2f5bc481810a",
+        "models/055_baseball/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/055_baseball/google_16k/textured.obj": "f9b719a13329aafdd5cd9e42717a9420af0b8e0d609670e0132529d4210c8696"
+      }
+    },
+    {
+      "id": "056_tennis_ball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/056_tennis_ball_google_16k.tgz",
+      "bytes": 5511226,
+      "etag": "8a3df2d90b791e9e999169203e8bb3ac",
+      "last_modified": "2016-04-27T07:39:35.000Z",
+      "sha256": "881169924fced3273be4972328fb86c1840ba07ec0e56afe0bff78afb2695df8",
+      "mesh": "models/056_tennis_ball/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "30a79e3d5ed50a682285f1b386213cea018786af7bf533ff4d0d02f9114dd030",
+      "files_sha256": {
+        "models/056_tennis_ball/google_16k/kinbody.xml": "aa88530686e35cd7182dc39f7cdf998cd9011b2aec99442e9f3d27a0a2bb1cd5",
+        "models/056_tennis_ball/google_16k/nontextured.ply": "f0e1290dc3b359b9d1d5dbccc2e385293a947e1d6d9940d0d82a845592f71831",
+        "models/056_tennis_ball/google_16k/nontextured.stl": "e4a849e6bbabb5a1f964ad3d9f1e0b5459d5fe481572c47e5e972fb53bfb2dcf",
+        "models/056_tennis_ball/google_16k/texture_map.png": "7e2aef766a39b64dab16fe84e9a4a6779008727946d2a6127c6270eea10fde60",
+        "models/056_tennis_ball/google_16k/textured.dae": "0f8d45b7832327198bd9576e498ccaca849c943da39c122e05e0415b3436bb02",
+        "models/056_tennis_ball/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/056_tennis_ball/google_16k/textured.obj": "30a79e3d5ed50a682285f1b386213cea018786af7bf533ff4d0d02f9114dd030"
+      }
+    },
+    {
+      "id": "057_racquetball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/057_racquetball_google_16k.tgz",
+      "bytes": 5305557,
+      "etag": "fccd67189b0a4a7faba5524ecda167ef",
+      "last_modified": "2016-04-27T07:39:58.000Z",
+      "sha256": "cf27a509bb0d1cd883c34845d8e8ec6c99c4994978944536516e58c58c0c5133",
+      "mesh": "models/057_racquetball/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "dc2bab52aceb7b58b165aeffded7728656aace072036a0ed13391468883ea5f4",
+      "files_sha256": {
+        "models/057_racquetball/google_16k/kinbody.xml": "aa7f43c58ce28a0c41f641156c597978225577f7a60c64b8137a629c747b42e1",
+        "models/057_racquetball/google_16k/nontextured.ply": "d239b903eda4f36772c343f174cf60e2b9663e08f6d91d649c0070b925445ebc",
+        "models/057_racquetball/google_16k/nontextured.stl": "9ff9445d3d88e82963a4d42edef8727e518089091e50eab58a2d2d165d6ba3ed",
+        "models/057_racquetball/google_16k/texture_map.png": "731434186b80edbbdcc21c213a712b5a174af5d6843eb1816b5e2fbc9844c0e2",
+        "models/057_racquetball/google_16k/textured.dae": "06ff5b40ccd45981fd4a5fb843affdc5d6654d31d95eece002cee794a9215320",
+        "models/057_racquetball/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/057_racquetball/google_16k/textured.obj": "dc2bab52aceb7b58b165aeffded7728656aace072036a0ed13391468883ea5f4"
+      }
+    },
+    {
+      "id": "058_golf_ball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/058_golf_ball_google_16k.tgz",
+      "bytes": 5600034,
+      "etag": "294d6a2bba72ae6e3dfb23976366f886",
+      "last_modified": "2016-04-27T07:40:22.000Z",
+      "sha256": "03fe82a744fdd3faa5f36f22e6fc90c00d300969ed7f3357dc75e19a71ea40ad",
+      "mesh": "models/058_golf_ball/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71",
+      "files_sha256": {
+        "models/058_golf_ball/google_16k/kinbody.xml": "179547f95d407da6eadb9ca41c100b526ec11805dbfefdc5bcac0e028fcbb138",
+        "models/058_golf_ball/google_16k/nontextured.ply": "55583a35f7206f401fa5c0aee032e2e2a18446d27947a7b30c1edff7d9e114cc",
+        "models/058_golf_ball/google_16k/nontextured.stl": "2ac70ee360238397a88f2397f17d2019a379a66be141f851fdf349370b304d14",
+        "models/058_golf_ball/google_16k/texture_map.png": "6d8a8a3562bf8efe2a3dda03c587e49ad58ac820aae66e9e84e7f0008fc5a5d0",
+        "models/058_golf_ball/google_16k/textured.dae": "e2c4022e7a953660f76cb3cea86672bf23a99f1f97d5e89349a4ef0190a2d830",
+        "models/058_golf_ball/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/058_golf_ball/google_16k/textured.obj": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71"
+      }
+    },
+    {
+      "id": "059_chain",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/059_chain_google_16k.tgz",
+      "bytes": 5311806,
+      "etag": "73ca899b071e51ef7be218aca2679025",
+      "last_modified": "2016-04-27T07:40:40.000Z",
+      "sha256": "8caef397984232d4cb85bf230d69efc6506621d4d914cdaeb621177e817adfc4",
+      "mesh": "models/059_chain/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "2cd7703949240cf5c440039dc9876bafe05b40492f05ad9b28df3110d08f5053",
+      "files_sha256": {
+        "models/059_chain/google_16k/kinbody.xml": "f47356269e0da210da8075a701369aa17b64d2188905764c8e2140373e627c0b",
+        "models/059_chain/google_16k/nontextured.ply": "8830b6a7864bad7ecab97b6a3daf3c36cdbf8bf444acf605afb5ee50160c63de",
+        "models/059_chain/google_16k/nontextured.stl": "11ef639005aed03d04684439fa139c0ddba9d2e3937fb55562ed6accd8ab9419",
+        "models/059_chain/google_16k/texture_map.png": "b4b24404ff54097c644d359405d6222c6de947a612f394b4a50c7d98f6f6bab6",
+        "models/059_chain/google_16k/textured.dae": "ada3d0571a8f5348e83cb96f1cfbc2a7a7d800080c3d33e6ca3eb5a4d2e90bdc",
+        "models/059_chain/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/059_chain/google_16k/textured.obj": "2cd7703949240cf5c440039dc9876bafe05b40492f05ad9b28df3110d08f5053"
+      }
+    },
+    {
+      "id": "061_foam_brick",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/061_foam_brick_google_16k.tgz",
+      "bytes": 5906030,
+      "etag": "851d7bfd5a10af663eb1dfaa795f3805",
+      "last_modified": "2016-04-27T07:41:04.000Z",
+      "sha256": "945de5118d459a02ae65db06725fc08fdb84c66ae3efefb97cffd599fef679fa",
+      "mesh": "models/061_foam_brick/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "04a5b79997a874638c3ad71044b1ed50fae16148f9bd29629fe37caab3a71d86",
+      "files_sha256": {
+        "models/061_foam_brick/google_16k/kinbody.xml": "1caff657727d0e732ddd46d8dc9dd0033a10daf9a3a6a4273c69584d21e70526",
+        "models/061_foam_brick/google_16k/nontextured.ply": "6e03c6200d800c26ee167ea26843a2dab0b589790e2f7635b04158fc225e3919",
+        "models/061_foam_brick/google_16k/nontextured.stl": "ace355ae68a32dc73d0c84c2da351a80498151aecddc81ca9a37607a725a75c3",
+        "models/061_foam_brick/google_16k/texture_map.png": "bfb6f0049911bc138e4a9e8fa44ce5cd05ada34e42bc8a8d24ddc0b5aebd2712",
+        "models/061_foam_brick/google_16k/textured.dae": "48023ddd82818cea25a1242b7493a9b8aadf061f9fbc0b51e4fbf94f6cc95937",
+        "models/061_foam_brick/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/061_foam_brick/google_16k/textured.obj": "04a5b79997a874638c3ad71044b1ed50fae16148f9bd29629fe37caab3a71d86"
+      }
+    },
+    {
+      "id": "062_dice",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/062_dice_google_16k.tgz",
+      "bytes": 4139253,
+      "etag": "b66625d6a56cd89a1341420a06a852c8",
+      "last_modified": "2016-04-27T07:41:27.000Z",
+      "sha256": "c13a7c2933214030b0020f0cf6c60808320f77d81d119c7813a4322a6c9ca65f",
+      "mesh": "models/062_dice/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "c897dc32ff1acdcc7c3390e193c1378e0ff29e6d664892147a4a52864ce77eb4",
+      "files_sha256": {
+        "models/062_dice/google_16k/kinbody.xml": "e049be0b6298c307df30e7039b0af36f38278098308cfa79ab2857b445f87370",
+        "models/062_dice/google_16k/nontextured.ply": "b0971cb53e8f82bd780b2edb542c5250cf07839314b79e68ae75f9483394797e",
+        "models/062_dice/google_16k/nontextured.stl": "c19f22a596d01aa2572ce58225540c4affc42d98ce972f3c05032ec3b9cc4f47",
+        "models/062_dice/google_16k/texture_map.png": "70f90301572b0066dba4824c41eecbd250eb42538b6fc5b4017eb4654dc1ab72",
+        "models/062_dice/google_16k/textured.dae": "918a1567aac9b7892a8cb8156b1bc3f746bd08bef8aaae4f9e0c81f50d1d66db",
+        "models/062_dice/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/062_dice/google_16k/textured.obj": "c897dc32ff1acdcc7c3390e193c1378e0ff29e6d664892147a4a52864ce77eb4"
+      }
+    },
+    {
+      "id": "063-a_marbles",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/063-a_marbles_google_16k.tgz",
+      "bytes": 9053266,
+      "etag": "b2c6e99473c4cc851594a05bbee3cc49-2",
+      "last_modified": "2016-04-27T07:41:32.000Z",
+      "sha256": "03105748af23a992251d5518c7098d0ec09151f079372e0084eee16fe35962bc",
+      "mesh": "models/063-a_marbles/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "aa855d02d48a77f72e8413dee7d4eafecdd9c991134827ec348d0e05bd4a0d54",
+      "files_sha256": {
+        "models/063-a_marbles/google_16k/kinbody.xml": "f153d43b603b0fab49ed91af5c7f3cf4852e963459386fdd790a326ba5c62da7",
+        "models/063-a_marbles/google_16k/nontextured.ply": "c5778bd2d6cb7779d3d98ae39c1157d46e5aac5789bbe8736eb3a30c808e37d5",
+        "models/063-a_marbles/google_16k/nontextured.stl": "9c1cc37fbd120aecf744325847abec5aeb9c2b98d99cf927ae7b6a901b8fbcf1",
+        "models/063-a_marbles/google_16k/texture_map.png": "1ba21a6ac407ceec1013ac304e5c76bae0019c84afc1aa36c2aa92a958f90933",
+        "models/063-a_marbles/google_16k/textured.dae": "c436583f2f623e9252b614a31093e950b8a5a0c50d09dd46b860566881d34681",
+        "models/063-a_marbles/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/063-a_marbles/google_16k/textured.obj": "aa855d02d48a77f72e8413dee7d4eafecdd9c991134827ec348d0e05bd4a0d54"
+      }
+    },
+    {
+      "id": "063-b_marbles",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/063-b_marbles_google_16k.tgz",
+      "bytes": 5005252,
+      "etag": "7f75f007fcb3e5a0a9ee7b6e811ee749",
+      "last_modified": "2016-04-27T07:41:53.000Z",
+      "sha256": "288e1eea0514a6fe7274a91095435765122d55b8806f1fe200c9e2dc2d3e2aa1",
+      "mesh": "models/063-b_marbles/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db",
+      "files_sha256": {
+        "models/063-b_marbles/google_16k/kinbody.xml": "f153d43b603b0fab49ed91af5c7f3cf4852e963459386fdd790a326ba5c62da7",
+        "models/063-b_marbles/google_16k/nontextured.ply": "2ec3f6beb47332a5e33ac965b2c0090258eed6e651808cf1fcbbd3ee6e4f5743",
+        "models/063-b_marbles/google_16k/nontextured.stl": "331eee0a87ba127a5f6b0eeea43d1a3f49e6208607febedb28cf143387a292a3",
+        "models/063-b_marbles/google_16k/texture_map.png": "bebbce9bbbe85250e52b445136669d001b1052dc407fba934907da383db116a6",
+        "models/063-b_marbles/google_16k/textured.dae": "03cc825c3184229e3a2ee18e976d081f08b9866af2a3aff9b16a54da53f8df1e",
+        "models/063-b_marbles/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/063-b_marbles/google_16k/textured.obj": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db"
+      }
+    },
+    {
+      "id": "065-a_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-a_cups_google_16k.tgz",
+      "bytes": 6515156,
+      "etag": "2bcf36eed47cd0800889c9e519618913",
+      "last_modified": "2016-04-27T07:42:03.000Z",
+      "sha256": "86fb2b59cf9cc570bc5680d9886eb662f3178675485adaa8fa407d3628ad9e3f",
+      "mesh": "models/065-a_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "64ac96911c5686a308b30f1fc5b7671aeea5529de9bc08f99ffc1ca43d7174a1",
+      "files_sha256": {
+        "models/065-a_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-a_cups/google_16k/nontextured.ply": "e6451f354380fbf64a8346fae2a3901ad2e1ba1c07ba2d2137f096c9262026d9",
+        "models/065-a_cups/google_16k/nontextured.stl": "16adb341585d08209a25e8a75ba939f8403c06b1f436db18b0d8ec6c92377bb1",
+        "models/065-a_cups/google_16k/texture_map.png": "2ee658b32a85e85db2fa4ed4af4eeab53271a4b02ca96e35d442a209d99bc342",
+        "models/065-a_cups/google_16k/textured.dae": "2026b4908615713fe2fc921b6edae83cd7f102ebad3667fee787656b5174dbe3",
+        "models/065-a_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-a_cups/google_16k/textured.obj": "64ac96911c5686a308b30f1fc5b7671aeea5529de9bc08f99ffc1ca43d7174a1"
+      }
+    },
+    {
+      "id": "065-b_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-b_cups_google_16k.tgz",
+      "bytes": 7448483,
+      "etag": "96d449a4f7b4805eda3ba496680fec10",
+      "last_modified": "2016-04-27T07:42:20.000Z",
+      "sha256": "da9156918234bd83dbc7cdbd3ed317e9f46535dd12c49bc139c700df08db6576",
+      "mesh": "models/065-b_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "e0ef237cdb96c9b86f6cb03f331b2f30904ab2b37cfdff34dc3649d1343c6488",
+      "files_sha256": {
+        "models/065-b_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-b_cups/google_16k/nontextured.ply": "bc54601151364f2ac27ba0a29b79ed7dd4226f3bc3447ce337b3c42da1895bda",
+        "models/065-b_cups/google_16k/nontextured.stl": "fbb58cad92c872468d858a75eeda8cc6e9725e93ae516f7d8e98789f6448403f",
+        "models/065-b_cups/google_16k/texture_map.png": "73c826ea7e5a88820e6e9f7fbd2f6303ed04af78e324dbd2867fc4e19e156a30",
+        "models/065-b_cups/google_16k/textured.dae": "a23fc179542e1a08e2f58fd88657fa640b298feb7cc2b8bf8b023193812e142c",
+        "models/065-b_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-b_cups/google_16k/textured.obj": "e0ef237cdb96c9b86f6cb03f331b2f30904ab2b37cfdff34dc3649d1343c6488"
+      }
+    },
+    {
+      "id": "065-c_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-c_cups_google_16k.tgz",
+      "bytes": 6936476,
+      "etag": "7c3736aa5ed97cd89a6e879a75145943",
+      "last_modified": "2016-04-27T07:42:42.000Z",
+      "sha256": "d0b2d22a95f8d11715aabcd7ed3cfbf57f1569c4162c9df53a2f58de1b2aeaed",
+      "mesh": "models/065-c_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab",
+      "files_sha256": {
+        "models/065-c_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-c_cups/google_16k/nontextured.ply": "63cc4bff81e0712cb200cd37b55dd45ff794e5358e9863e1711f23ab689c2917",
+        "models/065-c_cups/google_16k/nontextured.stl": "0ef1969362b27c7d69049caeb3511e0083b03a23594851852b11d715be950113",
+        "models/065-c_cups/google_16k/texture_map.png": "3a462a1b5c6de9f549eeba19f3d9d61789a2f77f5b80ec4a6759f89d7bf0af11",
+        "models/065-c_cups/google_16k/textured.dae": "7d15a09a7180cf97d1d1cd3aeaa0a5dfa73db334ed23aa823e777ec3b643c2a6",
+        "models/065-c_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-c_cups/google_16k/textured.obj": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab"
+      }
+    },
+    {
+      "id": "065-d_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-d_cups_google_16k.tgz",
+      "bytes": 8379999,
+      "etag": "90f0c859ad1c6058b5fd7fc80c155c78",
+      "last_modified": "2016-04-27T07:43:07.000Z",
+      "sha256": "b093ed1a691df55bfa263e63d880ba4ac4b91999e7cfb3add0f687a585fbc4fd",
+      "mesh": "models/065-d_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "d78109b34d66a00a3b1b4d78ed8903658a6ef75402ef024e4267310cafe0a018",
+      "files_sha256": {
+        "models/065-d_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-d_cups/google_16k/nontextured.ply": "e2d5d4b1c6b3d9b6429200bf892a048810360f5edbe5eea2034ac2f3b31ff285",
+        "models/065-d_cups/google_16k/nontextured.stl": "935c5e3fb9bb72fd2ce549504192d12de275ed12ff788b07472222ce3018f4a0",
+        "models/065-d_cups/google_16k/texture_map.png": "24ea6bfd7fb9689c36b44cd582ab13cc6c5d833be08968f6b5e62f31b6490e7e",
+        "models/065-d_cups/google_16k/textured.dae": "717d47b8061f6777d230020a1fca5f483ae20e3fec7ccf5bd0f7e6d84a164b87",
+        "models/065-d_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-d_cups/google_16k/textured.obj": "d78109b34d66a00a3b1b4d78ed8903658a6ef75402ef024e4267310cafe0a018"
+      }
+    },
+    {
+      "id": "065-e_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-e_cups_google_16k.tgz",
+      "bytes": 7399213,
+      "etag": "1a82b7281b8337691a4ddf571b5db299",
+      "last_modified": "2016-04-27T07:43:36.000Z",
+      "sha256": "422d71781c7e785c77dbb3d91962c70c514a4c20980b22c76a15f2e3e3dce1f0",
+      "mesh": "models/065-e_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "fac0a5b1337af39b08eaf0f7e7b8e4c9885892157f505e20a8d9ee30a48c4da9",
+      "files_sha256": {
+        "models/065-e_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-e_cups/google_16k/nontextured.ply": "3c2415a5b602c1162693cc1b389b360c42eedb8c970ff8797dfd451126562e74",
+        "models/065-e_cups/google_16k/nontextured.stl": "0912e028ee6759829bf9f32cbf835ad2245d439a657ed844e9854d7f98c6aa2e",
+        "models/065-e_cups/google_16k/texture_map.png": "caf0910378d492c9b9a73dad7cc18186c70204497aef34d5e2a892e49852f011",
+        "models/065-e_cups/google_16k/textured.dae": "7c6e8f328222ec066a3d1858da90e957554c703575d39ced439ced734331b524",
+        "models/065-e_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-e_cups/google_16k/textured.obj": "fac0a5b1337af39b08eaf0f7e7b8e4c9885892157f505e20a8d9ee30a48c4da9"
+      }
+    },
+    {
+      "id": "065-f_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-f_cups_google_16k.tgz",
+      "bytes": 8583322,
+      "etag": "86afd40387280fd9f01310a14d9c7e4e-2",
+      "last_modified": "2016-04-27T07:43:55.000Z",
+      "sha256": "7fdd7fdd257ff47c5ac350720557d308e70090b78860e7c06c289e49473c33d9",
+      "mesh": "models/065-f_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024",
+      "files_sha256": {
+        "models/065-f_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-f_cups/google_16k/nontextured.ply": "d251dcf9c9ace9976d979b76a58b7512f78cb5d45e23e24a9baf5006f521d5c5",
+        "models/065-f_cups/google_16k/nontextured.stl": "e2d2b17a7be6a61198d9d742b4e13d56b9e9f13a4225486eada78862072d6fb7",
+        "models/065-f_cups/google_16k/texture_map.png": "8118d2cbfe6eaa5ddfdb8a0bd0f6e53d077eefe305df20964c56f839355190b7",
+        "models/065-f_cups/google_16k/textured.dae": "dffa728f8433fb02b21379d9a6161b0870271b0650c7cc5e90f6044cd0bbc32a",
+        "models/065-f_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-f_cups/google_16k/textured.obj": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024"
+      }
+    },
+    {
+      "id": "065-g_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-g_cups_google_16k.tgz",
+      "bytes": 8806223,
+      "etag": "0c58b406ea148bd4c435941b1cf74cbf-2",
+      "last_modified": "2016-04-27T07:44:20.000Z",
+      "sha256": "6525ed12b20cc200a2cfe48bee4650fdb825f85df5f44df18ee98c1ca9e19415",
+      "mesh": "models/065-g_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "f67fadd5768490010cfc84304ff5a4b9582fc571502448b0444c6b889b8af5a5",
+      "files_sha256": {
+        "models/065-g_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-g_cups/google_16k/nontextured.ply": "7eca14f36a675d4a2a80c2b6487f8af82a261c1996e7a7df2e927c500177f4f6",
+        "models/065-g_cups/google_16k/nontextured.stl": "2e697572f7a63d057fea4839725e022f7335457be1c90afa2f55cb3ed775a92b",
+        "models/065-g_cups/google_16k/texture_map.png": "1ad36bf05e7c7a958fab07698802e72d8b2c25e1f7ccd318bfb3cd8916cad360",
+        "models/065-g_cups/google_16k/textured.dae": "9e37a7a59f15972267dfb524bc2893af2448c836259d469e8cee39a6b17cec5f",
+        "models/065-g_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-g_cups/google_16k/textured.obj": "f67fadd5768490010cfc84304ff5a4b9582fc571502448b0444c6b889b8af5a5"
+      }
+    },
+    {
+      "id": "065-h_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-h_cups_google_16k.tgz",
+      "bytes": 7196111,
+      "etag": "b7dc083e38e59508082bb55af3f93c83",
+      "last_modified": "2016-04-27T07:44:40.000Z",
+      "sha256": "bb027570e0d5d61d2eb283d3128795db967c44cc1b365a10a9b941a623181509",
+      "mesh": "models/065-h_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165",
+      "files_sha256": {
+        "models/065-h_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-h_cups/google_16k/nontextured.ply": "50d5415ae9e2a99fa462cbc203c6d9abee717ab383286a1ae680705568e4105c",
+        "models/065-h_cups/google_16k/nontextured.stl": "6a0db036c3ae6503d9c315a27e31319065fdae26efe3df15b1242226dde9a652",
+        "models/065-h_cups/google_16k/texture_map.png": "5cbefae11bd0cf7fed1cd22e5e6b5f58e1dea69cd9ba2a87d1649538795e68c4",
+        "models/065-h_cups/google_16k/textured.dae": "10a45036cde40e1a69c60cca0863d7e6c9796a1a7f6ce04b06ff061638a03185",
+        "models/065-h_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-h_cups/google_16k/textured.obj": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165"
+      }
+    },
+    {
+      "id": "065-i_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-i_cups_google_16k.tgz",
+      "bytes": 8181831,
+      "etag": "9a6271745bb17ac72e82296d08f3eb31",
+      "last_modified": "2016-04-27T07:44:57.000Z",
+      "sha256": "6d72d78f23a694c95110db0e75400354a9fbeb2553d5109d7b2ab3e9bec4ebfa",
+      "mesh": "models/065-i_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d",
+      "files_sha256": {
+        "models/065-i_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-i_cups/google_16k/nontextured.ply": "acc456cab7520f833b403373b7226a67b77fa6aad332c54e74f3cf49ddd0bd18",
+        "models/065-i_cups/google_16k/nontextured.stl": "8819ebc7af10fef0dc5be2ead04e3e218e022924fd9d5150fb31e660b5226afa",
+        "models/065-i_cups/google_16k/texture_map.png": "c268887f53490f0152ed94307991849e321df720ddd8a9f6910c773b1fc32e5a",
+        "models/065-i_cups/google_16k/textured.dae": "d2cb84a3f9d32215f9444864963fc2f58bd2e87dfbed6425aed6104fb02be356",
+        "models/065-i_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-i_cups/google_16k/textured.obj": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d"
+      }
+    },
+    {
+      "id": "065-j_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-j_cups_google_16k.tgz",
+      "bytes": 7175168,
+      "etag": "07881b2a6b3c7ae115b5bd6715e09c2b",
+      "last_modified": "2016-04-27T07:45:31.000Z",
+      "sha256": "f5b9299416f5054ead2f3f2a41cee439560148ee33cac3273600472f2d6ac995",
+      "mesh": "models/065-j_cups/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358",
+      "files_sha256": {
+        "models/065-j_cups/google_16k/kinbody.xml": "337093f74f9560df1810cf261aca905b8caeca0e7d16ffa11d464c4b2e5f5771",
+        "models/065-j_cups/google_16k/nontextured.ply": "58514eee97b1b3d05dc91ff7abcf68be3cbbce968b94708a8823e97523878d46",
+        "models/065-j_cups/google_16k/nontextured.stl": "27ffa5d88674de227153593ff298a9edcf87ccfa8f14e59e3a879cf111940f2f",
+        "models/065-j_cups/google_16k/texture_map.png": "40d06bf77391345797546363e0e215ab10761f3610afe3d75ff6e0d6325ad95e",
+        "models/065-j_cups/google_16k/textured.dae": "37ddaa5eaae687259e9877752b491f6863a0f57da1bbdd479d0b28feb721ce94",
+        "models/065-j_cups/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/065-j_cups/google_16k/textured.obj": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358"
+      }
+    },
+    {
+      "id": "070-a_colored_wood_blocks",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/070-a_colored_wood_blocks_google_16k.tgz",
+      "bytes": 10729431,
+      "etag": "a3c4d865702ec7b546f342d3123b200a-2",
+      "last_modified": "2016-04-27T07:45:52.000Z",
+      "sha256": "af9a1f6174562220400688e07264e1d604d28864d3957add1adc9e9aea28f98a",
+      "mesh": "models/070-a_colored_wood_blocks/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "f1d955720db63a8402ae1cdb29ec6a9a66631b65e4fb55d7cc90a5101f2262b6",
+      "files_sha256": {
+        "models/070-a_colored_wood_blocks/google_16k/kinbody.xml": "5be651ac7d18299d40698cd34cdb3f773671d6577634bc9447d03c92460e5669",
+        "models/070-a_colored_wood_blocks/google_16k/nontextured.ply": "30f3f9c0c7816b47ca0b02c03df90817a441a9ebe0364782efe3522110955060",
+        "models/070-a_colored_wood_blocks/google_16k/nontextured.stl": "19571e734ddc8342a236ade39c9b7b1726f7d67ea2932413cdca1fdaecccf563",
+        "models/070-a_colored_wood_blocks/google_16k/texture_map.png": "76de87ab89bbb67d7f0ce4312b8a05dafa4e053cc42b5549765ec5cca27db117",
+        "models/070-a_colored_wood_blocks/google_16k/textured.dae": "3d045a6c3fbb19279d0d6e2cce2b5ec0a73f1c5a3f9d073231a9f6c2731f2f5a",
+        "models/070-a_colored_wood_blocks/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/070-a_colored_wood_blocks/google_16k/textured.obj": "f1d955720db63a8402ae1cdb29ec6a9a66631b65e4fb55d7cc90a5101f2262b6"
+      }
+    },
+    {
+      "id": "070-b_colored_wood_blocks",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/070-b_colored_wood_blocks_google_16k.tgz",
+      "bytes": 4080969,
+      "etag": "f67c9d76385a856ad91212c03541075d",
+      "last_modified": "2016-04-27T07:46:13.000Z",
+      "sha256": "a57a6ca26183522ffeaa6c75e0d7380dee1d68346bd0ae0940c224743aa20c31",
+      "mesh": "models/070-b_colored_wood_blocks/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "63de5911651c2bf02d06110878d89ff50288c0500ec75d4647b2ee28cb86f83a",
+      "files_sha256": {
+        "models/070-b_colored_wood_blocks/google_16k/kinbody.xml": "5be651ac7d18299d40698cd34cdb3f773671d6577634bc9447d03c92460e5669",
+        "models/070-b_colored_wood_blocks/google_16k/nontextured.ply": "d6f045126dfa64cfdd8e9239f78475bc7564a9e36238bae3b613c81b6f4326d0",
+        "models/070-b_colored_wood_blocks/google_16k/nontextured.stl": "0a52b77c04bfa0d83916666065386b9fa563f7f0ef87e8fadeae5aae07d348bb",
+        "models/070-b_colored_wood_blocks/google_16k/texture_map.png": "13b87cfb833a79c5e8de2213c7c8e713a5787071466863797f7d28dd5b676d3b",
+        "models/070-b_colored_wood_blocks/google_16k/textured.dae": "946cceb7303ebd199574f7c4c1896f1117f87944cca8eac9816635e2f98b25df",
+        "models/070-b_colored_wood_blocks/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/070-b_colored_wood_blocks/google_16k/textured.obj": "63de5911651c2bf02d06110878d89ff50288c0500ec75d4647b2ee28cb86f83a"
+      }
+    },
+    {
+      "id": "071_nine_hole_peg_test",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/071_nine_hole_peg_test_google_16k.tgz",
+      "bytes": 9675789,
+      "etag": "143a5357f3b97aea7fada16288f009d1",
+      "last_modified": "2016-06-27T22:46:24.000Z",
+      "sha256": "f8b5af9772d41aba8fef098b83f477b600d5d37f9a908f6ab021588a91995875",
+      "mesh": "models/071_nine_hole_peg_test/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "692f826b1f5ff2422265148ff4e3a488c8dd53ffe429597be52c711fd1edea2f",
+      "files_sha256": {
+        "models/071_nine_hole_peg_test/google_16k/kinbody.xml": "192be34eb008bf4a70ba769ab01adad5c0166872d6a6ee62eb8ed946c20e6295",
+        "models/071_nine_hole_peg_test/google_16k/nontextured.ply": "4a26e62acaccae985985016e48848739ec745a628981bd78e3346c0d5de5714b",
+        "models/071_nine_hole_peg_test/google_16k/nontextured.stl": "817567182d26a5c4b88df53d99cdc3142ceda6640953594ed260153104042cb6",
+        "models/071_nine_hole_peg_test/google_16k/texture_map.png": "7212adf82f7890885d7dabda18eae985c56b2b116e249292afebb1d4f5b19ef3",
+        "models/071_nine_hole_peg_test/google_16k/textured.dae": "e3687a26f296e22865ee47d5f39f19503e8d02f878613b1c27b219afca047365",
+        "models/071_nine_hole_peg_test/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/071_nine_hole_peg_test/google_16k/textured.obj": "692f826b1f5ff2422265148ff4e3a488c8dd53ffe429597be52c711fd1edea2f"
+      }
+    },
+    {
+      "id": "072-a_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-a_toy_airplane_google_16k.tgz",
+      "bytes": 8357444,
+      "etag": "a9e65aed74ffe73e846ea1518ef99f71",
+      "last_modified": "2016-04-27T07:47:05.000Z",
+      "sha256": "a44254c7180f0dfeed69c7b3c5313df60f9f71c5ac2108430926541a61ee1419",
+      "mesh": "models/072-a_toy_airplane/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "0aa9967cf711d603a9af6ab8856bb52dc6759766a1c64155d7804c2ec9341c5f",
+      "files_sha256": {
+        "models/072-a_toy_airplane/google_16k/kinbody.xml": "7391a693487f7d1f3507fe641b2d3f5434346d6cac31ca9b5167a19109ffc91d",
+        "models/072-a_toy_airplane/google_16k/nontextured.ply": "b1a9045da6846b4b4c57536671f00af247aa95de77b576dbfbe714cb7799879d",
+        "models/072-a_toy_airplane/google_16k/nontextured.stl": "ffdf7e62b0a56400aa4f4d0fd70822790deeaf0d7cb0f06be720b6c88c03b4ef",
+        "models/072-a_toy_airplane/google_16k/texture_map.png": "d5a785afc595a7dc0553ed47158dda6a72f3beb5c16d05633e70c6f36193cdd6",
+        "models/072-a_toy_airplane/google_16k/textured.dae": "e1d142fbce2a8d763d7b701c26356ec3eb46efc317374246c810d636e6897070",
+        "models/072-a_toy_airplane/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/072-a_toy_airplane/google_16k/textured.obj": "0aa9967cf711d603a9af6ab8856bb52dc6759766a1c64155d7804c2ec9341c5f"
+      }
+    },
+    {
+      "id": "072-b_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-b_toy_airplane_google_16k.tgz",
+      "bytes": 7804300,
+      "etag": "42f2b9773a8d587051a6a1a65d787456",
+      "last_modified": "2016-04-27T07:47:27.000Z",
+      "sha256": "e8fbdf3e9f1aafdb5c4125e51f37f3ec385b21282784823d8a3d9706e8c40fb0",
+      "mesh": "models/072-b_toy_airplane/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "3ff48cbe1c1156b5c9c68833da051d4f0f9808744ee288a74fe602573c1a9323",
+      "files_sha256": {
+        "models/072-b_toy_airplane/google_16k/kinbody.xml": "7391a693487f7d1f3507fe641b2d3f5434346d6cac31ca9b5167a19109ffc91d",
+        "models/072-b_toy_airplane/google_16k/nontextured.ply": "5232ecc30dba782c387e153642b36371b783029965b9284319cba6b507d2a404",
+        "models/072-b_toy_airplane/google_16k/nontextured.stl": "d060960061caabce75d563990bda83d3c86480cc68793c82e6cda3aea04ef7bb",
+        "models/072-b_toy_airplane/google_16k/texture_map.png": "e96142c18dce66918cebba5f88ec99df3e1e9e59a00bb52a68db0b16cb8b8842",
+        "models/072-b_toy_airplane/google_16k/textured.dae": "f0fe4afb8e52695786a965f1861fe9a53fdd329dab9c5536699e0ea2ccb7c119",
+        "models/072-b_toy_airplane/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/072-b_toy_airplane/google_16k/textured.obj": "3ff48cbe1c1156b5c9c68833da051d4f0f9808744ee288a74fe602573c1a9323"
+      }
+    },
+    {
+      "id": "072-c_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-c_toy_airplane_google_16k.tgz",
+      "bytes": 5486707,
+      "etag": "7e8bbea84537941ea7c21768e52f93d0",
+      "last_modified": "2016-04-27T07:47:49.000Z",
+      "sha256": "fbe708ecb9bcd69b492c6aa6348394823b4a85e2eaf6c0868aa1dadb72cd705c",
+      "mesh": "models/072-c_toy_airplane/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "13e2a289a6feec9c6e287111d6921837224b0f8f68d2d12044f985e49de7efae",
+      "files_sha256": {
+        "models/072-c_toy_airplane/google_16k/kinbody.xml": "7391a693487f7d1f3507fe641b2d3f5434346d6cac31ca9b5167a19109ffc91d",
+        "models/072-c_toy_airplane/google_16k/nontextured.ply": "3722995cdb690eb0cc10d98b2348f3aa690f9979c5ef7747a1b4615108b33b7d",
+        "models/072-c_toy_airplane/google_16k/nontextured.stl": "fac0ab936beba03668d922545f72a9991e1f4b640ab63b48ff0df4fabd9562dc",
+        "models/072-c_toy_airplane/google_16k/texture_map.png": "b41466d7d57b9d8c15becef22fd57227be46a7c1940374e6c5a2f1cca0fda868",
+        "models/072-c_toy_airplane/google_16k/textured.dae": "9985b464c19535dd784c5d4c5cb851b036cd34a54a2e364bd1ded56b771cea29",
+        "models/072-c_toy_airplane/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/072-c_toy_airplane/google_16k/textured.obj": "13e2a289a6feec9c6e287111d6921837224b0f8f68d2d12044f985e49de7efae"
+      }
+    },
+    {
+      "id": "072-d_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-d_toy_airplane_google_16k.tgz",
+      "bytes": 6370669,
+      "etag": "fce8fabcc85cd6c2a3acc9760f7e7ba8",
+      "last_modified": "2016-04-27T07:48:09.000Z",
+      "sha256": "daf4486cd6687986dbae3ccbc45765889e3e01d3827682aac05249733729598a",
+      "mesh": "models/072-d_toy_airplane/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "2b7cd5287823832da61afb61fbfe0b2d3830813ca9b729d76f2c741a1e5623b8",
+      "files_sha256": {
+        "models/072-d_toy_airplane/google_16k/kinbody.xml": "7391a693487f7d1f3507fe641b2d3f5434346d6cac31ca9b5167a19109ffc91d",
+        "models/072-d_toy_airplane/google_16k/nontextured.ply": "26149d359d6e7f3c9465b491a22ee47d676a3d1db4fba30f2e9515a716c3abf3",
+        "models/072-d_toy_airplane/google_16k/nontextured.stl": "bde3cf93f2d70ba164c55a32f78d52d0cfc7a72593fd404505039f577c6ddb48",
+        "models/072-d_toy_airplane/google_16k/texture_map.png": "49f30be7054f9c869c3bb60ec51fb37a334e5f564f8a8070d53867ee321b88c8",
+        "models/072-d_toy_airplane/google_16k/textured.dae": "20f8c9f607cd1e630f6ec8cfc76050193c6d6f904f950c6e89098d29ca59b902",
+        "models/072-d_toy_airplane/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/072-d_toy_airplane/google_16k/textured.obj": "2b7cd5287823832da61afb61fbfe0b2d3830813ca9b729d76f2c741a1e5623b8"
+      }
+    },
+    {
+      "id": "072-e_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-e_toy_airplane_google_16k.tgz",
+      "bytes": 6799728,
+      "etag": "1211d11e946fd8fb937626ffbc717c15",
+      "last_modified": "2016-04-27T07:48:26.000Z",
+      "sha256": "86e0e7fcf5b4243369afdf0a1718ad14efe7e887f88c3f53dbed875780a624a3",
+      "mesh": "models/072-e_toy_airplane/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "be9d1394e3396ec44bb12e57e1ca8e182ce62a26613c2197b8b3920785042ad6",
+      "files_sha256": {
+        "models/072-e_toy_airplane/google_16k/kinbody.xml": "7391a693487f7d1f3507fe641b2d3f5434346d6cac31ca9b5167a19109ffc91d",
+        "models/072-e_toy_airplane/google_16k/nontextured.ply": "9e70df1d635fc18b1de5c9f84a480f3c77b96e166bc1e927ec9d3dc711c40ee9",
+        "models/072-e_toy_airplane/google_16k/nontextured.stl": "8388b19e66702c03d046a019073430e3867afbaf33090c31eb1395bf8e6c1271",
+        "models/072-e_toy_airplane/google_16k/texture_map.png": "72db0c0bd2924e7d26a2a1063d0876486ed3ac70b2e62f9445e25134da4f4a42",
+        "models/072-e_toy_airplane/google_16k/textured.dae": "c3a58f7aa88dfb295f7bf9e570dc6292f3a96b91ed0364727d43774147a8ec93",
+        "models/072-e_toy_airplane/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/072-e_toy_airplane/google_16k/textured.obj": "be9d1394e3396ec44bb12e57e1ca8e182ce62a26613c2197b8b3920785042ad6"
+      }
+    },
+    {
+      "id": "073-a_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-a_lego_duplo_google_16k.tgz",
+      "bytes": 5959299,
+      "etag": "3e2947dce5f20dd2879c9bbe91181b38",
+      "last_modified": "2016-04-27T07:48:36.000Z",
+      "sha256": "8d5079b105cb9171e3be561a6aaedd4a637a2e8c356b6286920a57650925631c",
+      "mesh": "models/073-a_lego_duplo/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "93182333ffe973d09573a1c7bd2b97fbaba75883837fd68aa02f622367f2bcb7",
+      "files_sha256": {
+        "models/073-a_lego_duplo/google_16k/kinbody.xml": "23a9fe95011aeb95cef87f6be80e2013c8656e24b29fb2382ac584a8313c8ab6",
+        "models/073-a_lego_duplo/google_16k/nontextured.ply": "eee2292ca7aeca1be0c182e57ba182742d02f58fb54c94016ba19081d4dd79c2",
+        "models/073-a_lego_duplo/google_16k/nontextured.stl": "a73c590cb28507335c0c2b35d081924466a924b503c3fe7dfcd32cf314f09389",
+        "models/073-a_lego_duplo/google_16k/texture_map.png": "6bea5d098bb6198de7fcf14d23de1cc69c558f4066054ae84bba9d864a761d54",
+        "models/073-a_lego_duplo/google_16k/textured.dae": "22e454f95b543cc2df5319e9cac1afdc1ea0f248e60f5cfb68f40d759e6bc498",
+        "models/073-a_lego_duplo/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/073-a_lego_duplo/google_16k/textured.obj": "93182333ffe973d09573a1c7bd2b97fbaba75883837fd68aa02f622367f2bcb7"
+      }
+    },
+    {
+      "id": "073-b_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-b_lego_duplo_google_16k.tgz",
+      "bytes": 6208671,
+      "etag": "1c25baebb7e993025219cde893b5325d",
+      "last_modified": "2016-04-27T07:49:03.000Z",
+      "sha256": "b3a69eb63adab5236779c790fc2fadf64e9dfaab14640eb5698f1ecb36ed409b",
+      "mesh": "models/073-b_lego_duplo/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "a8e4ef42c5ae96364096e215efc596d8662684d9ecace02c614cba3d9095e597",
+      "files_sha256": {
+        "models/073-b_lego_duplo/google_16k/kinbody.xml": "23a9fe95011aeb95cef87f6be80e2013c8656e24b29fb2382ac584a8313c8ab6",
+        "models/073-b_lego_duplo/google_16k/nontextured.ply": "017c956c50afbf403e89f71477d68bc13f73650105601955f4c727982790f136",
+        "models/073-b_lego_duplo/google_16k/nontextured.stl": "78709a3cc136b39dc7816700c3195e3d2bfa8b0b941f9147b1640f1f76b9a988",
+        "models/073-b_lego_duplo/google_16k/texture_map.png": "19f48ed9faa4fb78f34f4ab9233527e210af4ef43d12f93cc9b09f299bc131d6",
+        "models/073-b_lego_duplo/google_16k/textured.dae": "68c9cd4819db58bddd14ec069743c563645bb6b0e8331f603debdb5116977f5a",
+        "models/073-b_lego_duplo/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/073-b_lego_duplo/google_16k/textured.obj": "a8e4ef42c5ae96364096e215efc596d8662684d9ecace02c614cba3d9095e597"
+      }
+    },
+    {
+      "id": "073-c_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-c_lego_duplo_google_16k.tgz",
+      "bytes": 6040044,
+      "etag": "bb5761e30b178b9c313fc05bbbc6215d",
+      "last_modified": "2016-04-27T07:49:24.000Z",
+      "sha256": "16f76ce8e8dece1b2a31a5aef6b4ad6b7a3605ee3b2c0480a2e80db66784bce8",
+      "mesh": "models/073-c_lego_duplo/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "5099b64929c275c56b4a57e8f45c8037f3278ab4902db5a5d7c70a2e7676f726",
+      "files_sha256": {
+        "models/073-c_lego_duplo/google_16k/kinbody.xml": "23a9fe95011aeb95cef87f6be80e2013c8656e24b29fb2382ac584a8313c8ab6",
+        "models/073-c_lego_duplo/google_16k/nontextured.ply": "a5b354607d75f361a66484a3d3f5fbc0271eb16773ce5e02d0fad019206a5bb7",
+        "models/073-c_lego_duplo/google_16k/nontextured.stl": "77751f47393a6906474791557cdffa0760435f386e6d96285c128b993d8fe321",
+        "models/073-c_lego_duplo/google_16k/texture_map.png": "ce52503dd5725b006020db6bac42337996e1c6940530382a04376e697b234a17",
+        "models/073-c_lego_duplo/google_16k/textured.dae": "072330286c5801de616c9832f8dc5a16d5f5168e9e50e72ce9a002427f5a968e",
+        "models/073-c_lego_duplo/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/073-c_lego_duplo/google_16k/textured.obj": "5099b64929c275c56b4a57e8f45c8037f3278ab4902db5a5d7c70a2e7676f726"
+      }
+    },
+    {
+      "id": "073-d_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-d_lego_duplo_google_16k.tgz",
+      "bytes": 5450906,
+      "etag": "9ae3cba5a38c8cd73fbe736183d01edc",
+      "last_modified": "2016-04-27T07:49:52.000Z",
+      "sha256": "6e358cea49a3e2343cb50606ca639f431ab827b6b824f571b8201c858ebeb520",
+      "mesh": "models/073-d_lego_duplo/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "74ead688f1c4ecaae755a10dde5b031aba54127d90a4b1f0a6979cff6e74c7dd",
+      "files_sha256": {
+        "models/073-d_lego_duplo/google_16k/kinbody.xml": "23a9fe95011aeb95cef87f6be80e2013c8656e24b29fb2382ac584a8313c8ab6",
+        "models/073-d_lego_duplo/google_16k/nontextured.ply": "867724e4de5f9da7913f3dad786a09cbd0de8ce536c04071753b47874901f41e",
+        "models/073-d_lego_duplo/google_16k/nontextured.stl": "9861c9f3e38053bee1bcc617e8533928d104ab517f3a35d4437c4692ea8df2dc",
+        "models/073-d_lego_duplo/google_16k/texture_map.png": "cc5743a06da3da15b75a2ed85254e4fb63c133f74fde7c423291a15050124b8e",
+        "models/073-d_lego_duplo/google_16k/textured.dae": "fbd568fd174006991160826ae05c1603c4a25428131080295023ad395d7ab12a",
+        "models/073-d_lego_duplo/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/073-d_lego_duplo/google_16k/textured.obj": "74ead688f1c4ecaae755a10dde5b031aba54127d90a4b1f0a6979cff6e74c7dd"
+      }
+    },
+    {
+      "id": "073-e_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-e_lego_duplo_google_16k.tgz",
+      "bytes": 6790710,
+      "etag": "5c4f8db30c0a6f68b19e20de20a41f4f",
+      "last_modified": "2016-04-27T07:50:16.000Z",
+      "sha256": "2f4b7286b84487ebbbb8285c10bb199bcc29af433e261f482a488b37a53fffb2",
+      "mesh": "models/073-e_lego_duplo/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "e943c5fbfde2fff2569ceb68392094f76a4a91103bf18195bb0206bf573f63cd",
+      "files_sha256": {
+        "models/073-e_lego_duplo/google_16k/kinbody.xml": "23a9fe95011aeb95cef87f6be80e2013c8656e24b29fb2382ac584a8313c8ab6",
+        "models/073-e_lego_duplo/google_16k/nontextured.ply": "b0ad11936f1f1d12aa6a372336f823277bd215b32a0818b6655adca8c55953a4",
+        "models/073-e_lego_duplo/google_16k/nontextured.stl": "6d2964e9fe336da7d313d66a495c66d2e3da053b17a93aa79ad17b676c3ff2af",
+        "models/073-e_lego_duplo/google_16k/texture_map.png": "ea965c23ab25ea5d4d6219dcdc5aa1f4aefb55bb7b6490841be75cca533e161c",
+        "models/073-e_lego_duplo/google_16k/textured.dae": "e085e4d7fd77cc6672b6b7bc61e511d1b969908d76ff5bca59eb8a278cf002a5",
+        "models/073-e_lego_duplo/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/073-e_lego_duplo/google_16k/textured.obj": "e943c5fbfde2fff2569ceb68392094f76a4a91103bf18195bb0206bf573f63cd"
+      }
+    },
+    {
+      "id": "073-f_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-f_lego_duplo_google_16k.tgz",
+      "bytes": 6495157,
+      "etag": "7b3e0fb36002b17b486bf9ee8708ee90",
+      "last_modified": "2016-04-27T07:50:40.000Z",
+      "sha256": "3695f0f6c0d81e7d036cf2d446b4e8e6538cebf8de9e52b43b91edd3af8dacae",
+      "mesh": "models/073-f_lego_duplo/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "f3e4b3a365597776ecf34729c7922b159e78c8060cff9bfd30ed8079913d7e78",
+      "files_sha256": {
+        "models/073-f_lego_duplo/google_16k/kinbody.xml": "23a9fe95011aeb95cef87f6be80e2013c8656e24b29fb2382ac584a8313c8ab6",
+        "models/073-f_lego_duplo/google_16k/nontextured.ply": "751ce606f935b5ab2f6fca0414b5cedcd66507c420546fd64ac4de5e0769806c",
+        "models/073-f_lego_duplo/google_16k/nontextured.stl": "cae73b7d0d77234735eb221cce6e967bfdf70db46fefdf1b6d66ed6b98221a9e",
+        "models/073-f_lego_duplo/google_16k/texture_map.png": "fb49ecb370eef88bde9f16ed0337041382f28294511a66edbb7f9030d93e6151",
+        "models/073-f_lego_duplo/google_16k/textured.dae": "fc73094af6864d236f737ad4add09daeb6be14f295ac297f9155e49dec086b37",
+        "models/073-f_lego_duplo/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/073-f_lego_duplo/google_16k/textured.obj": "f3e4b3a365597776ecf34729c7922b159e78c8060cff9bfd30ed8079913d7e78"
+      }
+    },
+    {
+      "id": "073-g_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-g_lego_duplo_google_16k.tgz",
+      "bytes": 8127224,
+      "etag": "0747deb4d3d290a9a31e02544910cf03",
+      "last_modified": "2016-04-27T07:51:00.000Z",
+      "sha256": "483304ca904e7bef0cc76cf6291055063db35207f2a031faec66d1cda1d380ea",
+      "mesh": "models/073-g_lego_duplo/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "fa247f58e7223fb2f90d52ed7b7811dc198964fac3f4ad9e027e4c8affed6cbd",
+      "files_sha256": {
+        "models/073-g_lego_duplo/google_16k/kinbody.xml": "23a9fe95011aeb95cef87f6be80e2013c8656e24b29fb2382ac584a8313c8ab6",
+        "models/073-g_lego_duplo/google_16k/nontextured.ply": "9bf17cf4940e5208d25955afd0484392ca8b972e8634a2353d29b17ebbd0961e",
+        "models/073-g_lego_duplo/google_16k/nontextured.stl": "62b4b3f91c63591253e0cbcfd8952258598c0c82b43246b64e13bd39d898d2b9",
+        "models/073-g_lego_duplo/google_16k/texture_map.png": "bf7c3be0bc95b6f81ac1fbc61e877dcd9bd0e89d3dcb41a82d7d32f9aeefb621",
+        "models/073-g_lego_duplo/google_16k/textured.dae": "732501a84cb736c9ef8252d23c6b2a0603c45f0c8a6f9c144c5d10c3916722c4",
+        "models/073-g_lego_duplo/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/073-g_lego_duplo/google_16k/textured.obj": "fa247f58e7223fb2f90d52ed7b7811dc198964fac3f4ad9e027e4c8affed6cbd"
+      }
+    },
+    {
+      "id": "076_timer",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/076_timer_google_16k.tgz",
+      "bytes": 45,
+      "etag": "30145c534d65e2e98357f7a57c38ba00",
+      "last_modified": "2016-04-27T07:51:19.000Z",
+      "sha256": "f7ae19926b6cf6b4821ff66812413dd37dc084a513c5526efea0ed9e8c9be555",
+      "mesh": null,
+      "status": "upstream_empty_archive"
+    },
+    {
+      "id": "077_rubiks_cube",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/077_rubiks_cube_google_16k.tgz",
+      "bytes": 5816951,
+      "etag": "55d55f3662877a17e110d5b7c8cd43c4",
+      "last_modified": "2016-04-27T07:51:19.000Z",
+      "sha256": "f5a44bde4605f402247e7f4b5e2ef93469dabfd07062cb2b67efdcdbe088587c",
+      "mesh": "models/077_rubiks_cube/google_16k/textured.obj",
+      "status": "verified_mesh",
+      "mesh_sha256": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84",
+      "files_sha256": {
+        "models/077_rubiks_cube/google_16k/kinbody.xml": "c7e34b01dbfe93eff5cfa5fb6a4e0b9264c8b7381e1f6e4b646825c69e1e8254",
+        "models/077_rubiks_cube/google_16k/nontextured.ply": "9ba00624e52077905d79271f919aeda43e491ebf8d59e4e33ae3068a320d1a18",
+        "models/077_rubiks_cube/google_16k/nontextured.stl": "33e4f6da6aaf4aca4549ba866ccefc1b9ddcb5c77f2ed65e25620b68176fb681",
+        "models/077_rubiks_cube/google_16k/texture_map.png": "15577097b3a0555f9af89331745d8b9b61937a96a3c96dfa9b163b57be8e7598",
+        "models/077_rubiks_cube/google_16k/textured.dae": "97cea06bc0d34a687f3282dc8bfd47b13ad2f301670e14ea3a115fba13452c97",
+        "models/077_rubiks_cube/google_16k/textured.mtl": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e",
+        "models/077_rubiks_cube/google_16k/textured.obj": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84"
+      }
+    }
+  ],
+  "failures": []
+}

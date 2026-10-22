@@ -23,7 +23,7 @@ dist/
 
 # Generated runs, training data and artifacts
 /runs/
-/datasets/
+/datasets
 /data/
 /checkpoints/
 /outputs/

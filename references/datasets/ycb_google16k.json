@@ -1,0 +1,570 @@
+{
+  "dataset": "YCB Google 16k",
+  "source": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "license": "CC-BY-4.0",
+  "retrieved_utc": "2026-10-21T10:14:41.134644+00:00",
+  "paper_evaluation_split": "unknown; public availability is not the paper's 78-instance list",
+  "upstream_checksum": "S3 ETag; multipart ETags are not file MD5 or SHA-256",
+  "objects": [
+    {
+      "id": "002_master_chef_can",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/002_master_chef_can_google_16k.tgz",
+      "bytes": 11741544,
+      "etag": "5c61f063d894d3d0f3d8541e19500c00-2",
+      "last_modified": "2016-04-27T07:21:25.000Z"
+    },
+    {
+      "id": "003_cracker_box",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/003_cracker_box_google_16k.tgz",
+      "bytes": 11434893,
+      "etag": "e7b81ed593c08d77abb94c6308d37d2d-2",
+      "last_modified": "2016-04-27T07:21:51.000Z"
+    },
+    {
+      "id": "004_sugar_box",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/004_sugar_box_google_16k.tgz",
+      "bytes": 12636314,
+      "etag": "c6e7720a4f7392b3061f5e13f55309d3-2",
+      "last_modified": "2016-04-27T07:22:16.000Z"
+    },
+    {
+      "id": "005_tomato_soup_can",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/005_tomato_soup_can_google_16k.tgz",
+      "bytes": 10606298,
+      "etag": "0470dd14a5d0c1d5568454e756a9c8cc-2",
+      "last_modified": "2016-04-27T07:22:39.000Z"
+    },
+    {
+      "id": "006_mustard_bottle",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/006_mustard_bottle_google_16k.tgz",
+      "bytes": 10703139,
+      "etag": "36d5d7cea8336172a8cdc34b253459d8-2",
+      "last_modified": "2016-04-27T07:23:08.000Z"
+    },
+    {
+      "id": "007_tuna_fish_can",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/007_tuna_fish_can_google_16k.tgz",
+      "bytes": 8938529,
+      "etag": "ca3491a8f523e5732a369638969abfbe-2",
+      "last_modified": "2016-04-27T07:23:42.000Z"
+    },
+    {
+      "id": "008_pudding_box",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/008_pudding_box_google_16k.tgz",
+      "bytes": 10164954,
+      "etag": "2be4ac6b48cd33ae6e99219744f3954e-2",
+      "last_modified": "2016-04-27T07:24:05.000Z"
+    },
+    {
+      "id": "009_gelatin_box",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/009_gelatin_box_google_16k.tgz",
+      "bytes": 9815773,
+      "etag": "3b700ed2ffc1adbf0eb18630a0b0ed00-2",
+      "last_modified": "2016-04-27T07:24:25.000Z"
+    },
+    {
+      "id": "010_potted_meat_can",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/010_potted_meat_can_google_16k.tgz",
+      "bytes": 9656325,
+      "etag": "99235eed899b26ccfe952958696e5272-2",
+      "last_modified": "2016-04-27T07:24:44.000Z"
+    },
+    {
+      "id": "011_banana",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/011_banana_google_16k.tgz",
+      "bytes": 5715660,
+      "etag": "275ba05bfb2d9b173cf6517d8c004764",
+      "last_modified": "2016-04-27T07:25:08.000Z"
+    },
+    {
+      "id": "012_strawberry",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/012_strawberry_google_16k.tgz",
+      "bytes": 6888074,
+      "etag": "bd8f26a2eab2592fb6f6307c0ff3f98b",
+      "last_modified": "2016-04-27T07:25:36.000Z"
+    },
+    {
+      "id": "013_apple",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/013_apple_google_16k.tgz",
+      "bytes": 5950199,
+      "etag": "00dd0ef498ee16073ff6cbc4fbb87437",
+      "last_modified": "2016-04-27T07:25:57.000Z"
+    },
+    {
+      "id": "014_lemon",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/014_lemon_google_16k.tgz",
+      "bytes": 5501313,
+      "etag": "6ed9371242738f68c6ef7734312e4864",
+      "last_modified": "2016-04-27T07:26:16.000Z"
+    },
+    {
+      "id": "015_peach",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/015_peach_google_16k.tgz",
+      "bytes": 4789671,
+      "etag": "2c15077ca2c64050d0a98a0f2dccc9d8",
+      "last_modified": "2016-04-27T07:26:49.000Z"
+    },
+    {
+      "id": "016_pear",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/016_pear_google_16k.tgz",
+      "bytes": 5905739,
+      "etag": "793048145136755fb63266377eef618d",
+      "last_modified": "2016-04-27T07:27:08.000Z"
+    },
+    {
+      "id": "017_orange",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/017_orange_google_16k.tgz",
+      "bytes": 5221002,
+      "etag": "9362586305b988f8700c6ebc1e1790d8",
+      "last_modified": "2016-04-27T07:27:32.000Z"
+    },
+    {
+      "id": "018_plum",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/018_plum_google_16k.tgz",
+      "bytes": 4779356,
+      "etag": "c6e81eec7dd6ff9367ae22a9d6b15f5d",
+      "last_modified": "2016-04-27T07:27:54.000Z"
+    },
+    {
+      "id": "019_pitcher_base",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/019_pitcher_base_google_16k.tgz",
+      "bytes": 7017301,
+      "etag": "a2dbdbdf8c29b61b456900fd10b1028e",
+      "last_modified": "2016-04-27T07:28:17.000Z"
+    },
+    {
+      "id": "021_bleach_cleanser",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/021_bleach_cleanser_google_16k.tgz",
+      "bytes": 10668522,
+      "etag": "f79a9159dbd124e4f75d1fcaffeb71fe-2",
+      "last_modified": "2016-04-27T07:28:46.000Z"
+    },
+    {
+      "id": "022_windex_bottle",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/022_windex_bottle_google_16k.tgz",
+      "bytes": 7944427,
+      "etag": "64b2ed75a8939d2ccbf2a00f47ce70b5",
+      "last_modified": "2016-04-27T07:29:12.000Z"
+    },
+    {
+      "id": "024_bowl",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/024_bowl_google_16k.tgz",
+      "bytes": 7253020,
+      "etag": "a9eb74f3a3d45c51c00507ee8cbf4ca2",
+      "last_modified": "2016-04-27T07:29:33.000Z"
+    },
+    {
+      "id": "025_mug",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/025_mug_google_16k.tgz",
+      "bytes": 7658239,
+      "etag": "497494d2da0461518572badbc8fe10a0",
+      "last_modified": "2016-04-27T07:29:54.000Z"
+    },
+    {
+      "id": "026_sponge",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/026_sponge_google_16k.tgz",
+      "bytes": 11853906,
+      "etag": "daea9c54a197d4caecb6a510fcb95e24-2",
+      "last_modified": "2016-04-27T07:30:54.000Z"
+    },
+    {
+      "id": "027_skillet",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/027_skillet_google_16k.tgz",
+      "bytes": 11043323,
+      "etag": "03e4cd8f10cd6cd07026f5a88abf5684",
+      "last_modified": "2016-06-27T21:25:33.000Z"
+    },
+    {
+      "id": "028_skillet_lid",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/028_skillet_lid_google_16k.tgz",
+      "bytes": 3966997,
+      "etag": "383201e08f0e0e1719f587af092baffd",
+      "last_modified": "2016-04-27T07:32:03.000Z"
+    },
+    {
+      "id": "029_plate",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/029_plate_google_16k.tgz",
+      "bytes": 10003217,
+      "etag": "b9b0841fcb358bd509c5f9c7679e1fdf-2",
+      "last_modified": "2016-04-27T07:32:22.000Z"
+    },
+    {
+      "id": "030_fork",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/030_fork_google_16k.tgz",
+      "bytes": 4361138,
+      "etag": "a86404c701bd6f9aeb282c1cb2e81294",
+      "last_modified": "2016-04-27T07:32:41.000Z"
+    },
+    {
+      "id": "031_spoon",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/031_spoon_google_16k.tgz",
+      "bytes": 4515365,
+      "etag": "d6c3f392f34a92c9302c0323fff4e45c",
+      "last_modified": "2016-04-27T07:32:46.000Z"
+    },
+    {
+      "id": "032_knife",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/032_knife_google_16k.tgz",
+      "bytes": 4172608,
+      "etag": "bcf328c75620e2de71abff47b7cfedfe",
+      "last_modified": "2016-04-27T07:32:53.000Z"
+    },
+    {
+      "id": "033_spatula",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/033_spatula_google_16k.tgz",
+      "bytes": 5372446,
+      "etag": "3c0f4364d38cc3449af1417b8a14c4e5",
+      "last_modified": "2016-04-27T07:32:59.000Z"
+    },
+    {
+      "id": "035_power_drill",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/035_power_drill_google_16k.tgz",
+      "bytes": 7352747,
+      "etag": "a6463c4b44bbe3ab62d9d72719cccbd3",
+      "last_modified": "2016-04-27T07:33:17.000Z"
+    },
+    {
+      "id": "036_wood_block",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/036_wood_block_google_16k.tgz",
+      "bytes": 11493368,
+      "etag": "537030007fe3b6a23c96124255324d10-2",
+      "last_modified": "2016-04-27T07:33:38.000Z"
+    },
+    {
+      "id": "037_scissors",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/037_scissors_google_16k.tgz",
+      "bytes": 4725522,
+      "etag": "abc88c10ab6a649656a8e99e75b9e4d2",
+      "last_modified": "2016-06-27T21:33:20.000Z"
+    },
+    {
+      "id": "038_padlock",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/038_padlock_google_16k.tgz",
+      "bytes": 8334460,
+      "etag": "3ec2a9e727f67f4deb2db1e4d27feb0b",
+      "last_modified": "2016-04-27T07:34:47.000Z"
+    },
+    {
+      "id": "040_large_marker",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/040_large_marker_google_16k.tgz",
+      "bytes": 4902250,
+      "etag": "510a3627516375d99140eabc86453709",
+      "last_modified": "2016-04-27T07:35:12.000Z"
+    },
+    {
+      "id": "042_adjustable_wrench",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/042_adjustable_wrench_google_16k.tgz",
+      "bytes": 6744461,
+      "etag": "f021f79c1a124cbe78a8d7cc76ac76ce",
+      "last_modified": "2016-04-27T07:35:42.000Z"
+    },
+    {
+      "id": "043_phillips_screwdriver",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/043_phillips_screwdriver_google_16k.tgz",
+      "bytes": 5287317,
+      "etag": "213729a7a1b67713383351dd367a6925",
+      "last_modified": "2016-04-27T07:36:01.000Z"
+    },
+    {
+      "id": "044_flat_screwdriver",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/044_flat_screwdriver_google_16k.tgz",
+      "bytes": 5147902,
+      "etag": "9d20b6d0fd596e15c45927b046b772ba",
+      "last_modified": "2016-04-27T07:36:22.000Z"
+    },
+    {
+      "id": "048_hammer",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/048_hammer_google_16k.tgz",
+      "bytes": 6172350,
+      "etag": "7254fac4bb7b74945517a6f0d82c3ffc",
+      "last_modified": "2016-04-27T07:36:48.000Z"
+    },
+    {
+      "id": "050_medium_clamp",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/050_medium_clamp_google_16k.tgz",
+      "bytes": 4618509,
+      "etag": "5ab2c5818d980f28295ea0f468066199",
+      "last_modified": "2016-04-27T07:37:06.000Z"
+    },
+    {
+      "id": "051_large_clamp",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/051_large_clamp_google_16k.tgz",
+      "bytes": 5665272,
+      "etag": "cd03464106669e5a4f7db556af618218",
+      "last_modified": "2016-04-27T07:37:27.000Z"
+    },
+    {
+      "id": "052_extra_large_clamp",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/052_extra_large_clamp_google_16k.tgz",
+      "bytes": 7603758,
+      "etag": "9a6cfaec1a76f9c012e76aef4164187c",
+      "last_modified": "2016-04-27T07:37:49.000Z"
+    },
+    {
+      "id": "053_mini_soccer_ball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/053_mini_soccer_ball_google_16k.tgz",
+      "bytes": 8117344,
+      "etag": "39e67381b37ff767940306b83eb33b4c",
+      "last_modified": "2016-04-27T07:38:20.000Z"
+    },
+    {
+      "id": "054_softball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/054_softball_google_16k.tgz",
+      "bytes": 7454537,
+      "etag": "0c399f59770cd016c90f0d3362176073",
+      "last_modified": "2016-04-27T07:38:49.000Z"
+    },
+    {
+      "id": "055_baseball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/055_baseball_google_16k.tgz",
+      "bytes": 6820355,
+      "etag": "7482e29d4e5f113d21e1f7a406f62b33",
+      "last_modified": "2016-04-27T07:39:17.000Z"
+    },
+    {
+      "id": "056_tennis_ball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/056_tennis_ball_google_16k.tgz",
+      "bytes": 5511226,
+      "etag": "8a3df2d90b791e9e999169203e8bb3ac",
+      "last_modified": "2016-04-27T07:39:35.000Z"
+    },
+    {
+      "id": "057_racquetball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/057_racquetball_google_16k.tgz",
+      "bytes": 5305557,
+      "etag": "fccd67189b0a4a7faba5524ecda167ef",
+      "last_modified": "2016-04-27T07:39:58.000Z"
+    },
+    {
+      "id": "058_golf_ball",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/058_golf_ball_google_16k.tgz",
+      "bytes": 5600034,
+      "etag": "294d6a2bba72ae6e3dfb23976366f886",
+      "last_modified": "2016-04-27T07:40:22.000Z"
+    },
+    {
+      "id": "059_chain",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/059_chain_google_16k.tgz",
+      "bytes": 5311806,
+      "etag": "73ca899b071e51ef7be218aca2679025",
+      "last_modified": "2016-04-27T07:40:40.000Z"
+    },
+    {
+      "id": "061_foam_brick",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/061_foam_brick_google_16k.tgz",
+      "bytes": 5906030,
+      "etag": "851d7bfd5a10af663eb1dfaa795f3805",
+      "last_modified": "2016-04-27T07:41:04.000Z"
+    },
+    {
+      "id": "062_dice",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/062_dice_google_16k.tgz",
+      "bytes": 4139253,
+      "etag": "b66625d6a56cd89a1341420a06a852c8",
+      "last_modified": "2016-04-27T07:41:27.000Z"
+    },
+    {
+      "id": "063-a_marbles",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/063-a_marbles_google_16k.tgz",
+      "bytes": 9053266,
+      "etag": "b2c6e99473c4cc851594a05bbee3cc49-2",
+      "last_modified": "2016-04-27T07:41:32.000Z"
+    },
+    {
+      "id": "063-b_marbles",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/063-b_marbles_google_16k.tgz",
+      "bytes": 5005252,
+      "etag": "7f75f007fcb3e5a0a9ee7b6e811ee749",
+      "last_modified": "2016-04-27T07:41:53.000Z"
+    },
+    {
+      "id": "065-a_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-a_cups_google_16k.tgz",
+      "bytes": 6515156,
+      "etag": "2bcf36eed47cd0800889c9e519618913",
+      "last_modified": "2016-04-27T07:42:03.000Z"
+    },
+    {
+      "id": "065-b_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-b_cups_google_16k.tgz",
+      "bytes": 7448483,
+      "etag": "96d449a4f7b4805eda3ba496680fec10",
+      "last_modified": "2016-04-27T07:42:20.000Z"
+    },
+    {
+      "id": "065-c_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-c_cups_google_16k.tgz",
+      "bytes": 6936476,
+      "etag": "7c3736aa5ed97cd89a6e879a75145943",
+      "last_modified": "2016-04-27T07:42:42.000Z"
+    },
+    {
+      "id": "065-d_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-d_cups_google_16k.tgz",
+      "bytes": 8379999,
+      "etag": "90f0c859ad1c6058b5fd7fc80c155c78",
+      "last_modified": "2016-04-27T07:43:07.000Z"
+    },
+    {
+      "id": "065-e_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-e_cups_google_16k.tgz",
+      "bytes": 7399213,
+      "etag": "1a82b7281b8337691a4ddf571b5db299",
+      "last_modified": "2016-04-27T07:43:36.000Z"
+    },
+    {
+      "id": "065-f_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-f_cups_google_16k.tgz",
+      "bytes": 8583322,
+      "etag": "86afd40387280fd9f01310a14d9c7e4e-2",
+      "last_modified": "2016-04-27T07:43:55.000Z"
+    },
+    {
+      "id": "065-g_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-g_cups_google_16k.tgz",
+      "bytes": 8806223,
+      "etag": "0c58b406ea148bd4c435941b1cf74cbf-2",
+      "last_modified": "2016-04-27T07:44:20.000Z"
+    },
+    {
+      "id": "065-h_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-h_cups_google_16k.tgz",
+      "bytes": 7196111,
+      "etag": "b7dc083e38e59508082bb55af3f93c83",
+      "last_modified": "2016-04-27T07:44:40.000Z"
+    },
+    {
+      "id": "065-i_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-i_cups_google_16k.tgz",
+      "bytes": 8181831,
+      "etag": "9a6271745bb17ac72e82296d08f3eb31",
+      "last_modified": "2016-04-27T07:44:57.000Z"
+    },
+    {
+      "id": "065-j_cups",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/065-j_cups_google_16k.tgz",
+      "bytes": 7175168,
+      "etag": "07881b2a6b3c7ae115b5bd6715e09c2b",
+      "last_modified": "2016-04-27T07:45:31.000Z"
+    },
+    {
+      "id": "070-a_colored_wood_blocks",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/070-a_colored_wood_blocks_google_16k.tgz",
+      "bytes": 10729431,
+      "etag": "a3c4d865702ec7b546f342d3123b200a-2",
+      "last_modified": "2016-04-27T07:45:52.000Z"
+    },
+    {
+      "id": "070-b_colored_wood_blocks",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/070-b_colored_wood_blocks_google_16k.tgz",
+      "bytes": 4080969,
+      "etag": "f67c9d76385a856ad91212c03541075d",
+      "last_modified": "2016-04-27T07:46:13.000Z"
+    },
+    {
+      "id": "071_nine_hole_peg_test",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/071_nine_hole_peg_test_google_16k.tgz",
+      "bytes": 9675789,
+      "etag": "143a5357f3b97aea7fada16288f009d1",
+      "last_modified": "2016-06-27T22:46:24.000Z"
+    },
+    {
+      "id": "072-a_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-a_toy_airplane_google_16k.tgz",
+      "bytes": 8357444,
+      "etag": "a9e65aed74ffe73e846ea1518ef99f71",
+      "last_modified": "2016-04-27T07:47:05.000Z"
+    },
+    {
+      "id": "072-b_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-b_toy_airplane_google_16k.tgz",
+      "bytes": 7804300,
+      "etag": "42f2b9773a8d587051a6a1a65d787456",
+      "last_modified": "2016-04-27T07:47:27.000Z"
+    },
+    {
+      "id": "072-c_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-c_toy_airplane_google_16k.tgz",
+      "bytes": 5486707,
+      "etag": "7e8bbea84537941ea7c21768e52f93d0",
+      "last_modified": "2016-04-27T07:47:49.000Z"
+    },
+    {
+      "id": "072-d_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-d_toy_airplane_google_16k.tgz",
+      "bytes": 6370669,
+      "etag": "fce8fabcc85cd6c2a3acc9760f7e7ba8",
+      "last_modified": "2016-04-27T07:48:09.000Z"
+    },
+    {
+      "id": "072-e_toy_airplane",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/072-e_toy_airplane_google_16k.tgz",
+      "bytes": 6799728,
+      "etag": "1211d11e946fd8fb937626ffbc717c15",
+      "last_modified": "2016-04-27T07:48:26.000Z"
+    },
+    {
+      "id": "073-a_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-a_lego_duplo_google_16k.tgz",
+      "bytes": 5959299,
+      "etag": "3e2947dce5f20dd2879c9bbe91181b38",
+      "last_modified": "2016-04-27T07:48:36.000Z"
+    },
+    {
+      "id": "073-b_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-b_lego_duplo_google_16k.tgz",
+      "bytes": 6208671,
+      "etag": "1c25baebb7e993025219cde893b5325d",
+      "last_modified": "2016-04-27T07:49:03.000Z"
+    },
+    {
+      "id": "073-c_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-c_lego_duplo_google_16k.tgz",
+      "bytes": 6040044,
+      "etag": "bb5761e30b178b9c313fc05bbbc6215d",
+      "last_modified": "2016-04-27T07:49:24.000Z"
+    },
+    {
+      "id": "073-d_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-d_lego_duplo_google_16k.tgz",
+      "bytes": 5450906,
+      "etag": "9ae3cba5a38c8cd73fbe736183d01edc",
+      "last_modified": "2016-04-27T07:49:52.000Z"
+    },
+    {
+      "id": "073-e_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-e_lego_duplo_google_16k.tgz",
+      "bytes": 6790710,
+      "etag": "5c4f8db30c0a6f68b19e20de20a41f4f",
+      "last_modified": "2016-04-27T07:50:16.000Z"
+    },
+    {
+      "id": "073-f_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-f_lego_duplo_google_16k.tgz",
+      "bytes": 6495157,
+      "etag": "7b3e0fb36002b17b486bf9ee8708ee90",
+      "last_modified": "2016-04-27T07:50:40.000Z"
+    },
+    {
+      "id": "073-g_lego_duplo",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/073-g_lego_duplo_google_16k.tgz",
+      "bytes": 8127224,
+      "etag": "0747deb4d3d290a9a31e02544910cf03",
+      "last_modified": "2016-04-27T07:51:00.000Z"
+    },
+    {
+      "id": "076_timer",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/076_timer_google_16k.tgz",
+      "bytes": 45,
+      "etag": "30145c534d65e2e98357f7a57c38ba00",
+      "last_modified": "2016-04-27T07:51:19.000Z"
+    },
+    {
+      "id": "077_rubiks_cube",
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/077_rubiks_cube_google_16k.tgz",
+      "bytes": 5816951,
+      "etag": "55d55f3662877a17e110d5b7c8cd43c4",
+      "last_modified": "2016-04-27T07:51:19.000Z"
+    }
+  ]
+}

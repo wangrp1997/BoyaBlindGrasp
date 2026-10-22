@@ -1,5 +1,6 @@
 """Deployable observations have no access to the simulator or privileged state."""
 
+import json
 from collections import deque
 
 import numpy as np
@@ -49,6 +50,24 @@ class PosturePrior:
         if not np.allclose(self.basis @ self.basis.T, np.eye(len(self.basis)), atol=1e-5):
             raise ValueError("PCA rows must be orthonormal")
         self.beta = beta
+
+    @classmethod
+    def load(cls, path, beta=0.5):
+        from .robot import FINGER_JOINTS
+
+        with np.load(path, allow_pickle=False) as artifact:
+            metadata = json.loads(str(artifact["metadata"]))
+            if (
+                metadata.get("source_dataset") != "DexYCB"
+                or metadata.get("hand") != "Boya V3.2 right"
+                or metadata.get("joint_names") != list(FINGER_JOINTS)
+                or not metadata.get("retargeted")
+                or not metadata.get("postures_sha256")
+            ):
+                raise ValueError("PCA artifact lacks audited DexYCB-to-Boya provenance")
+            prior = cls(artifact["mean"].copy(), artifact["basis"].copy(), beta)
+        prior.metadata = metadata
+        return prior
 
     @classmethod
     def fit(cls, postures, rank, beta=0.5):

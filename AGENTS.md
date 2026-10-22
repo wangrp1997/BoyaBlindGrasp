@@ -1,174 +1,158 @@
-# BoyaBlindGrasp 接手说明
+# BoyaBlindGrasp 当前交接
 
-更新：2026-10-21。面向实验室服务器上的接手 Agent；先阅读本文件，再部署或继续开发。
-仓库：<https://github.com/wangrp1997/BoyaBlindGrasp>，默认开发分支 `main`。
+更新：2026-10-22。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `main`，
+远端 <https://github.com/wangrp1997/BoyaBlindGrasp>。本文件替代之前累积的交接说明；
+`docs/status.md` 为当前状态摘要，带日期的实验文档和 JSON 为历史证据。
 
-## 项目背景与目标
+## 目标与当前结论
 
-基于论文 **See to Reach, Feel to Grasp: Learning A Blind Grasp Reflex for Anthropomorphic
-Robotic Hands**（arXiv:2609.31323v1）的独立方法复现，目标机器人是 **UR16e + Boya V3.2 右手**。
-视觉用于机械臂接近目标；盲抓学生策略依靠手指本体反馈与指令跟踪误差决定手指动作和 grasp score。
-教师使用仿真特权信息经 PPO 学习，再用在线 DAgger 蒸馏给学生。
+独立复现 **See to Reach, Feel to Grasp: Learning A Blind Grasp Reflex for Anthropomorphic
+Robotic Hands**（arXiv:2609.31323v1），只替换为 **UR16e＋Boya V3.2 右手**及必要适配。
+目标是尽量保留原论文的桌面、对象、任务和分布。尚未取得作者原始 MJCF/训练代码及完整参数；
+当前是明确标注的重建环境，`original_paper_environment=false`，不能称原环境完整复现。
 
-用户最终要求：尽量保留原论文的非机器人环境，包括桌面、对象、任务和分布，只替换机器人及必要适配。
-截至本次核查，作者网站仍显示 Code (Coming Soon)，没有取得原始训练代码或 MJCF。
-**当前阶段是仿真、资产与控制基础，未完成训练，也没有抓取成功结果。**
+已接通多对象 CPU/Warp 任务、recurrent PPO 教师、在线 DAgger 学生、重定向与 PCA 工具。
+**尚无收敛策略、学习抓取成功结果或真机试验。当前首要卡点是实际腕速尖峰；
+腕角在已测工况内通过，并不代表整套动力学适配已完成。**
 
-继续开发前阅读：
+## 当前卡点：腕角守住，实际腕速仍不合格
 
-1. `docs/paper_notes.md`：论文公式、维度、已知参数和缺失项。
-2. `docs/paper_environment.md`：原环境证据、公开回放与不可推断的物理参数。
-3. `docs/assets.md`：UR/Boya 资产、装配链、驱动、待标定项。
-4. `docs/status.md` 与 `docs/validation.md`：实现清单、测试结果及其适用范围。
+- gs_s1/V3 硬件描述：FAJ3 ±15°、FAJ1 −15°～40°；速度描述 3.14 rad/s。
+  来源审计 `references/hardware/boya_gs_s1.json`；`~/ros2_botyard` 保持只读。
+- 当前数值限位 **版本 2**：`solref=[max(0.002,2*dt),1]`，margin=2°，
+  `solimp=[0.99,0.999,0.001,0.5,2]`。**2 ms 是限位时间常数，物理步长仍为 1 ms。**
+  每个物理子步累计实际越限，超过 0.5° 就拒绝该策略步；不扩大范围，不裁剪 qpos。
+  旧约束版本的 checkpoint 拒绝加载。
+- 默认两腕位置增益 10、执行器速度项 0、被动阻尼 0.05、力矩上限 ±10 N·m、手部 armature=0。
+  指令速度上限 0.5 rad/s 不等于实际速度上限；这些仿真参数未做实机标定。
+- 64-world 同一完整快照/动作：原 4 ms 两次越限约 0.561°，2 ms 为 0°；
+  但 2 ms 分支实际腕速峰值仍约 10.65 rad/s，存在明显振荡。
+- 参考同级 CanonDex：只加手部 armature=2e-4 后，全局峰值约 4.13 rad/s，
+  原故障 world 11 约 1.02 rad/s；仅换历史腕部 PD 未改善。候选只在诊断分支生效，
+  **没有写入默认模型，也未完成从 reset 开始的完整候选轨迹。**
+- 网络核查固定四仓库提交、校验 13 个源文件：官方 AllegroKuka 默认 armature 也为 0，
+  不能将该值本身判成错误。同为 MuJoCo 的 DexGraspBench UR10e＋Shadow 使用
+  手部 armature=2e-4、腕部被动阻尼=0.5，适合作为下一轮受控候选依据。
+  PhysX 隐式驱动/求解器限速与本项目 MuJoCo Warp 的执行方式不同，参数不能直接等同。
 
-## 服务器首先检查现有环境，能复用就复用
+下一步从 reset 开始，分离比较当前模型、手部惯量、腕部被动阻尼及其组合；
+逐子步记录所有世界的实际角度/速度、qcmd、跟踪误差、驱动/被动/限位/接触力矩，
+核对穿透、mimic、求解容量与 CPU/Warp 一致性，再定位残余速度峰值。
+不要继续只加强限位，不把脚本抓起物体设为学习训练的前提。
 
-本次只在开发机验证，尚未登录实验室服务器。不要把本机测试描述成服务器验收。
-不要先重装仿真器、创建重复 Conda 环境或迁移整个 `.venv`。
-先检查服务器的 Conda/micromamba/venv、GPU 和 Python 包；选择兼容环境后再安装本项目。
-不要覆盖其他项目、CanonDex 或 ROS 工作区正在使用的依赖；有冲突再新建隔离环境。
+优先阅读：
 
-开发机已验证版本：
+1. `docs/wrist_dynamics_2026-10-22.md`：完整状态对照、默认版本 2、逐子步力矩图与验收边界。
+2. `docs/canondex_wrist_2026-10-22.md`：八组惯量/PD 分支及实际轨迹参考。
+3. `docs/arm_hand_reference_2026-10-22.md`：官方源码核查、跨后端差异和后续验收建议。
+4. `docs/paper_notes.md`、`docs/paper_environment.md`、`docs/assets.md`：论文及机器人依据。
+5. `docs/retargeting_modes_2026-10-22.md`、`docs/reproduction.md`：先验候选与训练实现对应。
 
-| 项目 | 版本 / 状态 |
+## 当前服务器环境：直接复用
+
+解释器 `/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python`。不要复制其他项目环境，
+不要先重装 Isaac/CUDA/Torch；CanonDex、Botyard 与其他项目工作区及依赖保持只读。
+
+| 项目 | 当前实测版本 |
 | --- | --- |
-| Python | 3.12.14；项目要求 >=3.12，优先复用 3.12 |
-| MuJoCo | 3.16.0 |
-| MuJoCo Warp（包 `mujoco-warp`，导入 `mujoco_warp`） | 3.16.0 |
-| NVIDIA Warp（包 `warp-lang`，导入 `warp`） | 1.18.0 |
+| Python | 3.12.14 |
+| MuJoCo / MuJoCo Warp | 3.16.0 / 3.16.0 |
+| NVIDIA Warp | 1.18.0 |
 | NumPy | 2.5.4 |
+| Torch | 2.14.1+cu130，包元数据 2.14.1 |
+| dex-retargeting / Pinocchio / NLopt | 0.5.0 / 4.1.0 / 2.11.0 |
 | pytest / Ruff | 9.1.1 / 0.17.1 |
-| 资产重新导入依赖 | pycollada 0.9.3；msgpack 1.2.3；zstandard 0.25.0 |
-| GPU / driver | 本机 RTX 5080 / 580.95.05；服务器无需使用同型号，但必须实测 Warp CUDA |
-| PyTorch | 项目 `.venv` 未安装；仅网络架构检查曾借用已有 Torch 2.11.0+cu130 环境 |
-| 渲染 / 视频 | 无窗口 EGL；录制额外依赖系统 `ffmpeg` / `ffprobe` |
+| GPU / driver | 双 RTX PRO 6000 Blackwell Server Edition / 580.159.03 |
+| 渲染 | EGL；录制时通过 PATH 使用 `.venv/bin/ffmpeg` |
 
-这里使用 **MuJoCo + MuJoCo Warp**，不是 Isaac/Isaac Lab、Isaac Gym 或仅 CPU 的 MuJoCo 训练栈。
-原论文也使用 MuJoCo Warp，但论文没有给出本仓库这套精确软件版本，不能称为原作者锁定环境。
-Torch 为可选依赖，当前没有训练 runner；不要为了普通物理检查先安装大型 Torch/CUDA 软件包。
-`nvcc` 版本或 `nvidia-smi` 的 CUDA 字样不能替代实际 Warp 运行验证，也不要求盲目复制本机驱动。
+早前使用物理 GPU 1，最新腕部诊断使用物理 GPU 0；先 `nvidia-smi` 看共享负载再选卡。
+`CUDA_VISIBLE_DEVICES=0` 后程序内为 `cuda:0`。共享负载和首次编译耗时不能作为训练吞吐。
+FFmpeg 为本地独立工具，`.venv/bin/ffmpeg` 链接到忽略的
+`downloads/tools/ffmpeg-reader/bin/ffmpeg`；ffprobe 未安装。新克隆不自带这些本地文件。
 
-先按服务器实际情况执行以下只读检查；不存在的工具可以跳过：
+新服务器先检查已有解释器、依赖/GPU再复用。兼容环境可执行 `python -m pip install --no-deps -e .`；
+没有合适环境时才用 Python 3.12 创建 `.venv` 并安装 `requirements-lock.txt`。
+学习环境快照为 `requirements-learning-lock.txt`，含重定向的快照为
+`requirements-retargeting-lock.txt`；它们不是作者锁定版本，不应直接覆盖共享环境。
+
+## 实现、资产与数据位置
+
+- `task.py` / `warp_task.py`：论文重建任务、CAD 内表面覆盖、随机化、8 轴 DLS、指令积分、
+  FSM、观测/reward/reset。`learning.py`：独立 actor/critic GRU、recurrent PPO、在线 DAgger。
+  `train.py`：教师、学生、独立评估与任务诊断；工程参数在 `configs/reproduction.toml`。
+- `cli rollout/record` 和旧 `env.py` 用于 ROS 资产/脚本诊断，旧占位 reward 不用于论文训练。
+- 69 个机器人资产哈希通过，nq/nv/nu/neq=35/34/24/4；完整 UR 外观、Boya 约 218 mm 前臂、
+  显式 flange/tool0/fabase 安装链、活动两腕和 4 mimic。不要退回缺失外观或前臂的旧模型。
+- 桌面仍为用户指定 1.4×1.4 m、高 0.6 m；基座 (-0.6,0.15,0.6)、yaw pi；
+  对象 spawn 中心 (0.25,0.15) m，离基座水平约 0.85 m。不是作者原始桌面资产。
+- 共享数据根 `/mnt/public/datasets/BoyaBlindGrasp`，本仓库 `datasets` 为忽略的符号链接。
+  YCB 80 包中 79 个可用网格；GraspXL 官方对象包及固定 seed 0 的 3028 实例已取得。
+  本地对象清单不等于作者未公开的精确 split/质量/碰撞模型。
+- **数据状态已更新：DexYCB 全量包现已下载，01–10 号、models、calibration、bop 目录均存在。**
+  全量包 127,611,213,470 字节，下载器报告 SHA-256
+  `f5b8d68cefde1cba71590ce1f2ed15ff611e0bf6001faea7e4396b5684942f8e`。
+  本次独立核对大小并抽查每受试者一个 21×3 标签，10 帧均有限，其中两帧全 -1；
+  缺失过滤仍必需。未在本轮重哈希整个大包或逐文件全量验收。
+  详见 `references/datasets/dexycb_local_2026-10-22.json`；旧的“缺01–06”仅为历史状态。
+
+## 重定向与先验结论
+
+适配器调用已安装 dex-retargeting，未复制/修改上游核心。运动学、mimic、限位与梯度已验收；
+本地适配层提供自由根、参考点处理和碰撞损失。当前三模式同等比较为 9,000 次求解。
+仅拟合集选权重后，三模式原始验证姿态均 125/125 收敛、0/125 超过 2 mm 穿透。
+Position 保留整手 PCA 主候选，Vector 保留指尖关系/开口保持的训练对比候选；不能宣称统一最优。
+
+已有实验仍使用冻结的 07–10 子集，未因全量下载完成重跑或扩大 PCA。
+249 帧 rank 6、beta=0.5 的冻结 Position 先验位于
+`runs/retargeting_2026-10-22/collision_prior_rank6.npz`，SHA-256
+`d2468cd29179a6973052fdd25caa597dd14904fa3086e3a44b87d8484fe92faa`。
+它仅供试验，不是批准的正式先验，也不保证任意策略动作无碰撞。
+同样 248 源帧的三模式 PCA 混合后，固定验证 >2 mm 为 Position/Vector/DexPilot=0/4/4。
+不能直接复用 MANO 或另一只手的 PCA。
+
+## 验证结果与重放
+
+最近完整 CPU/CUDA 回归 **89 passed，3 条已有 Warp 转换 RuntimeWarning，40.20 s**；
+最后快照/trace CUDA 专项 **2 passed，13.42 s**。pip check、Ruff、69 个资产哈希通过。
+告警未修复，测试通过不等于已学会抓取。
+
+当前默认腕部模型：64 worlds、四对象×三尺度，两组随机轨迹各 10.08 s，以及无先验 PPO
+4 次更新/8192 transitions/64 个完整回合，逐物理步最大腕角越限均为 0°；成功数均为 0。
+它们是运行检查，不是 Position/Vector 先验收益对照。早前大批一步检查和旧脚本视频
+不能替代当前模型的长期随机接触验收。
+
+从仓库根目录执行；新日志/输出使用空目录，保留已有证据：
 
 ```bash
-nvidia-smi
-command -v python python3.12 conda micromamba ffmpeg ffprobe
-# 若安装了 Conda / micromamba，查看已有环境：
-conda env list
-# 对每个候选环境使用其 Python 绝对路径，不要只检查系统 Python：
-/path/to/candidate/bin/python - <<'PY_CHECK'
-import importlib.metadata as metadata
-import sys
-print(sys.executable, sys.version)
-for name in ('mujoco', 'mujoco-warp', 'warp-lang', 'numpy', 'torch', 'pytest', 'ruff'):
-    try:
-        print(name, metadata.version(name))
-    except metadata.PackageNotFoundError:
-        print(name, 'not installed')
-PY_CHECK
+.venv/bin/python -m pip check
+.venv/bin/python -m ruff check .
+.venv/bin/python -m boya_blind_grasp.cli inspect
+CUDA_VISIBLE_DEVICES=0 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q
+CUDA_VISIBLE_DEVICES=0 .venv/bin/python -m boya_blind_grasp.train task-smoke \
+  --objects 013_apple 025_mug --scales 1 --worlds 8 --seconds 5 --output runs/handoff_task_check
+CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/diagnose_wrist_dynamics.py \
+  --snapshot runs/wrist_dynamics_2026-10-22/before_fault.npz --output runs/handoff_wrist_replay
+CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/compare_canondex_wrist.py \
+  --snapshot runs/wrist_dynamics_2026-10-22/before_fault.npz --output runs/handoff_wrist_candidates
 ```
 
-- 核心版本一致或满足依赖且通过下文验收：复用该环境；用其 Python 执行
-  `python -m pip install --no-deps -e .`，注册当前检出的项目路径。
-- 只有 Isaac 或旧版本 MuJoCo，并不等于满足本项目要求。若版本不同，记录差异并验证；
-  不能在未检查兼容性的情况下称为同一环境。发生冲突时保留原环境，另建项目环境。
-- 没有可复用环境时，在仓库根目录创建 `.venv`，不要复制开发机 `.venv`：
+新克隆不自带数据集、故障快照、先验、轨迹或权重。固定故障重放需要同目录的
+`before_fault.npz`、`action.npy`、`report.json`；详见对应诊断文档和审计哈希。
+快照恢复全部已保存 Warp/task 状态和 RNG，用于固定动作重放，不含 PPO/RNN/优化器训练状态。
+GPU 接触重放非逐位确定；重复误差保留，不能称精确重现最早的 1.010° 故障。
 
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lock.txt
-```
+## 后续顺序与不可破坏的约定
 
-锁文件中的 `-e .` 相对于仓库根目录，已移除开发机绝对路径。
-以后需要网络模块时，才在选定环境安装 `python -m pip install -e '.[learning]'`，
-并先核对服务器已有 Torch 与驱动兼容性。完整运行不依赖本机 CanonDex/Botyard 绝对路径，
-`assets/` 已包含运行所需的快照；无需在服务器重装 ROS 才能启动仿真。
+1. 先完成实际腕速与完整轨迹响应验证，再从零进行等预算 Position/Vector/无先验对比。
+2. 利用已补全的 DexYCB 扩大姿态覆盖；保持受试者划分、无效帧过滤和固定留出集。
+3. 逐级增加对象、运行时长和 worlds；核对接触/约束容量、mimic 和 reset 成本后正式 PPO。
+4. 教师有有效表现后再在线 DAgger；评估30 s，目标10 cm内连续保持2 s，报告重试/耗时。
+5. 持续补作者原环境与缺失超参；实机前测量响应、速度/力/延时并补带碰撞约束的 8 轴 QP。
 
-## 克隆后的最小验收
-
-从仓库根目录执行；下列 `python` 指选定环境的解释器，不一定是系统 Python：
-
-```bash
-python -m pip check
-python -m boya_blind_grasp.cli inspect
-python -m ruff check .
-python -m pytest -q
-python -m boya_blind_grasp.cli rollout --seconds 5 --output runs/server_cpu_smoke.json
-python -m boya_blind_grasp.cli render --view overview --output runs/server_scene.png
-python -m boya_blind_grasp.cli warp-smoke --worlds 8 --steps 100
-# ffmpeg 可用时再录视频：
-python -m boya_blind_grasp.cli record --seconds 10 --fps 30 --output runs/server_motion.mp4
-```
-
-先通过 CPU 与小批 GPU 检查，再逐级增加 world 数量。首次 Warp 内核编译明显更慢，不能当稳定吞吐。
-`warp-smoke` 目前只是并行物理步进；没有 GPU 端掌心控制、reset、观测、reward 或 PPO/DAgger。
-没有 NVIDIA GPU 时仍能做 CPU 检查，不能据此报告 GPU 验收通过。
-EGL 失败时排查服务器显卡驱动/渲染库，物理步进和渲染分别记录；不要为了渲染直接重装训练依赖。
-接手后将解释器路径、包版本、GPU/driver、通过项和失败原因写入新的服务器验证记录。
-
-## 已完成与最新进度
-
-- 独立 Python 包；完整 UR16e 外观和 V3.2 右手资产，69 个文件 SHA-256 检查。
-- 完整 Boya 约 218 mm 前臂；显式 `wrist_3_link → flange → tool0 → fabase` 安装链，
-  与 CanonDex 组合变换核对；官方 UR visual 与碰撞几何分组，正常预览不显示碰撞凸包。
-- 完整动力学：nq=35、nv=34、nu=24、neq=4；活动两腕、16 个独立手指和 4 个从动约束。
-- 掌心 SE(3) DLS 控制、限速指令积分、5 帧观测、可逆 grasp score 状态机、CPU reach/lift 参考流程。
-- 教师/学生网络与全动作蒸馏损失已写；GPU 多 world 物理检查已接入。
-- 最新桌面按用户要求为 **1.4 × 1.4 m，顶面 z=0.6 m**；
-  box 中心 (-0.1,0.15,0.3) m，基座 (-0.6,0.15,0.6) m、yaw pi。
-  基座处于宽度中线 y=0.15 m，基座中心到两侧桌边各 0.7 m。
-- 这张桌面仍是 **ROS 资产调试场景**，`scene_role=ros_debug_only`，
-  `original_paper_environment=false`；不是已经取得的论文原始桌面。
-- 当前图示在 `docs/initial_scene.png`、`docs/forearm_detail.png`、`docs/hand_detail.png`、
-  `docs/table_top_view.png`。不要退回缺基座/前臂或用碰撞凸包显示的旧模型。
-
-## 已验证结果与实验边界
-
-- Ruff 通过；不装 Torch 的项目环境为 **13 passed，1 skipped**；跳过的是可选网络模块。
-- 腕部雅可比/有限差分、8 轴 DLS、指令积分、观测/状态机、装配变换、质量与资产校验已检查。
-- 最新桌面 10.08 s CPU 脚本运动：状态有限、数值警告 0、机器人碰桌穿透和自碰撞穿透均为 0。
-  该轨迹未抓起物体；视频是靠近/闭合、空手抬升、返回、张开的动力学诊断。
-- Warp 8 worlds × 100 steps 已在本模型早前场景验证，状态有限，短轨迹 CPU 差异为数个 1e-6；
-  **最新 1.4 m 桌面已验证完整 CPU 轨迹，服务器仍须重跑当前场景的 Warp 检查。**
-- Boya mimic 步长对比：4 ms 误差约 0.1 rad，2 ms 约 0.013 rad，1 ms 约 5e-5 rad
-  （特定约 1 s 脚本轨迹）。当前用 **1 ms × 84 步 = 84 ms 策略周期**；
-  论文为 4 ms × 21 步。这是明确的机器人适配差异。
-- 没有 PPO/DAgger runner、训练 checkpoint、多对象训练集、学习抓取成功率或真机试验。
-  不要把论文的 96% / 95%、脚本闭合或空手抬升写成本项目实验结果。
-
-## 当前卡点与建议开发顺序
-
-1. **原论文环境未公开**：已保留官方回放的 URL、哈希和解析结果，详见
-   `references/paper/environment_audit.json`。回放显示网格不是物理桌面参数。
-   原 MJCF、接触/摩擦、完整对象清单/split、随机化和部分超参仍缺；继续查官方发布。
-   现阶段可在明确标注的替代环境开发，不能称为原环境复现完成。
-2. **有效抓取任务尚未打通**：校准预抓姿态、spawn、掌心控制参考点/偏移；
-   依据真实 CAD 表面与法向实现 inner-hand coverage。
-   当前 reward 的接触连杆计数只是占位项，不能原样当论文奖励训练。
-3. **GPU 上仅物理**：把 8 轴 palm DLS、指令积分、FSM、观测、reward、reset 搬到设备端；
-   核对 CPU/Warp 接触和 mimic，调好接触/约束容量后再逐步扩到数千 world。
-4. **数据与先验**：建立 YCB 对象、质量/尺度、碰撞模型、训练/评估列表与域随机化；
-   DexYCB 要重定向到 Boya 后才能拟合 PCA，不能直接复用 MANO 或另一只手的关节/PCA。
-   GraspXL 用于泛化评估；这些数据尚未下载/整理进本项目。
-5. **训练链路**：实现 recurrent PPO 教师（独立 actor/critic GRU、mask、非对称 critic、score），
-   再实现学生 rollout 状态上的在线 DAgger，包括教师 RNN 状态和 episode reset。
-   随机样本 MSE 或纯离线模仿不等于在线 DAgger。
-6. **评估与实机**：区分训练 10 s 和评估 30 s；目标 10 cm 内连续保持 2 s，报告重试/耗时。
-   测量真机手部响应、速度/力限制和反馈延时；补实机带碰撞约束的 8 轴 QP 与接口标定，
-   然后才评估 sim-to-real 和更换机械臂控制器无需重训。当前没有证明这些结论。
-
-## 开发约定与不可破坏的接口
-
-- 掌心控制管理 UR6 + `FAJ3/FAJ1`，共 8 轴；盲抓策略只输出 16 个独立手指与 grasp score。
-  两腕可控，不能擅自固定、删除或混入学生手指观测。
-- 学生输入 H=5 的实测手指角及 `q - qcmd`，160 维；输出 17 维。
-  `qcmd` 必须是限速器后的最终位置指令；不能替换成 raw target，或暴露机械臂/物体/接触状态。
-  积分从旧 qcmd 推进，不能用实测 q 每步覆盖，避免消除接触造成的跟踪误差信号。
-- 保留源文件来源、提交和哈希；源 CanonDex/Botyard 工作区只读。
-  仿真伺服增益、质量/摩擦和重力补偿未完成实机标定，不得当硬件参数发布。
-- 改任务/控制语义前核对论文记录。行为修改运行 Ruff、pytest 及相关 CPU/GPU 动力学检查。
-  在本仓库提交源码、必要资产与记录；脚本演示和训练评估必须明确区分。
-- Git 只保留源码、说明、小型配置、审计元数据、必要机器人资产与少量预览图。
-  视频/轨迹/数据集/权重/缓存/虚拟环境/日志/下载回放归忽略目录，勿强制加入 Git。
-  `assets/meshes/*.obj` 是机器人网格，不能按普通编译产物批量忽略或删除。
-  不要推送密钥、`.env` 或本机配置。大型新资产先给出可重复下载方式与校验哈希。
+- 掌心控制管理 UR6＋FAJ3/FAJ1；盲抓策略只输出16手指＋score。两腕不可擅自固定、删除或混入学生。
+- 学生 H=5 的实测手指 q 和 q−最终 qcmd，160 输入/17 输出，不暴露臂、物体、接触或腕部信息。
+  qcmd 从旧指令按限速积分，不能用实测 q 每步覆盖；接触受阻的跟踪误差必须保留。
+- 保留来源、提交和哈希；CanonDex/Botyard只读，不修改共享依赖。仿真参数不得当作实测硬件参数。
+- 改任务/控制语义先核对论文；行为修改运行 Ruff、pytest 和相应 CPU/GPU 动力学检查。
+- Git只保留源码、配置、审计、必要机器人网格和少量图。运行数组/视频/数据/权重/缓存/下载/环境均忽略。
+  `assets/meshes/*.obj` 为必要机器人网格，不能按编译产物删除。不要推送密钥、`.env`或本机认证配置。

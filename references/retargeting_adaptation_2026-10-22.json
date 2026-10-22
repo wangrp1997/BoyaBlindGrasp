@@ -1,0 +1,1731 @@
+{
+  "kind": "controlled Boya retargeting adaptation diagnosis",
+  "source_sha256": {
+    "scripts/audit_retargeting_adaptation.py": "220988ae3e66db74000776bd57c2ebaa7ca2cf12ee388b9a02221a8554884382",
+    "src/boya_blind_grasp/retargeting.py": "e7a572c129d0314e81f11f5294d1c4192d07624b2ec18e66756853e027a10394",
+    "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+    "tests/test_retargeting.py": "38b1c23d95c1e5b9ffa94eabb94564dadb276c371c75a5b4cfdce3b40879b371",
+    "tests/test_mesh_audit.py": "2999044d9e9642eb5e758b78b6cfb3dcb750d7071937756e1d32a7d58ef0bb8a"
+  },
+  "input_sha256": "c24965a2f11ccb8813709ae3289bc9075964ca7d70309e0aec3af7ed48f64a6b",
+  "protocol": {
+    "mode": "position",
+    "frames": 375,
+    "split_counts": {
+      "fit": 250,
+      "validation": 125
+    },
+    "test_subject_10_used": false,
+    "default_targets_unchanged": true,
+    "scale_grid_prespecified": [
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4
+    ],
+    "common_metrics": "aperture/palm-width and bone directions vs unchanged source",
+    "aperture_bias": "positive = more open than source after palm-width normalization",
+    "target_fit_errors_comparable_across_variants": false,
+    "triangle_check": "deepest hull-contact pair per frame above 2mm only",
+    "triangle_depth_reported": false,
+    "runtime_robot_modified": false,
+    "prior_exported": false,
+    "training_started": false
+  },
+  "variants": {
+    "bone_1.00": {
+      "normalization": "bone",
+      "scale": 1.0,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 86,
+          "source_aperture_mae": {
+            "mean": 0.17082174850838597,
+            "median": 0.1508529377562537,
+            "p95": 0.302029867501179,
+            "max": 0.35695592509566326
+          },
+          "source_aperture_bias": {
+            "mean": 0.167448601674025,
+            "median": 0.1508529377562537,
+            "p95": 0.302029867501179,
+            "max": 0.35695592509566326
+          },
+          "source_bone_angle_deg": {
+            "mean": 11.690291931010968,
+            "median": 11.146263236064414,
+            "p95": 16.141994940785267,
+            "max": 21.913806181957973
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.0037882483903324765,
+            "median": 0.0029393527914795396,
+            "p95": 0.007701567472866088,
+            "max": 0.024317904935562608
+          },
+          "mean_flexion_rad": {
+            "mean": 0.32945267094940317,
+            "median": 0.3227191813488234,
+            "p95": 0.618865121256614,
+            "max": 0.7326609322939559
+          },
+          "self_penetration_m": {
+            "mean": 0.0019283476959278856,
+            "median": 0.0006387937298165566,
+            "p95": 0.008366483119550114,
+            "max": 0.009831200898904012
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 86,
+            "intersecting": 86,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 66,
+          "source_aperture_mae": {
+            "mean": 0.17376578234307147,
+            "median": 0.14630652763751004,
+            "p95": 0.3049256358247772,
+            "max": 0.3203390915580917
+          },
+          "source_aperture_bias": {
+            "mean": 0.17314556846189413,
+            "median": 0.14630652763751004,
+            "p95": 0.3049256358247772,
+            "max": 0.3203390915580917
+          },
+          "source_bone_angle_deg": {
+            "mean": 12.762049740200615,
+            "median": 12.734257221100352,
+            "p95": 15.302863042497165,
+            "max": 15.89587445876962
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.005159138860156499,
+            "median": 0.004390436185480402,
+            "p95": 0.011743385072077322,
+            "max": 0.012869011936226126
+          },
+          "mean_flexion_rad": {
+            "mean": 0.3789667825614877,
+            "median": 0.36898628737767203,
+            "p95": 0.6167959540705664,
+            "max": 0.6352181302054098
+          },
+          "self_penetration_m": {
+            "mean": 0.0033042389573821195,
+            "median": 0.0022697736703587317,
+            "p95": 0.01004512211627629,
+            "max": 0.010809141038211673
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 66,
+            "intersecting": 66,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "bone_wrist_1.00": {
+      "normalization": "bone_wrist",
+      "scale": 1.0,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 73,
+          "source_aperture_mae": {
+            "mean": 0.17467358419136939,
+            "median": 0.15705496460221474,
+            "p95": 0.3289391017917452,
+            "max": 0.4906274815251432
+          },
+          "source_aperture_bias": {
+            "mean": 0.12482417157951083,
+            "median": 0.12496066830960177,
+            "p95": 0.3240838670457301,
+            "max": 0.4906274815251432
+          },
+          "source_bone_angle_deg": {
+            "mean": 24.07192131922931,
+            "median": 24.38533288949024,
+            "p95": 27.748620631474633,
+            "max": 33.34286339522312
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.01416278887905622,
+            "median": 0.013251723307704067,
+            "p95": 0.021842050566775448,
+            "max": 0.03410295379466289
+          },
+          "mean_flexion_rad": {
+            "mean": 0.562290606031287,
+            "median": 0.567941547427538,
+            "p95": 0.8417698164028102,
+            "max": 0.987448885043331
+          },
+          "self_penetration_m": {
+            "mean": 0.0019265237720307127,
+            "median": 0.0,
+            "p95": 0.008456456727398573,
+            "max": 0.015148527517174278
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 73,
+            "intersecting": 73,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 58,
+          "source_aperture_mae": {
+            "mean": 0.202215829857796,
+            "median": 0.17412161190904032,
+            "p95": 0.3758123449319192,
+            "max": 0.43561046692368743
+          },
+          "source_aperture_bias": {
+            "mean": 0.11180018994881535,
+            "median": 0.14012070229266124,
+            "p95": 0.3758123449319192,
+            "max": 0.43561046692368743
+          },
+          "source_bone_angle_deg": {
+            "mean": 26.95219699311715,
+            "median": 27.113588727159478,
+            "p95": 30.117392392019074,
+            "max": 34.682472401677686
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.014366122798845034,
+            "median": 0.014200509847685104,
+            "p95": 0.01931169088890386,
+            "max": 0.023858943184445862
+          },
+          "mean_flexion_rad": {
+            "mean": 0.642302308496306,
+            "median": 0.6548922118885995,
+            "p95": 0.8743995979557685,
+            "max": 0.8865499785535919
+          },
+          "self_penetration_m": {
+            "mean": 0.0030671727551203503,
+            "median": 0.001751078927043218,
+            "p95": 0.010141258791668935,
+            "max": 0.014066018674149661
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 58,
+            "intersecting": 58,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_0.90": {
+      "normalization": "uniform",
+      "scale": 0.9,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 139,
+          "source_aperture_mae": {
+            "mean": 0.21391405950398878,
+            "median": 0.18579945392495387,
+            "p95": 0.46055080352585065,
+            "max": 0.5671136413752467
+          },
+          "source_aperture_bias": {
+            "mean": -0.1269975663811112,
+            "median": -0.11736090824661762,
+            "p95": 0.1696728565067451,
+            "max": 0.37305586056731066
+          },
+          "source_bone_angle_deg": {
+            "mean": 66.42564162377658,
+            "median": 66.83518279510974,
+            "p95": 77.79715399494012,
+            "max": 81.93036323986259
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.023654589177107558,
+            "median": 0.023382790655057592,
+            "p95": 0.03249778193016421,
+            "max": 0.03553485488636528
+          },
+          "mean_flexion_rad": {
+            "mean": 1.03345733989535,
+            "median": 1.0411397075059328,
+            "p95": 1.202314251693873,
+            "max": 1.2767563695347846
+          },
+          "self_penetration_m": {
+            "mean": 0.0033061787843600807,
+            "median": 0.002402558350717709,
+            "p95": 0.010567851697987646,
+            "max": 0.019308355742020396
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 139,
+            "intersecting": 139,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 71,
+          "source_aperture_mae": {
+            "mean": 0.204456223115154,
+            "median": 0.17733632063722987,
+            "p95": 0.4122933095176305,
+            "max": 0.8204480887001673
+          },
+          "source_aperture_bias": {
+            "mean": -0.05719237994517299,
+            "median": -0.0033996330967661914,
+            "p95": 0.2320273632969158,
+            "max": 0.2925223367099068
+          },
+          "source_bone_angle_deg": {
+            "mean": 67.12776472762387,
+            "median": 67.16773228915314,
+            "p95": 73.40487542368888,
+            "max": 81.9392112023604
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.021818331801834363,
+            "median": 0.021390251880438017,
+            "p95": 0.02667884615533922,
+            "max": 0.033403815467217005
+          },
+          "mean_flexion_rad": {
+            "mean": 1.0781706781120826,
+            "median": 1.0638049299362158,
+            "p95": 1.2600120846585325,
+            "max": 1.28214959238456
+          },
+          "self_penetration_m": {
+            "mean": 0.0037311566909326026,
+            "median": 0.003079023770440737,
+            "p95": 0.010914369016830218,
+            "max": 0.013678173552120613
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 71,
+            "intersecting": 71,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_1.00": {
+      "normalization": "uniform",
+      "scale": 1.0,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 61,
+          "source_aperture_mae": {
+            "mean": 0.18314314597381995,
+            "median": 0.15674255101989454,
+            "p95": 0.3326031847390155,
+            "max": 0.545685364273878
+          },
+          "source_aperture_bias": {
+            "mean": -0.034617643166703696,
+            "median": -0.02930104928061686,
+            "p95": 0.24259813025624244,
+            "max": 0.4513289150248408
+          },
+          "source_bone_angle_deg": {
+            "mean": 44.467569919447556,
+            "median": 44.11131679156609,
+            "p95": 50.79109071634274,
+            "max": 62.08072868130015
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.017122340491170035,
+            "median": 0.015990705714877963,
+            "p95": 0.026194009129697673,
+            "max": 0.03557811062977124
+          },
+          "mean_flexion_rad": {
+            "mean": 0.7548594127044902,
+            "median": 0.7526547689479285,
+            "p95": 0.9973782544588659,
+            "max": 1.1408896367210966
+          },
+          "self_penetration_m": {
+            "mean": 0.001794587904003575,
+            "median": 0.0,
+            "p95": 0.010360851275574734,
+            "max": 0.013649029331701654
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 61,
+            "intersecting": 61,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 48,
+          "source_aperture_mae": {
+            "mean": 0.2024544975030374,
+            "median": 0.16737406965483317,
+            "p95": 0.34708097610169963,
+            "max": 0.5515370293908874
+          },
+          "source_aperture_bias": {
+            "mean": -0.03461670437632884,
+            "median": 0.01822360431913466,
+            "p95": 0.2868720515801089,
+            "max": 0.34712785236423105
+          },
+          "source_bone_angle_deg": {
+            "mean": 47.90886800667743,
+            "median": 48.201657039221885,
+            "p95": 55.38089134962885,
+            "max": 61.035755325787584
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.01636955528742468,
+            "median": 0.015105460627993686,
+            "p95": 0.024446046760267515,
+            "max": 0.03699385118512311
+          },
+          "mean_flexion_rad": {
+            "mean": 0.8504819157016674,
+            "median": 0.8570188579749555,
+            "p95": 1.041293653352481,
+            "max": 1.0616857825503194
+          },
+          "self_penetration_m": {
+            "mean": 0.0025790677099606697,
+            "median": 0.0,
+            "p95": 0.010984797844485581,
+            "max": 0.013794160460392526
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 48,
+            "intersecting": 48,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_1.10": {
+      "normalization": "uniform",
+      "scale": 1.1,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 41,
+          "source_aperture_mae": {
+            "mean": 0.15364231629786315,
+            "median": 0.13512564896794965,
+            "p95": 0.2761012924872633,
+            "max": 0.37487946929431637
+          },
+          "source_aperture_bias": {
+            "mean": 0.09082235495392908,
+            "median": 0.09810572074727689,
+            "p95": 0.264044544623818,
+            "max": 0.37487946929431637
+          },
+          "source_bone_angle_deg": {
+            "mean": 26.326946666716903,
+            "median": 26.38444201956431,
+            "p95": 29.481425478072314,
+            "max": 31.887672542603216
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.013027733395000607,
+            "median": 0.012236672062513158,
+            "p95": 0.018081496436630682,
+            "max": 0.023811127776664484
+          },
+          "mean_flexion_rad": {
+            "mean": 0.5431010369644839,
+            "median": 0.5332920158341481,
+            "p95": 0.8338568854791292,
+            "max": 0.9422652102571186
+          },
+          "self_penetration_m": {
+            "mean": 0.0013612687951466175,
+            "median": 0.0,
+            "p95": 0.009732110370267527,
+            "max": 0.01837178260014105
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 41,
+            "intersecting": 41,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 32,
+          "source_aperture_mae": {
+            "mean": 0.18056809422335016,
+            "median": 0.19951541633397113,
+            "p95": 0.2667351865286917,
+            "max": 0.3678665899399542
+          },
+          "source_aperture_bias": {
+            "mean": 0.07028403738732553,
+            "median": 0.0828345662876677,
+            "p95": 0.2633534377660021,
+            "max": 0.3678665899399542
+          },
+          "source_bone_angle_deg": {
+            "mean": 30.50805548198394,
+            "median": 30.123308298487533,
+            "p95": 33.791233635885575,
+            "max": 38.16498647420009
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.013366572319542965,
+            "median": 0.012937533621873502,
+            "p95": 0.016374742916107497,
+            "max": 0.03258411276787893
+          },
+          "mean_flexion_rad": {
+            "mean": 0.642458233125485,
+            "median": 0.6519501787879991,
+            "p95": 0.9132991204492945,
+            "max": 0.924297127266428
+          },
+          "self_penetration_m": {
+            "mean": 0.00151975709356101,
+            "median": 0.0,
+            "p95": 0.00711231952638838,
+            "max": 0.010102047017305615
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 32,
+            "intersecting": 32,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_1.20": {
+      "normalization": "uniform",
+      "scale": 1.2,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 31,
+          "source_aperture_mae": {
+            "mean": 0.22504090655427827,
+            "median": 0.22696149765562895,
+            "p95": 0.3608754238746428,
+            "max": 0.4410045267769686
+          },
+          "source_aperture_bias": {
+            "mean": 0.2244318530288046,
+            "median": 0.22696149765562895,
+            "p95": 0.3608754238746428,
+            "max": 0.4410045267769686
+          },
+          "source_bone_angle_deg": {
+            "mean": 16.77322568252043,
+            "median": 16.83793809512536,
+            "p95": 21.27689534654148,
+            "max": 23.38809005873021
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.009062778412625906,
+            "median": 0.00863060316796381,
+            "p95": 0.012335293334320869,
+            "max": 0.02180376506323744
+          },
+          "mean_flexion_rad": {
+            "mean": 0.4146892109356845,
+            "median": 0.3947022334415894,
+            "p95": 0.7129352881720622,
+            "max": 0.8412558484911195
+          },
+          "self_penetration_m": {
+            "mean": 0.0009167806928776042,
+            "median": 0.0,
+            "p95": 0.006714005899148095,
+            "max": 0.018271868694295677
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 31,
+            "intersecting": 31,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 23,
+          "source_aperture_mae": {
+            "mean": 0.19697878758654142,
+            "median": 0.1871504115400553,
+            "p95": 0.38714970374718904,
+            "max": 0.39524872442145803
+          },
+          "source_aperture_bias": {
+            "mean": 0.1945599810728019,
+            "median": 0.1871504115400553,
+            "p95": 0.38714970374718904,
+            "max": 0.39524872442145803
+          },
+          "source_bone_angle_deg": {
+            "mean": 19.931183109687698,
+            "median": 19.815282930824605,
+            "p95": 23.0185735472255,
+            "max": 23.89255272021267
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.009612730320484571,
+            "median": 0.009058558293421984,
+            "p95": 0.013343044514461598,
+            "max": 0.014699274665788346
+          },
+          "mean_flexion_rad": {
+            "mean": 0.5017263229318598,
+            "median": 0.4652751879738564,
+            "p95": 0.7687861943281299,
+            "max": 0.7829398787596844
+          },
+          "self_penetration_m": {
+            "mean": 0.0006333548052716597,
+            "median": 0.0,
+            "p95": 0.003273160568673619,
+            "max": 0.005078574619323033
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 23,
+            "intersecting": 23,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_1.30": {
+      "normalization": "uniform",
+      "scale": 1.3,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 13,
+          "source_aperture_mae": {
+            "mean": 0.32816767011494735,
+            "median": 0.32354850282131403,
+            "p95": 0.46851354383946286,
+            "max": 0.5292420543033309
+          },
+          "source_aperture_bias": {
+            "mean": 0.32624067928738576,
+            "median": 0.32354850282131403,
+            "p95": 0.46851354383946286,
+            "max": 0.5292420543033309
+          },
+          "source_bone_angle_deg": {
+            "mean": 13.445815696337027,
+            "median": 12.998041836159837,
+            "p95": 17.39148229611874,
+            "max": 21.51939974344875
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.011971969566862178,
+            "median": 0.011955174875110768,
+            "p95": 0.014568877159103608,
+            "max": 0.02223705241916746
+          },
+          "mean_flexion_rad": {
+            "mean": 0.3426716503295428,
+            "median": 0.3278356882770699,
+            "p95": 0.6232209852592442,
+            "max": 0.7606740913369566
+          },
+          "self_penetration_m": {
+            "mean": 0.0004234868217641369,
+            "median": 0.0,
+            "p95": 0.0024305792946994736,
+            "max": 0.01297263092762466
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 13,
+            "intersecting": 13,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 17,
+          "source_aperture_mae": {
+            "mean": 0.3029985984712554,
+            "median": 0.2644142616102553,
+            "p95": 0.4745821192117944,
+            "max": 0.5135428391383944
+          },
+          "source_aperture_bias": {
+            "mean": 0.3029985984712554,
+            "median": 0.2644142616102553,
+            "p95": 0.4745821192117944,
+            "max": 0.5135428391383944
+          },
+          "source_bone_angle_deg": {
+            "mean": 15.055570670818561,
+            "median": 15.473235660231389,
+            "p95": 17.64741228162253,
+            "max": 18.26191889559671
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.010325217785086209,
+            "median": 0.009737056270287045,
+            "p95": 0.01324815582714526,
+            "max": 0.014211075641926243
+          },
+          "mean_flexion_rad": {
+            "mean": 0.4091251135267433,
+            "median": 0.37769680747860945,
+            "p95": 0.6546287282618674,
+            "max": 0.6749404445520664
+          },
+          "self_penetration_m": {
+            "mean": 0.0004669480745681529,
+            "median": 0.0,
+            "p95": 0.0032194426142980034,
+            "max": 0.0035409307025030053
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 17,
+            "intersecting": 17,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_1.40": {
+      "normalization": "uniform",
+      "scale": 1.4,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 5,
+          "source_aperture_mae": {
+            "mean": 0.3908975432738029,
+            "median": 0.3979602642903204,
+            "p95": 0.48903365745069927,
+            "max": 0.5801062167776432
+          },
+          "source_aperture_bias": {
+            "mean": 0.3882615216322936,
+            "median": 0.3979602642903204,
+            "p95": 0.48903365745069927,
+            "max": 0.5801062167776432
+          },
+          "source_bone_angle_deg": {
+            "mean": 14.238744588278768,
+            "median": 13.75209014182741,
+            "p95": 17.388882846741936,
+            "max": 20.854416697100294
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.022136174736845832,
+            "median": 0.022673629683274656,
+            "p95": 0.026135697194147718,
+            "max": 0.02818855022581696
+          },
+          "mean_flexion_rad": {
+            "mean": 0.3024662020909642,
+            "median": 0.2896008336225725,
+            "p95": 0.5570230504604421,
+            "max": 0.6776297149729411
+          },
+          "self_penetration_m": {
+            "mean": 0.00011400847415213952,
+            "median": 0.0,
+            "p95": 0.000559680545194783,
+            "max": 0.0052952201435450775
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 5,
+            "intersecting": 5,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 14,
+          "source_aperture_mae": {
+            "mean": 0.3775250944777875,
+            "median": 0.3574959724584808,
+            "p95": 0.5362034874473179,
+            "max": 0.5485171414705111
+          },
+          "source_aperture_bias": {
+            "mean": 0.3775250944777875,
+            "median": 0.3574959724584808,
+            "p95": 0.5362034874473179,
+            "max": 0.5485171414705111
+          },
+          "source_bone_angle_deg": {
+            "mean": 15.314267207544159,
+            "median": 15.927016385420183,
+            "p95": 17.481654336844176,
+            "max": 19.7094136506444
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.017685668285933192,
+            "median": 0.019106847478534496,
+            "p95": 0.02230856598112464,
+            "max": 0.02456962757181204
+          },
+          "mean_flexion_rad": {
+            "mean": 0.35538953142688906,
+            "median": 0.3352933911151627,
+            "p95": 0.5715988708240367,
+            "max": 0.5917677924759265
+          },
+          "self_penetration_m": {
+            "mean": 0.0003711866209831447,
+            "median": 0.0,
+            "p95": 0.0033197317264758593,
+            "max": 0.003624012035079492
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 14,
+            "intersecting": 14,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_mcp_0.90": {
+      "normalization": "uniform_mcp",
+      "scale": 0.9,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 80,
+          "source_aperture_mae": {
+            "mean": 0.10507220058282005,
+            "median": 0.10172793220256093,
+            "p95": 0.16262311789498374,
+            "max": 0.2643804035088272
+          },
+          "source_aperture_bias": {
+            "mean": -0.01278356726674691,
+            "median": -0.035881981294085624,
+            "p95": 0.13820635266554576,
+            "max": 0.2004131296229021
+          },
+          "source_bone_angle_deg": {
+            "mean": 26.398558138772444,
+            "median": 26.439822228721372,
+            "p95": 29.84269002739079,
+            "max": 40.343389905258874
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.012649508482634055,
+            "median": 0.011835210026598805,
+            "p95": 0.020073889333679432,
+            "max": 0.0249353073679091
+          },
+          "mean_flexion_rad": {
+            "mean": 0.49568031209587615,
+            "median": 0.48228159901951057,
+            "p95": 0.804644392533984,
+            "max": 0.936881107473712
+          },
+          "self_penetration_m": {
+            "mean": 0.0018003479060492576,
+            "median": 0.0,
+            "p95": 0.006714522228189138,
+            "max": 0.011569903577097833
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 80,
+            "intersecting": 80,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 56,
+          "source_aperture_mae": {
+            "mean": 0.12927319085771966,
+            "median": 0.134603603443768,
+            "p95": 0.2018903372035139,
+            "max": 0.2182272480669018
+          },
+          "source_aperture_bias": {
+            "mean": -0.013678898750046657,
+            "median": -0.025265169062039322,
+            "p95": 0.1757139657622797,
+            "max": 0.21474830892080732
+          },
+          "source_bone_angle_deg": {
+            "mean": 28.61879727880216,
+            "median": 28.725176212741665,
+            "p95": 30.816208319008958,
+            "max": 32.5474438103572
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.012317576524205412,
+            "median": 0.011334274486170805,
+            "p95": 0.021296288418994107,
+            "max": 0.02629675041124123
+          },
+          "mean_flexion_rad": {
+            "mean": 0.5871890541724323,
+            "median": 0.5515713924120863,
+            "p95": 0.8326194907981033,
+            "max": 0.8546347813146428
+          },
+          "self_penetration_m": {
+            "mean": 0.0025741173970761848,
+            "median": 0.0010073412379443657,
+            "p95": 0.008705009940418337,
+            "max": 0.009813220312236822
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 56,
+            "intersecting": 56,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_mcp_1.00": {
+      "normalization": "uniform_mcp",
+      "scale": 1.0,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 80,
+          "source_aperture_mae": {
+            "mean": 0.07569547205197791,
+            "median": 0.060856187153461846,
+            "p95": 0.15937256698072577,
+            "max": 0.2693662652781032
+          },
+          "source_aperture_bias": {
+            "mean": 0.042083331398902614,
+            "median": 0.029389463898286367,
+            "p95": 0.15869009490020172,
+            "max": 0.20072846065067315
+          },
+          "source_bone_angle_deg": {
+            "mean": 21.11674327648315,
+            "median": 21.02945089690033,
+            "p95": 23.49502039373711,
+            "max": 28.70183494103399
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.009540714170983877,
+            "median": 0.008619934968380451,
+            "p95": 0.014625966510157903,
+            "max": 0.021653481899785165
+          },
+          "mean_flexion_rad": {
+            "mean": 0.43479595798928744,
+            "median": 0.4262888503032174,
+            "p95": 0.7294620179786854,
+            "max": 0.8707678957587026
+          },
+          "self_penetration_m": {
+            "mean": 0.0019258618947775173,
+            "median": 6.606077358206901e-07,
+            "p95": 0.007204719005457826,
+            "max": 0.01705632957441671
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 80,
+            "intersecting": 80,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 57,
+          "source_aperture_mae": {
+            "mean": 0.10317371948335392,
+            "median": 0.09607036293334908,
+            "p95": 0.18724766267739967,
+            "max": 0.21590266432050828
+          },
+          "source_aperture_bias": {
+            "mean": 0.05127465408465187,
+            "median": 0.06251724962414495,
+            "p95": 0.18724766267739967,
+            "max": 0.21590266432050828
+          },
+          "source_bone_angle_deg": {
+            "mean": 22.451327170970433,
+            "median": 22.79347804639647,
+            "p95": 23.83927181797708,
+            "max": 24.517808979704263
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.009941496787726085,
+            "median": 0.008984608846928172,
+            "p95": 0.014934172628067408,
+            "max": 0.020524030709128546
+          },
+          "mean_flexion_rad": {
+            "mean": 0.5084554417516275,
+            "median": 0.47988668525641176,
+            "p95": 0.763159716700703,
+            "max": 0.7825011097680656
+          },
+          "self_penetration_m": {
+            "mean": 0.002805519957333011,
+            "median": 0.0014822592545083745,
+            "p95": 0.009375844011544683,
+            "max": 0.01039127152842773
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 57,
+            "intersecting": 57,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_mcp_1.10": {
+      "normalization": "uniform_mcp",
+      "scale": 1.1,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 79,
+          "source_aperture_mae": {
+            "mean": 0.08902309913955554,
+            "median": 0.08225743916042925,
+            "p95": 0.17369922186148284,
+            "max": 0.24431783547876607
+          },
+          "source_aperture_bias": {
+            "mean": 0.08492463190331902,
+            "median": 0.07783195909405567,
+            "p95": 0.17369922186148284,
+            "max": 0.22797896075400992
+          },
+          "source_bone_angle_deg": {
+            "mean": 17.644789130826986,
+            "median": 17.38867391400224,
+            "p95": 20.97290380176938,
+            "max": 26.19952163167199
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.008191578084419825,
+            "median": 0.0076541010477554905,
+            "p95": 0.011427387535900764,
+            "max": 0.0213468857568473
+          },
+          "mean_flexion_rad": {
+            "mean": 0.39598911497328465,
+            "median": 0.3885576132277967,
+            "p95": 0.6857641207359504,
+            "max": 0.8181068235622062
+          },
+          "self_penetration_m": {
+            "mean": 0.001969129730732152,
+            "median": 1.03486321037335e-05,
+            "p95": 0.007574738501947129,
+            "max": 0.014817030561956497
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 79,
+            "intersecting": 79,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 59,
+          "source_aperture_mae": {
+            "mean": 0.10129966472496454,
+            "median": 0.10835533597459368,
+            "p95": 0.17708893630409261,
+            "max": 0.22038339955142505
+          },
+          "source_aperture_bias": {
+            "mean": 0.08929704709219438,
+            "median": 0.08984168625663347,
+            "p95": 0.17627850793110678,
+            "max": 0.22038339955142505
+          },
+          "source_bone_angle_deg": {
+            "mean": 18.890131626638333,
+            "median": 18.662080797504572,
+            "p95": 20.631017865608044,
+            "max": 21.33467808447973
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.008543231737379468,
+            "median": 0.007822499206219118,
+            "p95": 0.011654035017906674,
+            "max": 0.015368739328610164
+          },
+          "mean_flexion_rad": {
+            "mean": 0.4603259232150629,
+            "median": 0.4451941418347797,
+            "p95": 0.7093454543856568,
+            "max": 0.7277916703657819
+          },
+          "self_penetration_m": {
+            "mean": 0.0029790980230288812,
+            "median": 0.0018078005077672749,
+            "p95": 0.00948646668867446,
+            "max": 0.01072692223987326
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 59,
+            "intersecting": 59,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_mcp_1.20": {
+      "normalization": "uniform_mcp",
+      "scale": 1.2,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 78,
+          "source_aperture_mae": {
+            "mean": 0.12340633992000914,
+            "median": 0.11809909815042902,
+            "p95": 0.21396909160194777,
+            "max": 0.2619561467530911
+          },
+          "source_aperture_bias": {
+            "mean": 0.12087383876993724,
+            "median": 0.1175522001370507,
+            "p95": 0.21251576485632998,
+            "max": 0.2619561467530911
+          },
+          "source_bone_angle_deg": {
+            "mean": 15.150986872969606,
+            "median": 14.663918362147095,
+            "p95": 19.027208126770624,
+            "max": 24.00491051985742
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.009879987829507228,
+            "median": 0.00962397341363872,
+            "p95": 0.011373249474982826,
+            "max": 0.023190043689223477
+          },
+          "mean_flexion_rad": {
+            "mean": 0.3671405669068216,
+            "median": 0.35932096555298054,
+            "p95": 0.6565915416253495,
+            "max": 0.7811741947139212
+          },
+          "self_penetration_m": {
+            "mean": 0.001989916640626937,
+            "median": 0.0,
+            "p95": 0.007748387042004277,
+            "max": 0.010699627027147883
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 78,
+            "intersecting": 78,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 64,
+          "source_aperture_mae": {
+            "mean": 0.12379417998472958,
+            "median": 0.11117522482935097,
+            "p95": 0.21021332518978947,
+            "max": 0.2521777473466017
+          },
+          "source_aperture_bias": {
+            "mean": 0.12011307601261483,
+            "median": 0.10707679695478306,
+            "p95": 0.21021332518978947,
+            "max": 0.2521777473466017
+          },
+          "source_bone_angle_deg": {
+            "mean": 16.578624099929467,
+            "median": 16.164999258272445,
+            "p95": 18.773358028576574,
+            "max": 19.61062422866898
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.009382469279652297,
+            "median": 0.008800751372765796,
+            "p95": 0.013225502000605953,
+            "max": 0.013938807657554547
+          },
+          "mean_flexion_rad": {
+            "mean": 0.42663148948566476,
+            "median": 0.4162679585857532,
+            "p95": 0.668118449610579,
+            "max": 0.6844414435488045
+          },
+          "self_penetration_m": {
+            "mean": 0.003092143323853323,
+            "median": 0.002141562473171785,
+            "p95": 0.009654993248134897,
+            "max": 0.010673101926874429
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 64,
+            "intersecting": 64,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_mcp_1.30": {
+      "normalization": "uniform_mcp",
+      "scale": 1.3,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 85,
+          "source_aperture_mae": {
+            "mean": 0.1538278686031207,
+            "median": 0.15129560034788347,
+            "p95": 0.23816213650389298,
+            "max": 0.291706819301732
+          },
+          "source_aperture_bias": {
+            "mean": 0.1508953258932487,
+            "median": 0.15129560034788347,
+            "p95": 0.23816213650389298,
+            "max": 0.291706819301732
+          },
+          "source_bone_angle_deg": {
+            "mean": 13.06203043379126,
+            "median": 12.696728073884671,
+            "p95": 17.755073205344097,
+            "max": 21.17958915719563
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.014078373440391586,
+            "median": 0.013999598306894318,
+            "p95": 0.015634889806024704,
+            "max": 0.026579821060428072
+          },
+          "mean_flexion_rad": {
+            "mean": 0.34352391709611163,
+            "median": 0.3335015798175265,
+            "p95": 0.6324133117416105,
+            "max": 0.7530348537984491
+          },
+          "self_penetration_m": {
+            "mean": 0.002050424212575751,
+            "median": 0.000210850564410426,
+            "p95": 0.008159513760056176,
+            "max": 0.009445982252295416
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 85,
+            "intersecting": 85,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 65,
+          "source_aperture_mae": {
+            "mean": 0.14748920694143614,
+            "median": 0.12632810794719992,
+            "p95": 0.24405772913412196,
+            "max": 0.26751620071197624
+          },
+          "source_aperture_bias": {
+            "mean": 0.1452428645331822,
+            "median": 0.12596344023624523,
+            "p95": 0.24405772913412196,
+            "max": 0.26751620071197624
+          },
+          "source_bone_angle_deg": {
+            "mean": 14.858897271892491,
+            "median": 14.471233803493318,
+            "p95": 17.73748283712458,
+            "max": 18.334493014775592
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.012622016675954995,
+            "median": 0.012096506896375753,
+            "p95": 0.016657002073015313,
+            "max": 0.017285360744578423
+          },
+          "mean_flexion_rad": {
+            "mean": 0.40177588214674514,
+            "median": 0.39279504960754064,
+            "p95": 0.6371589991740986,
+            "max": 0.6528528615100176
+          },
+          "self_penetration_m": {
+            "mean": 0.003158392938809314,
+            "median": 0.0021470964350497716,
+            "p95": 0.009560303202908887,
+            "max": 0.010754201610613258
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 65,
+            "intersecting": 65,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    },
+    "uniform_mcp_1.40": {
+      "normalization": "uniform_mcp",
+      "scale": 1.4,
+      "by_split": {
+        "fit": {
+          "frames": 250,
+          "returned": 250,
+          "converged": 250,
+          "over_2mm": 87,
+          "source_aperture_mae": {
+            "mean": 0.17462452889633517,
+            "median": 0.17647104581732043,
+            "p95": 0.24756063880161508,
+            "max": 0.30784081727871976
+          },
+          "source_aperture_bias": {
+            "mean": 0.17151092366730541,
+            "median": 0.17647104581732043,
+            "p95": 0.24756063880161508,
+            "max": 0.30784081727871976
+          },
+          "source_bone_angle_deg": {
+            "mean": 12.265015649180295,
+            "median": 11.826231597875047,
+            "p95": 16.75564750427189,
+            "max": 21.143897818967766
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.01959144847991247,
+            "median": 0.01976649272000036,
+            "p95": 0.021809420642776536,
+            "max": 0.03103287723351904
+          },
+          "mean_flexion_rad": {
+            "mean": 0.328326538730733,
+            "median": 0.31798952542984604,
+            "p95": 0.6125226097122317,
+            "max": 0.7319374680357515
+          },
+          "self_penetration_m": {
+            "mean": 0.0021057690734454693,
+            "median": 0.00021580424727247604,
+            "p95": 0.008081895204535268,
+            "max": 0.009993442330087827
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 87,
+            "intersecting": 87,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        },
+        "validation": {
+          "frames": 125,
+          "returned": 125,
+          "converged": 125,
+          "over_2mm": 64,
+          "source_aperture_mae": {
+            "mean": 0.16717663138230465,
+            "median": 0.14379297490760587,
+            "p95": 0.26914303812506674,
+            "max": 0.2745876060763782
+          },
+          "source_aperture_bias": {
+            "mean": 0.1651097733295445,
+            "median": 0.1423264286419779,
+            "p95": 0.26914303812506674,
+            "max": 0.2745876060763782
+          },
+          "source_bone_angle_deg": {
+            "mean": 13.791318691595688,
+            "median": 13.977123245370686,
+            "p95": 16.896482605681424,
+            "max": 17.5671047294527
+          },
+          "target_tip_rmse_m": {
+            "mean": 0.01737552620684421,
+            "median": 0.017258520152911985,
+            "p95": 0.02115861172382262,
+            "max": 0.02180958567320031
+          },
+          "mean_flexion_rad": {
+            "mean": 0.38222588682124214,
+            "median": 0.37477776855158,
+            "p95": 0.6125565442801689,
+            "max": 0.6283671874613311
+          },
+          "self_penetration_m": {
+            "mean": 0.0032007614926256563,
+            "median": 0.002123939855441374,
+            "p95": 0.00958814079177135,
+            "max": 0.010528879981603992
+          },
+          "worst_pair_surface_checks": {
+            "checked_frames": 64,
+            "intersecting": 64,
+            "no_surface_intersection": 0,
+            "negative_query_is_not_proof_of_no_solid_overlap": true
+          }
+        }
+      }
+    }
+  },
+  "paired_contrasts": {
+    "bone_replacement_at_fixed_mcp": {
+      "first": "uniform_mcp_1.00",
+      "second": "bone_1.00",
+      "by_split": {
+        "fit": {
+          "paired_frames": 250,
+          "source_aperture_mae_second_minus_first": {
+            "mean": 0.09512627645640805,
+            "median": 0.0938469033292895,
+            "p95": 0.20321913560031582,
+            "max": 0.25061155849931216
+          },
+          "source_bone_angle_deg_second_minus_first": {
+            "mean": -9.426451345472183,
+            "median": -9.467224351523228,
+            "p95": -6.705049787195876,
+            "max": -4.95081218242624
+          },
+          "self_penetration_m_second_minus_first": {
+            "mean": 2.485801150368186e-06,
+            "median": 0.0,
+            "p95": 0.0019062864257089786,
+            "max": 0.0023792135889885483
+          },
+          "over_2mm_count_second_minus_first": 6
+        },
+        "validation": {
+          "paired_frames": 125,
+          "source_aperture_mae_second_minus_first": {
+            "mean": 0.07059206285971756,
+            "median": 0.07009654329709644,
+            "p95": 0.19937633500482055,
+            "max": 0.23633493371678027
+          },
+          "source_bone_angle_deg_second_minus_first": {
+            "mean": -9.689277430769819,
+            "median": -9.43155931113394,
+            "p95": -7.505942560993639,
+            "max": -6.829953961740241
+          },
+          "self_penetration_m_second_minus_first": {
+            "mean": 0.0004987190000491084,
+            "median": 0.00025609278570481634,
+            "p95": 0.0017076683281316075,
+            "max": 0.0024040946230043892
+          },
+          "over_2mm_count_second_minus_first": 9
+        }
+      }
+    },
+    "bone_replacement_at_source_mcp": {
+      "first": "uniform_1.00",
+      "second": "bone_wrist_1.00",
+      "by_split": {
+        "fit": {
+          "paired_frames": 250,
+          "source_aperture_mae_second_minus_first": {
+            "mean": -0.008469561782450577,
+            "median": 0.001344900856664319,
+            "p95": 0.1620535227426575,
+            "max": 0.2616919437654532
+          },
+          "source_bone_angle_deg_second_minus_first": {
+            "mean": -20.395648600218234,
+            "median": -19.65000037337706,
+            "p95": -13.768878038080624,
+            "max": -5.905521951138617
+          },
+          "self_penetration_m_second_minus_first": {
+            "mean": 0.0001319358680271374,
+            "median": 0.0,
+            "p95": 0.0029920019246188843,
+            "max": 0.005940072279433271
+          },
+          "over_2mm_count_second_minus_first": 12
+        },
+        "validation": {
+          "paired_frames": 125,
+          "source_aperture_mae_second_minus_first": {
+            "mean": -0.00023866764524142913,
+            "median": 0.005830911530577382,
+            "p95": 0.17848943596135142,
+            "max": 0.26919917574186814
+          },
+          "source_bone_angle_deg_second_minus_first": {
+            "mean": -20.95667101356027,
+            "median": -19.526761928922337,
+            "p95": -14.527321300348826,
+            "max": -13.448914144312528
+          },
+          "self_penetration_m_second_minus_first": {
+            "mean": 0.0004881050451596807,
+            "median": 0.0,
+            "p95": 0.0050091214378050215,
+            "max": 0.011650139247257208
+          },
+          "over_2mm_count_second_minus_first": 10
+        }
+      }
+    },
+    "mcp_anchoring_with_bone_replacement": {
+      "first": "bone_wrist_1.00",
+      "second": "bone_1.00",
+      "by_split": {
+        "fit": {
+          "paired_frames": 250,
+          "source_aperture_mae_second_minus_first": {
+            "mean": -0.0038518356829834043,
+            "median": 0.014753996880302142,
+            "p95": 0.09427645585080394,
+            "max": 0.21052908494234668
+          },
+          "source_bone_angle_deg_second_minus_first": {
+            "mean": -12.381629388218343,
+            "median": -12.486936757726902,
+            "p95": -8.855754383425902,
+            "max": -5.255644593867952
+          },
+          "self_penetration_m_second_minus_first": {
+            "mean": 1.8239238971726746e-06,
+            "median": 0.0,
+            "p95": 0.002337560629183664,
+            "max": 0.004574876736095387
+          },
+          "over_2mm_count_second_minus_first": 13
+        },
+        "validation": {
+          "paired_frames": 125,
+          "source_aperture_mae_second_minus_first": {
+            "mean": -0.028450047514724543,
+            "median": -0.0025313588622380145,
+            "p95": 0.08979226359435546,
+            "max": 0.151249367707519
+          },
+          "source_bone_angle_deg_second_minus_first": {
+            "mean": -14.190147252916534,
+            "median": -14.603725016782876,
+            "p95": -11.18011622127413,
+            "max": -6.43679999982548
+          },
+          "self_penetration_m_second_minus_first": {
+            "mean": 0.0002370662022617692,
+            "median": 0.0,
+            "p95": 0.0021139015885720176,
+            "max": 0.0033865145145050408
+          },
+          "over_2mm_count_second_minus_first": 8
+        }
+      }
+    },
+    "mcp_anchoring_with_uniform_scale": {
+      "first": "uniform_1.00",
+      "second": "uniform_mcp_1.00",
+      "by_split": {
+        "fit": {
+          "paired_frames": 250,
+          "source_aperture_mae_second_minus_first": {
+            "mean": -0.10744767392184204,
+            "median": -0.1023900176453208,
+            "p95": 0.02346177438394124,
+            "max": 0.05172404254052343
+          },
+          "source_bone_angle_deg_second_minus_first": {
+            "mean": -23.3508266429644,
+            "median": -23.37573983671371,
+            "p95": -15.715444658678773,
+            "max": -9.113944283171612
+          },
+          "self_penetration_m_second_minus_first": {
+            "mean": 0.00013127399077394187,
+            "median": 0.0,
+            "p95": 0.003072103252228624,
+            "max": 0.011116257426067044
+          },
+          "over_2mm_count_second_minus_first": 19
+        },
+        "validation": {
+          "paired_frames": 125,
+          "source_aperture_mae_second_minus_first": {
+            "mean": -0.09928077801968348,
+            "median": -0.067390052023201,
+            "p95": 0.04789104025191156,
+            "max": 0.11405583416285292
+          },
+          "source_bone_angle_deg_second_minus_first": {
+            "mean": -25.45754083570699,
+            "median": -25.397105968720396,
+            "p95": -19.911710632442364,
+            "max": -16.76867826748561
+          },
+          "self_penetration_m_second_minus_first": {
+            "mean": 0.0002264522473723413,
+            "median": 0.0,
+            "p95": 0.003967914977145257,
+            "max": 0.005674424973148562
+          },
+          "over_2mm_count_second_minus_first": 9
+        }
+      }
+    }
+  },
+  "date": "2026-10-22",
+  "interpretation": {
+    "scaling_confirmed_as_primary_factor": false,
+    "normalization_and_mcp_anchoring_have_separate_effects": true,
+    "lower_collision_rate_alone_is_not_a_selection_criterion": true,
+    "greater_uniform_scale_also_increases_aperture_bias": true,
+    "default_parameters_changed": false,
+    "human_robot_anatomical_landmark_equivalence_validated": false,
+    "shadow_same_data_comparison_performed": false,
+    "surface_intersection_is_not_solid_penetration_depth": true,
+    "next_check": "wrist/MCP versus palm/body semantic alignment; offline root-pose fitting and target graph choices"
+  },
+  "surface_checks": {
+    "configuration_frame_instances": 1632,
+    "surface_intersections": 1632,
+    "distinct_source_frames": 375,
+    "worst_pair_per_frame_only": true,
+    "negative_surface_query_rules_out_containment": false
+  },
+  "validation": {
+    "full_tests": "69 passed, 2 warnings in 65.37s",
+    "cuda_tests_enabled": true,
+    "ruff": "passed",
+    "pip_check": "passed",
+    "warnings": "Existing Warp overflow-in-cast warnings; dependency issue not fixed",
+    "geometry_controls": [
+      "concave cavity versus hull overlap",
+      "actual surface crossing",
+      "complete containment limitation"
+    ],
+    "default_target_regression": "bitwise equal on all 500 prior input frames"
+  },
+  "dependencies": {
+    "mujoco": "3.16.0",
+    "numpy": "2.5.4",
+    "dex-retargeting": "0.5.0",
+    "pin": "4.1.0",
+    "coal": "3.0.3",
+    "torch": "2.14.1"
+  },
+  "artifacts": {
+    "adaptation_audit.json": {
+      "path": "runs/retargeting_2026-10-22/adaptation_audit.json",
+      "sha256": "47332af56eae21d6bbf7dc6ccb607e9ba2a486c6ce9a825e30c91041bddb4ddf"
+    },
+    "adaptation_audit.npz": {
+      "path": "runs/retargeting_2026-10-22/adaptation_audit.npz",
+      "sha256": "555b37228c81adaa78b240ef22f138b1b7b4e4e8e3a2f7c6c8e0ffa032b2a2de"
+    },
+    "adaptation_tradeoffs.png": {
+      "path": "runs/retargeting_2026-10-22/adaptation_tradeoffs.png",
+      "sha256": "b605b0642f960fe9d01cdeb8ebae9a66759cb1e052adf812b84b1e8ab1f4d824"
+    }
+  },
+  "evidence_sources": [
+    "https://github.com/dexsuite/dex-retargeting/blob/3f56141bc8bd2760d5e452e382937269554ebb21/example/position_retargeting/hand_robot_viewer.py",
+    "https://github.com/dexsuite/dex-retargeting/blob/3f56141bc8bd2760d5e452e382937269554ebb21/src/dex_retargeting/optimizer.py",
+    "https://github.com/dexsuite/dex-retargeting/blob/3f56141bc8bd2760d5e452e382937269554ebb21/src/dex_retargeting/configs/teleop/shadow_hand_right.yml",
+    "https://github.com/NVlabs/dex-ycb-toolkit/blob/master/dex_ycb_toolkit/dex_ycb.py",
+    "https://arxiv.org/html/2609.31323v1",
+    "https://arxiv.org/abs/2506.09384"
+  ]
+}

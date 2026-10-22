@@ -10,7 +10,16 @@ from .robot import MIMIC_JOINTS, repository_root
 
 
 class WarpPhysics:
-    def __init__(self, model, data, worlds=8, device="cuda:0"):
+    def __init__(
+        self,
+        model,
+        data,
+        worlds=8,
+        device="cuda:0",
+        batch_sizes=None,
+        contacts_per_world=128,
+        constraints_per_world=512,
+    ):
         import mujoco_warp as mw
         import warp as wp
 
@@ -25,8 +34,10 @@ class WarpPhysics:
             raise RuntimeError("CUDA unavailable; use the CPU reference environment")
         self.device, self.worlds, self.cpu_model = device, worlds, model
         with wp.ScopedDevice(device):
-            self.model = mw.put_model(model)
-            self.data = mw.put_data(model, data, nworld=worlds, nconmax=128, njmax=512)
+            self.model = mw.put_model(model, batch_sizes=batch_sizes)
+            self.data = mw.put_data(
+                model, data, nworld=worlds, nconmax=contacts_per_world, njmax=constraints_per_world
+            )
 
     def set_control(self, control):
         control = np.asarray(control, dtype=np.float32)
