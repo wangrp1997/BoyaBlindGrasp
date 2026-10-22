@@ -1,0 +1,309 @@
+{
+  "date": "2026-10-22",
+  "kind": "cpu reference-stack wrist comparison",
+  "engine": "mujoco cpu 3.16.0",
+  "warp_noslip": "MuJoCo Warp 3.16 raises NotImplementedError when noslip_iterations > 0",
+  "defaults_changed": false,
+  "qvel_clipped": false,
+  "wrist_ranges_changed": false,
+  "report": "runs/wrist_reference_stack_20261022/report.json",
+  "report_sha256": "41698fc13a5b065fc006d33b7126a2e7ff467fff84e70cee45d880fa42cc9904",
+  "script": "scripts/compare_wrist_reference_stack.py",
+  "script_sha256": "9a6775242d6b8f02a6044953a5ecf979f079452f6e6ff4ed1d1aa24379bfb4eb",
+  "reference": {
+    "physics_dt": 0.0005,
+    "policy_steps": 168,
+    "geom_solref_timeconst": 0.003,
+    "impratio": 10.0,
+    "noslip_iterations": 5,
+    "wrist_damping": 0.5,
+    "wrist_kp": 40.0,
+    "wrist_torque": 1.0
+  },
+  "results": {
+    "current_cpu": {
+      "failure": null,
+      "identity": {
+        "physics_dt": 0.001,
+        "policy_steps": 84,
+        "policy_period_s": 0.084,
+        "geom_solref_timeconst_min": 0.008,
+        "geom_solref_timeconst_max": 0.008,
+        "impratio": 1.0,
+        "noslip_iterations": 0,
+        "wrist_damping": [
+          0.05,
+          0.05
+        ],
+        "wrist_kp": [
+          10.0,
+          10.0
+        ],
+        "wrist_bias": [
+          -10.0,
+          -10.0
+        ],
+        "wrist_torque": [
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ]
+        ],
+        "wrist_joint_torque": [
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ]
+        ],
+        "wrist_range": [
+          [
+            -0.261799,
+            0.261799
+          ],
+          [
+            -0.261799,
+            0.698132
+          ]
+        ],
+        "finger_kp": [
+          10.0,
+          10.0
+        ],
+        "finger_torque": [
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ]
+        ]
+      },
+      "phases": [
+        {
+          "name": "free_approach",
+          "maximum_absolute_velocity_rad_s": 0.5631768395753141,
+          "samples_above_3p14": 0,
+          "maximum_overrun_deg": 0.0,
+          "minimum_contact_distance_m": null,
+          "maximum_mimic_error_rad": 0.0004412968545315861,
+          "peak_world": 6,
+          "peak_variant": "013_apple",
+          "peak_scale": 0.8,
+          "peak_sample": {
+            "joint": "FAJ1",
+            "velocity_rad_s": -0.5631768395753141,
+            "angle_rad": -0.009169596568458765,
+            "command_rad": -0.0049867725102937565,
+            "actuator_torque_nm": 0.036196472185896944,
+            "passive_torque_nm": -0.17335521211674448,
+            "contact_torque_nm": 0.0,
+            "limit_torque_nm": 0.0,
+            "equality_torque_nm": 0.0,
+            "object_height_increase_m": 2.5332051908355524e-06
+          },
+          "phase_end_object_height_increase_m": -6.87360389273195e-07
+        },
+        {
+          "name": "finger_contact",
+          "maximum_absolute_velocity_rad_s": 11.570532836906777,
+          "samples_above_3p14": 394,
+          "maximum_overrun_deg": 0.0,
+          "minimum_contact_distance_m": -0.018729156686785285,
+          "maximum_mimic_error_rad": 0.10581669537781513,
+          "peak_world": 2,
+          "peak_variant": "004_sugar_box",
+          "peak_scale": 1.2,
+          "peak_sample": {
+            "joint": "FAJ3",
+            "velocity_rad_s": 11.570532836906777,
+            "angle_rad": -0.1606392342573876,
+            "command_rad": -0.17103900109563627,
+            "actuator_torque_nm": 0.011707659986581076,
+            "passive_torque_nm": -0.5631431304911908,
+            "contact_torque_nm": -0.06454415845683946,
+            "limit_torque_nm": 0.0,
+            "equality_torque_nm": 0.0,
+            "object_height_increase_m": 0.0032354062644570636
+          },
+          "phase_end_object_height_increase_m": -0.662430065658075
+        },
+        {
+          "name": "loaded_return",
+          "maximum_absolute_velocity_rad_s": 5.797314558347019,
+          "samples_above_3p14": 2,
+          "maximum_overrun_deg": 0.0,
+          "minimum_contact_distance_m": null,
+          "maximum_mimic_error_rad": 0.07709141411347242,
+          "peak_world": 10,
+          "peak_variant": "025_mug",
+          "peak_scale": 1.0,
+          "peak_sample": {
+            "joint": "FAJ1",
+            "velocity_rad_s": -5.797314558347019,
+            "angle_rad": -0.23267536286242346,
+            "command_rad": -0.261799,
+            "actuator_torque_nm": -0.3492095169592355,
+            "passive_torque_nm": -0.1703032281836087,
+            "contact_torque_nm": -9.923142129716595,
+            "limit_torque_nm": 0.0,
+            "equality_torque_nm": 0.0,
+            "object_height_increase_m": 0.04930201665487266
+          },
+          "phase_end_object_height_increase_m": -0.5959959516087546
+        }
+      ]
+    },
+    "reference_stack": {
+      "failure": null,
+      "identity": {
+        "physics_dt": 0.0005,
+        "policy_steps": 168,
+        "policy_period_s": 0.084,
+        "geom_solref_timeconst_min": 0.003,
+        "geom_solref_timeconst_max": 0.003,
+        "impratio": 10.0,
+        "noslip_iterations": 5,
+        "wrist_damping": [
+          0.5,
+          0.5
+        ],
+        "wrist_kp": [
+          40.0,
+          40.0
+        ],
+        "wrist_bias": [
+          -40.0,
+          -40.0
+        ],
+        "wrist_torque": [
+          [
+            -1.0,
+            1.0
+          ],
+          [
+            -1.0,
+            1.0
+          ]
+        ],
+        "wrist_joint_torque": [
+          [
+            -1.0,
+            1.0
+          ],
+          [
+            -1.0,
+            1.0
+          ]
+        ],
+        "wrist_range": [
+          [
+            -0.261799,
+            0.261799
+          ],
+          [
+            -0.261799,
+            0.698132
+          ]
+        ],
+        "finger_kp": [
+          10.0,
+          10.0
+        ],
+        "finger_torque": [
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ]
+        ]
+      },
+      "phases": [
+        {
+          "name": "free_approach",
+          "maximum_absolute_velocity_rad_s": 0.3379418108470452,
+          "samples_above_3p14": 0,
+          "maximum_overrun_deg": 0.0,
+          "minimum_contact_distance_m": null,
+          "maximum_mimic_error_rad": 0.00038623612838400523,
+          "peak_world": 0,
+          "peak_variant": "004_sugar_box",
+          "peak_scale": 0.8,
+          "peak_sample": {
+            "joint": "FAJ1",
+            "velocity_rad_s": -0.3379418108470452,
+            "angle_rad": -0.22705887290456134,
+            "command_rad": -0.261799,
+            "actuator_torque_nm": -1.0,
+            "passive_torque_nm": -0.20413996602024628,
+            "contact_torque_nm": 0.0,
+            "limit_torque_nm": 0.0,
+            "equality_torque_nm": 0.0,
+            "object_height_increase_m": -1.0768291012097642e-05
+          },
+          "phase_end_object_height_increase_m": -1.0768291012097642e-05
+        },
+        {
+          "name": "finger_contact",
+          "maximum_absolute_velocity_rad_s": 4.96932409055272,
+          "samples_above_3p14": 54,
+          "maximum_overrun_deg": 0.0,
+          "minimum_contact_distance_m": -0.005177009061092329,
+          "maximum_mimic_error_rad": 0.23853121886150885,
+          "peak_world": 2,
+          "peak_variant": "004_sugar_box",
+          "peak_scale": 1.2,
+          "peak_sample": {
+            "joint": "FAJ1",
+            "velocity_rad_s": -4.96932409055272,
+            "angle_rad": -0.22934882487254887,
+            "command_rad": -0.261799,
+            "actuator_torque_nm": -1.0,
+            "passive_torque_nm": -0.24849325468514555,
+            "contact_torque_nm": -17.9769905391674,
+            "limit_torque_nm": 0.0,
+            "equality_torque_nm": 0.0,
+            "object_height_increase_m": 0.008615663685741515
+          },
+          "phase_end_object_height_increase_m": 0.011109530039066673
+        },
+        {
+          "name": "loaded_return",
+          "maximum_absolute_velocity_rad_s": 17.262804312991335,
+          "samples_above_3p14": 438,
+          "maximum_overrun_deg": 0.0,
+          "minimum_contact_distance_m": -0.005340372669149127,
+          "maximum_mimic_error_rad": 0.3409690839438552,
+          "peak_world": 1,
+          "peak_variant": "004_sugar_box",
+          "peak_scale": 1.0,
+          "peak_sample": {
+            "joint": "FAJ3",
+            "velocity_rad_s": -17.262804312991335,
+            "angle_rad": -0.18306413546468683,
+            "command_rad": -0.2572439198756705,
+            "actuator_torque_nm": -1.0,
+            "passive_torque_nm": 8.57106119674339,
+            "contact_torque_nm": -8.43192661257071,
+            "limit_torque_nm": 0.0,
+            "equality_torque_nm": 0.0,
+            "object_height_increase_m": 0.0032494569792620442
+          },
+          "phase_end_object_height_increase_m": -0.6644069894898339
+        }
+      ]
+    }
+  }
+}
