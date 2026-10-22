@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-23",
+  "kind": "DexYCB 01-06 fit expansion",
+  "paper_split": false,
+  "formal_prior_approved": false,
+  "beta": 0.5,
+  "rank": 6,
+  "report": "runs/prior_coverage_20261023/report.json",
+  "position_prior_sha256": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1",
+  "vector_prior_sha256": "ba942323d54362a00fde4ae9f12e3587662a392638c6e078efeb8bbb6728a242",
+  "position_validation_over_2mm": "0/125",
+  "vector_validation_over_2mm": "2/125",
+  "test_subject_10_solved": false
+}

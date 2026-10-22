@@ -348,22 +348,27 @@ def dependency_versions():
     }
 
 
-def sample_dexycb(root, *, clips_per_subject=5, frames_per_clip=25, seed=0):
+def sample_dexycb(root, *, clips_per_subject=5, frames_per_clip=25, seed=0, subjects=(7, 8, 9, 10)):
     """Deterministic object-diverse right-hand clips, one camera per sequence.
 
-    Split whole subjects before fitting anything. Subject 07/08 = fit, 09 =
-    validation, 10 = held-out test. These are our pilot splits, not paper splits.
-    Evenly sample valid frames within each clip; report original frame indices
-    so a subsampled replay cannot be mistaken for real-time control.
+    Split whole subjects before fitting anything. The default is the frozen
+    pilot: subjects 07/08 fit, 09 validation, 10 held-out test. An explicit
+    subject tuple uses the same rule, so 01–08 are fit and 09/10 stay put.
+    These are project splits, not a split published by the paper. Evenly sample
+    valid frames within each clip; report original frame indices so a
+    subsampled replay cannot be mistaken for real-time control.
     """
     import yaml
 
+    subjects = tuple(int(number) for number in subjects)
     if clips_per_subject < 1 or frames_per_clip < 2:
         raise ValueError("Positive clip count and at least two frames per clip required")
+    if not subjects or any(number < 1 or number > 10 for number in subjects):
+        raise ValueError("DexYCB subject numbers must lie in 1..10")
     root = Path(root).resolve()
     rng = np.random.default_rng(seed)
     records, values, clips, rejected = [], [], [], []
-    for number in range(7, 11):
+    for number in subjects:
         matches = sorted(root.glob(f"*subject-{number:02}"))
         if len(matches) != 1:
             raise FileNotFoundError(f"Expected one extracted subject-{number:02} in {root}")
@@ -449,6 +454,7 @@ def sample_dexycb(root, *, clips_per_subject=5, frames_per_clip=25, seed=0):
             "clips": clips,
             "rejected_annotations": rejected,
             "seed": seed,
+            "subjects": list(subjects),
             "one_camera_per_clip": True,
             "paper_split": False,
         },
