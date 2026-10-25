@@ -1,0 +1,732 @@
+{
+  "date": "2026-10-25",
+  "scope": "Read-only original GPU reward-boundary audit; existing coupling/contact issues are not fixed",
+  "run": "runs/reward_contact_gpu0_20261025_200256",
+  "base_commit": "8be1924c7f4542078648d1471c948416a71155ab",
+  "launcher": {
+    "pid": 2218868,
+    "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/reward_contact_gpu0_20261025_200256",
+    "args": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "scripts/record_training_demo.py",
+      "--config",
+      "configs/verified_support.toml",
+      "--data-root",
+      "/mnt/public/datasets/BoyaBlindGrasp",
+      "--prior",
+      "runs/prior_coverage_20261023/position_rank6.npz",
+      "--worlds",
+      "4096",
+      "--iterations",
+      "4",
+      "--max-hours",
+      "0.25",
+      "--seed",
+      "0",
+      "--record-policy-steps",
+      "120",
+      "--audit-reward-contacts",
+      "--output",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/reward_contact_gpu0_20261025_200256"
+    ],
+    "CUDA_VISIBLE_DEVICES": "0",
+    "purpose": "bounded original GPU contact/reward audit; observer only"
+  },
+  "status": {
+    "pid": 2218868,
+    "stage": "finished",
+    "worlds": 4096,
+    "wall_seconds": 239.5066225240007,
+    "variants": 237,
+    "memory": {
+      "free_gib": 85.99322509765625,
+      "total_gib": 94.97064208984375,
+      "torch_allocated_gib": 0.45296382904052734,
+      "torch_reserved_gib": 1.560546875,
+      "torch_peak_allocated_gib": 1.1577019691467285
+    },
+    "policy_steps": 128,
+    "iteration": 4,
+    "latest_boundary_diagnostics": {
+      "reward_mean": 5.697693268302828e-07,
+      "coverage_mean": 0.0,
+      "height_mean_m": 6.782967830076814e-06,
+      "hold_fraction": 0.0,
+      "wrist_overrun_max_deg": 0.0,
+      "boundary_wrist_speed_max_rad_s": 0.1910075843334198,
+      "boundary_mimic_error_max_rad": 3.8844501659696107e-07,
+      "boundary_constraints_max_per_world": 18.0
+    },
+    "progress": {
+      "iterations": 4,
+      "transitions": 524288,
+      "episodes": 4096,
+      "successful_episodes": 0
+    },
+    "last_iteration_seconds": 82.77983791701263,
+    "reason": "run_budget_reached"
+  },
+  "summary": {
+    "scope": "Summarize actual GPU reward-boundary contacts; depth bins are descriptive.",
+    "capture": "runs/reward_contact_gpu0_20261025_200256",
+    "training_progress": {
+      "iterations": 4,
+      "transitions": 524288,
+      "episodes": 4096,
+      "successful_episodes": 0
+    },
+    "policy_boundaries": 128,
+    "worlds": 4096,
+    "world_boundary_samples": 524288,
+    "accepted_flags_match_original": true,
+    "reward_sum_error_max": 5.960464477539063e-08,
+    "reward_terms_sum": {
+      "coverage": 793.3160639978014,
+      "height": 10.812938805575513,
+      "hold": 0.0
+    },
+    "positive_coverage_samples": 7421,
+    "accepted_hand_object_depth_max_mm": 15.917746543884277,
+    "categories": {
+      "object_table": {
+        "max_depth_mm": 52.24972915649414,
+        "contact_samples": 513492,
+        "depth_bins_mm": {
+          "1": {
+            "samples": 42814,
+            "worlds": 2668,
+            "positive_coverage_samples": 2619,
+            "positive_height_samples": 5548,
+            "positive_hold_samples": 0
+          },
+          "2": {
+            "samples": 19255,
+            "worlds": 1811,
+            "positive_coverage_samples": 878,
+            "positive_height_samples": 1013,
+            "positive_hold_samples": 0
+          },
+          "5": {
+            "samples": 6955,
+            "worlds": 832,
+            "positive_coverage_samples": 109,
+            "positive_height_samples": 35,
+            "positive_hold_samples": 0
+          },
+          "10": {
+            "samples": 3750,
+            "worlds": 445,
+            "positive_coverage_samples": 16,
+            "positive_height_samples": 0,
+            "positive_hold_samples": 0
+          }
+        }
+      },
+      "hand_table": {
+        "max_depth_mm": 10.74090576171875,
+        "contact_samples": 26626,
+        "depth_bins_mm": {
+          "1": {
+            "samples": 11670,
+            "worlds": 1174,
+            "positive_coverage_samples": 225,
+            "positive_height_samples": 4012,
+            "positive_hold_samples": 0
+          },
+          "2": {
+            "samples": 2636,
+            "worlds": 612,
+            "positive_coverage_samples": 40,
+            "positive_height_samples": 948,
+            "positive_hold_samples": 0
+          },
+          "5": {
+            "samples": 34,
+            "worlds": 30,
+            "positive_coverage_samples": 0,
+            "positive_height_samples": 10,
+            "positive_hold_samples": 0
+          },
+          "10": {
+            "samples": 2,
+            "worlds": 2,
+            "positive_coverage_samples": 0,
+            "positive_height_samples": 0,
+            "positive_hold_samples": 0
+          }
+        }
+      },
+      "hand_object": {
+        "max_depth_mm": 23.170753479003906,
+        "contact_samples": 101207,
+        "depth_bins_mm": {
+          "1": {
+            "samples": 81267,
+            "worlds": 3586,
+            "positive_coverage_samples": 6201,
+            "positive_height_samples": 18797,
+            "positive_hold_samples": 0
+          },
+          "2": {
+            "samples": 57399,
+            "worlds": 3273,
+            "positive_coverage_samples": 4526,
+            "positive_height_samples": 12107,
+            "positive_hold_samples": 0
+          },
+          "5": {
+            "samples": 9371,
+            "worlds": 1797,
+            "positive_coverage_samples": 947,
+            "positive_height_samples": 1830,
+            "positive_hold_samples": 0
+          },
+          "10": {
+            "samples": 758,
+            "worlds": 337,
+            "positive_coverage_samples": 140,
+            "positive_height_samples": 192,
+            "positive_hold_samples": 0
+          }
+        }
+      },
+      "hand_self": {
+        "max_depth_mm": 15.06472396850586,
+        "contact_samples": 186954,
+        "depth_bins_mm": {
+          "1": {
+            "samples": 54340,
+            "worlds": 4094,
+            "positive_coverage_samples": 803,
+            "positive_height_samples": 16172,
+            "positive_hold_samples": 0
+          },
+          "2": {
+            "samples": 21746,
+            "worlds": 3892,
+            "positive_coverage_samples": 369,
+            "positive_height_samples": 6250,
+            "positive_hold_samples": 0
+          },
+          "5": {
+            "samples": 1278,
+            "worlds": 890,
+            "positive_coverage_samples": 29,
+            "positive_height_samples": 347,
+            "positive_hold_samples": 0
+          },
+          "10": {
+            "samples": 22,
+            "worlds": 21,
+            "positive_coverage_samples": 2,
+            "positive_height_samples": 7,
+            "positive_hold_samples": 0
+          }
+        }
+      }
+    },
+    "accepted_depth_bins": {
+      "1": {
+        "accepted_links_with_any_deep_contact": 3968,
+        "accepted_links_with_only_deep_contacts": 3859,
+        "world_boundary_samples_with_any_deep_accepted_contact": 3408,
+        "worlds_with_any_deep_accepted_contact": 931,
+        "coverage_reward_from_links_with_only_deep_contacts": 322.3960242467001,
+        "fraction_of_total_coverage_reward": 0.4063903895025547
+      },
+      "2": {
+        "accepted_links_with_any_deep_contact": 1459,
+        "accepted_links_with_only_deep_contacts": 1410,
+        "world_boundary_samples_with_any_deep_accepted_contact": 1334,
+        "worlds_with_any_deep_accepted_contact": 527,
+        "coverage_reward_from_links_with_only_deep_contacts": 117.56000884110108,
+        "fraction_of_total_coverage_reward": 0.14818811086299508
+      },
+      "5": {
+        "accepted_links_with_any_deep_contact": 15,
+        "accepted_links_with_only_deep_contacts": 15,
+        "world_boundary_samples_with_any_deep_accepted_contact": 15,
+        "worlds_with_any_deep_accepted_contact": 6,
+        "coverage_reward_from_links_with_only_deep_contacts": 1.2600000947713852,
+        "fraction_of_total_coverage_reward": 0.0015882699871496327
+      },
+      "10": {
+        "accepted_links_with_any_deep_contact": 2,
+        "accepted_links_with_only_deep_contacts": 2,
+        "world_boundary_samples_with_any_deep_accepted_contact": 2,
+        "worlds_with_any_deep_accepted_contact": 2,
+        "coverage_reward_from_links_with_only_deep_contacts": 0.1680000126361847,
+        "fraction_of_total_coverage_reward": 0.00021176933161995103
+      }
+    },
+    "deepest_accepted_events": [
+      {
+        "policy_boundary": 58,
+        "world": 912,
+        "elapsed_s": 4.956003665924072,
+        "variant": 236,
+        "object": {
+          "id": "077_rubiks_cube",
+          "scale": 1.2,
+          "source_sha256": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84"
+        },
+        "link_index": 4,
+        "accepted_max_depth_mm": 15.917746543884277,
+        "accepted_min_depth_mm": 15.655031204223633,
+        "accepted_contact_count_on_link": 2,
+        "depths_mm": [
+          0.8422732353210449,
+          0.0,
+          17.24890899658203,
+          0.6636880040168762
+        ],
+        "reward": 0.0841391384601593,
+        "reward_terms": [
+          0.08400000631809235,
+          0.00013912869326304644,
+          0.0
+        ],
+        "coverage": 1.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 52,
+        "world": 3879,
+        "elapsed_s": 4.452003002166748,
+        "variant": 183,
+        "object": {
+          "id": "065-i_cups",
+          "scale": 0.8,
+          "source_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d"
+        },
+        "link_index": 4,
+        "accepted_max_depth_mm": 12.320063591003418,
+        "accepted_min_depth_mm": 12.192349433898926,
+        "accepted_contact_count_on_link": 2,
+        "depths_mm": [
+          0.7961094379425049,
+          0.0,
+          13.89873218536377,
+          1.4179774522781372
+        ],
+        "reward": 0.08462461084127426,
+        "reward_terms": [
+          0.08400000631809235,
+          0.0006246071425266564,
+          0.0
+        ],
+        "coverage": 1.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 54,
+        "world": 1247,
+        "elapsed_s": 4.6200032234191895,
+        "variant": 167,
+        "object": {
+          "id": "065-c_cups",
+          "scale": 1.2,
+          "source_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab"
+        },
+        "link_index": 4,
+        "accepted_max_depth_mm": 9.91812801361084,
+        "accepted_min_depth_mm": 9.904729843139648,
+        "accepted_contact_count_on_link": 2,
+        "depths_mm": [
+          1.534789800643921,
+          0.0,
+          14.634500503540039,
+          0.18441464006900787
+        ],
+        "reward": 0.08425859361886978,
+        "reward_terms": [
+          0.08400000631809235,
+          0.00025859070592559874,
+          0.0
+        ],
+        "coverage": 1.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 69,
+        "world": 287,
+        "elapsed_s": 5.8800048828125,
+        "variant": 4,
+        "object": {
+          "id": "003_cracker_box",
+          "scale": 1.0,
+          "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+        },
+        "link_index": 3,
+        "accepted_max_depth_mm": 8.783576011657715,
+        "accepted_min_depth_mm": 8.783576011657715,
+        "accepted_contact_count_on_link": 1,
+        "depths_mm": [
+          0.9706318378448486,
+          0.0,
+          20.53387451171875,
+          0.7204948663711548
+        ],
+        "reward": 0.42000001668930054,
+        "reward_terms": [
+          0.42000001668930054,
+          0.0,
+          0.0
+        ],
+        "coverage": 5.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 110,
+        "world": 3608,
+        "elapsed_s": 9.324002265930176,
+        "variant": 5,
+        "object": {
+          "id": "003_cracker_box",
+          "scale": 1.2,
+          "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+        },
+        "link_index": 4,
+        "accepted_max_depth_mm": 8.340262413024902,
+        "accepted_min_depth_mm": 8.340262413024902,
+        "accepted_contact_count_on_link": 1,
+        "depths_mm": [
+          2.0187795162200928,
+          0.0,
+          14.173197746276855,
+          1.4658421277999878
+        ],
+        "reward": 0.08415663987398148,
+        "reward_terms": [
+          0.08400000631809235,
+          0.00015663243539165705,
+          0.0
+        ],
+        "coverage": 1.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 70,
+        "world": 287,
+        "elapsed_s": 5.964004993438721,
+        "variant": 4,
+        "object": {
+          "id": "003_cracker_box",
+          "scale": 1.0,
+          "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+        },
+        "link_index": 3,
+        "accepted_max_depth_mm": 8.18873405456543,
+        "accepted_min_depth_mm": 8.18873405456543,
+        "accepted_contact_count_on_link": 1,
+        "depths_mm": [
+          1.6093254089355469,
+          0.0,
+          20.110931396484375,
+          0.628832221031189
+        ],
+        "reward": 0.42000001668930054,
+        "reward_terms": [
+          0.42000001668930054,
+          0.0,
+          0.0
+        ],
+        "coverage": 5.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 72,
+        "world": 287,
+        "elapsed_s": 6.132005214691162,
+        "variant": 4,
+        "object": {
+          "id": "003_cracker_box",
+          "scale": 1.0,
+          "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+        },
+        "link_index": 3,
+        "accepted_max_depth_mm": 7.5914483070373535,
+        "accepted_min_depth_mm": 7.5914483070373535,
+        "accepted_contact_count_on_link": 1,
+        "depths_mm": [
+          2.2957026958465576,
+          0.0,
+          18.39187240600586,
+          0.5590486526489258
+        ],
+        "reward": 0.5040000677108765,
+        "reward_terms": [
+          0.5040000677108765,
+          0.0,
+          0.0
+        ],
+        "coverage": 6.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 71,
+        "world": 287,
+        "elapsed_s": 6.048005104064941,
+        "variant": 4,
+        "object": {
+          "id": "003_cracker_box",
+          "scale": 1.0,
+          "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+        },
+        "link_index": 3,
+        "accepted_max_depth_mm": 7.448945045471191,
+        "accepted_min_depth_mm": 7.448945045471191,
+        "accepted_contact_count_on_link": 1,
+        "depths_mm": [
+          2.232193946838379,
+          0.0,
+          19.9151611328125,
+          0.48634734749794006
+        ],
+        "reward": 0.42000001668930054,
+        "reward_terms": [
+          0.42000001668930054,
+          0.0,
+          0.0
+        ],
+        "coverage": 5.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 53,
+        "world": 3879,
+        "elapsed_s": 4.536003112792969,
+        "variant": 183,
+        "object": {
+          "id": "065-i_cups",
+          "scale": 0.8,
+          "source_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d"
+        },
+        "link_index": 4,
+        "accepted_max_depth_mm": 6.8267412185668945,
+        "accepted_min_depth_mm": 6.802382946014404,
+        "accepted_contact_count_on_link": 4,
+        "depths_mm": [
+          0.0,
+          0.0,
+          7.531220436096191,
+          0.4360259473323822
+        ],
+        "reward": 0.08517403155565262,
+        "reward_terms": [
+          0.08400000631809235,
+          0.0011740223271772265,
+          0.0
+        ],
+        "coverage": 1.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 73,
+        "world": 287,
+        "elapsed_s": 6.216005325317383,
+        "variant": 4,
+        "object": {
+          "id": "003_cracker_box",
+          "scale": 1.0,
+          "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+        },
+        "link_index": 3,
+        "accepted_max_depth_mm": 6.583690166473389,
+        "accepted_min_depth_mm": 6.583690166473389,
+        "accepted_contact_count_on_link": 1,
+        "depths_mm": [
+          2.362161874771118,
+          0.0,
+          16.443086624145508,
+          0.3964029550552368
+        ],
+        "reward": 0.42000001668930054,
+        "reward_terms": [
+          0.42000001668930054,
+          0.0,
+          0.0
+        ],
+        "coverage": 5.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 100,
+        "world": 287,
+        "elapsed_s": 8.48400592803955,
+        "variant": 4,
+        "object": {
+          "id": "003_cracker_box",
+          "scale": 1.0,
+          "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+        },
+        "link_index": 3,
+        "accepted_max_depth_mm": 6.5417585372924805,
+        "accepted_min_depth_mm": 6.5417585372924805,
+        "accepted_contact_count_on_link": 1,
+        "depths_mm": [
+          0.4399418830871582,
+          0.0,
+          16.319124221801758,
+          0.36532601714134216
+        ],
+        "reward": 0.25210660696029663,
+        "reward_terms": [
+          0.25200003385543823,
+          0.00010658455721568316,
+          0.0
+        ],
+        "coverage": 3.0,
+        "success": false
+      },
+      {
+        "policy_boundary": 74,
+        "world": 287,
+        "elapsed_s": 6.3000054359436035,
+        "variant": 4,
+        "object": {
+          "id": "003_cracker_box",
+          "scale": 1.0,
+          "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+        },
+        "link_index": 3,
+        "accepted_max_depth_mm": 5.983104705810547,
+        "accepted_min_depth_mm": 5.983104705810547,
+        "accepted_contact_count_on_link": 1,
+        "depths_mm": [
+          2.440333366394043,
+          0.0,
+          17.384002685546875,
+          0.4212905466556549
+        ],
+        "reward": 0.3360000252723694,
+        "reward_terms": [
+          0.3360000252723694,
+          0.0,
+          0.0
+        ],
+        "coverage": 4.0,
+        "success": false
+      }
+    ],
+    "limitations": [
+      "Contacts are original GPU post-forward contacts at the exact reward boundary; not substep maxima or solved constraint forces.",
+      "Depth is penetration of collision geometry, not necessarily original CAD surfaces.",
+      "A link scores once regardless of the number or depth of accepted contacts.",
+      "Only-deep counts describe removing such contacts at the same fixed pose; no reward or physics rule was changed.",
+      "Co-occurrence with table/self contact is not direct attribution to that contact.",
+      "Four PPO updates cannot establish learned exploitation or convergence."
+    ],
+    "source_sha256": "37c2682ec63a94612a3b706aee4621736c5245f1cb0e2973dc62d6195cf67474",
+    "summary_script_sha256": "1995b14fc1abaf59755195e496ebcf5d826730a0f4bc461a81577e87f38811c6"
+  },
+  "full_batch_substep_maxima": {
+    "wrist_speed_max_rad_s": 19.320941925048828,
+    "mimic_error_max_rad": 0.3185088038444519,
+    "wrist_overrun_max_deg": 0.0
+  },
+  "versions": {
+    "mujoco": "3.16.0",
+    "mujoco-warp": "3.16.0",
+    "warp-lang": "1.18.0",
+    "torch": "2.14.1",
+    "numpy": "2.5.4"
+  },
+  "source_checks": {
+    "src/boya_blind_grasp/reward_audit.py": {
+      "sha256": "3278a21a8e5b91034977cc3e8188702a76a4ff15eb50786b76c18e29f945c91a",
+      "matches_source_at_run": true
+    },
+    "scripts/record_training_demo.py": {
+      "sha256": "95a95ccac955b9b0346b230fa66f0cb0b84e8c638434b85595b0128cf38abbae",
+      "matches_source_at_run": true
+    },
+    "scripts/train_full_ycb.py": {
+      "sha256": "2dcf247acc234214d5e8745d90759bd5f7146a8ea6fdb8ca39e9d3f4bdd4cdb7",
+      "matches_source_at_run": true
+    },
+    "src/boya_blind_grasp/warp_task.py": {
+      "sha256": "b279dcdd5d4fd55dbfd53d5030cdee6994f625519e4d4df2f57d32249f786973",
+      "matches_source_at_run": true
+    },
+    "src/boya_blind_grasp/device_contacts.py": {
+      "sha256": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+      "matches_source_at_run": true
+    }
+  },
+  "other_source_sha256": {
+    "scripts/summarize_reward_contact_audit.py": "1995b14fc1abaf59755195e496ebcf5d826730a0f4bc461a81577e87f38811c6",
+    "tests/test_reward_audit.py": "a6aa05f1af2409d9320544c5bd5ad12130cef71ab15d682bddc880231f92bcf3",
+    "configs/verified_support.toml": "47659c3a017be7497cd72153eaa3e1313104dff20c83080a92f62ec8c3e42da8"
+  },
+  "artifacts": {
+    "configuration.json": {
+      "bytes": 3967,
+      "sha256": "c7a6c221184a1d1ecc9615ab0926ed4701b579fce2ea9f04d28837266ed1cfdb"
+    },
+    "assets.json": {
+      "bytes": 81356,
+      "sha256": "33a66161210d14c49f24adfe8e494c32545dc01c7c1d49fda6fd5cfb06431d0c"
+    },
+    "protocol.json": {
+      "bytes": 6168,
+      "sha256": "8fac6bbe61cc1693972cfa0246e43bd6f653408968598afa81373f70d5d76a50"
+    },
+    "status.json": {
+      "bytes": 965,
+      "sha256": "8c1402f25be2071599e53db63d23bcfcef891c1c67c6eb688a634af09b22c4b0"
+    },
+    "launcher.json": {
+      "bytes": 800,
+      "sha256": "631d40dc75f8a5c9ea41f8f798ea79a633d1956345c49bd1613e1c81cc740c24"
+    },
+    "demo_capture.json": {
+      "bytes": 31596,
+      "sha256": "cac841d5bc994cb0afe01b1ffe1401e4e30eef6d812cbc7b6aa1968d9c429477"
+    },
+    "metrics.jsonl": {
+      "bytes": 5104,
+      "sha256": "8bd62a8e2fc9ddb7511f78db507f862ee80a3b2a767e3278c15cab5873681bc8"
+    },
+    "per_variant_training_outcomes.json": {
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    "reward_contact_boundaries.npz": {
+      "bytes": 6302733,
+      "sha256": "37c2682ec63a94612a3b706aee4621736c5245f1cb0e2973dc62d6195cf67474"
+    },
+    "reward_contact_summary.json": {
+      "bytes": 15993,
+      "sha256": "3f499ebc833eb50602667c18f0a98bc8ed47540e294f933b81f4ebf7686ddbad"
+    },
+    "latest.pt": {
+      "bytes": 8200721,
+      "sha256": "1e9e9644e84e4be495b0c39adc8cba78bec754318b02a56723879a209184a546"
+    },
+    "world_28_motion.npz": {
+      "bytes": 2458724,
+      "sha256": "31b9888d48c24e7c7252ea87a344803774aaded56af17bf034326382fdca7097"
+    },
+    "world_276_motion.npz": {
+      "bytes": 2571228,
+      "sha256": "7994ac567ce5f71bfe7bd0205366d6039100a6ef9c35eafe3ffb66bfa1b20fc5"
+    },
+    "world_552_motion.npz": {
+      "bytes": 2545471,
+      "sha256": "062b3dc377c3640775f0dea3753d789d6d99ce3a373023c1d788a61715de1bdc"
+    },
+    "world_139_motion.npz": {
+      "bytes": 2503464,
+      "sha256": "df08178f91f43b81372f8bc800a08de6eb90ac456dd1f0cd9a63dc84404a1637"
+    }
+  },
+  "verification": {
+    "ruff": "passed",
+    "cuda_tests": "4 passed in 10.71s",
+    "test_collision_kernel": "support_v1",
+    "core_task_control_physics_semantics_changed": false,
+    "training_budget": "4 updates only; no long run remains active"
+  }
+}

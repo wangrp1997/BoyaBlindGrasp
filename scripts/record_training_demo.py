@@ -17,6 +17,7 @@ import train_full_ycb as training
 
 from boya_blind_grasp.datasets import sha256
 from boya_blind_grasp.diagnostics import TaskSnapshot
+from boya_blind_grasp.reward_audit import BoundaryRewardAudit
 from boya_blind_grasp.robot import MIMIC_JOINTS, repository_root
 
 
@@ -52,7 +53,7 @@ class MotionObserver:
 
 
 class Recording:
-    def __init__(self, trainer, output, objects, policy_steps):
+    def __init__(self, trainer, output, objects, policy_steps, audit_reward_contacts=False):
         self.trainer, self.env, self.output = trainer, trainer.env, output
         self.policy_steps = policy_steps
         env = self.env
@@ -78,6 +79,7 @@ class Recording:
         self.mass_multiplier = env.mass_multiplier[self.trace.worlds].cpu().numpy().copy()
         self.chunks, self.diagnostics = [], []
         self.failed = None
+        self.reward_audit = BoundaryRewardAudit(env) if audit_reward_contacts else None
 
     def enable(self):
         env = self.env
@@ -99,6 +101,8 @@ class Recording:
             result, failure = None, None
             try:
                 result = original_step(action)
+                if self.reward_audit is not None:
+                    self.reward_audit.capture(result)
             except BaseException as error:
                 failure = repr(error)
                 self.failed = failure
@@ -141,6 +145,8 @@ class Recording:
     def export(self):
         env, dt = self.env, self.env.task["physics_dt"]
         self.output.mkdir(parents=True, exist_ok=True)
+        if self.reward_audit is not None:
+            self.reward_audit.export(self.output)
         for selected_index, row in enumerate(self.selected):
             arrays = {"initial_qpos": self.initial_qpos[selected_index],
                       "initial_qvel": self.initial_qvel[selected_index],
@@ -174,6 +180,7 @@ class Recording:
             "selection": "first world for each requested scale-1 object, before policy execution",
             "actions": "sampled from PPO teacher; no timed finger or grasp-score script",
             "recorder_sha256": sha256(Path(__file__)),
+            "reward_contact_audit": self.reward_audit is not None,
         }
         training.write_json(self.output / "demo_capture.json", report)
 
@@ -184,6 +191,8 @@ def main():
     parser.add_argument("--demo-objects", nargs="+", default=[
         "004_sugar_box", "013_apple", "025_mug", "072-b_toy_airplane"])
     parser.add_argument("--record-policy-steps", type=int, default=119)
+    parser.add_argument("--audit-reward-contacts", action="store_true",
+                        help="Save original GPU contacts and reward terms for every world/step")
     args, remaining = parser.parse_known_args()
     if args.record_policy_steps < 1:
         parser.error("Positive recording duration required")
@@ -204,7 +213,8 @@ def main():
     def make_trainer(env, **kwargs):
         nonlocal recording
         trainer = original_trainer(env, **kwargs)
-        recording = Recording(trainer, args.output, args.demo_objects, args.record_policy_steps)
+        recording = Recording(trainer, args.output, args.demo_objects, args.record_policy_steps,
+                              args.audit_reward_contacts)
         recording.enable()
         return trainer
 
