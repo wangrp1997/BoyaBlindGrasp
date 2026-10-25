@@ -1,0 +1,458 @@
+{
+  "date": "2026-10-25",
+  "scope": "Research-backed repair direction and read-only candidate checks; no production fix deployed",
+  "base_commit": "6e016b3695d8a30cc47ad1d23d0eac7f64405ad0",
+  "run": "runs/surface_candidate_gpu0_20261025_202721",
+  "status": {
+    "pid": 2256890,
+    "stage": "finished",
+    "worlds": 4096,
+    "wall_seconds": 159.81610890099546,
+    "variants": 237,
+    "memory": {
+      "free_gib": 85.63189697265625,
+      "total_gib": 94.97064208984375,
+      "torch_allocated_gib": 1.1862764358520508,
+      "torch_reserved_gib": 1.890625,
+      "torch_peak_allocated_gib": 1.8357834815979004
+    },
+    "policy_steps": 96,
+    "iteration": 3,
+    "latest_boundary_diagnostics": {
+      "reward_mean": 0.0016937162727117538,
+      "coverage_mean": 0.019775390625,
+      "height_mean_m": 0.0003878965799231082,
+      "hold_fraction": 0.0,
+      "wrist_overrun_max_deg": 0.0,
+      "boundary_wrist_speed_max_rad_s": 10.564360618591309,
+      "boundary_mimic_error_max_rad": 0.2575218677520752,
+      "boundary_constraints_max_per_world": 110.0
+    },
+    "progress": {
+      "iterations": 3,
+      "transitions": 393216,
+      "episodes": 0,
+      "successful_episodes": 0
+    },
+    "last_iteration_seconds": 26.558784599008504,
+    "reason": "run_budget_reached"
+  },
+  "candidate": {
+    "kind": "Observe a surface-point candidate and retain a full deep-contact task snapshot.\n\nBoth predicates run on the same original GPU contacts; only the original one\nproduces training reward. No physical or control parameter is modified.\n",
+    "world_boundary_samples": 393216,
+    "midpoint_accepted_link_samples": 7709,
+    "surface_accepted_link_samples": 8010,
+    "removed_link_samples": 7,
+    "added_link_samples": 308,
+    "max_depth_mm_midpoint": 18.80587387084961,
+    "max_depth_mm_surface": 18.80587387084961,
+    "deep_bins": {
+      "2": {
+        "original_deep_link_samples": 1183,
+        "original_deep_link_samples_removed": 0,
+        "candidate_deep_link_samples": 1436
+      },
+      "5": {
+        "original_deep_link_samples": 11,
+        "original_deep_link_samples_removed": 0,
+        "candidate_deep_link_samples": 131
+      },
+      "10": {
+        "original_deep_link_samples": 3,
+        "original_deep_link_samples_removed": 0,
+        "candidate_deep_link_samples": 4
+      }
+    },
+    "deepest_original_event": {
+      "policy_boundary": 52,
+      "world": 3942,
+      "link_index": 4,
+      "link_name": "thdistal",
+      "object": {
+        "id": "065-j_cups",
+        "scale": 1.0,
+        "source_sha256": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358"
+      },
+      "elapsed_s": 4.452003002166748,
+      "midpoint_depth_mm": 18.80587451159954,
+      "surface_accepts_same_link": true,
+      "surface_depth_mm_on_same_link": 18.80587387084961,
+      "original_reward_terms": [
+        0.08400000631809235,
+        0.00021380497491918504,
+        0.0
+      ]
+    },
+    "production_reward_changed": false
+  },
+  "snapshot_inspection": {
+    "scope": "Check the saved deepest GPU contacts against CPU hulls and both original CADs.",
+    "event": {
+      "policy_boundary": 52,
+      "world": 3942,
+      "link_index": 4,
+      "link_name": "thdistal",
+      "object": {
+        "id": "065-j_cups",
+        "scale": 1.0,
+        "source_sha256": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358"
+      },
+      "elapsed_s": 4.452003002166748,
+      "midpoint_depth_mm": 18.80587451159954,
+      "surface_accepts_same_link": true,
+      "surface_depth_mm_on_same_link": 18.80587387084961,
+      "original_reward_terms": [
+        0.08400000631809235,
+        0.00021380497491918504,
+        0.0
+      ]
+    },
+    "GPU_hand_object_depth_max_mm": 18.9069714397192,
+    "CPU_hand_object_depth_max_mm": 18.906873996536884,
+    "CPU_GPU_body_position_difference_max_m": 1.4596814434941763e-07,
+    "candidate_CAD_tolerance_mm": 2.0,
+    "covered_links_original_midpoint": 1,
+    "covered_links_both_witnesses": 0,
+    "mimic_errors_rad": {
+      "FFJ1": 0.03847074508666992,
+      "MFJ1": -0.002305746078491211,
+      "RFJ1": -0.04436600208282471,
+      "LFJ1": -0.03614583611488342
+    },
+    "GPU_contacts_against_original_CAD": [
+      {
+        "hand_link": "thmiddle",
+        "depth_mm": 18.9069714397192,
+        "hand_midpoint_CAD_distance_mm": 0.09324070182133494,
+        "hand_witness_CAD_distance_mm": 0.030813297918524395,
+        "object_witness_CAD_distance_mm": 10.643671182911914,
+        "original_midpoint_accepted": false,
+        "hand_witness_accepted": false,
+        "both_witnesses_near_CAD": false
+      },
+      {
+        "hand_link": "thmiddle",
+        "depth_mm": 18.90692487359047,
+        "hand_midpoint_CAD_distance_mm": 0.15276630837869737,
+        "hand_witness_CAD_distance_mm": 0.023941656408985556,
+        "object_witness_CAD_distance_mm": 10.598503275895624,
+        "original_midpoint_accepted": false,
+        "hand_witness_accepted": false,
+        "both_witnesses_near_CAD": false
+      },
+      {
+        "hand_link": "thmiddle",
+        "depth_mm": 18.89786869287491,
+        "hand_midpoint_CAD_distance_mm": 0.26055611522576405,
+        "hand_witness_CAD_distance_mm": 0.001139687271313228,
+        "object_witness_CAD_distance_mm": 11.088646039413083,
+        "original_midpoint_accepted": false,
+        "hand_witness_accepted": false,
+        "both_witnesses_near_CAD": false
+      },
+      {
+        "hand_link": "thdistal",
+        "depth_mm": 18.80587451159954,
+        "hand_midpoint_CAD_distance_mm": 0.20302210000285995,
+        "hand_witness_CAD_distance_mm": 0.0347533042484918,
+        "object_witness_CAD_distance_mm": 3.5877364950495356,
+        "original_midpoint_accepted": true,
+        "hand_witness_accepted": true,
+        "both_witnesses_near_CAD": false
+      },
+      {
+        "hand_link": "thdistal",
+        "depth_mm": 18.805701285600662,
+        "hand_midpoint_CAD_distance_mm": 0.16056962916202647,
+        "hand_witness_CAD_distance_mm": 0.03428253729106055,
+        "object_witness_CAD_distance_mm": 3.512881154137186,
+        "original_midpoint_accepted": false,
+        "hand_witness_accepted": true,
+        "both_witnesses_near_CAD": false
+      },
+      {
+        "hand_link": "thdistal",
+        "depth_mm": 18.790455535054207,
+        "hand_midpoint_CAD_distance_mm": 0.09276827785100666,
+        "hand_witness_CAD_distance_mm": 0.028085745179649346,
+        "object_witness_CAD_distance_mm": 4.8524350426283664,
+        "original_midpoint_accepted": true,
+        "hand_witness_accepted": true,
+        "both_witnesses_near_CAD": false
+      },
+      {
+        "hand_link": "thdistal",
+        "depth_mm": 18.790021538734436,
+        "hand_midpoint_CAD_distance_mm": 0.013163417353852782,
+        "hand_witness_CAD_distance_mm": 0.0010059636471407025,
+        "object_witness_CAD_distance_mm": 4.796774911403235,
+        "original_midpoint_accepted": true,
+        "hand_witness_accepted": true,
+        "both_witnesses_near_CAD": false
+      }
+    ],
+    "limitations": [
+      "CPU recomputes collision geometry only, not original GPU forces or dynamics.",
+      "CAD distances are unsigned; they do not establish signed surface penetration.",
+      "A single snapshot cannot establish the cause of every training anomaly."
+    ],
+    "script_sha256": "dea7a68c1de47362600e240b62d4b4358d9ce583e8b4ee8189f6fbcce6b3d7a3"
+  },
+  "initial_four_world_probe": {
+    "kind": "Compare midpoint and reconstructed hand-surface tests at saved GPU poses.\n\nThis is a read-only geometry probe, not a replay of original dynamics/rewards.\nIt changes neither the task's coverage rule nor its contact/servo parameters.\n",
+    "capture": "runs/reward_contact_gpu0_20261025_200256",
+    "sphere_reference": [
+      {
+        "depth_mm": 1.0000000000000009,
+        "surface_radius_errors_m": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "depth_mm": 10.000000000000002,
+        "surface_radius_errors_m": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "depth_mm": 25.0,
+        "surface_radius_errors_m": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "world": 28,
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "variant": 7
+      },
+      {
+        "world": 276,
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "variant": 34
+      },
+      {
+        "world": 552,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "variant": 64
+      },
+      {
+        "world": 139,
+        "object_id": "072-b_toy_airplane",
+        "scale": 1.0,
+        "variant": 202
+      }
+    ],
+    "policy_boundaries_per_world": 120,
+    "original_saved_flag_mismatches": 0,
+    "accepted_link_samples_midpoint": 26,
+    "accepted_link_samples_surface": 26,
+    "removed_link_samples": 0,
+    "added_link_samples": 0,
+    "max_accepted_depth_mm_midpoint": 3.125525712966919,
+    "max_accepted_depth_mm_surface": 3.125525712966919,
+    "per_world": [
+      {
+        "world": 28,
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "variant": 7,
+        "midpoint_link_samples": 8,
+        "surface_link_samples": 8,
+        "removed": 0,
+        "added": 0
+      },
+      {
+        "world": 276,
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "variant": 34,
+        "midpoint_link_samples": 3,
+        "surface_link_samples": 3,
+        "removed": 0,
+        "added": 0
+      },
+      {
+        "world": 552,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "variant": 64,
+        "midpoint_link_samples": 15,
+        "surface_link_samples": 15,
+        "removed": 0,
+        "added": 0
+      },
+      {
+        "world": 139,
+        "object_id": "072-b_toy_airplane",
+        "scale": 1.0,
+        "variant": 202,
+        "midpoint_link_samples": 0,
+        "surface_link_samples": 0,
+        "removed": 0,
+        "added": 0
+      }
+    ],
+    "script_sha256": "49f389ba1b45a5cbb4479d58b98b75aab5ec334af5d68bb2cee032795dace121",
+    "limitations": [
+      "Only four previously selected worlds; the deepest full-batch worlds lack qpos.",
+      "GPU forward at saved poses does not replay original dynamics or solved forces.",
+      "A corrected surface-location test cannot eliminate physically deep contacts.",
+      "No production coverage, servo or physics setting was changed."
+    ]
+  },
+  "download_attempts": [
+    {
+      "name": "paper.html",
+      "url": "https://arxiv.org/html/2609.31323v1",
+      "local_path": "downloads/contact_repair_sources_20261025/paper.html",
+      "bytes": 158069,
+      "sha256": "f98918024baeb2212baeddc0b5ca2803e6d68467ee5a8f9cd276f7282fc92b34"
+    },
+    {
+      "name": "project.html",
+      "url": "https://blindgraspreflex.github.io/",
+      "local_path": "downloads/contact_repair_sources_20261025/project.html",
+      "bytes": 27607,
+      "sha256": "7839d94991af0d921651abbee2f6d29226374ab7958906fe9cdc42526eeba286"
+    },
+    {
+      "name": "mujoco_api_types.html",
+      "url": "https://mujoco.readthedocs.io/en/stable/APIreference/APItypes.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "nvidia_stability.html",
+      "url": "https://docs.omniverse.nvidia.com/kit/docs/omni_physics/107.2/dev_guide/guides/articulation_stability_guide.html",
+      "error": "The read operation timed out"
+    },
+    {
+      "name": "GraspXL.pdf",
+      "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/03801.pdf",
+      "local_path": "downloads/contact_repair_sources_20261025/GraspXL.pdf",
+      "bytes": 5967170,
+      "sha256": "05aed637ffdb009d3fff4f405f4fd438b0694b580a2988c319bfa7eeec46cbef"
+    },
+    {
+      "name": "dexgraspbench_hand_util.py",
+      "url": "https://raw.githubusercontent.com/JYChen18/DexGraspBench/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/util/hand_util.py",
+      "error": "<urlopen error [Errno 104] Connection reset by peer>"
+    }
+  ],
+  "web_verified_sources": [
+    "https://arxiv.org/html/2609.31323v1",
+    "https://blindgraspreflex.github.io/",
+    "https://mujoco.readthedocs.io/en/stable/APIreference/APItypes.html#mjcontact",
+    "https://docs.omniverse.nvidia.com/kit/docs/omni_physics/107.2/dev_guide/guides/articulation_stability_guide.html",
+    "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/03801.pdf",
+    "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/util/hand_util.py"
+  ],
+  "fixed_source_cache": {
+    "repository": "JYChen18/DexGraspBench",
+    "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+    "path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/src/util/hand_util.py",
+    "sha256": "baf127225319a539de611a776c10526f27fcd44fdc992384e447f928b6ff05a2"
+  },
+  "installed_mujoco_header": {
+    "path": ".venv/lib/python3.12/site-packages/mujoco/include/mujoco/mjdata.h",
+    "sha256": "2223ea406de181a9043f12bfe91e3d128d7406582795ce7138fa24c9433b8b8b",
+    "version": "3.16.0"
+  },
+  "source_checks": {
+    "scripts/capture_surface_failure.py": {
+      "sha256": "554c309da489a9b69ccafebddaa22553b28b6cd30acf772f6891296c342c3281",
+      "matches_source_at_run": true
+    },
+    "scripts/probe_contact_surface_points.py": {
+      "sha256": "66b68dbe21600b720b22d1f9fe872c8c309cbd85562084bf0e293f8d550fc486",
+      "matches_source_at_run": true
+    },
+    "scripts/record_training_demo.py": {
+      "sha256": "95a95ccac955b9b0346b230fa66f0cb0b84e8c638434b85595b0128cf38abbae",
+      "matches_source_at_run": true
+    },
+    "src/boya_blind_grasp/reward_audit.py": {
+      "sha256": "3278a21a8e5b91034977cc3e8188702a76a4ff15eb50786b76c18e29f945c91a",
+      "matches_source_at_run": true
+    },
+    "src/boya_blind_grasp/warp_task.py": {
+      "sha256": "b279dcdd5d4fd55dbfd53d5030cdee6994f625519e4d4df2f57d32249f786973",
+      "matches_source_at_run": true
+    },
+    "src/boya_blind_grasp/device_contacts.py": {
+      "sha256": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+      "matches_source_at_run": true
+    }
+  },
+  "inspection_script_sha256": "dea7a68c1de47362600e240b62d4b4358d9ce583e8b4ee8189f6fbcce6b3d7a3",
+  "artifacts": {
+    "configuration.json": {
+      "bytes": 3967,
+      "sha256": "c7a6c221184a1d1ecc9615ab0926ed4701b579fce2ea9f04d28837266ed1cfdb"
+    },
+    "assets.json": {
+      "bytes": 81356,
+      "sha256": "33a66161210d14c49f24adfe8e494c32545dc01c7c1d49fda6fd5cfb06431d0c"
+    },
+    "protocol.json": {
+      "bytes": 6168,
+      "sha256": "168fad75a5dd5cf72e934aa56cdbe8d6a18371775896cd7ff400d4f5eddc787d"
+    },
+    "status.json": {
+      "bytes": 967,
+      "sha256": "5e484913e983b4974d6b3e04edc749b0f4ba60e4dc10a72fd6937a371d9824f5"
+    },
+    "launcher.json": {
+      "bytes": 807,
+      "sha256": "799f28d97c986099b20e4866af24a4af00d130d87fc9ae4281e9ae9e7cea6a4d"
+    },
+    "demo_capture.json": {
+      "bytes": 23982,
+      "sha256": "591cbaa2e4289e9c54f3d630c5c8294308e9bf63361938ac423aa01ea552f0d8"
+    },
+    "metrics.jsonl": {
+      "bytes": 3832,
+      "sha256": "0c570e69f3510901b7c61437f54e21e1831e47e37466a1f96c861f186a978224"
+    },
+    "reward_contact_boundaries.npz": {
+      "bytes": 4954591,
+      "sha256": "244c6b55cb20616b6e7310326813e78eb0830f99ba71ac6140f4ac8c2a081c87"
+    },
+    "surface_candidate_summary.json": {
+      "bytes": 1586,
+      "sha256": "a66f8d97f0110802167e878e76b747c7ae05ea2f0ede4b08aa16892447c4805b"
+    },
+    "surface_peak_snapshot.npz": {
+      "bytes": 120428801,
+      "sha256": "52f609f2df22baf8984b4a195da8c4ea2a7f9a8d28bee053dea0db28302c5fcb"
+    },
+    "surface_peak_event.json": {
+      "bytes": 502,
+      "sha256": "fd28ee3636282e28ae57e37e507989003402e3faf979bc7280af842b2c54c2f8"
+    },
+    "surface_snapshot_inspection.json": {
+      "bytes": 4162,
+      "sha256": "4413abce0970c29d3860f1efcc51e35f84716f888f8498180f50a4ded2702f95"
+    }
+  },
+  "verification": {
+    "ruff": "passed",
+    "production_fingerprint_matches_previous_audit": true,
+    "production_physics_control_reward_changed": false,
+    "full_task_snapshot_saved": true,
+    "candidate_not_adopted": true
+  },
+  "repair_status": {
+    "hand_witness_only": "insufficient; original deep contacts remain",
+    "dual_CAD_predicate": "single saved GPU-contact sample inspected on CPU; coverage1to0; not deployed",
+    "convex_decomposition": "not implemented",
+    "mimic_loaded_response": "not fixed"
+  }
+}

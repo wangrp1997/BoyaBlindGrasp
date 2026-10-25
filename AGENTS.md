@@ -6,6 +6,17 @@
 
 ## 目标与当前结论
 
+**2026-10-25 修复依据与固定异常状态已补齐，尚未实施生产修复。**
+核对原论文/GraspXL/DexGraspBench/NVIDIA指南；原论文无明确穿透惩罚，代码仍Coming Soon。
+4096世界/3更新/393216交互中，手侧中点改表面点的只读候选未消除原>5 mm有效接触，未采用。
+深接触完整快照 `runs/surface_candidate_gpu0_20261025_202721/surface_peak_snapshot.npz`，
+world3942/065-j_cups/4.452 s：CPU/GPU手物最大重叠均约18.907 mm，非此例Warp独有误报。
+得分接触的对象侧点离真实杯CAD 3.588–4.852 mm；当前只查手侧，固定样本补查双方表面后
+覆盖1→0。每对象一个凸包并非凸分解；优先参考DexGraspBench多凸分块及双方真实表面检查。
+这是固定样本候选，生产reward/物理未改，凸分解及mimic载荷响应尚未修好。
+本次进程2256890已结束，未完成回合，不报告成功率；Ruff通过。详情、限制、来源与哈希见
+`docs/contact_repair_basis_2026-10-25.md` 和同名references JSON。
+
 **2026-10-25 已补原GPU接触/奖励对齐，前两项仍未修复。**
 新增只读BoundaryRewardAudit，逐世界记录实际计奖边界的接触深度、通过CAD过滤的
 接触最大/最小深度和原reward分项，接受标志每步均核对原inner，未改任务或物理。
