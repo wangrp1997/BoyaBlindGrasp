@@ -52,10 +52,11 @@ def nearest_triangle(point, triangles):
 
 class InnerSurfaces:
     def __init__(self, model, neutral_data, index, tolerance=0.002, normal_cosine=0.5,
-                 contact_mode="hand_midpoint_v1"):
+                 contact_mode="hand_midpoint_v1", *, object_surface_geoms=None):
         self.tolerance, self.normal_cosine = tolerance, normal_cosine
         self.contact_mode = coverage_contact_mode({"coverage_contact_mode": contact_mode})
         self.object_triangles = {}
+        self.object_surface_geoms = object_surface_geoms or {}
         self.surfaces = {}
         palm_rotation = neutral_data.site_xmat[index.palm_site].reshape(3, 3)
         palm_position = neutral_data.site_xpos[index.palm_site]
@@ -98,6 +99,7 @@ class InnerSurfaces:
 
     def object_contains(self, model, data, geom, position, outward_normal):
         """Use the currently selected original mesh, not its compiled convex hull."""
+        geom = self.object_surface_geoms.get(int(geom), int(geom))
         mesh = int(model.geom_dataid[geom])
         if model.geom_type[geom] != mujoco.mjtGeom.mjGEOM_MESH or mesh < 0:
             return False

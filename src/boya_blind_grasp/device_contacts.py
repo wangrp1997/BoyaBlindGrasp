@@ -105,6 +105,7 @@ def dual_contact_links(
     axes: wp.array(dtype=wp.vec3), object_body: int, tolerance: float, normal_cosine: float,
     geom_mesh: wp.array2d(dtype=int), geom_position: wp.array2d(dtype=wp.vec3),
     geom_rotation: wp.array2d(dtype=wp.mat33), object_mesh_ids: wp.array(dtype=wp.uint64),
+    object_surface_geom: wp.array(dtype=int),
     any_contact: wp.array2d(dtype=float), inner_contact: wp.array2d(dtype=float),
 ):
     contact = wp.tid()
@@ -122,7 +123,8 @@ def dual_contact_links(
         link = int(body_link[hand])
         if link >= 0 and body_link[other] < 0:
             wp.atomic_max(any_contact, w, link, 1.0)
-            mesh = int(geom_mesh[w, other_geom])
+            source_geom = int(object_surface_geom[other_geom])
+            mesh = int(geom_mesh[w, source_geom])
             if other == object_body and mesh >= 0:
                 sign = float(1 - 2 * side)
                 normal = sign * wp.vec3(frame[contact][0, 0], frame[contact][0, 1],
@@ -130,7 +132,7 @@ def dual_contact_links(
                 if dual_surface_accepts(
                     distance[contact], position[contact], normal,
                     body_rotation[w, hand], body_position[w, hand], mesh_ids[geom], axes[geom],
-                    geom_rotation[w, other_geom], geom_position[w, other_geom],
+                    geom_rotation[w, source_geom], geom_position[w, source_geom],
                     object_mesh_ids[mesh], tolerance, normal_cosine,
                 ):
                     wp.atomic_max(inner_contact, w, link, 1.0)
@@ -157,6 +159,10 @@ class DeviceContacts:
             axes[geom] = surface.volar_axis
         self.mesh_ids = wp.array(ids, dtype=wp.uint64, device=physics.device)
         self.axes = wp.array(axes, dtype=wp.vec3, device=physics.device)
+        source_geoms = np.arange(model.ngeom, dtype=np.int32)
+        for geom, source in surfaces.object_surface_geoms.items():
+            source_geoms[geom] = source
+        self.object_surface_geom = wp.array(source_geoms, dtype=int, device=physics.device)
         self.object_mesh_ids = None
         if surfaces.contact_mode == "dual_surface_witness_v1":
             object_ids = np.zeros(model.nmesh, dtype=np.uint64)
@@ -177,7 +183,8 @@ class DeviceContacts:
 
     def object_inputs(self):
         p = self.physics
-        return [p.model.geom_dataid, p.data.geom_xpos, p.data.geom_xmat, self.object_mesh_ids]
+        return [p.model.geom_dataid, p.data.geom_xpos, p.data.geom_xmat, self.object_mesh_ids,
+                self.object_surface_geom]
 
     def update(self):
         p = self.physics

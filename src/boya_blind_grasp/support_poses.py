@@ -18,7 +18,7 @@ def spawn_orientation(task):
     return mode
 
 
-def load_support_poses(task, variants):
+def load_support_poses(task, variants, collision_proxy_digest=None):
     mode = spawn_orientation(task)
     if mode == "mesh_frame":
         return None, None
@@ -28,6 +28,9 @@ def load_support_poses(task, variants):
     catalog = json.loads(path.read_text())
     if catalog.get("mode") != mode or catalog.get("object_frame") != "mesh_com_v1":
         raise ValueError("Support pose catalog mode does not match task")
+    proxy_digest = catalog.get("collision_proxy_manifest_sha256")
+    if proxy_digest is not None and proxy_digest != collision_proxy_digest:
+        raise ValueError("Support pose collision proxy hash mismatch")
     entries = {}
     for row in catalog["entries"]:
         key = row["object_id"], float(row["scale"])

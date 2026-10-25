@@ -75,12 +75,20 @@ class WarpTask:
             "actuator_gainprm",
             "actuator_biasprm",
         )
+        physics_model = self.reference.model
+        batch_sizes = {field: worlds for field in fields}
+        if bank.proxies:
+            physics_model = copy.copy(physics_model)
+            physics_model.geom_contype[list(bank.proxies.geoms)] = 1
+            physics_model.geom_conaffinity[list(bank.proxies.geoms)] = 3
+            # Native missing-mesh filtering is enabled for batched mesh IDs.
+            batch_sizes["geom_dataid"] = max(2, worlds)
         self.physics = WarpPhysics(
-            self.reference.model,
+            physics_model,
             self.reference.data,
             worlds,
             device,
-            batch_sizes={field: worlds for field in fields},
+            batch_sizes=batch_sizes,
             contacts_per_world=self.config["simulation"]["contacts_per_world"],
             constraints_per_world=self.config["simulation"]["constraints_per_world"],
             collision_kernel=self.config["simulation"].get("warp_collision_kernel", "legacy"),
@@ -131,6 +139,11 @@ class WarpTask:
             name: self.tensor(np.stack([v.geom[name] for v in bank.variants]))
             for name in GEOM_FIELDS
         }
+        self.proxy_mesh = self.proxy_geom = None
+        if bank.proxies:
+            self.proxy_mesh = self.tensor(bank.proxies.mesh_ids, dtype=torch.int32)
+            self.proxy_geom = {name: self.tensor(values)
+                               for name, values in bank.proxies.geometry.items()}
         self.variant_body = {
             name: self.tensor(np.stack([v.body[name] for v in bank.variants]))
             for name in BODY_FIELDS
@@ -143,14 +156,16 @@ class WarpTask:
         self.support_quaternions = (
             None if bank.support_quaternions is None else self.tensor(bank.support_quaternions)
         )
-        vertex_count = max(len(v.vertices) for v in bank.variants)
+        support_vertices = (bank.proxies.support_vertices if bank.proxies
+                            else [v.vertices for v in bank.variants])
+        vertex_count = max(len(v) for v in support_vertices)
         padded = np.zeros((len(bank.variants), vertex_count, 3), dtype=np.float32)
         self.vertex_valid = torch.zeros(
             (len(bank.variants), vertex_count), dtype=torch.bool, device=self.device
         )
-        for i, variant in enumerate(bank.variants):
-            padded[i, : len(variant.vertices)] = variant.vertices
-            self.vertex_valid[i, : len(variant.vertices)] = True
+        for i, vertices in enumerate(support_vertices):
+            padded[i, :len(vertices)] = vertices
+            self.vertex_valid[i, :len(vertices)] = True
         self.vertices = self.tensor(padded)
         self.initial_qpos = self.tensor(self.reference.data.qpos)
         self.initial_ctrl = self.tensor(self.reference.data.ctrl)
@@ -226,7 +241,10 @@ class WarpTask:
 
     def _assign(self, name, index, values, mask):
         destination = self.model_fields[name][:, index]
-        values = values.reshape(destination.shape)
+        if destination.shape[0] != self.worlds:
+            values = values.expand_as(destination)
+        else:
+            values = values.reshape(destination.shape)
         condition = mask.reshape((self.worlds,) + (1,) * (destination.ndim - 1))
         destination.copy_(torch.where(condition, values, destination))
 
@@ -281,11 +299,18 @@ class WarpTask:
         self._assign(
             "dof_invweight0", slice(self.index.object_dof, self.index.object_dof + 6), inverse, mask
         )
-        for geom in self.bank.object_geoms:
+        source_geoms = (self.bank.object_geoms[1:] if self.bank.proxies
+                        else self.bank.object_geoms)
+        for geom in source_geoms:
             for name, values in self.variant_geom.items():
                 self._assign(name, geom, values[choices], mask)
             self._assign("geom_dataid", geom, self.variant_mesh[choices], mask)
             self._assign("geom_matid", geom, self.variant_material[choices], mask)
+        if self.bank.proxies:
+            for slot, geom in enumerate(self.bank.proxies.geoms):
+                for name, values in self.proxy_geom.items():
+                    self._assign(name, geom, values[choices, slot], mask)
+                self._assign("geom_dataid", geom, self.proxy_mesh[choices, slot], mask)
         for name in ("actuator_gainprm", "actuator_biasprm"):
             values = self.model_defaults[name][self.finger_act].unsqueeze(0)
             values = values * self.gain_multiplier[:, None, None]
@@ -768,6 +793,8 @@ class WarpTask:
         for name, values in self.model_fields.items():
             target = getattr(model, name)
             target[:] = values[world].cpu().numpy().reshape(target.shape)
+        if self.bank.proxies:
+            self.bank.proxies.apply_cpu(model, int(self.variant_index[world]))
         data = mujoco.MjData(model)
         self.physics.mw.get_data_into(data, model, self.physics.data, world_id=world)
         mujoco.mj_forward(model, data)

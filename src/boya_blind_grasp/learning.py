@@ -9,8 +9,9 @@ import numpy as np
 import torch
 from torch import nn
 
+from .collision_proxies import proxy_mode
 from .networks import Student, Teacher, decode_action, distillation_loss
-from .robot import FINGER_JOINTS
+from .robot import FINGER_JOINTS, integrator_mode, mimic_constraint_mode
 from .settling import Settling
 from .surfaces import coverage_contact_mode
 from .task import PaperTaskEnv
@@ -399,6 +400,26 @@ def load_checkpoint(path, env, *, require_same_assets=True):
             or checkpoint["assets"].get("coverage_contact_mode", "hand_midpoint_v1")
             != env.bank.metadata.get("coverage_contact_mode", "hand_midpoint_v1")):
         raise ValueError("Checkpoint coverage contact mode differs from current task")
+    if (mimic_constraint_mode(checkpoint["configuration"]["simulation"])
+            != mimic_constraint_mode(env.config["simulation"])
+            or checkpoint["assets"].get("mimic_constraints")
+            != env.bank.metadata.get("mimic_constraints")):
+        raise ValueError("Checkpoint Boya mimic constraints differ from current task")
+    if (proxy_mode(checkpoint["configuration"]["objects"])
+            != proxy_mode(env.config["objects"])
+            or checkpoint["assets"].get("collision_representation", "single_hull_v1")
+            != env.bank.metadata.get("collision_representation", "single_hull_v1")):
+        raise ValueError("Checkpoint object collision representation differs from current task")
+    if (require_same_assets and checkpoint["assets"].get("collision_proxy_manifest_sha256")
+            != env.bank.metadata.get("collision_proxy_manifest_sha256")):
+        raise ValueError("Checkpoint collision proxy assets differ from current task")
+    if (integrator_mode(checkpoint["configuration"]["simulation"])
+            != integrator_mode(env.config["simulation"])
+            or checkpoint["assets"].get("integrator", "implicitfast")
+            != env.bank.metadata.get("integrator", "implicitfast")):
+        raise ValueError("Checkpoint physics integrator differs from current task")
+    if checkpoint["assets"].get("collision_spawn") != env.bank.metadata.get("collision_spawn"):
+        raise ValueError("Checkpoint collision spawn geometry differs from current task")
     previous_settling = Settling.from_task(checkpoint["configuration"]["task"])
     current_settling = Settling.from_task(env.config["task"])
     if "pose_window_v1" in (previous_settling.mode, current_settling.mode):

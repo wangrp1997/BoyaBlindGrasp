@@ -191,3 +191,22 @@ def test_checkpoint_rejects_a_different_pose_acceptance_policy(object_bank, tmp_
     )
     with pytest.raises(ValueError, match="reset acceptance"):
         load_checkpoint(path, env)
+
+
+@pytest.mark.parametrize("key,value,message", [
+    ("integrator", "discrete", "physics integrator"),
+    ("mimic_constraint_mode", "rigid_ratio_v1", "mimic constraints"),
+])
+def test_checkpoint_rejects_physics_modes_even_for_different_objects(
+    object_bank, tmp_path, key, value, message
+):
+    from boya_blind_grasp.learning import load_checkpoint
+
+    env = CPUVectorTask(object_bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    path = tmp_path / "physical_mode.pt"
+    trainer.save(path)
+    load_checkpoint(path, env)
+    env.config["simulation"][key] = value
+    with pytest.raises(ValueError, match=message):
+        load_checkpoint(path, env, require_same_assets=False)

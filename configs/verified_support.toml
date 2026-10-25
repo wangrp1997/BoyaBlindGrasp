@@ -91,6 +91,8 @@ lfmiddle = 1.0
 lfdistal = 1.0
 
 [simulation]
+integrator = "discrete" # Coupled constraints and implicit integration; physical dt unchanged.
+mimic_constraint_mode = "rigid_ratio_v1" # Preserve the URDF 1:1 relation under load.
 warp_collision_kernel = "support_v1"
 contacts_per_world = 128
 constraints_per_world = 512

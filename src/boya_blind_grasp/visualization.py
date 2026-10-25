@@ -14,12 +14,23 @@ def set_recorded_object_geometry(model, object_geoms, variant):
     Swapping mesh transforms invalidates that shortcut. Use general geom frame
     composition, as Warp does, without changing recorded state or body inertia.
     """
-    for geom in object_geoms:
+    proxies = getattr(variant, "proxy_geometry", None)
+    source_geoms = object_geoms[1:] if proxies else object_geoms
+    for geom in source_geoms:
         model.geom_dataid[geom] = variant.mesh_id
         model.geom_matid[geom] = variant.material_id
         for field, value in variant.geom.items():
             getattr(model, field)[geom] = value
         model.geom_sameframe[geom] = mujoco.mjtSameFrame.mjSAMEFRAME_NONE
+    if proxies:
+        geoms, ids = list(proxies["geoms"]), proxies["ids"]
+        for name, values in proxies["fields"].items():
+            getattr(model, name)[geoms] = values
+        active = ids >= 0
+        model.geom_dataid[geoms] = np.where(active, ids, ids[0])
+        model.geom_contype[geoms] = active.astype(np.int32)
+        model.geom_conaffinity[geoms] = 3 * active.astype(np.int32)
+        model.geom_sameframe[geoms] = mujoco.mjtSameFrame.mjSAMEFRAME_NONE
 
 
 def render_option():

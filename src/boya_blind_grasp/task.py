@@ -16,6 +16,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from .collision_proxies import CollisionProxies, proxy_mode
 from .control import GraspFSM, PalmController, Phase, VelocityTarget, velocity_reference_correction
 from .datasets import sha256
 from .observations import JointHistory, PosturePrior
@@ -24,7 +25,11 @@ from .robot import (
     HOME,
     MIMIC_JOINTS,
     RobotIndex,
+    configure_integrator,
+    configure_mimic_constraints,
     configure_wrist_constraints,
+    integrator_mode,
+    mimic_constraint_mode,
     repository_root,
 )
 from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
@@ -45,6 +50,9 @@ def load_config(path=None):
     spawn_clearance(task)
     spawn_orientation(task)
     coverage_contact_mode(task)
+    mimic_constraint_mode(config["simulation"])
+    integrator_mode(config["simulation"])
+    proxy_mode(config["objects"])
     if not np.isclose(task["physics_dt"] * task["policy_steps"], 0.084):
         raise ValueError("Reproduction must preserve the paper's 84 ms policy period")
     if task["history_frames"] != 5:
@@ -96,6 +104,7 @@ class ObjectVariant:
     source_center: np.ndarray
     mesh_id: int = -1
     material_id: int = -1
+    proxy_geometry: dict | None = None
 
 
 class ObjectBank:
@@ -209,6 +218,10 @@ class ObjectBank:
                         source_center,
                     )
                 )
+        self.proxies = None
+        if proxy_mode(self.config["objects"]) == "coacd_v1":
+            self.proxies = CollisionProxies(self.config["objects"], self.variants)
+            self.proxies.add_assets(assets, self.variants)
         object_body = robot.find("worldbody/body[@name='object']")
         collision = object_body.find("geom")
         collision.attrib.update(
@@ -233,10 +246,14 @@ class ObjectBank:
         material = "ycb_material_" + self.variants[0].object_id
         visual.set("material", material)
         visual.set("pos", collision.get("pos"))
+        if self.proxies:
+            self.proxies.configure_body(object_body, collision, self.variants[0])
         xml = ET.tostring(robot, encoding="unicode")
         self.model = mujoco.MjModel.from_xml_string(xml)
         self.model.opt.timestep = self.config["task"]["physics_dt"]
+        integrator = configure_integrator(self.model, self.config["simulation"])
         wrist_constraints = configure_wrist_constraints(self.model)
+        mimic_constraints = configure_mimic_constraints(self.model, self.config["simulation"])
         self.index = RobotIndex(self.model)
         weights = self.config["coverage_weights"]
         names = [self.model.body(body).name for body in self.index.contact_bodies]
@@ -252,8 +269,14 @@ class ObjectBank:
                 or self.model.mesh_polynum[variant.mesh_id] == 0
             ):
                 raise ValueError(f"Missing compiled collision hull: {variant.mesh_name}")
+        if self.proxies:
+            self.proxies.bind(self.model, self.variants)
+        self.object_surface_geoms = (
+            {geom: self.object_geoms[1] for geom in self.proxies.geoms}
+            if self.proxies else {}
+        )
         self.support_quaternions, support_metadata = load_support_poses(
-            self.config["task"], self.variants
+            self.config["task"], self.variants, self.proxies.digest if self.proxies else None
         )
         contact_mode = coverage_contact_mode(self.config["task"])
         self.fingerprint = hashlib.sha256(
@@ -262,7 +285,10 @@ class ObjectBank:
                  "warp_collision_kernel", "legacy"
              ) == "support_v1" else "")
              + (json.dumps(support_metadata, sort_keys=True) if support_metadata else "")
-             + (contact_mode if contact_mode != "hand_midpoint_v1" else "")).encode()
+             + (contact_mode if contact_mode != "hand_midpoint_v1" else "")
+             + (json.dumps(mimic_constraints, sort_keys=True) if mimic_constraints else "")
+             + ((self.proxies.digest + "convex_union_lowest_v1") if self.proxies else "")
+             + (integrator if integrator != "implicitfast" else "")).encode()
         ).hexdigest()
         self.metadata = {
             "object_dataset": dataset,
@@ -300,6 +326,15 @@ class ObjectBank:
             self.metadata.update(support_metadata)
         if contact_mode != "hand_midpoint_v1":
             self.metadata["coverage_contact_mode"] = contact_mode
+        if integrator != "implicitfast":
+            self.metadata["integrator"] = integrator
+        if mimic_constraints:
+            self.metadata["mimic_constraints"] = mimic_constraints
+        if self.proxies:
+            self.metadata["collision_representation"] = "coacd_v1"
+            self.metadata["collision_spawn"] = "convex_union_lowest_v1"
+            self.metadata["collision_proxy_manifest_sha256"] = self.proxies.digest
+            self.metadata["collision"] = "separate convex pieces; original mass/inertia/visual"
 
 
 class PaperTaskEnv:
@@ -351,6 +386,7 @@ class PaperTaskEnv:
             self.task["surface_tolerance"],
             self.task["surface_normal_cosine"],
             coverage_contact_mode(self.task),
+            object_surface_geoms=bank.object_surface_geoms,
         )
 
     @property
@@ -374,11 +410,14 @@ class PaperTaskEnv:
         self.mass_multiplier = sample("mass_multiplier")
         self.gain_multiplier = sample("gain_multiplier")
         self.speed_multiplier = sample("speed_multiplier")
-        for geom in self.bank.object_geoms:
+        source_geoms = self.bank.object_geoms[1:] if self.bank.proxies else self.bank.object_geoms
+        for geom in source_geoms:
             self.model.geom_dataid[geom] = item.mesh_id
             self.model.geom_matid[geom] = item.material_id
             for field in GEOM_FIELDS:
                 getattr(self.model, field)[geom] = item.geom[field]
+        if self.bank.proxies:
+            self.bank.proxies.apply_cpu(self.model, self.variant_index)
         for field in BODY_FIELDS:
             value = item.body[field]
             if field in ("body_mass", "body_inertia", "body_subtreemass"):
@@ -414,7 +453,9 @@ class PaperTaskEnv:
         mujoco.mju_quat2Mat(rotation, quat)
         table = self.model.geom("table").id
         table_top = self.model.geom_pos[table, 2] + self.model.geom_size[table, 2]
-        bottom = float(np.min((item.vertices @ rotation.reshape(3, 3).T)[:, 2]))
+        support_vertices = (self.bank.proxies.support_vertices[self.variant_index]
+                            if self.bank.proxies else item.vertices)
+        bottom = float(np.min((support_vertices @ rotation.reshape(3, 3).T)[:, 2]))
         address = self.index.object_qpos
         self.data.qpos[address : address + 3] = [
             *xy, table_top - bottom + spawn_clearance(self.task)

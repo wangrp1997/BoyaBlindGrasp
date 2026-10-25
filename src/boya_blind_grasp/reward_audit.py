@@ -96,6 +96,7 @@ def audit_dual_contacts(
     axes: wp.array(dtype=wp.vec3), object_body: int, tolerance: float, normal_cosine: float,
     geom_mesh: wp.array2d(dtype=int), geom_position: wp.array2d(dtype=wp.vec3),
     geom_rotation: wp.array2d(dtype=wp.mat33), object_mesh_ids: wp.array(dtype=wp.uint64),
+    object_surface_geom: wp.array(dtype=int),
     depth: wp.array2d(dtype=float), minimum: wp.array2d(dtype=float),
     contacts: wp.array2d(dtype=int),
 ):
@@ -112,7 +113,8 @@ def audit_dual_contacts(
         hand = int(geom_body[geom])
         other = int(geom_body[other_geom])
         link = int(body_link[hand])
-        mesh = int(geom_mesh[w, other_geom])
+        source_geom = int(object_surface_geom[other_geom])
+        mesh = int(geom_mesh[w, source_geom])
         if link >= 0 and other == object_body and mesh >= 0:
             sign = float(1 - 2 * side)
             normal = sign * wp.vec3(frame[contact][0, 0], frame[contact][0, 1],
@@ -120,7 +122,7 @@ def audit_dual_contacts(
             if dual_surface_accepts(
                 distance[contact], position[contact], normal,
                 body_rotation[w, hand], body_position[w, hand], mesh_ids[geom], axes[geom],
-                geom_rotation[w, other_geom], geom_position[w, other_geom],
+                geom_rotation[w, source_geom], geom_position[w, source_geom],
                 object_mesh_ids[mesh], tolerance, normal_cosine,
             ):
                 wp.atomic_max(depth, w, link, -distance[contact])

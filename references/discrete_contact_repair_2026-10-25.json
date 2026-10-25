@@ -1,0 +1,4701 @@
+{
+  "date": "2026-10-25",
+  "base_commit": "ef44adb0632ab32f6dd7d7eb5c8745d7ce1ab55d",
+  "scope": "Repair Boya passive mimic integration; evaluate independent convex collision proxies without altering YCB source data.",
+  "accepted_profile": "configs/verified_support.toml",
+  "accepted_changes": [
+    "discrete integrator",
+    "rigid_ratio_v1 equality impedance only"
+  ],
+  "physical_penetration_resolved": false,
+  "original_paper_environment": false,
+  "original_dataset": {
+    "scope": "all 79 original textured.obj files checked against pre-existing YCB manifest",
+    "objects": [
+      {
+        "id": "002_master_chef_can",
+        "expected_sha256": "2d179b0ae197312e8868a8eb08de11231b79c9aaa0e289799b6b56b2cf4ecd56",
+        "actual_sha256": "2d179b0ae197312e8868a8eb08de11231b79c9aaa0e289799b6b56b2cf4ecd56",
+        "unchanged": true
+      },
+      {
+        "id": "003_cracker_box",
+        "expected_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a",
+        "actual_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a",
+        "unchanged": true
+      },
+      {
+        "id": "004_sugar_box",
+        "expected_sha256": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9",
+        "actual_sha256": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9",
+        "unchanged": true
+      },
+      {
+        "id": "005_tomato_soup_can",
+        "expected_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d",
+        "actual_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d",
+        "unchanged": true
+      },
+      {
+        "id": "006_mustard_bottle",
+        "expected_sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+        "actual_sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+        "unchanged": true
+      },
+      {
+        "id": "007_tuna_fish_can",
+        "expected_sha256": "b1c1e69b902d29b7b5a9c056fdd7f6daee6e1b9a116bcadbdb98c92999571076",
+        "actual_sha256": "b1c1e69b902d29b7b5a9c056fdd7f6daee6e1b9a116bcadbdb98c92999571076",
+        "unchanged": true
+      },
+      {
+        "id": "008_pudding_box",
+        "expected_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40",
+        "actual_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40",
+        "unchanged": true
+      },
+      {
+        "id": "009_gelatin_box",
+        "expected_sha256": "85ed671e61720e722b3e283afb5843666b76c89c7788d32ab8fc1baad718dc51",
+        "actual_sha256": "85ed671e61720e722b3e283afb5843666b76c89c7788d32ab8fc1baad718dc51",
+        "unchanged": true
+      },
+      {
+        "id": "010_potted_meat_can",
+        "expected_sha256": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff",
+        "actual_sha256": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff",
+        "unchanged": true
+      },
+      {
+        "id": "011_banana",
+        "expected_sha256": "6f9bc2218bf6ff483e8397c664ddb6c25603a37d9ffb7f4127ea66ee99e61619",
+        "actual_sha256": "6f9bc2218bf6ff483e8397c664ddb6c25603a37d9ffb7f4127ea66ee99e61619",
+        "unchanged": true
+      },
+      {
+        "id": "012_strawberry",
+        "expected_sha256": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a",
+        "actual_sha256": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a",
+        "unchanged": true
+      },
+      {
+        "id": "013_apple",
+        "expected_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df",
+        "actual_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df",
+        "unchanged": true
+      },
+      {
+        "id": "014_lemon",
+        "expected_sha256": "3c70b40ef12a5fad1da5701b8c49df3ffbf964b5a2f23ae4bd8008dcc3b6a1b1",
+        "actual_sha256": "3c70b40ef12a5fad1da5701b8c49df3ffbf964b5a2f23ae4bd8008dcc3b6a1b1",
+        "unchanged": true
+      },
+      {
+        "id": "015_peach",
+        "expected_sha256": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece",
+        "actual_sha256": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece",
+        "unchanged": true
+      },
+      {
+        "id": "016_pear",
+        "expected_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871",
+        "actual_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871",
+        "unchanged": true
+      },
+      {
+        "id": "017_orange",
+        "expected_sha256": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f",
+        "actual_sha256": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f",
+        "unchanged": true
+      },
+      {
+        "id": "018_plum",
+        "expected_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d",
+        "actual_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d",
+        "unchanged": true
+      },
+      {
+        "id": "019_pitcher_base",
+        "expected_sha256": "0642b636f2e7e80d8f0f8f573754e7347dfaec28f4bfb936fb6531db70873c20",
+        "actual_sha256": "0642b636f2e7e80d8f0f8f573754e7347dfaec28f4bfb936fb6531db70873c20",
+        "unchanged": true
+      },
+      {
+        "id": "021_bleach_cleanser",
+        "expected_sha256": "79c290ba3a53067082d3fcfd439c2085869a7fa0d77f5c075817ad4d8310fad0",
+        "actual_sha256": "79c290ba3a53067082d3fcfd439c2085869a7fa0d77f5c075817ad4d8310fad0",
+        "unchanged": true
+      },
+      {
+        "id": "022_windex_bottle",
+        "expected_sha256": "05385642010c619c11a11b745e0654d7c9756b382d7654089ccec5cd8415187a",
+        "actual_sha256": "05385642010c619c11a11b745e0654d7c9756b382d7654089ccec5cd8415187a",
+        "unchanged": true
+      },
+      {
+        "id": "024_bowl",
+        "expected_sha256": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35",
+        "actual_sha256": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35",
+        "unchanged": true
+      },
+      {
+        "id": "025_mug",
+        "expected_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+        "actual_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+        "unchanged": true
+      },
+      {
+        "id": "026_sponge",
+        "expected_sha256": "e2e8f16d74c479898bf88471ab6d7fff963f12d3b5d85d5b80cb2d2f1fc5bd8a",
+        "actual_sha256": "e2e8f16d74c479898bf88471ab6d7fff963f12d3b5d85d5b80cb2d2f1fc5bd8a",
+        "unchanged": true
+      },
+      {
+        "id": "027_skillet",
+        "expected_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0",
+        "actual_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0",
+        "unchanged": true
+      },
+      {
+        "id": "028_skillet_lid",
+        "expected_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48",
+        "actual_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48",
+        "unchanged": true
+      },
+      {
+        "id": "029_plate",
+        "expected_sha256": "8b296a2dc7587b590d0dea3fee3ed5fe37b7cacb9d00344bfbbe470bda3337b3",
+        "actual_sha256": "8b296a2dc7587b590d0dea3fee3ed5fe37b7cacb9d00344bfbbe470bda3337b3",
+        "unchanged": true
+      },
+      {
+        "id": "030_fork",
+        "expected_sha256": "a90b5d64e51cf3fb8203004a15c0a3e6cd25566875ecad8fb60cbab4dc6c6d01",
+        "actual_sha256": "a90b5d64e51cf3fb8203004a15c0a3e6cd25566875ecad8fb60cbab4dc6c6d01",
+        "unchanged": true
+      },
+      {
+        "id": "031_spoon",
+        "expected_sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f",
+        "actual_sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f",
+        "unchanged": true
+      },
+      {
+        "id": "032_knife",
+        "expected_sha256": "06014b267125eb3226bbfad77d32d2030b860b136b206dac7a5b14753e5a8ab4",
+        "actual_sha256": "06014b267125eb3226bbfad77d32d2030b860b136b206dac7a5b14753e5a8ab4",
+        "unchanged": true
+      },
+      {
+        "id": "033_spatula",
+        "expected_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
+        "actual_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
+        "unchanged": true
+      },
+      {
+        "id": "035_power_drill",
+        "expected_sha256": "35d0cc4e55366c363f1fe9da2339895ee1e513f053e1525126db00538b729732",
+        "actual_sha256": "35d0cc4e55366c363f1fe9da2339895ee1e513f053e1525126db00538b729732",
+        "unchanged": true
+      },
+      {
+        "id": "036_wood_block",
+        "expected_sha256": "a1cccc1d4be3fa5ef3b12b780edf15d4f8978bfae93ecfb0265314ce1d7c4e0c",
+        "actual_sha256": "a1cccc1d4be3fa5ef3b12b780edf15d4f8978bfae93ecfb0265314ce1d7c4e0c",
+        "unchanged": true
+      },
+      {
+        "id": "037_scissors",
+        "expected_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b",
+        "actual_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b",
+        "unchanged": true
+      },
+      {
+        "id": "038_padlock",
+        "expected_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc",
+        "actual_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc",
+        "unchanged": true
+      },
+      {
+        "id": "040_large_marker",
+        "expected_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+        "actual_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+        "unchanged": true
+      },
+      {
+        "id": "042_adjustable_wrench",
+        "expected_sha256": "254ee81d5f461cb4ad16e0b7ee6a299329263cc44bbd9171a518c0a3c8afd0ce",
+        "actual_sha256": "254ee81d5f461cb4ad16e0b7ee6a299329263cc44bbd9171a518c0a3c8afd0ce",
+        "unchanged": true
+      },
+      {
+        "id": "043_phillips_screwdriver",
+        "expected_sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+        "actual_sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+        "unchanged": true
+      },
+      {
+        "id": "044_flat_screwdriver",
+        "expected_sha256": "fb7c48e65cad5c8d4a93405c0d16ea4386026d8fc51e0c082a2de9941f6549e3",
+        "actual_sha256": "fb7c48e65cad5c8d4a93405c0d16ea4386026d8fc51e0c082a2de9941f6549e3",
+        "unchanged": true
+      },
+      {
+        "id": "048_hammer",
+        "expected_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
+        "actual_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
+        "unchanged": true
+      },
+      {
+        "id": "050_medium_clamp",
+        "expected_sha256": "c65fc8ea66ac67c6d1188d045bd4ec9567200a51b25468ec0a884f5b8e9ab1c2",
+        "actual_sha256": "c65fc8ea66ac67c6d1188d045bd4ec9567200a51b25468ec0a884f5b8e9ab1c2",
+        "unchanged": true
+      },
+      {
+        "id": "051_large_clamp",
+        "expected_sha256": "114e4394390e0faae3b913c9fe6086b7e741bd3aaeb6add8d95a86332e492773",
+        "actual_sha256": "114e4394390e0faae3b913c9fe6086b7e741bd3aaeb6add8d95a86332e492773",
+        "unchanged": true
+      },
+      {
+        "id": "052_extra_large_clamp",
+        "expected_sha256": "c2274b0a1053bab2259da20945bd0109d08cfcbfb1083196ed81d8c76cd66c9b",
+        "actual_sha256": "c2274b0a1053bab2259da20945bd0109d08cfcbfb1083196ed81d8c76cd66c9b",
+        "unchanged": true
+      },
+      {
+        "id": "053_mini_soccer_ball",
+        "expected_sha256": "fad7fd1bb4fbc700a6b3a72854b488b7560d5155c8fb5954f6d06e4e49c64bf8",
+        "actual_sha256": "fad7fd1bb4fbc700a6b3a72854b488b7560d5155c8fb5954f6d06e4e49c64bf8",
+        "unchanged": true
+      },
+      {
+        "id": "054_softball",
+        "expected_sha256": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a",
+        "actual_sha256": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a",
+        "unchanged": true
+      },
+      {
+        "id": "055_baseball",
+        "expected_sha256": "f9b719a13329aafdd5cd9e42717a9420af0b8e0d609670e0132529d4210c8696",
+        "actual_sha256": "f9b719a13329aafdd5cd9e42717a9420af0b8e0d609670e0132529d4210c8696",
+        "unchanged": true
+      },
+      {
+        "id": "056_tennis_ball",
+        "expected_sha256": "30a79e3d5ed50a682285f1b386213cea018786af7bf533ff4d0d02f9114dd030",
+        "actual_sha256": "30a79e3d5ed50a682285f1b386213cea018786af7bf533ff4d0d02f9114dd030",
+        "unchanged": true
+      },
+      {
+        "id": "057_racquetball",
+        "expected_sha256": "dc2bab52aceb7b58b165aeffded7728656aace072036a0ed13391468883ea5f4",
+        "actual_sha256": "dc2bab52aceb7b58b165aeffded7728656aace072036a0ed13391468883ea5f4",
+        "unchanged": true
+      },
+      {
+        "id": "058_golf_ball",
+        "expected_sha256": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71",
+        "actual_sha256": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71",
+        "unchanged": true
+      },
+      {
+        "id": "059_chain",
+        "expected_sha256": "2cd7703949240cf5c440039dc9876bafe05b40492f05ad9b28df3110d08f5053",
+        "actual_sha256": "2cd7703949240cf5c440039dc9876bafe05b40492f05ad9b28df3110d08f5053",
+        "unchanged": true
+      },
+      {
+        "id": "061_foam_brick",
+        "expected_sha256": "04a5b79997a874638c3ad71044b1ed50fae16148f9bd29629fe37caab3a71d86",
+        "actual_sha256": "04a5b79997a874638c3ad71044b1ed50fae16148f9bd29629fe37caab3a71d86",
+        "unchanged": true
+      },
+      {
+        "id": "062_dice",
+        "expected_sha256": "c897dc32ff1acdcc7c3390e193c1378e0ff29e6d664892147a4a52864ce77eb4",
+        "actual_sha256": "c897dc32ff1acdcc7c3390e193c1378e0ff29e6d664892147a4a52864ce77eb4",
+        "unchanged": true
+      },
+      {
+        "id": "063-a_marbles",
+        "expected_sha256": "aa855d02d48a77f72e8413dee7d4eafecdd9c991134827ec348d0e05bd4a0d54",
+        "actual_sha256": "aa855d02d48a77f72e8413dee7d4eafecdd9c991134827ec348d0e05bd4a0d54",
+        "unchanged": true
+      },
+      {
+        "id": "063-b_marbles",
+        "expected_sha256": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db",
+        "actual_sha256": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db",
+        "unchanged": true
+      },
+      {
+        "id": "065-a_cups",
+        "expected_sha256": "64ac96911c5686a308b30f1fc5b7671aeea5529de9bc08f99ffc1ca43d7174a1",
+        "actual_sha256": "64ac96911c5686a308b30f1fc5b7671aeea5529de9bc08f99ffc1ca43d7174a1",
+        "unchanged": true
+      },
+      {
+        "id": "065-b_cups",
+        "expected_sha256": "e0ef237cdb96c9b86f6cb03f331b2f30904ab2b37cfdff34dc3649d1343c6488",
+        "actual_sha256": "e0ef237cdb96c9b86f6cb03f331b2f30904ab2b37cfdff34dc3649d1343c6488",
+        "unchanged": true
+      },
+      {
+        "id": "065-c_cups",
+        "expected_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab",
+        "actual_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab",
+        "unchanged": true
+      },
+      {
+        "id": "065-d_cups",
+        "expected_sha256": "d78109b34d66a00a3b1b4d78ed8903658a6ef75402ef024e4267310cafe0a018",
+        "actual_sha256": "d78109b34d66a00a3b1b4d78ed8903658a6ef75402ef024e4267310cafe0a018",
+        "unchanged": true
+      },
+      {
+        "id": "065-e_cups",
+        "expected_sha256": "fac0a5b1337af39b08eaf0f7e7b8e4c9885892157f505e20a8d9ee30a48c4da9",
+        "actual_sha256": "fac0a5b1337af39b08eaf0f7e7b8e4c9885892157f505e20a8d9ee30a48c4da9",
+        "unchanged": true
+      },
+      {
+        "id": "065-f_cups",
+        "expected_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024",
+        "actual_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024",
+        "unchanged": true
+      },
+      {
+        "id": "065-g_cups",
+        "expected_sha256": "f67fadd5768490010cfc84304ff5a4b9582fc571502448b0444c6b889b8af5a5",
+        "actual_sha256": "f67fadd5768490010cfc84304ff5a4b9582fc571502448b0444c6b889b8af5a5",
+        "unchanged": true
+      },
+      {
+        "id": "065-h_cups",
+        "expected_sha256": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165",
+        "actual_sha256": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165",
+        "unchanged": true
+      },
+      {
+        "id": "065-i_cups",
+        "expected_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d",
+        "actual_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d",
+        "unchanged": true
+      },
+      {
+        "id": "065-j_cups",
+        "expected_sha256": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358",
+        "actual_sha256": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358",
+        "unchanged": true
+      },
+      {
+        "id": "070-a_colored_wood_blocks",
+        "expected_sha256": "f1d955720db63a8402ae1cdb29ec6a9a66631b65e4fb55d7cc90a5101f2262b6",
+        "actual_sha256": "f1d955720db63a8402ae1cdb29ec6a9a66631b65e4fb55d7cc90a5101f2262b6",
+        "unchanged": true
+      },
+      {
+        "id": "070-b_colored_wood_blocks",
+        "expected_sha256": "63de5911651c2bf02d06110878d89ff50288c0500ec75d4647b2ee28cb86f83a",
+        "actual_sha256": "63de5911651c2bf02d06110878d89ff50288c0500ec75d4647b2ee28cb86f83a",
+        "unchanged": true
+      },
+      {
+        "id": "071_nine_hole_peg_test",
+        "expected_sha256": "692f826b1f5ff2422265148ff4e3a488c8dd53ffe429597be52c711fd1edea2f",
+        "actual_sha256": "692f826b1f5ff2422265148ff4e3a488c8dd53ffe429597be52c711fd1edea2f",
+        "unchanged": true
+      },
+      {
+        "id": "072-a_toy_airplane",
+        "expected_sha256": "0aa9967cf711d603a9af6ab8856bb52dc6759766a1c64155d7804c2ec9341c5f",
+        "actual_sha256": "0aa9967cf711d603a9af6ab8856bb52dc6759766a1c64155d7804c2ec9341c5f",
+        "unchanged": true
+      },
+      {
+        "id": "072-b_toy_airplane",
+        "expected_sha256": "3ff48cbe1c1156b5c9c68833da051d4f0f9808744ee288a74fe602573c1a9323",
+        "actual_sha256": "3ff48cbe1c1156b5c9c68833da051d4f0f9808744ee288a74fe602573c1a9323",
+        "unchanged": true
+      },
+      {
+        "id": "072-c_toy_airplane",
+        "expected_sha256": "13e2a289a6feec9c6e287111d6921837224b0f8f68d2d12044f985e49de7efae",
+        "actual_sha256": "13e2a289a6feec9c6e287111d6921837224b0f8f68d2d12044f985e49de7efae",
+        "unchanged": true
+      },
+      {
+        "id": "072-d_toy_airplane",
+        "expected_sha256": "2b7cd5287823832da61afb61fbfe0b2d3830813ca9b729d76f2c741a1e5623b8",
+        "actual_sha256": "2b7cd5287823832da61afb61fbfe0b2d3830813ca9b729d76f2c741a1e5623b8",
+        "unchanged": true
+      },
+      {
+        "id": "072-e_toy_airplane",
+        "expected_sha256": "be9d1394e3396ec44bb12e57e1ca8e182ce62a26613c2197b8b3920785042ad6",
+        "actual_sha256": "be9d1394e3396ec44bb12e57e1ca8e182ce62a26613c2197b8b3920785042ad6",
+        "unchanged": true
+      },
+      {
+        "id": "073-a_lego_duplo",
+        "expected_sha256": "93182333ffe973d09573a1c7bd2b97fbaba75883837fd68aa02f622367f2bcb7",
+        "actual_sha256": "93182333ffe973d09573a1c7bd2b97fbaba75883837fd68aa02f622367f2bcb7",
+        "unchanged": true
+      },
+      {
+        "id": "073-b_lego_duplo",
+        "expected_sha256": "a8e4ef42c5ae96364096e215efc596d8662684d9ecace02c614cba3d9095e597",
+        "actual_sha256": "a8e4ef42c5ae96364096e215efc596d8662684d9ecace02c614cba3d9095e597",
+        "unchanged": true
+      },
+      {
+        "id": "073-c_lego_duplo",
+        "expected_sha256": "5099b64929c275c56b4a57e8f45c8037f3278ab4902db5a5d7c70a2e7676f726",
+        "actual_sha256": "5099b64929c275c56b4a57e8f45c8037f3278ab4902db5a5d7c70a2e7676f726",
+        "unchanged": true
+      },
+      {
+        "id": "073-d_lego_duplo",
+        "expected_sha256": "74ead688f1c4ecaae755a10dde5b031aba54127d90a4b1f0a6979cff6e74c7dd",
+        "actual_sha256": "74ead688f1c4ecaae755a10dde5b031aba54127d90a4b1f0a6979cff6e74c7dd",
+        "unchanged": true
+      },
+      {
+        "id": "073-e_lego_duplo",
+        "expected_sha256": "e943c5fbfde2fff2569ceb68392094f76a4a91103bf18195bb0206bf573f63cd",
+        "actual_sha256": "e943c5fbfde2fff2569ceb68392094f76a4a91103bf18195bb0206bf573f63cd",
+        "unchanged": true
+      },
+      {
+        "id": "073-f_lego_duplo",
+        "expected_sha256": "f3e4b3a365597776ecf34729c7922b159e78c8060cff9bfd30ed8079913d7e78",
+        "actual_sha256": "f3e4b3a365597776ecf34729c7922b159e78c8060cff9bfd30ed8079913d7e78",
+        "unchanged": true
+      },
+      {
+        "id": "073-g_lego_duplo",
+        "expected_sha256": "fa247f58e7223fb2f90d52ed7b7811dc198964fac3f4ad9e027e4c8affed6cbd",
+        "actual_sha256": "fa247f58e7223fb2f90d52ed7b7811dc198964fac3f4ad9e027e4c8affed6cbd",
+        "unchanged": true
+      },
+      {
+        "id": "077_rubiks_cube",
+        "expected_sha256": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84",
+        "actual_sha256": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84",
+        "unchanged": true
+      }
+    ]
+  },
+  "proxy_preservation": {
+    "variants": 237,
+    "checks": [
+      {
+        "id": "002_master_chef_can",
+        "scale": 0.8,
+        "source_sha256": "2d179b0ae197312e8868a8eb08de11231b79c9aaa0e289799b6b56b2cf4ecd56",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "002_master_chef_can",
+        "scale": 1.0,
+        "source_sha256": "2d179b0ae197312e8868a8eb08de11231b79c9aaa0e289799b6b56b2cf4ecd56",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "002_master_chef_can",
+        "scale": 1.2,
+        "source_sha256": "2d179b0ae197312e8868a8eb08de11231b79c9aaa0e289799b6b56b2cf4ecd56",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "003_cracker_box",
+        "scale": 0.8,
+        "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "003_cracker_box",
+        "scale": 1.0,
+        "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "003_cracker_box",
+        "scale": 1.2,
+        "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "004_sugar_box",
+        "scale": 0.8,
+        "source_sha256": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "004_sugar_box",
+        "scale": 1.0,
+        "source_sha256": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "004_sugar_box",
+        "scale": 1.2,
+        "source_sha256": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "005_tomato_soup_can",
+        "scale": 0.8,
+        "source_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "005_tomato_soup_can",
+        "scale": 1.0,
+        "source_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "005_tomato_soup_can",
+        "scale": 1.2,
+        "source_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "006_mustard_bottle",
+        "scale": 0.8,
+        "source_sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "006_mustard_bottle",
+        "scale": 1.0,
+        "source_sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "006_mustard_bottle",
+        "scale": 1.2,
+        "source_sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "007_tuna_fish_can",
+        "scale": 0.8,
+        "source_sha256": "b1c1e69b902d29b7b5a9c056fdd7f6daee6e1b9a116bcadbdb98c92999571076",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "007_tuna_fish_can",
+        "scale": 1.0,
+        "source_sha256": "b1c1e69b902d29b7b5a9c056fdd7f6daee6e1b9a116bcadbdb98c92999571076",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "007_tuna_fish_can",
+        "scale": 1.2,
+        "source_sha256": "b1c1e69b902d29b7b5a9c056fdd7f6daee6e1b9a116bcadbdb98c92999571076",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "008_pudding_box",
+        "scale": 0.8,
+        "source_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "008_pudding_box",
+        "scale": 1.0,
+        "source_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "008_pudding_box",
+        "scale": 1.2,
+        "source_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "009_gelatin_box",
+        "scale": 0.8,
+        "source_sha256": "85ed671e61720e722b3e283afb5843666b76c89c7788d32ab8fc1baad718dc51",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "009_gelatin_box",
+        "scale": 1.0,
+        "source_sha256": "85ed671e61720e722b3e283afb5843666b76c89c7788d32ab8fc1baad718dc51",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "009_gelatin_box",
+        "scale": 1.2,
+        "source_sha256": "85ed671e61720e722b3e283afb5843666b76c89c7788d32ab8fc1baad718dc51",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "010_potted_meat_can",
+        "scale": 0.8,
+        "source_sha256": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "010_potted_meat_can",
+        "scale": 1.0,
+        "source_sha256": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "010_potted_meat_can",
+        "scale": 1.2,
+        "source_sha256": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "011_banana",
+        "scale": 0.8,
+        "source_sha256": "6f9bc2218bf6ff483e8397c664ddb6c25603a37d9ffb7f4127ea66ee99e61619",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "011_banana",
+        "scale": 1.0,
+        "source_sha256": "6f9bc2218bf6ff483e8397c664ddb6c25603a37d9ffb7f4127ea66ee99e61619",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "011_banana",
+        "scale": 1.2,
+        "source_sha256": "6f9bc2218bf6ff483e8397c664ddb6c25603a37d9ffb7f4127ea66ee99e61619",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "012_strawberry",
+        "scale": 0.8,
+        "source_sha256": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "012_strawberry",
+        "scale": 1.0,
+        "source_sha256": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "012_strawberry",
+        "scale": 1.2,
+        "source_sha256": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "013_apple",
+        "scale": 0.8,
+        "source_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "013_apple",
+        "scale": 1.0,
+        "source_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "013_apple",
+        "scale": 1.2,
+        "source_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "014_lemon",
+        "scale": 0.8,
+        "source_sha256": "3c70b40ef12a5fad1da5701b8c49df3ffbf964b5a2f23ae4bd8008dcc3b6a1b1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "014_lemon",
+        "scale": 1.0,
+        "source_sha256": "3c70b40ef12a5fad1da5701b8c49df3ffbf964b5a2f23ae4bd8008dcc3b6a1b1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "014_lemon",
+        "scale": 1.2,
+        "source_sha256": "3c70b40ef12a5fad1da5701b8c49df3ffbf964b5a2f23ae4bd8008dcc3b6a1b1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "015_peach",
+        "scale": 0.8,
+        "source_sha256": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "015_peach",
+        "scale": 1.0,
+        "source_sha256": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "015_peach",
+        "scale": 1.2,
+        "source_sha256": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "016_pear",
+        "scale": 0.8,
+        "source_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "016_pear",
+        "scale": 1.0,
+        "source_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "016_pear",
+        "scale": 1.2,
+        "source_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "017_orange",
+        "scale": 0.8,
+        "source_sha256": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "017_orange",
+        "scale": 1.0,
+        "source_sha256": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "017_orange",
+        "scale": 1.2,
+        "source_sha256": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "018_plum",
+        "scale": 0.8,
+        "source_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "018_plum",
+        "scale": 1.0,
+        "source_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "018_plum",
+        "scale": 1.2,
+        "source_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "019_pitcher_base",
+        "scale": 0.8,
+        "source_sha256": "0642b636f2e7e80d8f0f8f573754e7347dfaec28f4bfb936fb6531db70873c20",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "019_pitcher_base",
+        "scale": 1.0,
+        "source_sha256": "0642b636f2e7e80d8f0f8f573754e7347dfaec28f4bfb936fb6531db70873c20",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "019_pitcher_base",
+        "scale": 1.2,
+        "source_sha256": "0642b636f2e7e80d8f0f8f573754e7347dfaec28f4bfb936fb6531db70873c20",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "021_bleach_cleanser",
+        "scale": 0.8,
+        "source_sha256": "79c290ba3a53067082d3fcfd439c2085869a7fa0d77f5c075817ad4d8310fad0",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "021_bleach_cleanser",
+        "scale": 1.0,
+        "source_sha256": "79c290ba3a53067082d3fcfd439c2085869a7fa0d77f5c075817ad4d8310fad0",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "021_bleach_cleanser",
+        "scale": 1.2,
+        "source_sha256": "79c290ba3a53067082d3fcfd439c2085869a7fa0d77f5c075817ad4d8310fad0",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "022_windex_bottle",
+        "scale": 0.8,
+        "source_sha256": "05385642010c619c11a11b745e0654d7c9756b382d7654089ccec5cd8415187a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "022_windex_bottle",
+        "scale": 1.0,
+        "source_sha256": "05385642010c619c11a11b745e0654d7c9756b382d7654089ccec5cd8415187a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "022_windex_bottle",
+        "scale": 1.2,
+        "source_sha256": "05385642010c619c11a11b745e0654d7c9756b382d7654089ccec5cd8415187a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "024_bowl",
+        "scale": 0.8,
+        "source_sha256": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "024_bowl",
+        "scale": 1.0,
+        "source_sha256": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "024_bowl",
+        "scale": 1.2,
+        "source_sha256": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "025_mug",
+        "scale": 0.8,
+        "source_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "025_mug",
+        "scale": 1.0,
+        "source_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "025_mug",
+        "scale": 1.2,
+        "source_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "026_sponge",
+        "scale": 0.8,
+        "source_sha256": "e2e8f16d74c479898bf88471ab6d7fff963f12d3b5d85d5b80cb2d2f1fc5bd8a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "026_sponge",
+        "scale": 1.0,
+        "source_sha256": "e2e8f16d74c479898bf88471ab6d7fff963f12d3b5d85d5b80cb2d2f1fc5bd8a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "026_sponge",
+        "scale": 1.2,
+        "source_sha256": "e2e8f16d74c479898bf88471ab6d7fff963f12d3b5d85d5b80cb2d2f1fc5bd8a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "027_skillet",
+        "scale": 0.8,
+        "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "027_skillet",
+        "scale": 1.0,
+        "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "027_skillet",
+        "scale": 1.2,
+        "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "028_skillet_lid",
+        "scale": 0.8,
+        "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "028_skillet_lid",
+        "scale": 1.0,
+        "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "028_skillet_lid",
+        "scale": 1.2,
+        "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "029_plate",
+        "scale": 0.8,
+        "source_sha256": "8b296a2dc7587b590d0dea3fee3ed5fe37b7cacb9d00344bfbbe470bda3337b3",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "029_plate",
+        "scale": 1.0,
+        "source_sha256": "8b296a2dc7587b590d0dea3fee3ed5fe37b7cacb9d00344bfbbe470bda3337b3",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "029_plate",
+        "scale": 1.2,
+        "source_sha256": "8b296a2dc7587b590d0dea3fee3ed5fe37b7cacb9d00344bfbbe470bda3337b3",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "030_fork",
+        "scale": 0.8,
+        "source_sha256": "a90b5d64e51cf3fb8203004a15c0a3e6cd25566875ecad8fb60cbab4dc6c6d01",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "030_fork",
+        "scale": 1.0,
+        "source_sha256": "a90b5d64e51cf3fb8203004a15c0a3e6cd25566875ecad8fb60cbab4dc6c6d01",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "030_fork",
+        "scale": 1.2,
+        "source_sha256": "a90b5d64e51cf3fb8203004a15c0a3e6cd25566875ecad8fb60cbab4dc6c6d01",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "031_spoon",
+        "scale": 0.8,
+        "source_sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "031_spoon",
+        "scale": 1.0,
+        "source_sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "031_spoon",
+        "scale": 1.2,
+        "source_sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "032_knife",
+        "scale": 0.8,
+        "source_sha256": "06014b267125eb3226bbfad77d32d2030b860b136b206dac7a5b14753e5a8ab4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "032_knife",
+        "scale": 1.0,
+        "source_sha256": "06014b267125eb3226bbfad77d32d2030b860b136b206dac7a5b14753e5a8ab4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "032_knife",
+        "scale": 1.2,
+        "source_sha256": "06014b267125eb3226bbfad77d32d2030b860b136b206dac7a5b14753e5a8ab4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "033_spatula",
+        "scale": 0.8,
+        "source_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "033_spatula",
+        "scale": 1.0,
+        "source_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "033_spatula",
+        "scale": 1.2,
+        "source_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "035_power_drill",
+        "scale": 0.8,
+        "source_sha256": "35d0cc4e55366c363f1fe9da2339895ee1e513f053e1525126db00538b729732",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "035_power_drill",
+        "scale": 1.0,
+        "source_sha256": "35d0cc4e55366c363f1fe9da2339895ee1e513f053e1525126db00538b729732",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "035_power_drill",
+        "scale": 1.2,
+        "source_sha256": "35d0cc4e55366c363f1fe9da2339895ee1e513f053e1525126db00538b729732",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "036_wood_block",
+        "scale": 0.8,
+        "source_sha256": "a1cccc1d4be3fa5ef3b12b780edf15d4f8978bfae93ecfb0265314ce1d7c4e0c",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "036_wood_block",
+        "scale": 1.0,
+        "source_sha256": "a1cccc1d4be3fa5ef3b12b780edf15d4f8978bfae93ecfb0265314ce1d7c4e0c",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "036_wood_block",
+        "scale": 1.2,
+        "source_sha256": "a1cccc1d4be3fa5ef3b12b780edf15d4f8978bfae93ecfb0265314ce1d7c4e0c",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "037_scissors",
+        "scale": 0.8,
+        "source_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "037_scissors",
+        "scale": 1.0,
+        "source_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "037_scissors",
+        "scale": 1.2,
+        "source_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "038_padlock",
+        "scale": 0.8,
+        "source_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "038_padlock",
+        "scale": 1.0,
+        "source_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "038_padlock",
+        "scale": 1.2,
+        "source_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "040_large_marker",
+        "scale": 0.8,
+        "source_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "040_large_marker",
+        "scale": 1.0,
+        "source_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "040_large_marker",
+        "scale": 1.2,
+        "source_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "042_adjustable_wrench",
+        "scale": 0.8,
+        "source_sha256": "254ee81d5f461cb4ad16e0b7ee6a299329263cc44bbd9171a518c0a3c8afd0ce",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "042_adjustable_wrench",
+        "scale": 1.0,
+        "source_sha256": "254ee81d5f461cb4ad16e0b7ee6a299329263cc44bbd9171a518c0a3c8afd0ce",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "042_adjustable_wrench",
+        "scale": 1.2,
+        "source_sha256": "254ee81d5f461cb4ad16e0b7ee6a299329263cc44bbd9171a518c0a3c8afd0ce",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "043_phillips_screwdriver",
+        "scale": 0.8,
+        "source_sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "043_phillips_screwdriver",
+        "scale": 1.0,
+        "source_sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "043_phillips_screwdriver",
+        "scale": 1.2,
+        "source_sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "044_flat_screwdriver",
+        "scale": 0.8,
+        "source_sha256": "fb7c48e65cad5c8d4a93405c0d16ea4386026d8fc51e0c082a2de9941f6549e3",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "044_flat_screwdriver",
+        "scale": 1.0,
+        "source_sha256": "fb7c48e65cad5c8d4a93405c0d16ea4386026d8fc51e0c082a2de9941f6549e3",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "044_flat_screwdriver",
+        "scale": 1.2,
+        "source_sha256": "fb7c48e65cad5c8d4a93405c0d16ea4386026d8fc51e0c082a2de9941f6549e3",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "048_hammer",
+        "scale": 0.8,
+        "source_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "048_hammer",
+        "scale": 1.0,
+        "source_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "048_hammer",
+        "scale": 1.2,
+        "source_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "050_medium_clamp",
+        "scale": 0.8,
+        "source_sha256": "c65fc8ea66ac67c6d1188d045bd4ec9567200a51b25468ec0a884f5b8e9ab1c2",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "050_medium_clamp",
+        "scale": 1.0,
+        "source_sha256": "c65fc8ea66ac67c6d1188d045bd4ec9567200a51b25468ec0a884f5b8e9ab1c2",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "050_medium_clamp",
+        "scale": 1.2,
+        "source_sha256": "c65fc8ea66ac67c6d1188d045bd4ec9567200a51b25468ec0a884f5b8e9ab1c2",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "051_large_clamp",
+        "scale": 0.8,
+        "source_sha256": "114e4394390e0faae3b913c9fe6086b7e741bd3aaeb6add8d95a86332e492773",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "051_large_clamp",
+        "scale": 1.0,
+        "source_sha256": "114e4394390e0faae3b913c9fe6086b7e741bd3aaeb6add8d95a86332e492773",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "051_large_clamp",
+        "scale": 1.2,
+        "source_sha256": "114e4394390e0faae3b913c9fe6086b7e741bd3aaeb6add8d95a86332e492773",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "052_extra_large_clamp",
+        "scale": 0.8,
+        "source_sha256": "c2274b0a1053bab2259da20945bd0109d08cfcbfb1083196ed81d8c76cd66c9b",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "052_extra_large_clamp",
+        "scale": 1.0,
+        "source_sha256": "c2274b0a1053bab2259da20945bd0109d08cfcbfb1083196ed81d8c76cd66c9b",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "052_extra_large_clamp",
+        "scale": 1.2,
+        "source_sha256": "c2274b0a1053bab2259da20945bd0109d08cfcbfb1083196ed81d8c76cd66c9b",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "053_mini_soccer_ball",
+        "scale": 0.8,
+        "source_sha256": "fad7fd1bb4fbc700a6b3a72854b488b7560d5155c8fb5954f6d06e4e49c64bf8",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "053_mini_soccer_ball",
+        "scale": 1.0,
+        "source_sha256": "fad7fd1bb4fbc700a6b3a72854b488b7560d5155c8fb5954f6d06e4e49c64bf8",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "053_mini_soccer_ball",
+        "scale": 1.2,
+        "source_sha256": "fad7fd1bb4fbc700a6b3a72854b488b7560d5155c8fb5954f6d06e4e49c64bf8",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "054_softball",
+        "scale": 0.8,
+        "source_sha256": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "054_softball",
+        "scale": 1.0,
+        "source_sha256": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "054_softball",
+        "scale": 1.2,
+        "source_sha256": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "055_baseball",
+        "scale": 0.8,
+        "source_sha256": "f9b719a13329aafdd5cd9e42717a9420af0b8e0d609670e0132529d4210c8696",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "055_baseball",
+        "scale": 1.0,
+        "source_sha256": "f9b719a13329aafdd5cd9e42717a9420af0b8e0d609670e0132529d4210c8696",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "055_baseball",
+        "scale": 1.2,
+        "source_sha256": "f9b719a13329aafdd5cd9e42717a9420af0b8e0d609670e0132529d4210c8696",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "056_tennis_ball",
+        "scale": 0.8,
+        "source_sha256": "30a79e3d5ed50a682285f1b386213cea018786af7bf533ff4d0d02f9114dd030",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "056_tennis_ball",
+        "scale": 1.0,
+        "source_sha256": "30a79e3d5ed50a682285f1b386213cea018786af7bf533ff4d0d02f9114dd030",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "056_tennis_ball",
+        "scale": 1.2,
+        "source_sha256": "30a79e3d5ed50a682285f1b386213cea018786af7bf533ff4d0d02f9114dd030",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "057_racquetball",
+        "scale": 0.8,
+        "source_sha256": "dc2bab52aceb7b58b165aeffded7728656aace072036a0ed13391468883ea5f4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "057_racquetball",
+        "scale": 1.0,
+        "source_sha256": "dc2bab52aceb7b58b165aeffded7728656aace072036a0ed13391468883ea5f4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "057_racquetball",
+        "scale": 1.2,
+        "source_sha256": "dc2bab52aceb7b58b165aeffded7728656aace072036a0ed13391468883ea5f4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "058_golf_ball",
+        "scale": 0.8,
+        "source_sha256": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "058_golf_ball",
+        "scale": 1.0,
+        "source_sha256": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "058_golf_ball",
+        "scale": 1.2,
+        "source_sha256": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "059_chain",
+        "scale": 0.8,
+        "source_sha256": "2cd7703949240cf5c440039dc9876bafe05b40492f05ad9b28df3110d08f5053",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "059_chain",
+        "scale": 1.0,
+        "source_sha256": "2cd7703949240cf5c440039dc9876bafe05b40492f05ad9b28df3110d08f5053",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "059_chain",
+        "scale": 1.2,
+        "source_sha256": "2cd7703949240cf5c440039dc9876bafe05b40492f05ad9b28df3110d08f5053",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "061_foam_brick",
+        "scale": 0.8,
+        "source_sha256": "04a5b79997a874638c3ad71044b1ed50fae16148f9bd29629fe37caab3a71d86",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "061_foam_brick",
+        "scale": 1.0,
+        "source_sha256": "04a5b79997a874638c3ad71044b1ed50fae16148f9bd29629fe37caab3a71d86",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "061_foam_brick",
+        "scale": 1.2,
+        "source_sha256": "04a5b79997a874638c3ad71044b1ed50fae16148f9bd29629fe37caab3a71d86",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "062_dice",
+        "scale": 0.8,
+        "source_sha256": "c897dc32ff1acdcc7c3390e193c1378e0ff29e6d664892147a4a52864ce77eb4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "062_dice",
+        "scale": 1.0,
+        "source_sha256": "c897dc32ff1acdcc7c3390e193c1378e0ff29e6d664892147a4a52864ce77eb4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "062_dice",
+        "scale": 1.2,
+        "source_sha256": "c897dc32ff1acdcc7c3390e193c1378e0ff29e6d664892147a4a52864ce77eb4",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "063-a_marbles",
+        "scale": 0.8,
+        "source_sha256": "aa855d02d48a77f72e8413dee7d4eafecdd9c991134827ec348d0e05bd4a0d54",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "063-a_marbles",
+        "scale": 1.0,
+        "source_sha256": "aa855d02d48a77f72e8413dee7d4eafecdd9c991134827ec348d0e05bd4a0d54",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "063-a_marbles",
+        "scale": 1.2,
+        "source_sha256": "aa855d02d48a77f72e8413dee7d4eafecdd9c991134827ec348d0e05bd4a0d54",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "063-b_marbles",
+        "scale": 0.8,
+        "source_sha256": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "063-b_marbles",
+        "scale": 1.0,
+        "source_sha256": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "063-b_marbles",
+        "scale": 1.2,
+        "source_sha256": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-a_cups",
+        "scale": 0.8,
+        "source_sha256": "64ac96911c5686a308b30f1fc5b7671aeea5529de9bc08f99ffc1ca43d7174a1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-a_cups",
+        "scale": 1.0,
+        "source_sha256": "64ac96911c5686a308b30f1fc5b7671aeea5529de9bc08f99ffc1ca43d7174a1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-a_cups",
+        "scale": 1.2,
+        "source_sha256": "64ac96911c5686a308b30f1fc5b7671aeea5529de9bc08f99ffc1ca43d7174a1",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-b_cups",
+        "scale": 0.8,
+        "source_sha256": "e0ef237cdb96c9b86f6cb03f331b2f30904ab2b37cfdff34dc3649d1343c6488",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-b_cups",
+        "scale": 1.0,
+        "source_sha256": "e0ef237cdb96c9b86f6cb03f331b2f30904ab2b37cfdff34dc3649d1343c6488",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-b_cups",
+        "scale": 1.2,
+        "source_sha256": "e0ef237cdb96c9b86f6cb03f331b2f30904ab2b37cfdff34dc3649d1343c6488",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-c_cups",
+        "scale": 0.8,
+        "source_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-c_cups",
+        "scale": 1.0,
+        "source_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-c_cups",
+        "scale": 1.2,
+        "source_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-d_cups",
+        "scale": 0.8,
+        "source_sha256": "d78109b34d66a00a3b1b4d78ed8903658a6ef75402ef024e4267310cafe0a018",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-d_cups",
+        "scale": 1.0,
+        "source_sha256": "d78109b34d66a00a3b1b4d78ed8903658a6ef75402ef024e4267310cafe0a018",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-d_cups",
+        "scale": 1.2,
+        "source_sha256": "d78109b34d66a00a3b1b4d78ed8903658a6ef75402ef024e4267310cafe0a018",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-e_cups",
+        "scale": 0.8,
+        "source_sha256": "fac0a5b1337af39b08eaf0f7e7b8e4c9885892157f505e20a8d9ee30a48c4da9",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-e_cups",
+        "scale": 1.0,
+        "source_sha256": "fac0a5b1337af39b08eaf0f7e7b8e4c9885892157f505e20a8d9ee30a48c4da9",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-e_cups",
+        "scale": 1.2,
+        "source_sha256": "fac0a5b1337af39b08eaf0f7e7b8e4c9885892157f505e20a8d9ee30a48c4da9",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-f_cups",
+        "scale": 0.8,
+        "source_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-f_cups",
+        "scale": 1.0,
+        "source_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-f_cups",
+        "scale": 1.2,
+        "source_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-g_cups",
+        "scale": 0.8,
+        "source_sha256": "f67fadd5768490010cfc84304ff5a4b9582fc571502448b0444c6b889b8af5a5",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-g_cups",
+        "scale": 1.0,
+        "source_sha256": "f67fadd5768490010cfc84304ff5a4b9582fc571502448b0444c6b889b8af5a5",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-g_cups",
+        "scale": 1.2,
+        "source_sha256": "f67fadd5768490010cfc84304ff5a4b9582fc571502448b0444c6b889b8af5a5",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-h_cups",
+        "scale": 0.8,
+        "source_sha256": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-h_cups",
+        "scale": 1.0,
+        "source_sha256": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-h_cups",
+        "scale": 1.2,
+        "source_sha256": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-i_cups",
+        "scale": 0.8,
+        "source_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-i_cups",
+        "scale": 1.0,
+        "source_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-i_cups",
+        "scale": 1.2,
+        "source_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-j_cups",
+        "scale": 0.8,
+        "source_sha256": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-j_cups",
+        "scale": 1.0,
+        "source_sha256": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "065-j_cups",
+        "scale": 1.2,
+        "source_sha256": "38c0bb930fd323173d379475214c520156c9fe2d000f60ff07c13588a4186358",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "070-a_colored_wood_blocks",
+        "scale": 0.8,
+        "source_sha256": "f1d955720db63a8402ae1cdb29ec6a9a66631b65e4fb55d7cc90a5101f2262b6",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "070-a_colored_wood_blocks",
+        "scale": 1.0,
+        "source_sha256": "f1d955720db63a8402ae1cdb29ec6a9a66631b65e4fb55d7cc90a5101f2262b6",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "070-a_colored_wood_blocks",
+        "scale": 1.2,
+        "source_sha256": "f1d955720db63a8402ae1cdb29ec6a9a66631b65e4fb55d7cc90a5101f2262b6",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "070-b_colored_wood_blocks",
+        "scale": 0.8,
+        "source_sha256": "63de5911651c2bf02d06110878d89ff50288c0500ec75d4647b2ee28cb86f83a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "070-b_colored_wood_blocks",
+        "scale": 1.0,
+        "source_sha256": "63de5911651c2bf02d06110878d89ff50288c0500ec75d4647b2ee28cb86f83a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "070-b_colored_wood_blocks",
+        "scale": 1.2,
+        "source_sha256": "63de5911651c2bf02d06110878d89ff50288c0500ec75d4647b2ee28cb86f83a",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "071_nine_hole_peg_test",
+        "scale": 0.8,
+        "source_sha256": "692f826b1f5ff2422265148ff4e3a488c8dd53ffe429597be52c711fd1edea2f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "071_nine_hole_peg_test",
+        "scale": 1.0,
+        "source_sha256": "692f826b1f5ff2422265148ff4e3a488c8dd53ffe429597be52c711fd1edea2f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "071_nine_hole_peg_test",
+        "scale": 1.2,
+        "source_sha256": "692f826b1f5ff2422265148ff4e3a488c8dd53ffe429597be52c711fd1edea2f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-a_toy_airplane",
+        "scale": 0.8,
+        "source_sha256": "0aa9967cf711d603a9af6ab8856bb52dc6759766a1c64155d7804c2ec9341c5f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-a_toy_airplane",
+        "scale": 1.0,
+        "source_sha256": "0aa9967cf711d603a9af6ab8856bb52dc6759766a1c64155d7804c2ec9341c5f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-a_toy_airplane",
+        "scale": 1.2,
+        "source_sha256": "0aa9967cf711d603a9af6ab8856bb52dc6759766a1c64155d7804c2ec9341c5f",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-b_toy_airplane",
+        "scale": 0.8,
+        "source_sha256": "3ff48cbe1c1156b5c9c68833da051d4f0f9808744ee288a74fe602573c1a9323",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-b_toy_airplane",
+        "scale": 1.0,
+        "source_sha256": "3ff48cbe1c1156b5c9c68833da051d4f0f9808744ee288a74fe602573c1a9323",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-b_toy_airplane",
+        "scale": 1.2,
+        "source_sha256": "3ff48cbe1c1156b5c9c68833da051d4f0f9808744ee288a74fe602573c1a9323",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-c_toy_airplane",
+        "scale": 0.8,
+        "source_sha256": "13e2a289a6feec9c6e287111d6921837224b0f8f68d2d12044f985e49de7efae",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-c_toy_airplane",
+        "scale": 1.0,
+        "source_sha256": "13e2a289a6feec9c6e287111d6921837224b0f8f68d2d12044f985e49de7efae",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-c_toy_airplane",
+        "scale": 1.2,
+        "source_sha256": "13e2a289a6feec9c6e287111d6921837224b0f8f68d2d12044f985e49de7efae",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-d_toy_airplane",
+        "scale": 0.8,
+        "source_sha256": "2b7cd5287823832da61afb61fbfe0b2d3830813ca9b729d76f2c741a1e5623b8",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-d_toy_airplane",
+        "scale": 1.0,
+        "source_sha256": "2b7cd5287823832da61afb61fbfe0b2d3830813ca9b729d76f2c741a1e5623b8",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-d_toy_airplane",
+        "scale": 1.2,
+        "source_sha256": "2b7cd5287823832da61afb61fbfe0b2d3830813ca9b729d76f2c741a1e5623b8",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-e_toy_airplane",
+        "scale": 0.8,
+        "source_sha256": "be9d1394e3396ec44bb12e57e1ca8e182ce62a26613c2197b8b3920785042ad6",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-e_toy_airplane",
+        "scale": 1.0,
+        "source_sha256": "be9d1394e3396ec44bb12e57e1ca8e182ce62a26613c2197b8b3920785042ad6",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "072-e_toy_airplane",
+        "scale": 1.2,
+        "source_sha256": "be9d1394e3396ec44bb12e57e1ca8e182ce62a26613c2197b8b3920785042ad6",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-a_lego_duplo",
+        "scale": 0.8,
+        "source_sha256": "93182333ffe973d09573a1c7bd2b97fbaba75883837fd68aa02f622367f2bcb7",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-a_lego_duplo",
+        "scale": 1.0,
+        "source_sha256": "93182333ffe973d09573a1c7bd2b97fbaba75883837fd68aa02f622367f2bcb7",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-a_lego_duplo",
+        "scale": 1.2,
+        "source_sha256": "93182333ffe973d09573a1c7bd2b97fbaba75883837fd68aa02f622367f2bcb7",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-b_lego_duplo",
+        "scale": 0.8,
+        "source_sha256": "a8e4ef42c5ae96364096e215efc596d8662684d9ecace02c614cba3d9095e597",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-b_lego_duplo",
+        "scale": 1.0,
+        "source_sha256": "a8e4ef42c5ae96364096e215efc596d8662684d9ecace02c614cba3d9095e597",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-b_lego_duplo",
+        "scale": 1.2,
+        "source_sha256": "a8e4ef42c5ae96364096e215efc596d8662684d9ecace02c614cba3d9095e597",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-c_lego_duplo",
+        "scale": 0.8,
+        "source_sha256": "5099b64929c275c56b4a57e8f45c8037f3278ab4902db5a5d7c70a2e7676f726",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-c_lego_duplo",
+        "scale": 1.0,
+        "source_sha256": "5099b64929c275c56b4a57e8f45c8037f3278ab4902db5a5d7c70a2e7676f726",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-c_lego_duplo",
+        "scale": 1.2,
+        "source_sha256": "5099b64929c275c56b4a57e8f45c8037f3278ab4902db5a5d7c70a2e7676f726",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-d_lego_duplo",
+        "scale": 0.8,
+        "source_sha256": "74ead688f1c4ecaae755a10dde5b031aba54127d90a4b1f0a6979cff6e74c7dd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-d_lego_duplo",
+        "scale": 1.0,
+        "source_sha256": "74ead688f1c4ecaae755a10dde5b031aba54127d90a4b1f0a6979cff6e74c7dd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-d_lego_duplo",
+        "scale": 1.2,
+        "source_sha256": "74ead688f1c4ecaae755a10dde5b031aba54127d90a4b1f0a6979cff6e74c7dd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-e_lego_duplo",
+        "scale": 0.8,
+        "source_sha256": "e943c5fbfde2fff2569ceb68392094f76a4a91103bf18195bb0206bf573f63cd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-e_lego_duplo",
+        "scale": 1.0,
+        "source_sha256": "e943c5fbfde2fff2569ceb68392094f76a4a91103bf18195bb0206bf573f63cd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-e_lego_duplo",
+        "scale": 1.2,
+        "source_sha256": "e943c5fbfde2fff2569ceb68392094f76a4a91103bf18195bb0206bf573f63cd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-f_lego_duplo",
+        "scale": 0.8,
+        "source_sha256": "f3e4b3a365597776ecf34729c7922b159e78c8060cff9bfd30ed8079913d7e78",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-f_lego_duplo",
+        "scale": 1.0,
+        "source_sha256": "f3e4b3a365597776ecf34729c7922b159e78c8060cff9bfd30ed8079913d7e78",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-f_lego_duplo",
+        "scale": 1.2,
+        "source_sha256": "f3e4b3a365597776ecf34729c7922b159e78c8060cff9bfd30ed8079913d7e78",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-g_lego_duplo",
+        "scale": 0.8,
+        "source_sha256": "fa247f58e7223fb2f90d52ed7b7811dc198964fac3f4ad9e027e4c8affed6cbd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-g_lego_duplo",
+        "scale": 1.0,
+        "source_sha256": "fa247f58e7223fb2f90d52ed7b7811dc198964fac3f4ad9e027e4c8affed6cbd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "073-g_lego_duplo",
+        "scale": 1.2,
+        "source_sha256": "fa247f58e7223fb2f90d52ed7b7811dc198964fac3f4ad9e027e4c8affed6cbd",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "077_rubiks_cube",
+        "scale": 0.8,
+        "source_sha256": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "077_rubiks_cube",
+        "scale": 1.0,
+        "source_sha256": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      },
+      {
+        "id": "077_rubiks_cube",
+        "scale": 1.2,
+        "source_sha256": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84",
+        "visual_vertices_identical": true,
+        "body_parameters_identical": true
+      }
+    ],
+    "preserved_fields": [
+      "body_ipos",
+      "body_iquat",
+      "body_mass",
+      "body_inertia",
+      "body_invweight0",
+      "body_subtreemass"
+    ]
+  },
+  "same_state_integration_probe": {
+    "scope": "Compare forward constraint acceleration and actual integration at one saved pose.\n\nSelects the largest mimic discrepancy within an existing full-world snapshot.\nAll cases start from the same saved qpos/qvel/ctrl/forces and physical model.\nThis is a one-step diagnostic, not a fresh-reset grasp success evaluation.\n",
+    "world": 2819,
+    "object": {
+      "id": "010_potted_meat_can",
+      "scale": 1.2,
+      "source_sha256": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff"
+    },
+    "pair": [
+      "FFJ1",
+      "FFJ2"
+    ],
+    "initial_error_rad": 0.2861415147781372,
+    "source_sha256": {
+      "surface_peak_snapshot.npz": "52f609f2df22baf8984b4a195da8c4ea2a7f9a8d28bee053dea0db28302c5fcb",
+      "configuration.json": "c7a6c221184a1d1ecc9615ab0926ed4701b579fce2ea9f04d28837266ed1cfdb",
+      "assets.json": "33a66161210d14c49f24adfe8e494c32545dc01c7c1d49fda6fd5cfb06431d0c",
+      "diagnose_mimic_integration.py": "f12bcc4674eabaf53156dc7f5566503575eb287dff74d42f0e7c76e1f1b378ec"
+    },
+    "cases": {
+      "source": {
+        "relative_acceleration_forward_rad_s2": 2157.100479348981,
+        "relative_acceleration_integrated_rad_s2": 24.274421254634525,
+        "effective_inertia_kg_m2": 2.2948451671695061e-07,
+        "implicit_damping_effective_inertia": 2.586011739722682e-05,
+        "inertia_ratio": 112.68785261501127,
+        "initial_relative_velocity_rad_s": 0.5551421046257019,
+        "resulting_error_rad": 0.2867209313040173,
+        "solver_iterations": 6
+      },
+      "rigid_only": {
+        "relative_acceleration_forward_rad_s2": -70595.91863905356,
+        "relative_acceleration_integrated_rad_s2": -685.9531289772198,
+        "effective_inertia_kg_m2": 2.2948451671695061e-07,
+        "implicit_damping_effective_inertia": 2.586011739722682e-05,
+        "inertia_ratio": 112.68785261501127,
+        "initial_relative_velocity_rad_s": 0.5551421046257019,
+        "resulting_error_rad": 0.28601070375378557,
+        "solver_iterations": 4
+      },
+      "discrete_rigid": {
+        "relative_acceleration_forward_rad_s2": -31992.31217095765,
+        "relative_acceleration_integrated_rad_s2": -31992.31217095765,
+        "effective_inertia_kg_m2": 2.2948451671695061e-07,
+        "implicit_damping_effective_inertia": 2.586011739722682e-05,
+        "inertia_ratio": 112.68785261501127,
+        "initial_relative_velocity_rad_s": 0.5551421046257019,
+        "resulting_error_rad": 0.25470434471180536,
+        "solver_iterations": 5
+      }
+    }
+  },
+  "runs": [
+    {
+      "directory": "runs/rigid_mimic_ppo_gpu0_20261025_v1",
+      "verdict": "rejected: residual 0.206 rad mimic error",
+      "artifact_sha256": {
+        "configuration.json": "6ff92011601ffdf24813873d2d9ad093675cbde14e0cade7973a37c2f047102d",
+        "protocol.json": "6b4f0c175970f29cdff6f96d82fa441f081c026afef43d775ae7a303d820912d",
+        "assets.json": "82ad8ca131dc4da3c28e1976f16ce0e1fefe054749d4f1a5e982af7d62d10291",
+        "status.json": "7b35a08934c49106e3d9f8aaa98c81d273069798b2c65faee016017a5448a4e4",
+        "demo_capture.json": "64b1e37648157398e45a7bc0716acba081c8a0033f9f7f3a6737de7dd3ae5536",
+        "per_variant_training_outcomes.json": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+      },
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0
+      },
+      "failure": null,
+      "variants": 237,
+      "substep_maxima": {
+        "mimic_error_max_rad": 0.20640495419502258,
+        "wrist_speed_max_rad_s": 19.79131317138672,
+        "wrist_overrun_max_deg": 0.0
+      },
+      "nefc_overflow_warnings": 0,
+      "solver_iteration_warnings": 0
+    },
+    {
+      "directory": "runs/common_damping_ppo_gpu0_20261025_v2",
+      "verdict": "rejected: mimic 0.796 rad and wrist guard failure; implementation removed",
+      "artifact_sha256": {
+        "configuration.json": "4e8e7449d2e64b6426ccbec04dd085e1192a638f6d8ddbe7f0a76d5d116d36a5",
+        "protocol.json": "fbed1b0200869d92d0b31c3b2110cba6f53e2f1cbe077dd85437e1d3275ae2e6",
+        "assets.json": "247cfc01ea2c2f679abd066a0c547d10514efc72c3668473badf2de31ec70d74",
+        "status.json": "7ccf25b2d7092db62e1fbc5cc9ada562dc2012bc95bb50f6a153bc2991d5fdfe",
+        "demo_capture.json": "6440e388bff86337f626bb9676be0ad5364a6589b92c0151c07d7a82c84dc582"
+      },
+      "progress": {
+        "iterations": 0,
+        "transitions": 110592,
+        "episodes": 0,
+        "successful_episodes": 0
+      },
+      "failure": "FloatingPointError('Actual Boya wrist angle exceeds hardware description bounds: 0.721 deg overrun during policy step')",
+      "variants": 237,
+      "substep_maxima": {
+        "mimic_error_max_rad": 0.7959275841712952,
+        "wrist_speed_max_rad_s": 28.090600967407227,
+        "wrist_overrun_max_deg": 0.7209469676017761
+      },
+      "nefc_overflow_warnings": 0,
+      "solver_iteration_warnings": 0
+    },
+    {
+      "directory": "runs/discrete_mimic_ppo_gpu0_20261025_v1",
+      "verdict": "accepted for bounded mimic repair; physical penetration remains",
+      "artifact_sha256": {
+        "configuration.json": "9e60d43c091debf3b5f58a3f5a35fc7c7d08ee94d0b7827bc58d32a1f0af258b",
+        "protocol.json": "d402e5963a4f93bef6c10b5d896ff1f9794c5b12ee94ccc6694edfd2b3e5813d",
+        "assets.json": "3fd6fe7de91a819ae0cdc6e656ec378dc3781d35148bb3170669295f78eaf132",
+        "status.json": "3b3ad4eefc9f99399d2488e69d53ae04b26c6f1d3d04c729a9c2dc9ca9e94212",
+        "demo_capture.json": "1fb6fdb8dac02693b551ee6b768b6199355b0fe84ba3cbd7e837fe92cfa474e0",
+        "reward_contact_summary.json": "fd423da032e7fb5558d29a99ae74ffe5c8cce4b3a5acae9a9ac55b7857f5def1",
+        "per_variant_training_outcomes.json": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+      },
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0
+      },
+      "failure": null,
+      "variants": 237,
+      "substep_maxima": {
+        "mimic_error_max_rad": 0.0008870363235473633,
+        "wrist_speed_max_rad_s": 18.26877784729004,
+        "wrist_overrun_max_deg": 0.0
+      },
+      "reward_contact_summary": {
+        "scope": "Summarize actual GPU reward-boundary contacts; depth bins are descriptive.",
+        "capture": "runs/discrete_mimic_ppo_gpu0_20261025_v1",
+        "coverage_contact_mode": "dual_surface_witness_v1",
+        "training_progress": {
+          "iterations": 4,
+          "transitions": 524288,
+          "episodes": 4096,
+          "successful_episodes": 0
+        },
+        "policy_boundaries": 128,
+        "worlds": 4096,
+        "world_boundary_samples": 524288,
+        "accepted_flags_match_original": true,
+        "reward_sum_error_max": 2.9802322387695312e-08,
+        "reward_terms_sum": {
+          "coverage": 408.2920319130644,
+          "height": 10.035787994060126,
+          "hold": 0.0
+        },
+        "positive_coverage_samples": 4125,
+        "accepted_hand_object_depth_max_mm": 5.78162145614624,
+        "categories": {
+          "object_table": {
+            "max_depth_mm": 49.0081901550293,
+            "contact_samples": 518026,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 48026,
+                "worlds": 2714,
+                "positive_coverage_samples": 1410,
+                "positive_height_samples": 6186,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 20032,
+                "worlds": 1705,
+                "positive_coverage_samples": 341,
+                "positive_height_samples": 1138,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 6445,
+                "worlds": 708,
+                "positive_coverage_samples": 12,
+                "positive_height_samples": 21,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 3605,
+                "worlds": 379,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 1,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_table": {
+            "max_depth_mm": 2.831369638442993,
+            "contact_samples": 20176,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 652,
+                "worlds": 250,
+                "positive_coverage_samples": 5,
+                "positive_height_samples": 189,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 19,
+                "worlds": 14,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 7,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_object": {
+            "max_depth_mm": 11.137903213500977,
+            "contact_samples": 108050,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 38714,
+                "worlds": 2876,
+                "positive_coverage_samples": 1558,
+                "positive_height_samples": 7483,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 10347,
+                "worlds": 1681,
+                "positive_coverage_samples": 360,
+                "positive_height_samples": 1807,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 399,
+                "worlds": 135,
+                "positive_coverage_samples": 28,
+                "positive_height_samples": 43,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 5,
+                "worlds": 3,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_self": {
+            "max_depth_mm": 9.093903541564941,
+            "contact_samples": 197983,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 17689,
+                "worlds": 3886,
+                "positive_coverage_samples": 168,
+                "positive_height_samples": 5398,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 3762,
+                "worlds": 2237,
+                "positive_coverage_samples": 30,
+                "positive_height_samples": 1135,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 69,
+                "worlds": 69,
+                "positive_coverage_samples": 1,
+                "positive_height_samples": 21,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          }
+        },
+        "accepted_depth_bins": {
+          "1": {
+            "accepted_links_with_any_deep_contact": 495,
+            "accepted_links_with_only_deep_contacts": 470,
+            "world_boundary_samples_with_any_deep_accepted_contact": 480,
+            "worlds_with_any_deep_accepted_contact": 250,
+            "coverage_reward_from_links_with_only_deep_contacts": 39.4000029633753,
+            "fraction_of_total_coverage_reward": 0.0964995637528497
+          },
+          "2": {
+            "accepted_links_with_any_deep_contact": 91,
+            "accepted_links_with_only_deep_contacts": 87,
+            "world_boundary_samples_with_any_deep_accepted_contact": 90,
+            "worlds_with_any_deep_accepted_contact": 76,
+            "coverage_reward_from_links_with_only_deep_contacts": 7.308000549674034,
+            "fraction_of_total_coverage_reward": 0.017898954616949493
+          },
+          "5": {
+            "accepted_links_with_any_deep_contact": 1,
+            "accepted_links_with_only_deep_contacts": 1,
+            "world_boundary_samples_with_any_deep_accepted_contact": 1,
+            "worlds_with_any_deep_accepted_contact": 1,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.08400000631809235,
+            "fraction_of_total_coverage_reward": 0.00020573511053964934
+          },
+          "10": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          }
+        },
+        "deepest_accepted_events": [
+          {
+            "policy_boundary": 43,
+            "world": 3741,
+            "elapsed_s": 3.696002244949341,
+            "variant": 48,
+            "object": {
+              "id": "018_plum",
+              "scale": 0.8,
+              "source_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 5.78162145614624,
+            "accepted_min_depth_mm": 5.768289089202881,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.9652078151702881,
+              0.0,
+              5.78162145614624,
+              0.38125744462013245
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 43,
+            "world": 1448,
+            "elapsed_s": 3.696002244949341,
+            "variant": 43,
+            "object": {
+              "id": "016_pear",
+              "scale": 1.0,
+              "source_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 4.801891803741455,
+            "accepted_min_depth_mm": 4.7939605712890625,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.03257393836975098,
+              0.0,
+              4.801891803741455,
+              0.0
+            ],
+            "reward": 0.08407015353441238,
+            "reward_terms": [
+              0.08400000631809235,
+              7.014513539616019e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 42,
+            "world": 1448,
+            "elapsed_s": 3.61200213432312,
+            "variant": 43,
+            "object": {
+              "id": "016_pear",
+              "scale": 1.0,
+              "source_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 4.641081809997559,
+            "accepted_min_depth_mm": 4.601067543029785,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.7950365543365479,
+              0.0,
+              4.641081809997559,
+              5.753835201263428
+            ],
+            "reward": 0.08400747925043106,
+            "reward_terms": [
+              0.08400000631809235,
+              7.46512478144723e-06,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 98,
+            "world": 1664,
+            "elapsed_s": 8.316006660461426,
+            "variant": 100,
+            "object": {
+              "id": "038_padlock",
+              "scale": 1.0,
+              "source_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 4.609161853790283,
+            "accepted_min_depth_mm": 4.593369960784912,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.007927417755126953,
+              0.0,
+              4.609161853790283,
+              0.7060442566871643
+            ],
+            "reward": 0.16807901859283447,
+            "reward_terms": [
+              0.1680000126361847,
+              7.900215132394806e-05,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 117,
+            "world": 1047,
+            "elapsed_s": 9.911999702453613,
+            "variant": 158,
+            "object": {
+              "id": "063-b_marbles",
+              "scale": 1.2,
+              "source_sha256": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 4.538516044616699,
+            "accepted_min_depth_mm": 4.531962871551514,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.003993511199951172,
+              0.0,
+              4.538516044616699,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 45,
+            "world": 3822,
+            "elapsed_s": 3.8640024662017822,
+            "variant": 20,
+            "object": {
+              "id": "008_pudding_box",
+              "scale": 1.2,
+              "source_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 4.229080677032471,
+            "accepted_min_depth_mm": 4.209804534912109,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.8546710014343262,
+              0.0,
+              4.229080677032471,
+              0.0
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 42,
+            "world": 3079,
+            "elapsed_s": 3.61200213432312,
+            "variant": 46,
+            "object": {
+              "id": "017_orange",
+              "scale": 1.0,
+              "source_sha256": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 4.150010108947754,
+            "accepted_min_depth_mm": 4.144002914428711,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.7497072219848633,
+              0.0,
+              4.150010108947754,
+              0.0
+            ],
+            "reward": 0.08408041298389435,
+            "reward_terms": [
+              0.08400000631809235,
+              8.041406545089558e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 47,
+            "world": 202,
+            "elapsed_s": 4.0320024490356445,
+            "variant": 142,
+            "object": {
+              "id": "058_golf_ball",
+              "scale": 1.0,
+              "source_sha256": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 4.042153358459473,
+            "accepted_min_depth_mm": 4.028589248657227,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.4508793354034424,
+              0.0,
+              4.042153358459473,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 63,
+            "world": 4058,
+            "elapsed_s": 5.376004219055176,
+            "variant": 10,
+            "object": {
+              "id": "005_tomato_soup_can",
+              "scale": 1.0,
+              "source_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 3.7690415382385254,
+            "accepted_min_depth_mm": 3.7556252479553223,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              2.12252140045166,
+              0.0,
+              3.7690415382385254,
+              2.2859833240509033
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 36,
+            "world": 2720,
+            "elapsed_s": 3.108001470565796,
+            "variant": 20,
+            "object": {
+              "id": "008_pudding_box",
+              "scale": 1.2,
+              "source_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 3.7258009910583496,
+            "accepted_min_depth_mm": 3.7258009910583496,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.8608400821685791,
+              0.0,
+              3.7258009910583496,
+              0.0
+            ],
+            "reward": 0.08400265127420425,
+            "reward_terms": [
+              0.08400000631809235,
+              2.643585503392387e-06,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 49,
+            "world": 1626,
+            "elapsed_s": 4.200002670288086,
+            "variant": 211,
+            "object": {
+              "id": "072-e_toy_airplane",
+              "scale": 1.0,
+              "source_sha256": "be9d1394e3396ec44bb12e57e1ca8e182ce62a26613c2197b8b3920785042ad6"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 3.590632915496826,
+            "accepted_min_depth_mm": 3.5434296131134033,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.3876984119415283,
+              0.0,
+              3.590632915496826,
+              0.0
+            ],
+            "reward": 0.08419961482286453,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00019961073121521622,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 70,
+            "world": 2901,
+            "elapsed_s": 5.964004993438721,
+            "variant": 49,
+            "object": {
+              "id": "018_plum",
+              "scale": 1.0,
+              "source_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 3.4120426177978516,
+            "accepted_min_depth_mm": 3.40626859664917,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.5951821804046631,
+              0.0,
+              3.4120426177978516,
+              0.2915220558643341
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          }
+        ],
+        "limitations": [
+          "Contacts are original GPU post-forward contacts at the exact reward boundary; not substep maxima or solved constraint forces.",
+          "Depth is penetration of collision geometry, not necessarily original CAD surfaces.",
+          "A link scores once regardless of the number or depth of accepted contacts.",
+          "Only-deep counts describe removing such contacts at the same fixed pose; no reward or physics rule was changed.",
+          "Co-occurrence with table/self contact is not direct attribution to that contact.",
+          "Four PPO updates cannot establish learned exploitation or convergence."
+        ],
+        "source_sha256": "c405b3bf436c1f56b4ba659ec17295c0e79d6c1cb1874e38ec267271b4b2c09c",
+        "summary_script_sha256": "bd67f0645251066bc2dec6abcec319147150b83da3df8d75c755caf942dc6d8a"
+      },
+      "nefc_overflow_warnings": 0,
+      "solver_iteration_warnings": 0
+    },
+    {
+      "directory": "runs/discrete_contact_ppo_gpu0_20261025_v1",
+      "verdict": "rejected: 1233 solver iteration warnings and worse penetration; contact impedance option removed",
+      "artifact_sha256": {
+        "configuration.json": "a2be115d3aa75bc70bb3c6ee685c149128e116b8bd1cc2ddf8af924f9e6e2128",
+        "protocol.json": "bbaa5ba0868261301fab8d70886a9a4c96c69286673cc9dac2722e8f308ce059",
+        "assets.json": "3e65cdf3800c3e75d6600de35bed9476324b19f181fe80a26a3c52cd4c598368",
+        "status.json": "5c49d2eb3ee56924f7a5060ef3861a0e582d86f0f2df97da1507deecf95ead4a",
+        "demo_capture.json": "8b38d571ac814319a36a5003d01da2e4d52ad120efb22609098d30c74baa80fa",
+        "reward_contact_summary.json": "27772cc56ea46d4386ffc2ccb60aa8e38203c11a034ee0775b1b2d474c09ddee",
+        "per_variant_training_outcomes.json": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+      },
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0
+      },
+      "failure": null,
+      "variants": 237,
+      "substep_maxima": {
+        "mimic_error_max_rad": 0.0007903575897216797,
+        "wrist_speed_max_rad_s": 20.895751953125,
+        "wrist_overrun_max_deg": 0.0
+      },
+      "reward_contact_summary": {
+        "scope": "Summarize actual GPU reward-boundary contacts; depth bins are descriptive.",
+        "capture": "runs/discrete_contact_ppo_gpu0_20261025_v1",
+        "coverage_contact_mode": "dual_surface_witness_v1",
+        "training_progress": {
+          "iterations": 4,
+          "transitions": 524288,
+          "episodes": 4096,
+          "successful_episodes": 0
+        },
+        "policy_boundaries": 128,
+        "worlds": 4096,
+        "world_boundary_samples": 524288,
+        "accepted_flags_match_original": true,
+        "reward_sum_error_max": 2.9802322387695312e-08,
+        "reward_terms_sum": {
+          "coverage": 322.04802526161075,
+          "height": 11.412053396877415,
+          "hold": 0.0
+        },
+        "positive_coverage_samples": 3236,
+        "accepted_hand_object_depth_max_mm": 12.242884635925293,
+        "categories": {
+          "object_table": {
+            "max_depth_mm": 56.00270462036133,
+            "contact_samples": 516217,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 12792,
+                "worlds": 2181,
+                "positive_coverage_samples": 204,
+                "positive_height_samples": 1330,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 7489,
+                "worlds": 1146,
+                "positive_coverage_samples": 65,
+                "positive_height_samples": 175,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 4375,
+                "worlds": 549,
+                "positive_coverage_samples": 13,
+                "positive_height_samples": 4,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 2710,
+                "worlds": 321,
+                "positive_coverage_samples": 1,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_table": {
+            "max_depth_mm": 3.6250948905944824,
+            "contact_samples": 15247,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 253,
+                "worlds": 173,
+                "positive_coverage_samples": 6,
+                "positive_height_samples": 73,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 25,
+                "worlds": 25,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 6,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_object": {
+            "max_depth_mm": 16.080583572387695,
+            "contact_samples": 97642,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 22099,
+                "worlds": 2867,
+                "positive_coverage_samples": 1569,
+                "positive_height_samples": 11546,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 7148,
+                "worlds": 1918,
+                "positive_coverage_samples": 756,
+                "positive_height_samples": 4017,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 363,
+                "worlds": 225,
+                "positive_coverage_samples": 85,
+                "positive_height_samples": 261,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 10,
+                "worlds": 10,
+                "positive_coverage_samples": 5,
+                "positive_height_samples": 10,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_self": {
+            "max_depth_mm": 13.773360252380371,
+            "contact_samples": 192120,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 32105,
+                "worlds": 4076,
+                "positive_coverage_samples": 163,
+                "positive_height_samples": 9597,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 11095,
+                "worlds": 3575,
+                "positive_coverage_samples": 40,
+                "positive_height_samples": 3357,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 796,
+                "worlds": 656,
+                "positive_coverage_samples": 3,
+                "positive_height_samples": 268,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 12,
+                "worlds": 12,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 7,
+                "positive_hold_samples": 0
+              }
+            }
+          }
+        },
+        "accepted_depth_bins": {
+          "1": {
+            "accepted_links_with_any_deep_contact": 1093,
+            "accepted_links_with_only_deep_contacts": 1076,
+            "world_boundary_samples_with_any_deep_accepted_contact": 1000,
+            "worlds_with_any_deep_accepted_contact": 426,
+            "coverage_reward_from_links_with_only_deep_contacts": 89.82400675537065,
+            "fraction_of_total_coverage_reward": 0.2789149434541743
+          },
+          "2": {
+            "accepted_links_with_any_deep_contact": 461,
+            "accepted_links_with_only_deep_contacts": 455,
+            "world_boundary_samples_with_any_deep_accepted_contact": 440,
+            "worlds_with_any_deep_accepted_contact": 228,
+            "coverage_reward_from_links_with_only_deep_contacts": 37.90000285021961,
+            "fraction_of_total_coverage_reward": 0.11768431996883734
+          },
+          "5": {
+            "accepted_links_with_any_deep_contact": 51,
+            "accepted_links_with_only_deep_contacts": 51,
+            "world_boundary_samples_with_any_deep_accepted_contact": 48,
+            "worlds_with_any_deep_accepted_contact": 37,
+            "coverage_reward_from_links_with_only_deep_contacts": 4.28400032222271,
+            "fraction_of_total_coverage_reward": 0.013302364821963023
+          },
+          "10": {
+            "accepted_links_with_any_deep_contact": 3,
+            "accepted_links_with_only_deep_contacts": 3,
+            "world_boundary_samples_with_any_deep_accepted_contact": 3,
+            "worlds_with_any_deep_accepted_contact": 3,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.25200001895427704,
+            "fraction_of_total_coverage_reward": 0.0007824920483507661
+          }
+        },
+        "deepest_accepted_events": [
+          {
+            "policy_boundary": 110,
+            "world": 1864,
+            "elapsed_s": 9.324002265930176,
+            "variant": 34,
+            "object": {
+              "id": "013_apple",
+              "scale": 1.0,
+              "source_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 12.242884635925293,
+            "accepted_min_depth_mm": 12.167200088500977,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.0006854534149169922,
+              0.0,
+              12.242884635925293,
+              0.0
+            ],
+            "reward": 0.08458666503429413,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0005866506253369153,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 44,
+            "world": 2489,
+            "elapsed_s": 3.7800023555755615,
+            "variant": 19,
+            "object": {
+              "id": "008_pudding_box",
+              "scale": 1.0,
+              "source_sha256": "8e72a0e501429e17d2b80f902a8ae59803051dcf37475633825169657c3bce40"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 11.033617973327637,
+            "accepted_min_depth_mm": 11.033617973327637,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.1494288444519043,
+              0.0,
+              11.033617973327637,
+              0.0
+            ],
+            "reward": 0.08457492291927338,
+            "reward_terms": [
+              0.08400000631809235,
+              0.000574914738535881,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 42,
+            "world": 3521,
+            "elapsed_s": 3.61200213432312,
+            "variant": 35,
+            "object": {
+              "id": "013_apple",
+              "scale": 1.2,
+              "source_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 10.216777801513672,
+            "accepted_min_depth_mm": 10.204777717590332,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.672370195388794,
+              0.0,
+              10.216777801513672,
+              0.0
+            ],
+            "reward": 0.08416995406150818,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00016994548786897212,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 108,
+            "world": 1864,
+            "elapsed_s": 9.15600299835205,
+            "variant": 34,
+            "object": {
+              "id": "013_apple",
+              "scale": 1.0,
+              "source_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 9.31668758392334,
+            "accepted_min_depth_mm": 9.235919952392578,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.8921623229980469,
+              0.0,
+              9.31668758392334,
+              0.20955368876457214
+            ],
+            "reward": 0.08444185554981232,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00044184926082380116,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 49,
+            "world": 1728,
+            "elapsed_s": 4.200002670288086,
+            "variant": 228,
+            "object": {
+              "id": "073-f_lego_duplo",
+              "scale": 0.8,
+              "source_sha256": "f3e4b3a365597776ecf34729c7922b159e78c8060cff9bfd30ed8079913d7e78"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 8.882159233093262,
+            "accepted_min_depth_mm": 8.875509262084961,
+            "accepted_contact_count_on_link": 2,
+            "depths_mm": [
+              0.9456276893615723,
+              0.11044740676879883,
+              8.88265323638916,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 32,
+            "world": 3077,
+            "elapsed_s": 2.772001028060913,
+            "variant": 4,
+            "object": {
+              "id": "003_cracker_box",
+              "scale": 1.0,
+              "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 8.44585132598877,
+            "accepted_min_depth_mm": 8.429100036621094,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.17946958541870117,
+              0.0,
+              8.44585132598877,
+              0.0
+            ],
+            "reward": 0.08425847440958023,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0002584755711723119,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 73,
+            "world": 1988,
+            "elapsed_s": 6.216005325317383,
+            "variant": 8,
+            "object": {
+              "id": "004_sugar_box",
+              "scale": 1.2,
+              "source_sha256": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9"
+            },
+            "link_index": 20,
+            "accepted_max_depth_mm": 8.411784172058105,
+            "accepted_min_depth_mm": 8.392777442932129,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.448375940322876,
+              0.0,
+              8.411784172058105,
+              0.0
+            ],
+            "reward": 0.08412180840969086,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00012180019257357344,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 41,
+            "world": 3521,
+            "elapsed_s": 3.5280020236968994,
+            "variant": 35,
+            "object": {
+              "id": "013_apple",
+              "scale": 1.2,
+              "source_sha256": "f32e694c0473b6858fcfb6f5b53a742e9cdedce2fb488bd5a5666d37354f87df"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 8.083306312561035,
+            "accepted_min_depth_mm": 8.08112621307373,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.6851553916931152,
+              0.0,
+              8.083306312561035,
+              0.0
+            ],
+            "reward": 0.08422382175922394,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0002238135493826121,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 88,
+            "world": 2379,
+            "elapsed_s": 7.476006984710693,
+            "variant": 42,
+            "object": {
+              "id": "016_pear",
+              "scale": 0.8,
+              "source_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 7.951767921447754,
+            "accepted_min_depth_mm": 7.921182632446289,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.08660554885864258,
+              0.0,
+              7.951767921447754,
+              0.0015254871686920524
+            ],
+            "reward": 0.08411938697099686,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00011938191164517775,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 74,
+            "world": 1988,
+            "elapsed_s": 6.3000054359436035,
+            "variant": 8,
+            "object": {
+              "id": "004_sugar_box",
+              "scale": 1.2,
+              "source_sha256": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9"
+            },
+            "link_index": 20,
+            "accepted_max_depth_mm": 7.819044589996338,
+            "accepted_min_depth_mm": 7.793570518493652,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.3974735736846924,
+              0.0,
+              7.819044589996338,
+              0.0
+            ],
+            "reward": 0.08417084068059921,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00017083670536521822,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 71,
+            "world": 2581,
+            "elapsed_s": 6.048005104064941,
+            "variant": 31,
+            "object": {
+              "id": "012_strawberry",
+              "scale": 1.0,
+              "source_sha256": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 7.52305793762207,
+            "accepted_min_depth_mm": 7.52305793762207,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.7560551166534424,
+              0.0,
+              7.52305793762207,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 48,
+            "world": 287,
+            "elapsed_s": 4.116002559661865,
+            "variant": 4,
+            "object": {
+              "id": "003_cracker_box",
+              "scale": 1.0,
+              "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+            },
+            "link_index": 20,
+            "accepted_max_depth_mm": 7.499585151672363,
+            "accepted_min_depth_mm": 7.483131408691406,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              1.6558170318603516,
+              0.0,
+              7.499585151672363,
+              0.0
+            ],
+            "reward": 0.1681811511516571,
+            "reward_terms": [
+              0.1680000126361847,
+              0.00018115069542545825,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          }
+        ],
+        "limitations": [
+          "Contacts are original GPU post-forward contacts at the exact reward boundary; not substep maxima or solved constraint forces.",
+          "Depth is penetration of collision geometry, not necessarily original CAD surfaces.",
+          "A link scores once regardless of the number or depth of accepted contacts.",
+          "Only-deep counts describe removing such contacts at the same fixed pose; no reward or physics rule was changed.",
+          "Co-occurrence with table/self contact is not direct attribution to that contact.",
+          "Four PPO updates cannot establish learned exploitation or convergence."
+        ],
+        "source_sha256": "2f5c1609db23f5b5c1bd3e319902d958c251f67899f5a461d07f2fd2867b5fba",
+        "summary_script_sha256": "bd67f0645251066bc2dec6abcec319147150b83da3df8d75c755caf942dc6d8a"
+      },
+      "nefc_overflow_warnings": 0,
+      "solver_iteration_warnings": 1233
+    },
+    {
+      "directory": "runs/discrete_convex_ppo_gpu0_20261025_v2",
+      "verdict": "invalid contact acceptance: constraint capacity 512 overflowed 9 times",
+      "artifact_sha256": {
+        "configuration.json": "e2964736cd17f473bb0e8f161f341bf2ec9c577afe9a29a24af69368e702dc37",
+        "protocol.json": "c2ef82f5d46e233762da31549fe9873097d7150374072e980d0f19d18a85f178",
+        "assets.json": "310a74f61a6edee42aa0247b8ba815261da1002afd616564ce62b0d097aa687c",
+        "status.json": "85cafc409af941e7dd911683f46e6bdd35736d95d9242c60b7d2097efbdc1d0a",
+        "demo_capture.json": "31601d51d4487bc82ce0716ee8bf56d3058b1796f19738b0afb46d3a8b45fa3c",
+        "reward_contact_summary.json": "cda7d259a259f015edff2ac294ce252e35bb56ed0a15d68ed34388a1c4cb0027",
+        "per_variant_training_outcomes.json": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+      },
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0
+      },
+      "failure": null,
+      "variants": 237,
+      "substep_maxima": {
+        "mimic_error_max_rad": 0.0010045766830444336,
+        "wrist_speed_max_rad_s": 14.43164348602295,
+        "wrist_overrun_max_deg": 0.0
+      },
+      "reward_contact_summary": {
+        "scope": "Summarize actual GPU reward-boundary contacts; depth bins are descriptive.",
+        "capture": "runs/discrete_convex_ppo_gpu0_20261025_v2",
+        "coverage_contact_mode": "dual_surface_witness_v1",
+        "training_progress": {
+          "iterations": 4,
+          "transitions": 524288,
+          "episodes": 4096,
+          "successful_episodes": 0
+        },
+        "policy_boundaries": 128,
+        "worlds": 4096,
+        "world_boundary_samples": 524288,
+        "accepted_flags_match_original": true,
+        "reward_sum_error_max": 5.960464477539063e-08,
+        "reward_terms_sum": {
+          "coverage": 2025.360170028638,
+          "height": 33.404117067253466,
+          "hold": 0.0
+        },
+        "positive_coverage_samples": 16835,
+        "accepted_hand_object_depth_max_mm": 8.133078575134277,
+        "categories": {
+          "object_table": {
+            "max_depth_mm": 8.090764045715332,
+            "contact_samples": 513257,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 11237,
+                "worlds": 1246,
+                "positive_coverage_samples": 1437,
+                "positive_height_samples": 3000,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 1328,
+                "worlds": 257,
+                "positive_coverage_samples": 96,
+                "positive_height_samples": 197,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 18,
+                "worlds": 13,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_table": {
+            "max_depth_mm": 2.4133622646331787,
+            "contact_samples": 18856,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 578,
+                "worlds": 234,
+                "positive_coverage_samples": 10,
+                "positive_height_samples": 240,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 10,
+                "worlds": 10,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 3,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_object": {
+            "max_depth_mm": 47.88661193847656,
+            "contact_samples": 122823,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 40805,
+                "worlds": 2884,
+                "positive_coverage_samples": 6996,
+                "positive_height_samples": 13984,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 10205,
+                "worlds": 1566,
+                "positive_coverage_samples": 1791,
+                "positive_height_samples": 2919,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 533,
+                "worlds": 175,
+                "positive_coverage_samples": 129,
+                "positive_height_samples": 111,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 20,
+                "worlds": 16,
+                "positive_coverage_samples": 8,
+                "positive_height_samples": 7,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_self": {
+            "max_depth_mm": 8.534910202026367,
+            "contact_samples": 209278,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 19605,
+                "worlds": 3918,
+                "positive_coverage_samples": 593,
+                "positive_height_samples": 6553,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 4306,
+                "worlds": 2453,
+                "positive_coverage_samples": 99,
+                "positive_height_samples": 1435,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 87,
+                "worlds": 87,
+                "positive_coverage_samples": 3,
+                "positive_height_samples": 29,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          }
+        },
+        "accepted_depth_bins": {
+          "1": {
+            "accepted_links_with_any_deep_contact": 2727,
+            "accepted_links_with_only_deep_contacts": 1972,
+            "world_boundary_samples_with_any_deep_accepted_contact": 2380,
+            "worlds_with_any_deep_accepted_contact": 509,
+            "coverage_reward_from_links_with_only_deep_contacts": 163.88801232445985,
+            "fraction_of_total_coverage_reward": 0.08091795955587619
+          },
+          "2": {
+            "accepted_links_with_any_deep_contact": 560,
+            "accepted_links_with_only_deep_contacts": 442,
+            "world_boundary_samples_with_any_deep_accepted_contact": 524,
+            "worlds_with_any_deep_accepted_contact": 178,
+            "coverage_reward_from_links_with_only_deep_contacts": 36.6480027558282,
+            "fraction_of_total_coverage_reward": 0.018094560808564735
+          },
+          "5": {
+            "accepted_links_with_any_deep_contact": 11,
+            "accepted_links_with_only_deep_contacts": 9,
+            "world_boundary_samples_with_any_deep_accepted_contact": 11,
+            "worlds_with_any_deep_accepted_contact": 9,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.7560000568628311,
+            "fraction_of_total_coverage_reward": 0.0003732669714997612
+          },
+          "10": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          }
+        },
+        "deepest_accepted_events": [
+          {
+            "policy_boundary": 55,
+            "world": 453,
+            "elapsed_s": 4.70400333404541,
+            "variant": 5,
+            "object": {
+              "id": "003_cracker_box",
+              "scale": 1.2,
+              "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 8.133078575134277,
+            "accepted_min_depth_mm": 8.113395690917969,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.0,
+              0.0,
+              8.133078575134277,
+              0.0
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 38,
+            "world": 757,
+            "elapsed_s": 3.2760016918182373,
+            "variant": 69,
+            "object": {
+              "id": "027_skillet",
+              "scale": 0.8,
+              "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+            },
+            "link_index": 7,
+            "accepted_max_depth_mm": 6.890153408050537,
+            "accepted_min_depth_mm": 6.884538650512695,
+            "accepted_contact_count_on_link": 2,
+            "depths_mm": [
+              1.0525882244110107,
+              0.0,
+              6.891279220581055,
+              0.39342132210731506
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 116,
+            "world": 3992,
+            "elapsed_s": 9.82800006866455,
+            "variant": 11,
+            "object": {
+              "id": "005_tomato_soup_can",
+              "scale": 1.2,
+              "source_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 6.691802978515625,
+            "accepted_min_depth_mm": 6.610992908477783,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.7605254650115967,
+              0.0,
+              6.691802978515625,
+              0.0
+            ],
+            "reward": 0.16871745884418488,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0007174480706453323,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 51,
+            "world": 1922,
+            "elapsed_s": 4.368002891540527,
+            "variant": 167,
+            "object": {
+              "id": "065-c_cups",
+              "scale": 1.2,
+              "source_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 6.5645246505737305,
+            "accepted_min_depth_mm": 6.538057804107666,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              1.5654265880584717,
+              0.0,
+              6.5645246505737305,
+              0.0
+            ],
+            "reward": 0.0840752050280571,
+            "reward_terms": [
+              0.08400000631809235,
+              7.52019914216362e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 92,
+            "world": 1225,
+            "elapsed_s": 7.812007427215576,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 7,
+            "accepted_max_depth_mm": 5.762779235839844,
+            "accepted_min_depth_mm": 5.762779235839844,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.1303255558013916,
+              0.0,
+              5.762779235839844,
+              0.7887093424797058
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 62,
+            "world": 287,
+            "elapsed_s": 5.292004108428955,
+            "variant": 4,
+            "object": {
+              "id": "003_cracker_box",
+              "scale": 1.0,
+              "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 5.569440841674805,
+            "accepted_min_depth_mm": 5.5243635177612305,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.5317330360412598,
+              0.0,
+              5.569440841674805,
+              1.748533844947815
+            ],
+            "reward": 0.3360000252723694,
+            "reward_terms": [
+              0.3360000252723694,
+              0.0,
+              0.0
+            ],
+            "coverage": 4.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 93,
+            "world": 2506,
+            "elapsed_s": 7.896007537841797,
+            "variant": 133,
+            "object": {
+              "id": "055_baseball",
+              "scale": 1.0,
+              "source_sha256": "f9b719a13329aafdd5cd9e42717a9420af0b8e0d609670e0132529d4210c8696"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 5.431743144989014,
+            "accepted_min_depth_mm": 5.4224534034729,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.060111284255981445,
+              0.0,
+              5.431743144989014,
+              0.0
+            ],
+            "reward": 0.16802342236042023,
+            "reward_terms": [
+              0.1680000126361847,
+              2.341175240871962e-05,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 112,
+            "world": 1225,
+            "elapsed_s": 9.4920015335083,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 7,
+            "accepted_max_depth_mm": 5.374481201171875,
+            "accepted_min_depth_mm": 5.374481201171875,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.4203021228313446,
+              0.0,
+              5.374481201171875,
+              0.18847399950027466
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 106,
+            "world": 1225,
+            "elapsed_s": 8.988003730773926,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 7,
+            "accepted_max_depth_mm": 5.362542152404785,
+            "accepted_min_depth_mm": 5.362542152404785,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.2588629722595215,
+              0.0,
+              5.362542152404785,
+              0.07428016513586044
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 70,
+            "world": 296,
+            "elapsed_s": 5.964004993438721,
+            "variant": 226,
+            "object": {
+              "id": "073-e_lego_duplo",
+              "scale": 1.0,
+              "source_sha256": "e943c5fbfde2fff2569ceb68392094f76a4a91103bf18195bb0206bf573f63cd"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 5.200036525726318,
+            "accepted_min_depth_mm": 4.440910339355469,
+            "accepted_contact_count_on_link": 7,
+            "depths_mm": [
+              0.40543079376220703,
+              0.0,
+              5.200036525726318,
+              2.0465126037597656
+            ],
+            "reward": 0.08431842178106308,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00031841685995459557,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 41,
+            "world": 2357,
+            "elapsed_s": 3.5280020236968994,
+            "variant": 117,
+            "object": {
+              "id": "050_medium_clamp",
+              "scale": 0.8,
+              "source_sha256": "c65fc8ea66ac67c6d1188d045bd4ec9567200a51b25468ec0a884f5b8e9ab1c2"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 5.00039005279541,
+            "accepted_min_depth_mm": 3.698082208633423,
+            "accepted_contact_count_on_link": 19,
+            "depths_mm": [
+              0.5638003349304199,
+              0.0,
+              5.00039005279541,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 43,
+            "world": 3741,
+            "elapsed_s": 3.696002244949341,
+            "variant": 48,
+            "object": {
+              "id": "018_plum",
+              "scale": 0.8,
+              "source_sha256": "8c378c7357f2ea12c398a1d5423c93c08a4b48d86f60913faafcc9efd9427b6d"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 4.951025009155273,
+            "accepted_min_depth_mm": 2.185432195663452,
+            "accepted_contact_count_on_link": 15,
+            "depths_mm": [
+              1.2088418006896973,
+              0.0,
+              4.951025009155273,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          }
+        ],
+        "limitations": [
+          "Contacts are original GPU post-forward contacts at the exact reward boundary; not substep maxima or solved constraint forces.",
+          "Depth is penetration of collision geometry, not necessarily original CAD surfaces.",
+          "A link scores once regardless of the number or depth of accepted contacts.",
+          "Only-deep counts describe removing such contacts at the same fixed pose; no reward or physics rule was changed.",
+          "Co-occurrence with table/self contact is not direct attribution to that contact.",
+          "Four PPO updates cannot establish learned exploitation or convergence."
+        ],
+        "source_sha256": "d13e65eef6bc4ac8f9118082e313b65be74f807312b5ef9964f9d23d190583f5",
+        "summary_script_sha256": "bd67f0645251066bc2dec6abcec319147150b83da3df8d75c755caf942dc6d8a"
+      },
+      "nefc_overflow_warnings": 9,
+      "solver_iteration_warnings": 0
+    },
+    {
+      "directory": "runs/discrete_convex_ppo_gpu0_20261025_v3",
+      "verdict": "experimental only: no capacity overflow, but hand/object penetration remains",
+      "artifact_sha256": {
+        "configuration.json": "8754320cd671b6fa52a178260731fb76336ffb10821e5927a8b25c92e8922638",
+        "protocol.json": "7de20221b1446360ea32b07bf898b0d36210422ed056618ba071a8788d971751",
+        "assets.json": "310a74f61a6edee42aa0247b8ba815261da1002afd616564ce62b0d097aa687c",
+        "status.json": "677b38e6bb3482d68178cfb5b7511ddcde1d56d1c8439dfc7acbbaac031e0a97",
+        "demo_capture.json": "1c198fe8ece4531bde143088e57f8f6a553005df6d46eeb5009fa9abdb847577",
+        "reward_contact_summary.json": "abe3790abfe6ba7daf38e26ba8414b591480133189185c3920dd8417d7002e73",
+        "per_variant_training_outcomes.json": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+      },
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0
+      },
+      "failure": null,
+      "variants": 237,
+      "substep_maxima": {
+        "mimic_error_max_rad": 0.000980377197265625,
+        "wrist_speed_max_rad_s": 15.330069541931152,
+        "wrist_overrun_max_deg": 0.0
+      },
+      "reward_contact_summary": {
+        "scope": "Summarize actual GPU reward-boundary contacts; depth bins are descriptive.",
+        "capture": "runs/discrete_convex_ppo_gpu0_20261025_v3",
+        "coverage_contact_mode": "dual_surface_witness_v1",
+        "training_progress": {
+          "iterations": 4,
+          "transitions": 524288,
+          "episodes": 4096,
+          "successful_episodes": 0
+        },
+        "policy_boundaries": 128,
+        "worlds": 4096,
+        "world_boundary_samples": 524288,
+        "accepted_flags_match_original": true,
+        "reward_sum_error_max": 5.960464477539063e-08,
+        "reward_terms_sum": {
+          "coverage": 2058.5961726466194,
+          "height": 33.262096575230586,
+          "hold": 0.08400000631809235
+        },
+        "positive_coverage_samples": 17200,
+        "accepted_hand_object_depth_max_mm": 8.050419807434082,
+        "categories": {
+          "object_table": {
+            "max_depth_mm": 8.857220649719238,
+            "contact_samples": 512516,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 11170,
+                "worlds": 1269,
+                "positive_coverage_samples": 1392,
+                "positive_height_samples": 2802,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 1307,
+                "worlds": 271,
+                "positive_coverage_samples": 95,
+                "positive_height_samples": 182,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 19,
+                "worlds": 10,
+                "positive_coverage_samples": 1,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_table": {
+            "max_depth_mm": 3.7647485733032227,
+            "contact_samples": 18867,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 561,
+                "worlds": 230,
+                "positive_coverage_samples": 15,
+                "positive_height_samples": 227,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 12,
+                "worlds": 12,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 3,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_object": {
+            "max_depth_mm": 32.64767837524414,
+            "contact_samples": 122780,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 40576,
+                "worlds": 2882,
+                "positive_coverage_samples": 7089,
+                "positive_height_samples": 13963,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 10154,
+                "worlds": 1593,
+                "positive_coverage_samples": 1846,
+                "positive_height_samples": 2980,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 515,
+                "worlds": 174,
+                "positive_coverage_samples": 128,
+                "positive_height_samples": 121,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 16,
+                "worlds": 15,
+                "positive_coverage_samples": 5,
+                "positive_height_samples": 7,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_self": {
+            "max_depth_mm": 9.236149787902832,
+            "contact_samples": 208703,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 19754,
+                "worlds": 3927,
+                "positive_coverage_samples": 609,
+                "positive_height_samples": 6485,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 4185,
+                "worlds": 2345,
+                "positive_coverage_samples": 91,
+                "positive_height_samples": 1294,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 93,
+                "worlds": 92,
+                "positive_coverage_samples": 2,
+                "positive_height_samples": 31,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          }
+        },
+        "accepted_depth_bins": {
+          "1": {
+            "accepted_links_with_any_deep_contact": 2711,
+            "accepted_links_with_only_deep_contacts": 1991,
+            "world_boundary_samples_with_any_deep_accepted_contact": 2393,
+            "worlds_with_any_deep_accepted_contact": 520,
+            "coverage_reward_from_links_with_only_deep_contacts": 165.88401247514412,
+            "fraction_of_total_coverage_reward": 0.08058113323987993
+          },
+          "2": {
+            "accepted_links_with_any_deep_contact": 587,
+            "accepted_links_with_only_deep_contacts": 458,
+            "world_boundary_samples_with_any_deep_accepted_contact": 554,
+            "worlds_with_any_deep_accepted_contact": 173,
+            "coverage_reward_from_links_with_only_deep_contacts": 38.152002869173884,
+            "fraction_of_total_coverage_reward": 0.018533019431452667
+          },
+          "5": {
+            "accepted_links_with_any_deep_contact": 14,
+            "accepted_links_with_only_deep_contacts": 10,
+            "world_boundary_samples_with_any_deep_accepted_contact": 14,
+            "worlds_with_any_deep_accepted_contact": 9,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.8400000631809235,
+            "fraction_of_total_coverage_reward": 0.00040804509128227097
+          },
+          "10": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          }
+        },
+        "deepest_accepted_events": [
+          {
+            "policy_boundary": 38,
+            "world": 757,
+            "elapsed_s": 3.2760016918182373,
+            "variant": 69,
+            "object": {
+              "id": "027_skillet",
+              "scale": 0.8,
+              "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+            },
+            "link_index": 7,
+            "accepted_max_depth_mm": 8.050419807434082,
+            "accepted_min_depth_mm": 8.050419807434082,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              1.4113187789916992,
+              0.0,
+              8.050419807434082,
+              0.18303166329860687
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 64,
+            "world": 3052,
+            "elapsed_s": 5.4600043296813965,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 7.507527828216553,
+            "accepted_min_depth_mm": 7.489105701446533,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.5238354206085205,
+              0.0,
+              7.507527828216553,
+              0.0
+            ],
+            "reward": 0.3360000252723694,
+            "reward_terms": [
+              0.3360000252723694,
+              0.0,
+              0.0
+            ],
+            "coverage": 4.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 62,
+            "world": 287,
+            "elapsed_s": 5.292004108428955,
+            "variant": 4,
+            "object": {
+              "id": "003_cracker_box",
+              "scale": 1.0,
+              "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 7.00188684463501,
+            "accepted_min_depth_mm": 6.984568119049072,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.5041360855102539,
+              0.0,
+              7.00188684463501,
+              1.943105697631836
+            ],
+            "reward": 0.16801775991916656,
+            "reward_terms": [
+              0.1680000126361847,
+              1.7749072867445648e-05,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 116,
+            "world": 3375,
+            "elapsed_s": 9.82800006866455,
+            "variant": 72,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 0.8,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 5,
+            "accepted_max_depth_mm": 6.501263618469238,
+            "accepted_min_depth_mm": 6.501263618469238,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              2.018749475479126,
+              0.0,
+              6.501263618469238,
+              0.0
+            ],
+            "reward": 0.17575815320014954,
+            "reward_terms": [
+              0.1680000126361847,
+              0.007758147083222866,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 41,
+            "world": 1448,
+            "elapsed_s": 3.5280020236968994,
+            "variant": 43,
+            "object": {
+              "id": "016_pear",
+              "scale": 1.0,
+              "source_sha256": "7ccc3ca825c0c23b5911237c2180619ecdc807824da2d8bc16d771dd30ee8871"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 6.06596040725708,
+            "accepted_min_depth_mm": 6.056291103363037,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.6376802921295166,
+              0.0,
+              6.06596040725708,
+              7.085094928741455
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 119,
+            "world": 3375,
+            "elapsed_s": 10.079998970031738,
+            "variant": 72,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 0.8,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 5,
+            "accepted_max_depth_mm": 5.797774791717529,
+            "accepted_min_depth_mm": 4.079434871673584,
+            "accepted_contact_count_on_link": 2,
+            "depths_mm": [
+              1.7576217651367188,
+              0.0,
+              5.797774791717529,
+              0.0
+            ],
+            "reward": 0.004370848648250103,
+            "reward_terms": [
+              0.004000000189989805,
+              0.00037084866198711097,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 117,
+            "world": 3375,
+            "elapsed_s": 9.911999702453613,
+            "variant": 72,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 0.8,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 5,
+            "accepted_max_depth_mm": 5.646332740783691,
+            "accepted_min_depth_mm": 1.4588091373443604,
+            "accepted_contact_count_on_link": 2,
+            "depths_mm": [
+              1.75100576877594,
+              0.0,
+              5.646332740783691,
+              0.0948604941368103
+            ],
+            "reward": 0.25977250933647156,
+            "reward_terms": [
+              0.25200003385543823,
+              0.007772496435791254,
+              0.0
+            ],
+            "coverage": 3.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 92,
+            "world": 1225,
+            "elapsed_s": 7.812007427215576,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 7,
+            "accepted_max_depth_mm": 5.490977764129639,
+            "accepted_min_depth_mm": 5.490977764129639,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.07289648056030273,
+              0.0,
+              5.490977764129639,
+              0.6813787221908569
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 117,
+            "world": 2989,
+            "elapsed_s": 9.911999702453613,
+            "variant": 101,
+            "object": {
+              "id": "038_padlock",
+              "scale": 1.2,
+              "source_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 5.488707542419434,
+            "accepted_min_depth_mm": 2.520921468734741,
+            "accepted_contact_count_on_link": 5,
+            "depths_mm": [
+              0.5906522274017334,
+              0.0,
+              5.488707542419434,
+              0.0
+            ],
+            "reward": 0.1681886911392212,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0001886809041025117,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 118,
+            "world": 3375,
+            "elapsed_s": 9.995999336242676,
+            "variant": 72,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 0.8,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 5,
+            "accepted_max_depth_mm": 5.481533527374268,
+            "accepted_min_depth_mm": 2.742041826248169,
+            "accepted_contact_count_on_link": 2,
+            "depths_mm": [
+              2.2819042205810547,
+              0.0,
+              5.481533527374268,
+              0.0
+            ],
+            "reward": 0.2597545385360718,
+            "reward_terms": [
+              0.25200003385543823,
+              0.0077545070089399815,
+              0.0
+            ],
+            "coverage": 3.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 47,
+            "world": 1986,
+            "elapsed_s": 4.0320024490356445,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 5.338796615600586,
+            "accepted_min_depth_mm": 5.326233863830566,
+            "accepted_contact_count_on_link": 8,
+            "depths_mm": [
+              0.0,
+              0.0,
+              5.338796615600586,
+              0.6175336241722107
+            ],
+            "reward": 0.08747145533561707,
+            "reward_terms": [
+              0.08400000631809235,
+              0.003471443196758628,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 106,
+            "world": 1225,
+            "elapsed_s": 8.988003730773926,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 7,
+            "accepted_max_depth_mm": 5.331972599029541,
+            "accepted_min_depth_mm": 5.331972599029541,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.27370452880859375,
+              0.0,
+              5.331972599029541,
+              0.12582381069660187
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          }
+        ],
+        "limitations": [
+          "Contacts are original GPU post-forward contacts at the exact reward boundary; not substep maxima or solved constraint forces.",
+          "Depth is penetration of collision geometry, not necessarily original CAD surfaces.",
+          "A link scores once regardless of the number or depth of accepted contacts.",
+          "Only-deep counts describe removing such contacts at the same fixed pose; no reward or physics rule was changed.",
+          "Co-occurrence with table/self contact is not direct attribution to that contact.",
+          "Four PPO updates cannot establish learned exploitation or convergence."
+        ],
+        "source_sha256": "1d5e809e27e8aca6ad158fd06cab335470162a52e2fe38fc4c4c40da568af599",
+        "summary_script_sha256": "bd67f0645251066bc2dec6abcec319147150b83da3df8d75c755caf942dc6d8a"
+      },
+      "nefc_overflow_warnings": 0,
+      "solver_iteration_warnings": 0
+    }
+  ],
+  "proxy_preparation": {
+    "accepted_variants": 237,
+    "missing": 0,
+    "run": "runs/discrete_convex_support_preparation_20261025_v3",
+    "catalog": "references/ycb_convex_support_poses_2026-10-25.json",
+    "catalog_sha256": "a16ada0abbb94e24ba798439b0429bff52fe6c9be2065af6f8ad778fb69c26fc",
+    "source_manifest": "downloads/collision_proxies/coacd_1p0p7_v1/manifest.json",
+    "selected_manifest": "downloads/collision_proxies/source_hull_or_coacd_v1/manifest.json",
+    "selected_manifest_sha256": "639fab9acee026daeed90c090f3af0a88a29f71e9eebb6ed4fa62072e11880b0",
+    "selected_original_hulls": 8,
+    "selected_coacd": 71,
+    "strict_reset_unchanged": true,
+    "largest_remaining_hand_object_event": {
+      "run": "runs/discrete_convex_ppo_gpu0_20261025_v3",
+      "boundary_index": 31,
+      "world": 3143,
+      "object_id": "070-a_colored_wood_blocks",
+      "scale": 1.0,
+      "depth_mm": 32.64767676591873
+    },
+    "failed_preparation_attempts": [
+      "coacd all pieces: 102/4096 reset failures",
+      "source-hull selection with old support poses: 47/4096 failures",
+      "CPU single initial orientation: 234/237 passed; three strawberry scales failed"
+    ],
+    "source_dataset_modified": false
+  },
+  "verification": {
+    "full_cpu_cuda": "181 passed, 17 pre-existing Warp conversion warnings, 154.95 s",
+    "supplemental_original_cad_mapping": "1 passed, 2.69 s",
+    "ruff": "passed",
+    "no_long_budget_training_process": true
+  },
+  "official_sources": [
+    {
+      "url": "https://mujoco.readthedocs.io/en/stable/changelog.html",
+      "local_file": "/home/wangrenpeng/mujoco/doc/changelog.rst",
+      "local_sha256": "495b68f1cc6b6f19ff1cf94eeff297bf16b6499087e00ae7897dac9132e91d65",
+      "introduced_version": "3.13.0",
+      "date": "2026-09-08",
+      "implementation_commit": "5660353ec"
+    },
+    {
+      "url": "https://mujoco.readthedocs.io/en/stable/computation/index.html#numerical-integration",
+      "local_file": "/home/wangrenpeng/mujoco/doc/computation/index.rst",
+      "local_sha256": "f6a00ef24c8e973b21899ff9f3f0828a1643ff71e1769b133688dea0babe360a"
+    },
+    {
+      "url": "https://github.com/google-deepmind/mujoco/issues/3443",
+      "role": "official stiff servo analysis referenced by the discrete integrator changelog"
+    },
+    {
+      "url": "https://github.com/SarahWeiii/CoACD",
+      "role": "official convex decomposition generator, isolated tool version 1.0.7"
+    }
+  ],
+  "limitations": [
+    "Separate PPO branches do not replay identical actions after trajectories or policy updates diverge.",
+    "Global collision depths refer to proxy geometry; original-CAD surface audit is separate.",
+    "Four PPO updates have zero successes and do not establish a learned grasp strategy.",
+    "No measured Boya hardware parameter calibration was performed.",
+    "Offline collision assets and large captures are ignored; new clones must regenerate and validate them."
+  ],
+  "source_sha256": {
+    "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+    "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+    "src/boya_blind_grasp/reward_audit.py": "13ad9e696a445b562c83a2f159e4cc568c9778ee65574ddc2bc11b17dd9d9a9d",
+    "src/boya_blind_grasp/settling.py": "45de9ab0321a624555c1d05c62a1d1f8527e20b324c90c813098178f15eff74e",
+    "src/boya_blind_grasp/warp_task.py": "bdbff93fc3ca4a76749a10e7c9c85e92213b72ee63b41b821ab8193db5dc6c7e",
+    "src/boya_blind_grasp/robot.py": "23ad2bb5030b172ddb9f286e1b1a81f32499ed52b50230e6372ec2bceffc1eae",
+    "src/boya_blind_grasp/warp_backend.py": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e",
+    "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+    "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+    "src/boya_blind_grasp/task.py": "37bd723f433ab77b1a57cb2936e512d061e6bbd4b2a62df7f76d9498498feb1f",
+    "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+    "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+    "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+    "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+    "src/boya_blind_grasp/warp_collision.py": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+    "src/boya_blind_grasp/surfaces.py": "bdcf910fcdc57448987d6fdeff9db76f35a12731ea5239e254715ffb3306d855",
+    "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+    "src/boya_blind_grasp/learning.py": "4338345ac9e44b1fe22f071c0e1e906a55c98f46b70d1c732f2b5da843f736af",
+    "src/boya_blind_grasp/device_contacts.py": "95999c20ed5839a1f1b7d5470c3b4a9ab64fec3c9bf286bcfc1a3725bc4d6772",
+    "src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+    "src/boya_blind_grasp/tensor_math.py": "a791f60fc51eb48ed1ef36b864ab25ebd4f91ab439f86485bcaf74fb4b531347",
+    "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+    "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+    "src/boya_blind_grasp/visualization.py": "a11edd8196a12d0e02d9995750422522f14f323b41b9632e22543882b0130763",
+    "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+    "src/boya_blind_grasp/collision_proxies.py": "7581d3d9bff8ac94a18eba327c4ae7c22dfd7c0322210e66020d804ad8e79372",
+    "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+    "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+    "src/boya_blind_grasp/support_poses.py": "297680cfef8a13891ea8f0d5d6db13c83e915e3457b2ac4264abc81e1319bbf7",
+    "scripts/diagnose_mimic_integration.py": "f12bcc4674eabaf53156dc7f5566503575eb287dff74d42f0e7c76e1f1b378ec",
+    "scripts/prepare_collision_decomposition.py": "00c9089798d0517a4c9149ac4e922a76f5ef04c8203e61d713c0288e4c0df79b",
+    "scripts/prepare_proxy_support_poses.py": "d5cdda5fc21a33e5dc2c4a6ef9d1bad3f48772c873aa9bfea4d52c1cd0ba398e",
+    "scripts/select_collision_proxies.py": "fc9b751dbb44b9413f29bd7c912ce73c49c3976fdef6de7994b96dbae82e11c1"
+  }
+}

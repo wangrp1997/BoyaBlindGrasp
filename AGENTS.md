@@ -6,6 +6,24 @@
 
 ## 目标与当前结论
 
+**2026-10-25 最新：从动积分修复已采用；物理穿透仍未解决，原数据未改。**
+当前恢复配置 `configs/verified_support.toml` 已启用 `integrator="discrete"` 与
+`mimic_constraint_mode="rigid_ratio_v1"`；原reproduction.toml保持历史模式。
+真实故障快照中原约束与隐式阻尼更新的有效惯量相差112.69倍，官方discrete联合求解后
+forward与实际相对加速度一致。原物理步长1ms、PD/阻尼/惯量/力矩/限位和4个被动坐标均保留。
+全79对象/237变体/4096世界、4更新/524288交互/4096完整回合，成功0；
+逐子步最大mimic=0.00088704 rad、腕角越限0°、腕速18.26878 rad/s；全部进程已结束。
+该默认仍有被接受5.782 mm手物深接触，不能称物理穿透已解决。
+派生分块碰撞在 `configs/convex_mimic_candidate.toml` 独立试验：237/237准备姿态、
+GPU4096世界完整回合通过；约束容量512溢出，补2048后重跑无告警，mimic=0.00098038 rad、
+腕角越限0°。但边界手/物深度32.648 mm、被接受8.050 mm，未替换默认。
+后续应保存木块070-a/world3143/boundary31的完整接触状态，核查真实几何和载荷。
+原始79网格哈希未变、237变体顶点与原质量/惯量/质心参数逐项一致；共享数据只读。
+完整CPU/CUDA181 passed/17条已有告警，补充原CAD查询1 passed；Ruff通过。
+失败的共同坐标阻尼与全接触高阻抗方案已移出生产代码，不重新采用或盲扫这些参数。
+新模式进入metadata/fingerprint/checkpoint校验，缺字段按历史implicitfast/urdf_soft_v1重放。
+详情优先读 `docs/discrete_contact_repair_2026-10-25.md` 和同名references审计；以下为先前阶段记录。
+
 **2026-10-25 双侧真实表面覆盖判定已接入生产CPU/Warp，并完成验收。**
 恢复配置 `configs/verified_support.toml`新增 `coverage_contact_mode="dual_surface_witness_v1"`：
 从接触中点恢复双方表面点，同时检查原CAD距离/法向及掌侧方向；沿用2 mm/0.5容差，

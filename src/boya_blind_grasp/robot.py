@@ -123,3 +123,51 @@ def merge_hand_command(wrists, fingers):
     if not np.all(np.isfinite(out)):
         raise ValueError("Joint commands must be finite")
     return out
+
+
+def mimic_constraint_mode(simulation):
+    """Absent fields retain the original soft URDF coupling representation."""
+    mode = simulation.get("mimic_constraint_mode", "urdf_soft_v1")
+    if mode not in ("urdf_soft_v1", "rigid_ratio_v1"):
+        raise ValueError("Unknown Boya mimic constraint mode")
+    return mode
+
+
+def configure_mimic_constraints(model, simulation):
+    """Represent the audited 1:1 URDF ratios with bounded numerical compliance.
+
+    This is a numerical rigid-ratio approximation, not calibrated tendon or
+    gearbox stiffness. The existing 2 ms critically damped recovery, physical
+    inertias, drives, limits and all four passive coordinates are retained.
+    """
+    mode = mimic_constraint_mode(simulation)
+    if mode == "urdf_soft_v1":
+        return None
+    for child, parent in MIMIC_JOINTS:
+        equality = model.equality(f"mimic_{child}")
+        if (int(model.eq_type[equality.id]) != int(mujoco.mjtEq.mjEQ_JOINT)
+                or int(equality.obj1id[0]) != model.joint(child).id
+                or int(equality.obj2id[0]) != model.joint(parent).id
+                or not np.array_equal(equality.data[:5], [0, 1, 0, 0, 0])):
+            raise ValueError("Boya mimic differs from the audited 1:1 URDF relation")
+        # MuJoCo clamps constraint impedance to [0.0001, 0.9999]. Constant
+        # maximum impedance avoids the original load-dependent 0.95--0.995
+        # compliance without changing the recovery time or clipping state.
+        equality.solimp[:2] = 0.9999
+    return {"mode": mode, "impedance": 0.9999,
+            "damping": "joint",
+            "interpretation": "numerical rigid URDF ratio; not hardware compliance"}
+
+
+def integrator_mode(simulation):
+    mode = simulation.get("integrator", "implicitfast")
+    if mode not in ("implicitfast", "discrete"):
+        raise ValueError("Unknown reconstructed task integrator")
+    return mode
+
+
+def configure_integrator(model, simulation):
+    mode = integrator_mode(simulation)
+    model.opt.integrator = (mujoco.mjtIntegrator.mjINT_DISCRETE if mode == "discrete"
+                            else mujoco.mjtIntegrator.mjINT_IMPLICITFAST)
+    return mode

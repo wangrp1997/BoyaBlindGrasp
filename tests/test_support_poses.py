@@ -144,3 +144,20 @@ def test_gpu_support_pose_partial_reset_preserves_other_world(support_setup, tmp
     expected = torch.as_tensor(bank.support_quaternions, device=env.device, dtype=torch.float32)
     dot = (env.qpos[:, -4:] * expected).sum(-1).abs()
     assert bool((dot > .99999).all())
+
+
+def test_catalog_cannot_be_reused_with_different_collision_proxy(support_setup, object_bank):
+    from boya_blind_grasp.support_poses import load_support_poses
+
+    config, path = support_setup
+    catalog = json.loads(path.read_text())
+    catalog["collision_proxy_manifest_sha256"] = "selected-proxy-digest"
+    path.write_text(json.dumps(catalog))
+    with pytest.raises(ValueError, match="collision proxy hash mismatch"):
+        load_support_poses(config["task"], object_bank.variants)
+    with pytest.raises(ValueError, match="collision proxy hash mismatch"):
+        load_support_poses(config["task"], object_bank.variants, "different")
+    quaternions, _ = load_support_poses(
+        config["task"], object_bank.variants, "selected-proxy-digest"
+    )
+    assert quaternions.shape == (len(object_bank.variants), 4)
