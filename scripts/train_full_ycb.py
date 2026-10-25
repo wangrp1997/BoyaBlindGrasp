@@ -47,6 +47,7 @@ def memory(device):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path)
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--prior", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -92,7 +93,7 @@ def main():
     signal.signal(signal.SIGINT, stop)
     set_status("building_full_object_bank")
     try:
-        config = load_config()
+        config = load_config(args.config)
         palm_reference = args.palm_ik_reference or config["task"].get(
             "palm_ik_reference", "measured"
         )
@@ -120,6 +121,7 @@ def main():
             "wall_hours_cap": args.max_hours,
             "budget_provenance": "engineering run budget; paper update count unpublished",
             "seed": args.seed,
+            "configuration_path": str(args.config.resolve()) if args.config else None,
             "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
             "physics_dt": config["task"]["physics_dt"],
             "policy_dt": config["task"]["physics_dt"] * config["task"]["policy_steps"],
