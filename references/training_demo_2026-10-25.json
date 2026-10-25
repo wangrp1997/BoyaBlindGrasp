@@ -76,7 +76,8 @@
     "frames": 303,
     "fps": 30,
     "decode_check": "passed",
-    "preview_check": "passed"
+    "preview_check": "passed",
+    "status": "superseded_due_to_incorrect_CPU_mesh_frame_rendering"
   },
   "validation": {
     "ruff": "passed",
@@ -153,5 +154,10 @@
     "runs/verified_support_ppo_demo_gpu0_20261025_184412/world_276_motion.npz": "0cef95caae8c47c497145c65662f4352490b5bf37a750251f85cda498277c9b5",
     "runs/verified_support_ppo_demo_gpu0_20261025_184412/world_28_motion.npz": "4557bf8e5dd40892ee4f242dce50115d9f72e5782e0a9c47310c9b6cf1388cce",
     "runs/verified_support_ppo_demo_gpu0_20261025_184412/world_552_motion.npz": "01d9189f220d6ac49812745a6d8800fdf56d069fa4d9ebc5bbd8fba9000ba525"
+  },
+  "corrected_video": {
+    "path": "runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo_corrected.mp4",
+    "sha256": "8e8539c348fea2a8e351921427f3143b9bc289696f951d899e8a0104e38e8a37",
+    "evidence": "references/training_contact_audit_2026-10-25.json"
   }
 }

@@ -11,8 +11,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 from boya_blind_grasp.datasets import sha256
 from boya_blind_grasp.robot import repository_root
-from boya_blind_grasp.task import GEOM_FIELDS, ObjectBank
-from boya_blind_grasp.visualization import render_option
+from boya_blind_grasp.task import ObjectBank
+from boya_blind_grasp.visualization import render_option, set_recorded_object_geometry
 
 LABELS = {"004_sugar_box": "糖盒", "013_apple": "苹果", "025_mug": "杯子",
           "072-b_toy_airplane": "飞机 B（机翼部件）"}
@@ -22,6 +22,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--preview-only", action="store_true")
+    parser.add_argument("--video-stem", default="training_demo")
     args = parser.parse_args()
     capture = json.loads((args.capture / "demo_capture.json").read_text())
     protocol = json.loads((args.capture / "protocol.json").read_text())
@@ -105,11 +106,7 @@ def main():
             ):
                 index = max(0, int(np.searchsorted(motion["time"], at, side="right") - 1))
                 x, y = (number % 2) * 720, 90 + (number // 2) * 480
-                for geom in bank.object_geoms:
-                    model.geom_dataid[geom] = variant.mesh_id
-                    model.geom_matid[geom] = variant.material_id
-                    for key in GEOM_FIELDS:
-                        getattr(model, key)[geom] = variant.geom[key]
+                set_recorded_object_geometry(model, bank.object_geoms, variant)
                 data.qpos[:], data.qvel[:] = motion["qpos"][index], motion["qvel"][index]
                 mujoco.mj_kinematics(model, data)
                 mujoco.mj_comPos(model, data)
@@ -144,11 +141,11 @@ def main():
             return canvas
 
         for value in (0., min(2., duration), min(4., duration), min(8., duration)):
-            frame(value).save(args.capture / f"demo_t{value:.1f}.png")
-        frame(min(4., duration)).save(args.capture / "demo_preview.png")
+            frame(value).save(args.capture / f"{args.video_stem}_t{value:.1f}.png")
+        frame(min(4., duration)).save(args.capture / f"{args.video_stem}_preview.png")
         if not args.preview_only:
             ffmpeg = repository_root() / ".venv/bin/ffmpeg"
-            video = args.capture / "training_demo.mp4"
+            video = args.capture / f"{args.video_stem}.mp4"
             command = [str(ffmpeg), "-y", "-loglevel", "error", "-f", "rawvideo",
                        "-pixel_format", "rgb24", "-video_size", "1440x1120", "-framerate", str(fps),
                        "-i", "-", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "19",
@@ -165,8 +162,9 @@ def main():
               "recorded_duration_s": duration, "selected_worlds": summary,
               "saved_pose_rendering": True, "dynamics_resimulated": False,
               "training_progress": capture["training_progress"], "failure": capture["failure"],
+              "geometry_frame_mode": "explicit geom composition; stale sameframe hint disabled",
               "script_sha256": sha256(Path(__file__))}
-    (args.capture / "demo_video.json").write_text(json.dumps(report, indent=2) + "\n")
+    (args.capture / f"{args.video_stem}.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)
 
 

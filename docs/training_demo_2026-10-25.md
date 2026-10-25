@@ -1,5 +1,9 @@
 # GPU0教师PPO短训练与真实轨迹demo
 
+**展示更正：原四视图切换mesh后未刷新CPU几何缓存，部分物体显示朝向不准确。**
+现已按显式geom变换重出 `training_demo_corrected.mp4`；原GPU轨迹和训练统计未改，
+原视频保留但不再作为几何依据。修正与接触审计见 [后续记录](training_contact_audit_2026-10-25.md)。
+
 2026-10-25。用户要求先展示GPU0训练方式。启动前物理GPU0为1 MiB/0%利用率，
 GPU1有其他项目任务；本次仅选择GPU0。使用 `CUDA_VISIBLE_DEVICES=0`，程序内为 `cuda:0`。
 
@@ -54,11 +58,11 @@ GPU1有其他项目任务；本次仅选择GPU0。使用 `CUDA_VISIBLE_DEVICES=0
 
 运行目录 `runs/verified_support_ppo_demo_gpu0_20261025_184412/`：
 
-- [原速四视图视频](../runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo.mp4)
-- [循环动图](../runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo.gif)
+- [修正版原速四视图视频](../runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo_corrected.mp4)
+- [修正版循环动图](../runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo_corrected.gif)
 - `world_{28,276,552,139}_motion.npz`：实际关节/物体状态及动作、score、扰动记录。
 - `metrics.jsonl`、`status.json`、`per_variant_training_outcomes.json`：实际训练结果。
-- `demo_capture.json`、`demo_video.json`：录制和渲染说明。
+- `demo_capture.json`、`training_demo_corrected.json`：录制和修正后的渲染说明。
 - `source_at_run/`：物理/训练/录制源码快照；`render_script_at_run.py`：渲染时源码。
 
 运行资产不随Git分发，审计哈希见 `references/training_demo_2026-10-25.json`。
@@ -74,7 +78,7 @@ CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=2 .venv/bin/python scripts/record_trainin
   --worlds 4096 --iterations 4 --max-hours 0.25 --seed 0 --record-policy-steps 120 \
   --output runs/FRESH_TRAINING_DEMO
 MUJOCO_GL=egl CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/render_training_demo.py \
-  --capture runs/FRESH_TRAINING_DEMO
+  --capture runs/FRESH_TRAINING_DEMO --video-stem training_demo_corrected
 ```
 
 训练入口新增 `--config`，缺字段仍读原默认，任务/控制/优化器语义未改。

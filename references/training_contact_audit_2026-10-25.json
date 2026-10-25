@@ -1,0 +1,623 @@
+{
+  "date": "2026-10-25",
+  "scope": "Existing recorded training contact/coupling audit and correction of offline multi-mesh geometry",
+  "source_capture": "runs/verified_support_ppo_demo_gpu0_20261025_184412",
+  "valid_audit_run": "runs/training_contact_audit_20261025_v2",
+  "invalid_initial_audit": "runs/training_contact_audit_20261025/INVALID_GEOMETRY.json",
+  "mujoco_version": "3.16.0",
+  "results": [
+    {
+      "world": 28,
+      "object_id": "004_sugar_box",
+      "scale": 1.0,
+      "variant": 7,
+      "mimic_error_max_rad": 0.1498723030090332,
+      "mimic_error_max_deg": 8.58704948425293,
+      "mimic_descriptive_bins_rad": {
+        "0.01": {
+          "total_s": 7.684,
+          "longest_continuous_s": 2.335,
+          "fraction": 0.7623015873015873
+        },
+        "0.05": {
+          "total_s": 1.928,
+          "longest_continuous_s": 0.42,
+          "fraction": 0.19126984126984126
+        },
+        "0.1": {
+          "total_s": 0.331,
+          "longest_continuous_s": 0.14300000000000002,
+          "fraction": 0.03283730158730159
+        }
+      },
+      "finger_speed_descriptive_bins_rad_s": {
+        "5.0": {
+          "total_s": 0.23600000000000002,
+          "longest_continuous_s": 0.024,
+          "fraction": 0.023412698412698413
+        },
+        "10.0": {
+          "total_s": 0.04,
+          "longest_continuous_s": 0.007,
+          "fraction": 0.003968253968253968
+        },
+        "20.0": {
+          "total_s": 0.004,
+          "longest_continuous_s": 0.004,
+          "fraction": 0.0003968253968253968
+        }
+      },
+      "CPU_geometry_contacts": {
+        "object_table": {
+          "sampled_contact_seconds": 10.079,
+          "maximum_depth_mm": 19.401273310189815,
+          "maximum_depth_time_s": 3.3130016918182372,
+          "maximum_depth_geom_pair": [
+            "table",
+            "object_geom"
+          ],
+          "depth_over_1mm": {
+            "total_s": 1.5290000000000001,
+            "longest_continuous_s": 0.372,
+            "fraction": 0.15168650793650792
+          },
+          "depth_over_2mm": {
+            "total_s": 0.268,
+            "longest_continuous_s": 0.117,
+            "fraction": 0.026587301587301587
+          },
+          "depth_over_5mm": {
+            "total_s": 0.096,
+            "longest_continuous_s": 0.096,
+            "fraction": 0.009523809523809525
+          }
+        },
+        "hand_table": {
+          "sampled_contact_seconds": 0.0,
+          "maximum_depth_mm": 0.0,
+          "maximum_depth_time_s": null,
+          "maximum_depth_geom_pair": null,
+          "depth_over_1mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_2mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_5mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          }
+        },
+        "hand_object": {
+          "sampled_contact_seconds": 2.858,
+          "maximum_depth_mm": 9.588090299192842,
+          "maximum_depth_time_s": 9.594001167297364,
+          "maximum_depth_geom_pair": [
+            "boya_collision_7",
+            "object_geom"
+          ],
+          "depth_over_1mm": {
+            "total_s": 2.287,
+            "longest_continuous_s": 0.618,
+            "fraction": 0.22688492063492063
+          },
+          "depth_over_2mm": {
+            "total_s": 1.54,
+            "longest_continuous_s": 0.33,
+            "fraction": 0.1527777777777778
+          },
+          "depth_over_5mm": {
+            "total_s": 0.166,
+            "longest_continuous_s": 0.046,
+            "fraction": 0.01646825396825397
+          }
+        },
+        "hand_self": {
+          "sampled_contact_seconds": 4.222,
+          "maximum_depth_mm": 7.544217696209189,
+          "maximum_depth_time_s": 3.5530020236968993,
+          "maximum_depth_geom_pair": [
+            "boya_collision_7",
+            "boya_collision_19"
+          ],
+          "depth_over_1mm": {
+            "total_s": 1.557,
+            "longest_continuous_s": 0.629,
+            "fraction": 0.15446428571428572
+          },
+          "depth_over_2mm": {
+            "total_s": 0.801,
+            "longest_continuous_s": 0.467,
+            "fraction": 0.07946428571428571
+          },
+          "depth_over_5mm": {
+            "total_s": 0.17500000000000002,
+            "longest_continuous_s": 0.08700000000000001,
+            "fraction": 0.017361111111111112
+          }
+        }
+      }
+    },
+    {
+      "world": 276,
+      "object_id": "013_apple",
+      "scale": 1.0,
+      "variant": 34,
+      "mimic_error_max_rad": 0.15887713432312012,
+      "mimic_error_max_deg": 9.102989196777344,
+      "mimic_descriptive_bins_rad": {
+        "0.01": {
+          "total_s": 7.514,
+          "longest_continuous_s": 1.8820000000000001,
+          "fraction": 0.745436507936508
+        },
+        "0.05": {
+          "total_s": 1.903,
+          "longest_continuous_s": 1.282,
+          "fraction": 0.18878968253968254
+        },
+        "0.1": {
+          "total_s": 0.854,
+          "longest_continuous_s": 0.17500000000000002,
+          "fraction": 0.08472222222222223
+        }
+      },
+      "finger_speed_descriptive_bins_rad_s": {
+        "5.0": {
+          "total_s": 0.20800000000000002,
+          "longest_continuous_s": 0.025,
+          "fraction": 0.020634920634920634
+        },
+        "10.0": {
+          "total_s": 0.042,
+          "longest_continuous_s": 0.014,
+          "fraction": 0.004166666666666667
+        },
+        "20.0": {
+          "total_s": 0.01,
+          "longest_continuous_s": 0.007,
+          "fraction": 0.000992063492063492
+        }
+      },
+      "CPU_geometry_contacts": {
+        "object_table": {
+          "sampled_contact_seconds": 6.73,
+          "maximum_depth_mm": 1.910544783999324,
+          "maximum_depth_time_s": 5.84200477218628,
+          "maximum_depth_geom_pair": [
+            "table",
+            "object_geom"
+          ],
+          "depth_over_1mm": {
+            "total_s": 1.129,
+            "longest_continuous_s": 0.23700000000000002,
+            "fraction": 0.11200396825396826
+          },
+          "depth_over_2mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_5mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          }
+        },
+        "hand_table": {
+          "sampled_contact_seconds": 0.0,
+          "maximum_depth_mm": 0.0,
+          "maximum_depth_time_s": null,
+          "maximum_depth_geom_pair": null,
+          "depth_over_1mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_2mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_5mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          }
+        },
+        "hand_object": {
+          "sampled_contact_seconds": 1.852,
+          "maximum_depth_mm": 7.595116770354284,
+          "maximum_depth_time_s": 6.2950053253173825,
+          "maximum_depth_geom_pair": [
+            "boya_collision_11",
+            "object_geom"
+          ],
+          "depth_over_1mm": {
+            "total_s": 1.7570000000000001,
+            "longest_continuous_s": 1.28,
+            "fraction": 0.17430555555555555
+          },
+          "depth_over_2mm": {
+            "total_s": 1.461,
+            "longest_continuous_s": 0.652,
+            "fraction": 0.1449404761904762
+          },
+          "depth_over_5mm": {
+            "total_s": 0.331,
+            "longest_continuous_s": 0.101,
+            "fraction": 0.03283730158730159
+          }
+        },
+        "hand_self": {
+          "sampled_contact_seconds": 3.3280000000000003,
+          "maximum_depth_mm": 6.209728338667381,
+          "maximum_depth_time_s": 8.139007759094238,
+          "maximum_depth_geom_pair": [
+            "boya_collision_7",
+            "boya_collision_23"
+          ],
+          "depth_over_1mm": {
+            "total_s": 1.1340000000000001,
+            "longest_continuous_s": 0.292,
+            "fraction": 0.1125
+          },
+          "depth_over_2mm": {
+            "total_s": 0.402,
+            "longest_continuous_s": 0.095,
+            "fraction": 0.03988095238095238
+          },
+          "depth_over_5mm": {
+            "total_s": 0.019,
+            "longest_continuous_s": 0.019,
+            "fraction": 0.001884920634920635
+          }
+        }
+      }
+    },
+    {
+      "world": 552,
+      "object_id": "025_mug",
+      "scale": 1.0,
+      "variant": 64,
+      "mimic_error_max_rad": 0.19519037008285522,
+      "mimic_error_max_deg": 11.183584213256836,
+      "mimic_descriptive_bins_rad": {
+        "0.01": {
+          "total_s": 7.694,
+          "longest_continuous_s": 2.158,
+          "fraction": 0.7632936507936507
+        },
+        "0.05": {
+          "total_s": 2.761,
+          "longest_continuous_s": 0.403,
+          "fraction": 0.2739087301587302
+        },
+        "0.1": {
+          "total_s": 0.5680000000000001,
+          "longest_continuous_s": 0.242,
+          "fraction": 0.05634920634920635
+        }
+      },
+      "finger_speed_descriptive_bins_rad_s": {
+        "5.0": {
+          "total_s": 0.8150000000000001,
+          "longest_continuous_s": 0.041,
+          "fraction": 0.08085317460317461
+        },
+        "10.0": {
+          "total_s": 0.179,
+          "longest_continuous_s": 0.01,
+          "fraction": 0.017757936507936507
+        },
+        "20.0": {
+          "total_s": 0.036000000000000004,
+          "longest_continuous_s": 0.005,
+          "fraction": 0.0035714285714285713
+        }
+      },
+      "CPU_geometry_contacts": {
+        "object_table": {
+          "sampled_contact_seconds": 9.972,
+          "maximum_depth_mm": 3.8085805035689146,
+          "maximum_depth_time_s": 6.281005325317383,
+          "maximum_depth_geom_pair": [
+            "table",
+            "object_geom"
+          ],
+          "depth_over_1mm": {
+            "total_s": 2.712,
+            "longest_continuous_s": 0.887,
+            "fraction": 0.26904761904761904
+          },
+          "depth_over_2mm": {
+            "total_s": 0.455,
+            "longest_continuous_s": 0.079,
+            "fraction": 0.04513888888888889
+          },
+          "depth_over_5mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          }
+        },
+        "hand_table": {
+          "sampled_contact_seconds": 0.0,
+          "maximum_depth_mm": 0.0,
+          "maximum_depth_time_s": null,
+          "maximum_depth_geom_pair": null,
+          "depth_over_1mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_2mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_5mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          }
+        },
+        "hand_object": {
+          "sampled_contact_seconds": 5.01,
+          "maximum_depth_mm": 12.381693341091406,
+          "maximum_depth_time_s": 7.548006984710693,
+          "maximum_depth_geom_pair": [
+            "boya_collision_6",
+            "object_geom"
+          ],
+          "depth_over_1mm": {
+            "total_s": 4.219,
+            "longest_continuous_s": 1.685,
+            "fraction": 0.4185515873015873
+          },
+          "depth_over_2mm": {
+            "total_s": 3.327,
+            "longest_continuous_s": 0.878,
+            "fraction": 0.3300595238095238
+          },
+          "depth_over_5mm": {
+            "total_s": 0.501,
+            "longest_continuous_s": 0.066,
+            "fraction": 0.04970238095238095
+          }
+        },
+        "hand_self": {
+          "sampled_contact_seconds": 4.252,
+          "maximum_depth_mm": 9.040546272867646,
+          "maximum_depth_time_s": 3.5550020236968995,
+          "maximum_depth_geom_pair": [
+            "boya_collision_7",
+            "boya_collision_15"
+          ],
+          "depth_over_1mm": {
+            "total_s": 1.788,
+            "longest_continuous_s": 0.183,
+            "fraction": 0.1773809523809524
+          },
+          "depth_over_2mm": {
+            "total_s": 0.9,
+            "longest_continuous_s": 0.123,
+            "fraction": 0.08928571428571429
+          },
+          "depth_over_5mm": {
+            "total_s": 0.096,
+            "longest_continuous_s": 0.03,
+            "fraction": 0.009523809523809525
+          }
+        }
+      }
+    },
+    {
+      "world": 139,
+      "object_id": "072-b_toy_airplane",
+      "scale": 1.0,
+      "variant": 202,
+      "mimic_error_max_rad": 0.1533021330833435,
+      "mimic_error_max_deg": 8.783564567565918,
+      "mimic_descriptive_bins_rad": {
+        "0.01": {
+          "total_s": 7.640000000000001,
+          "longest_continuous_s": 2.818,
+          "fraction": 0.7579365079365079
+        },
+        "0.05": {
+          "total_s": 2.673,
+          "longest_continuous_s": 0.23600000000000002,
+          "fraction": 0.26517857142857143
+        },
+        "0.1": {
+          "total_s": 0.198,
+          "longest_continuous_s": 0.145,
+          "fraction": 0.019642857142857142
+        }
+      },
+      "finger_speed_descriptive_bins_rad_s": {
+        "5.0": {
+          "total_s": 0.317,
+          "longest_continuous_s": 0.029,
+          "fraction": 0.0314484126984127
+        },
+        "10.0": {
+          "total_s": 0.066,
+          "longest_continuous_s": 0.018000000000000002,
+          "fraction": 0.006547619047619048
+        },
+        "20.0": {
+          "total_s": 0.01,
+          "longest_continuous_s": 0.004,
+          "fraction": 0.000992063492063492
+        }
+      },
+      "CPU_geometry_contacts": {
+        "object_table": {
+          "sampled_contact_seconds": 10.076,
+          "maximum_depth_mm": 2.8252939565626134,
+          "maximum_depth_time_s": 8.574005561828614,
+          "maximum_depth_geom_pair": [
+            "table",
+            "object_geom"
+          ],
+          "depth_over_1mm": {
+            "total_s": 0.784,
+            "longest_continuous_s": 0.195,
+            "fraction": 0.07777777777777778
+          },
+          "depth_over_2mm": {
+            "total_s": 0.017,
+            "longest_continuous_s": 0.015,
+            "fraction": 0.0016865079365079366
+          },
+          "depth_over_5mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          }
+        },
+        "hand_table": {
+          "sampled_contact_seconds": 0.0,
+          "maximum_depth_mm": 0.0,
+          "maximum_depth_time_s": null,
+          "maximum_depth_geom_pair": null,
+          "depth_over_1mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_2mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          },
+          "depth_over_5mm": {
+            "total_s": 0.0,
+            "longest_continuous_s": 0.0,
+            "fraction": 0.0
+          }
+        },
+        "hand_object": {
+          "sampled_contact_seconds": 2.674,
+          "maximum_depth_mm": 6.387124503963898,
+          "maximum_depth_time_s": 8.496005928039551,
+          "maximum_depth_geom_pair": [
+            "boya_collision_15",
+            "object_geom"
+          ],
+          "depth_over_1mm": {
+            "total_s": 2.286,
+            "longest_continuous_s": 0.47500000000000003,
+            "fraction": 0.22678571428571428
+          },
+          "depth_over_2mm": {
+            "total_s": 1.643,
+            "longest_continuous_s": 0.434,
+            "fraction": 0.16299603174603175
+          },
+          "depth_over_5mm": {
+            "total_s": 0.11,
+            "longest_continuous_s": 0.029,
+            "fraction": 0.010912698412698412
+          }
+        },
+        "hand_self": {
+          "sampled_contact_seconds": 4.64,
+          "maximum_depth_mm": 8.51829541186843,
+          "maximum_depth_time_s": 3.148001470565796,
+          "maximum_depth_geom_pair": [
+            "boya_collision_7",
+            "boya_collision_15"
+          ],
+          "depth_over_1mm": {
+            "total_s": 2.216,
+            "longest_continuous_s": 0.312,
+            "fraction": 0.21984126984126984
+          },
+          "depth_over_2mm": {
+            "total_s": 1.159,
+            "longest_continuous_s": 0.152,
+            "fraction": 0.11498015873015872
+          },
+          "depth_over_5mm": {
+            "total_s": 0.032,
+            "longest_continuous_s": 0.024,
+            "fraction": 0.0031746031746031746
+          }
+        }
+      }
+    }
+  ],
+  "independent_vertex_peak_checks": [
+    {
+      "world": 28,
+      "CPU_max_depth_mm": 19.401273310189815,
+      "independent_vertex_depth_mm": 19.401273310189925
+    },
+    {
+      "world": 552,
+      "CPU_max_depth_mm": 3.8085805035689146,
+      "independent_vertex_depth_mm": 3.8085805035689146
+    },
+    {
+      "world": 139,
+      "CPU_max_depth_mm": 2.8252939565626134,
+      "independent_vertex_depth_mm": 2.8252939565626134
+    }
+  ],
+  "plane_contact_vs_vertex_max_difference_m": 2.2467284537253107e-06,
+  "reward_status": "Unresolved: original per-world GPU contact depths and reward terms were not saved.",
+  "render_correction": {
+    "reason": "Stale CPU geom_sameframe inertial shortcut after mesh replacement",
+    "new_video": "runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo_corrected.mp4",
+    "training_or_recorded_states_changed": false,
+    "CPU_production_reset": "already calls mj_setConst; not affected",
+    "Warp_kinematics": "already composes body and geom explicitly; not affected"
+  },
+  "validation": {
+    "new_analytical_geometry_regression": "1 passed in 0.15s",
+    "ruff": "passed",
+    "corrected_video_decode": "passed",
+    "corrected_preview": "checked"
+  },
+  "limitations": [
+    "Original per-world GPU coverage/reward was not retained in this capture.",
+    "CPU contacts below are geometry checks, not exact original GPU reward replay.",
+    "No penetration-depth cutoff is applied by the current coverage rule; CAD and normal filters apply.",
+    "Descriptive bins do not establish hardware limits or new training acceptance thresholds.",
+    "CPU geometry at saved Warp poses is not original GPU contact force or reward replay."
+  ],
+  "artifact_sha256": {
+    "runs/training_contact_audit_20261025_v2/audit_recorded_training_contacts_at_audit.py": "b8ddbb3d9456b2f778a1ed17c416fba94fd67f0b7310e8926bc99f51125a47df",
+    "runs/training_contact_audit_20261025_v2/render_training_demo_at_audit.py": "7122ca911f94ecd8c7a128311b4df715afe8895356d5d444af130e18ecbcc645",
+    "runs/training_contact_audit_20261025_v2/report.json": "ffe0859a3c65ea57108543e8f37a3d37bd75dd2f240f667900871356e18b48c6",
+    "runs/training_contact_audit_20261025_v2/visualization_at_audit.py": "867d9da9a086f8ca585123a0bf84c3970c9b2fde50c26fcc765bac077ef5b2a4",
+    "runs/training_contact_audit_20261025_v2/world_139_audit.npz": "833ee44d8c0fa1d4c2274a9af364eb254be9d32a72d8406d1d9b75f572697e5a",
+    "runs/training_contact_audit_20261025_v2/world_276_audit.npz": "73e2bcab86388b43cc2cb20c131ea42a184aa4e2acc5c087ccb3cac59b4fad73",
+    "runs/training_contact_audit_20261025_v2/world_28_audit.npz": "68b354a8cbdc14ddaf3598733d2c4642662aa0bb9cc9e8f751cad9ee46b0fbbf",
+    "runs/training_contact_audit_20261025_v2/world_552_audit.npz": "4ade351d1971cd90fc73e556e58275d8cf7943b2403d363c934cbe6e78d7929d",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo_corrected.mp4": "8e8539c348fea2a8e351921427f3143b9bc289696f951d899e8a0104e38e8a37",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo_corrected.gif": "85c199975e59f54a0d3a099c2daada1495391ca9541c8c2201712f4c4f4f9687",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo_corrected.json": "0f7fe49970ea05bdc24aaff73407e13349006807493c16a0a8efd21d18b063e6",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/training_demo_corrected_preview.png": "0b30b4f78a882552cf336344bb66e02b30c2a97c7e74228392d1fa54b066c449",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/render_corrected_script.py": "7122ca911f94ecd8c7a128311b4df715afe8895356d5d444af130e18ecbcc645",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/world_139_motion.npz": "4244980bce239f5481f061a6c200e500842b5b1c09a73083e103004074b24104",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/world_28_motion.npz": "4557bf8e5dd40892ee4f242dce50115d9f72e5782e0a9c47310c9b6cf1388cce",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/world_276_motion.npz": "0cef95caae8c47c497145c65662f4352490b5bf37a750251f85cda498277c9b5",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412/world_552_motion.npz": "01d9189f220d6ac49812745a6d8800fdf56d069fa4d9ebc5bbd8fba9000ba525"
+  },
+  "source_sha256": {
+    "scripts/audit_recorded_training_contacts.py": "b8ddbb3d9456b2f778a1ed17c416fba94fd67f0b7310e8926bc99f51125a47df",
+    "scripts/render_training_demo.py": "7122ca911f94ecd8c7a128311b4df715afe8895356d5d444af130e18ecbcc645",
+    "src/boya_blind_grasp/visualization.py": "867d9da9a086f8ca585123a0bf84c3970c9b2fde50c26fcc765bac077ef5b2a4",
+    "tests/test_recorded_geometry.py": "eb9baed044f0cbfee4d9282b1c41b838b58d2e2cb5e8aa8e5a81e14e50c038bc",
+    "docs/training_contact_audit_2026-10-25.md": "eb0e6e4361f0982b4898f697091df4f3658c8f310fbc7339349b82b138c550b2"
+  }
+}

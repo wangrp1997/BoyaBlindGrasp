@@ -7,6 +7,21 @@ import mujoco
 import numpy as np
 
 
+def set_recorded_object_geometry(model, object_geoms, variant):
+    """Select an asset for offline rendering/contact checks, never stepping it.
+
+    CPU compilation can mark a geom as identical to its body's inertial frame.
+    Swapping mesh transforms invalidates that shortcut. Use general geom frame
+    composition, as Warp does, without changing recorded state or body inertia.
+    """
+    for geom in object_geoms:
+        model.geom_dataid[geom] = variant.mesh_id
+        model.geom_matid[geom] = variant.material_id
+        for field, value in variant.geom.items():
+            getattr(model, field)[geom] = value
+        model.geom_sameframe[geom] = mujoco.mjtSameFrame.mjSAMEFRAME_NONE
+
+
 def render_option():
     option = mujoco.MjvOption()
     option.geomgroup[:] = [1, 1, 0, 0, 0, 0]
