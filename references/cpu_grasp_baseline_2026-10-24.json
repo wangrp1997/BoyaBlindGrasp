@@ -1,0 +1,1492 @@
+{
+  "date": "2026-10-24",
+  "scope": "Native DexGraspBench positive controls and separate privileged UR16e/Boya CPU geometric staged baseline",
+  "learned_policy": false,
+  "original_paper_environment": false,
+  "environment": {
+    "python": "3.12.14",
+    "boya_mujoco": "3.16.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "native_reference_mujoco": "3.3.2",
+    "dependency_installation_changed": false,
+    "native_reference_isolation": "PYTHONPATH to unpacked wheels, no package installation"
+  },
+  "upstream": {
+    "repository": "https://github.com/JYChen18/DexGraspBench",
+    "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+    "execution_scope": "Original MjHO and native simulation methods; class extracted via AST, Hydra and analytic metrics omitted",
+    "floating_precheck_compatibility": "Initial contact precheck reads native contacts directly; avoids array body-id binding error in upstream get_contact_info",
+    "protocol_gravity": "Native global gravity disabled; tabletop object force 1 N downward unchanged",
+    "positive_control_selection": "Five official examples, tabletop succ_collect index 0; not unfiltered benchmark success rate",
+    "source_files": [
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/assets/hand/shadow/right_hand.xml",
+        "bytes": 16039,
+        "sha256": "0b9fb78908e0818c8048d30612e6cfd198a0e7a80b4a5a0d74d04a293d0e4d3f"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/assets/hand/ur10e_shadow/right.xml",
+        "bytes": 31150,
+        "sha256": "a346e6c5eaec348c64261822453381ba8b02d14abcc25887903720de717dc994"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/config/base.yaml",
+        "bytes": 569,
+        "sha256": "37832bc0e7b91dd477ad139d607dfb9abc979e4f4a4cd8bd17adcef258a62fe0"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/config/hand/shadow.yaml",
+        "bytes": 584,
+        "sha256": "28f62a0a3945c07aa4b3a3608b760e4ff789fddc32e10e2322a9b6841ff29976"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/config/task/eval.yaml",
+        "bytes": 514,
+        "sha256": "8c4ffbb5821b885d6204490a0fdd8f8644a4ff76ae705115914cc6b05062c752"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/src/task/eval_func/fc_mocap.py",
+        "bytes": 2272,
+        "sha256": "2aec90fef1c26953cba1ecf11b53f39fca14410c2cd5058bf9dde4ce0c45c5eb"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/src/task/eval_func/tabletop_arm.py",
+        "bytes": 1722,
+        "sha256": "c4593081ea87f346aa8921ec891ee6cd60feedf2958b2fbb72a240550f3a3e91"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/src/util/hand_util.py",
+        "bytes": 14276,
+        "sha256": "baf127225319a539de611a776c10526f27fcd44fdc992384e447f928b6ff05a2"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/src/util/rot_util.py",
+        "bytes": 11270,
+        "sha256": "4a17fe657aca64879546341c95ba4e737d99d689c050d8fab9f2b6cb3677bff8"
+      }
+    ],
+    "menagerie_shadow_assets": {
+      "commit": "9da3f77e7ef4cb588cefb3bae7209d20522062d8",
+      "files": [
+        {
+          "name": "f_distal_pst.obj",
+          "git_sha": "ab556802561e2d09b91c8a48e4f2edc2300b762e",
+          "sha256": "350fcd33bc8ead915c0f646c8303d6b7554ad50ce546a128671d8d1fc75d5807",
+          "size": 341254
+        },
+        {
+          "name": "f_knuckle.obj",
+          "git_sha": "70d01bd89ec3cb4d0ad0045db3a4a05b7bcd52dc",
+          "sha256": "e997543c6c635fa80d152655869fe1d5bc1000a55f7fb648544a8755f068a075",
+          "size": 34351
+        },
+        {
+          "name": "f_middle.obj",
+          "git_sha": "2d9332e2a75bfb22c0faf4157c8ba3e891ea31e5",
+          "sha256": "8e78001a2ff735088cd71e009498ac73e4f966a6055d3bc864db049eacdbda11",
+          "size": 25738
+        },
+        {
+          "name": "f_proximal.obj",
+          "git_sha": "98a4dbaab0b4c5e69f57b63780bad35c681ffa15",
+          "sha256": "ec7741fb5a9ee379faec68091de1086ade627b46a73f0a32b3cc09fec72524e3",
+          "size": 64846
+        },
+        {
+          "name": "lf_metacarpal.obj",
+          "git_sha": "a34f617285afa466b01dfa6a28a5f4b4685d4587",
+          "sha256": "71d5317a6c0a5dcf6070791981f2a4720919d0419d0c17b400aef91343ce6baa",
+          "size": 88696
+        },
+        {
+          "name": "palm.obj",
+          "git_sha": "1237d1c4cf28f04e699a0a433ae4f20865cc291d",
+          "sha256": "614cf65374fafaceb713f4ee711692be6a3a0a7851ff2e720925f3a858cb3882",
+          "size": 775747
+        },
+        {
+          "name": "th_distal_pst.obj",
+          "git_sha": "3611a875048605f2528ddafc3f84b1302e10cda9",
+          "sha256": "ca87b937114face76a91810f2ee60ea4fc217b57ffa9a7a7f166169a3ebf7da1",
+          "size": 300842
+        },
+        {
+          "name": "th_middle.obj",
+          "git_sha": "39305053aac9512f87ef3f718907fbe3104bccf6",
+          "sha256": "a83bd4451f98d88c6c43ca0bbba30b6fd95b205da13adf9aff5a56c5aff3b4a8",
+          "size": 75080
+        },
+        {
+          "name": "th_proximal.obj",
+          "git_sha": "9002b2468aa45865f077aca56b0e98eab5477dff",
+          "sha256": "71ffd5329c80a0cef890da0ff490b8e04200ff53154e5b416ce0be24a6a1b256",
+          "size": 23772
+        }
+      ]
+    },
+    "menagerie_ur10_and_shadow_assets": {
+      "commit": "9da3f77e7ef4cb588cefb3bae7209d20522062d8",
+      "files": [
+        {
+          "path": "shadow_hand/assets/f_distal_pst.obj",
+          "git_sha": "ab556802561e2d09b91c8a48e4f2edc2300b762e",
+          "sha256": "350fcd33bc8ead915c0f646c8303d6b7554ad50ce546a128671d8d1fc75d5807",
+          "size": 341254
+        },
+        {
+          "path": "shadow_hand/assets/f_knuckle.obj",
+          "git_sha": "70d01bd89ec3cb4d0ad0045db3a4a05b7bcd52dc",
+          "sha256": "e997543c6c635fa80d152655869fe1d5bc1000a55f7fb648544a8755f068a075",
+          "size": 34351
+        },
+        {
+          "path": "shadow_hand/assets/f_middle.obj",
+          "git_sha": "2d9332e2a75bfb22c0faf4157c8ba3e891ea31e5",
+          "sha256": "8e78001a2ff735088cd71e009498ac73e4f966a6055d3bc864db049eacdbda11",
+          "size": 25738
+        },
+        {
+          "path": "shadow_hand/assets/f_proximal.obj",
+          "git_sha": "98a4dbaab0b4c5e69f57b63780bad35c681ffa15",
+          "sha256": "ec7741fb5a9ee379faec68091de1086ade627b46a73f0a32b3cc09fec72524e3",
+          "size": 64846
+        },
+        {
+          "path": "shadow_hand/assets/forearm_0.obj",
+          "git_sha": "c60d78e64509224e2accb0a02d151a68d251a52d",
+          "sha256": "4d175854bbd3c93627eb6b9f09296efd4e133cd72885b9bc57c82f902c8c94c4",
+          "size": 80439
+        },
+        {
+          "path": "shadow_hand/assets/forearm_1.obj",
+          "git_sha": "3791270923ad6ac7c0b04fd454699937328c92b7",
+          "sha256": "6ada902a47f61f000fb14cbb8245e2093ff32e3e6b43deea790fe5d034864774",
+          "size": 1433615
+        },
+        {
+          "path": "shadow_hand/assets/forearm_collision.obj",
+          "git_sha": "7281bdbdb8f3a28cbe90f842685a7f28a2c9e9d6",
+          "sha256": "38328466d52194888812a15da0dd3d5a1ef786a005121338f6a5a8ce3057602d",
+          "size": 26812
+        },
+        {
+          "path": "shadow_hand/assets/lf_metacarpal.obj",
+          "git_sha": "a34f617285afa466b01dfa6a28a5f4b4685d4587",
+          "sha256": "71d5317a6c0a5dcf6070791981f2a4720919d0419d0c17b400aef91343ce6baa",
+          "size": 88696
+        },
+        {
+          "path": "shadow_hand/assets/palm.obj",
+          "git_sha": "1237d1c4cf28f04e699a0a433ae4f20865cc291d",
+          "sha256": "614cf65374fafaceb713f4ee711692be6a3a0a7851ff2e720925f3a858cb3882",
+          "size": 775747
+        },
+        {
+          "path": "shadow_hand/assets/th_distal_pst.obj",
+          "git_sha": "3611a875048605f2528ddafc3f84b1302e10cda9",
+          "sha256": "ca87b937114face76a91810f2ee60ea4fc217b57ffa9a7a7f166169a3ebf7da1",
+          "size": 300842
+        },
+        {
+          "path": "shadow_hand/assets/th_middle.obj",
+          "git_sha": "39305053aac9512f87ef3f718907fbe3104bccf6",
+          "sha256": "a83bd4451f98d88c6c43ca0bbba30b6fd95b205da13adf9aff5a56c5aff3b4a8",
+          "size": 75080
+        },
+        {
+          "path": "shadow_hand/assets/th_proximal.obj",
+          "git_sha": "9002b2468aa45865f077aca56b0e98eab5477dff",
+          "sha256": "71ffd5329c80a0cef890da0ff490b8e04200ff53154e5b416ce0be24a6a1b256",
+          "size": 23772
+        },
+        {
+          "path": "shadow_hand/assets/wrist.obj",
+          "git_sha": "5d510cdf5ab17bdc271fbff06a6e88cd8d09841f",
+          "sha256": "fc5620e4d9ea46d9526f0b40f8586bb5607e8ca763e5e23dab907a1baaf4890d",
+          "size": 110838
+        },
+        {
+          "path": "universal_robots_ur10e/assets/base_0.obj",
+          "git_sha": "0d5c834be9c7214d7c6bf47972a4b4c92204b805",
+          "sha256": "bf32c8c773792ef5d77733faca78f76aac09253d1f27e5d6550d016de7c71805",
+          "size": 578010
+        },
+        {
+          "path": "universal_robots_ur10e/assets/base_1.obj",
+          "git_sha": "27804febdd8f71a4c6271bcdb7e7065ec29b22d0",
+          "sha256": "849a788074d7670d9ba736f80b36622777d533eff883ccc973c916e1662a4fc1",
+          "size": 656746
+        },
+        {
+          "path": "universal_robots_ur10e/assets/forearm_0.obj",
+          "git_sha": "07d8b8481c8f5d4bacd675f05f9dc8132960d01b",
+          "sha256": "7bdcfc8879ee27eedbcf9bda49133209a8988869ca810abed12510da52aec6ce",
+          "size": 3055054
+        },
+        {
+          "path": "universal_robots_ur10e/assets/forearm_1.obj",
+          "git_sha": "e5f615e0183c9818e56a971b95b9b340ca13271a",
+          "sha256": "add3f9150c7a39f9619d7a13cb730f836b0f5bb0538d22998b2ef2531ccb231d",
+          "size": 1154387
+        },
+        {
+          "path": "universal_robots_ur10e/assets/forearm_2.obj",
+          "git_sha": "50a6c83ac6d49e3242c557f575221245b83c83b4",
+          "sha256": "e7a4ef8ebc423dc89f3b709de5331e6546ba619515ab4e9f4173e1c4df50928c",
+          "size": 300496
+        },
+        {
+          "path": "universal_robots_ur10e/assets/forearm_3.obj",
+          "git_sha": "f2496913d2e33a71dc95d26b263b649bcd9788bf",
+          "sha256": "7963bc45f0caa7891e16e0e3aaf1b8255ccb31c45eb2e7189ae41ab79d769c6c",
+          "size": 114804
+        },
+        {
+          "path": "universal_robots_ur10e/assets/shoulder_0.obj",
+          "git_sha": "3b64b085211834653f12e617f6ac1aaa97e9d81a",
+          "sha256": "dc2cb7d3c9a89fd5a7cc954f72448e0b096b8a55bd2552fbb5012cb63a8665ad",
+          "size": 3491586
+        },
+        {
+          "path": "universal_robots_ur10e/assets/shoulder_1.obj",
+          "git_sha": "b0fe80066801a6b6ae65e0f3a070e965fb2b4ae8",
+          "sha256": "29300890574301e471272b609462df7ce4c740c94b28d5d397742344884034dd",
+          "size": 552402
+        },
+        {
+          "path": "universal_robots_ur10e/assets/shoulder_2.obj",
+          "git_sha": "4217590f8be8bc32ee434a1ce4185c400eb2fe61",
+          "sha256": "c9d28de31d417e478e807ac181ca713ae85cd3e2ec7e2ee59411ffa441a1ea7c",
+          "size": 3692490
+        },
+        {
+          "path": "universal_robots_ur10e/assets/upperarm_0.obj",
+          "git_sha": "7851e4cfc14ad88f7fd727f2d3f75244f0f06d78",
+          "sha256": "443e65b87bd6494ce60e1020750b8d12d75fb647b15a0a20c46cf6bcdd367189",
+          "size": 978812
+        },
+        {
+          "path": "universal_robots_ur10e/assets/upperarm_1.obj",
+          "git_sha": "cd638196e16f786685d918e67f281003b6684316",
+          "sha256": "1faf80f2049a7d5f423ee5cb64b3660ffe7a7268952e547e0c41b0d8a8381280",
+          "size": 3920017
+        },
+        {
+          "path": "universal_robots_ur10e/assets/upperarm_2.obj",
+          "git_sha": "dea989b31a3369b7087e4b16f2cf43477980e17a",
+          "sha256": "6bcadcbab26e2c93b6e6d1148d9f1ec3afbaed601d4b1c33e3ac655cd2713fce",
+          "size": 5538225
+        },
+        {
+          "path": "universal_robots_ur10e/assets/upperarm_3.obj",
+          "git_sha": "0bebc754ff6bb7e83bacfaf3acd41bd7cd5237f9",
+          "sha256": "19b05ed2b694965b8aae32495297223f03c2c0fa21db9baa5283f3225abcc311",
+          "size": 130018
+        },
+        {
+          "path": "universal_robots_ur10e/assets/wrist1_0.obj",
+          "git_sha": "c2f18f641ac4bf53579fbeb8c674f70e66f35cd2",
+          "sha256": "29c7986338deaaac9c08e178cae1f6a6b72d35baeab9e431e0c9e0c94ad098d9",
+          "size": 560118
+        },
+        {
+          "path": "universal_robots_ur10e/assets/wrist1_1.obj",
+          "git_sha": "9b9d7e9ef98cb7cf603b8ddcde079a68cb3dbdb0",
+          "sha256": "793966ed9435327bbf6321bf519b20b5a5fc224af7b6cc3d77c5aa55facd97a2",
+          "size": 3345961
+        },
+        {
+          "path": "universal_robots_ur10e/assets/wrist1_2.obj",
+          "git_sha": "16fc91485f407b6b37312598f007e5fb4caca06e",
+          "sha256": "9f4ee5635420d34e25a4daa776a5c2eb0b9b5b16e952b98f298eee77bf9755aa",
+          "size": 241142
+        },
+        {
+          "path": "universal_robots_ur10e/assets/wrist2_0.obj",
+          "git_sha": "eb754862423fa814f420a6d3b67b4a79dd783389",
+          "sha256": "a0a095dcd76a4658124530de86c5fe578d7a82d0dd2843345f75f2c37951d4b5",
+          "size": 866932
+        },
+        {
+          "path": "universal_robots_ur10e/assets/wrist2_1.obj",
+          "git_sha": "11d6429c52647df8fe9694655c6fe1bc7c3c9471",
+          "sha256": "613d0933859d74cef3afce04023c7bec7e600fef8461bd5a8fa687fc73b5297c",
+          "size": 3618395
+        },
+        {
+          "path": "universal_robots_ur10e/assets/wrist2_2.obj",
+          "git_sha": "7ea12ad79a0e6567d23d819753b2fe92d4cbb724",
+          "sha256": "8c3a94f34998629636c0b947d6f0122dbb675e51fa8885502d20cc1d7fdb7a3c",
+          "size": 268250
+        },
+        {
+          "path": "universal_robots_ur10e/assets/wrist3.obj",
+          "git_sha": "6d868969ab4b125a6510f5345dbce47e5a42c4b5",
+          "sha256": "7d125e3585fe8a208042ea1dfd39e178efa946604e0e89c4f7dc1467a6354b22",
+          "size": 230756
+        }
+      ]
+    },
+    "isolated_wheels": [
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/wheels/mujoco-3.3.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 6687174,
+        "sha256": "d9cfb4b21aea627b2e47a964935c24cc5664325886973bd4aa2d1866f3e1ba7c"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/wheels/transforms3d-0.4.2-py3-none-any.whl",
+        "bytes": 1376759,
+        "sha256": "1c70399d9e9473ecc23311fd947f727f7c69ed0b063244828c383aa1aefa5941"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/wheels/trimesh-5.2.0-py3-none-any.whl",
+        "bytes": 751459,
+        "sha256": "04db2c7ec62afdd7763fb04c82bb5f257ddd984993a19ee83697f475fc58fd29"
+      }
+    ]
+  },
+  "dataset": {
+    "repository": "https://huggingface.co/datasets/JiayiChenPKU/BODex",
+    "commit": "7f25e59b111ef3405aea242199ec3e07f2965c13",
+    "dgn_archive": {
+      "path": "downloads/dexgraspbench_rest_20261024/DGN_2k_processed.tar.gz",
+      "bytes": 547813178,
+      "sha256_computed": "4104b81bc5c01b458ad66be37b45f8e0a6d79c07258908cdc2a438c0119132ec"
+    },
+    "ur10_archive": {
+      "url": "https://huggingface.co/datasets/JiayiChenPKU/BODex/resolve/7f25e59b111ef3405aea242199ec3e07f2965c13/synthesized_grasps/ur10e_shadow.zip",
+      "bytes": 10773015559,
+      "sha256_server_declared_only": "73b9842b2950a7abbadf141f9b8099b5d9f608da4d60e5a2fa36cbbbd9d48e7a",
+      "whole_archive_downloaded": false,
+      "whole_archive_sha256_computed": false,
+      "range_index": {
+        "size": 10773015559,
+        "central_size": 12067261,
+        "central_offset": 10760948200
+      },
+      "individual_samples_crc_size_sha256_verified": [
+        {
+          "name": "bodex_ur10e_shadow/succ_collect/core_bottle_523cddb320608c09a37f3fc191551700/scale010_pose000.npy",
+          "compressed": 254172,
+          "uncompressed": 341188,
+          "offset": 6794120,
+          "crc": 3930230127,
+          "method": 8,
+          "local_path": "downloads/dexgraspbench_rest_20261024/ur10_samples/core_bottle_523cddb320608c09a37f3fc191551700__scale010_pose000.npy",
+          "sha256": "d5ea1e29c886a5e6af5e0ea563fa8a035fbf22530f970adbb55d2d6f0b70dad0"
+        },
+        {
+          "name": "bodex_ur10e_shadow/succ_collect/core_can_be67418a10003cc9eae3efbc9dbeea/scale010_pose000.npy",
+          "compressed": 182819,
+          "uncompressed": 244583,
+          "offset": 12400316,
+          "crc": 1762014171,
+          "method": 8,
+          "local_path": "downloads/dexgraspbench_rest_20261024/ur10_samples/core_can_be67418a10003cc9eae3efbc9dbeea__scale010_pose000.npy",
+          "sha256": "ea8576a84a39d811ad964652e26bd8bc1f8ca6754fa9d3e0a59f18b8aed5f9bd"
+        },
+        {
+          "name": "bodex_ur10e_shadow/succ_collect/core_jar_58c9d6575d62fbaf12bc68f36f3bdd45/scale010_pose000.npy",
+          "compressed": 163821,
+          "uncompressed": 219385,
+          "offset": 17617722,
+          "crc": 1563480222,
+          "method": 8,
+          "local_path": "downloads/dexgraspbench_rest_20261024/ur10_samples/core_jar_58c9d6575d62fbaf12bc68f36f3bdd45__scale010_pose000.npy",
+          "sha256": "b75fdcffb05f84307c2c831a6bf6aac2d491a9024ec3e614754c114bbc8ac073"
+        },
+        {
+          "name": "bodex_ur10e_shadow/succ_collect/sem_Piano_438f64dd9ff80bfddd5efa4c0e7932e/scale010_pose000.npy",
+          "compressed": 47052,
+          "uncompressed": 63985,
+          "offset": 27439392,
+          "crc": 731304489,
+          "method": 8,
+          "local_path": "downloads/dexgraspbench_rest_20261024/ur10_samples/sem_Piano_438f64dd9ff80bfddd5efa4c0e7932e__scale010_pose000.npy",
+          "sha256": "3c18445aa517009caf9c685cdb12c96a98b840ad959ae6d14e95a51231c8929a"
+        },
+        {
+          "name": "bodex_ur10e_shadow/succ_collect/sem_ToyFigure_a3087c9105fe0878d18a6b3b9816ca14/scale010_pose000.npy",
+          "compressed": 226630,
+          "uncompressed": 303390,
+          "offset": 24698304,
+          "crc": 1273357546,
+          "method": 8,
+          "local_path": "downloads/dexgraspbench_rest_20261024/ur10_samples/sem_ToyFigure_a3087c9105fe0878d18a6b3b9816ca14__scale010_pose000.npy",
+          "sha256": "1ea9f1e2bcb2b534c35e892c1ca7f418f2ec0d2e9738295a7754e436232cfae5"
+        }
+      ]
+    }
+  },
+  "boya_profile": {
+    "role": "privileged_scripted_cpu_grasp_baseline",
+    "learned_policy": false,
+    "original_paper_environment": false,
+    "reference": "DexGraspBench pregrasp/grasp/squeeze/lift stage separation; Boya named-joint template adaptation",
+    "template_source": "/home/wangrenpeng/CanonDex/assets/gestures/boya/adaptations/five_finger_wrap.json",
+    "template_sha256": "a69364df33574e1de8f3f9e5045a150159e58338d44f4bb93cdb3d5d00a27724",
+    "objects": [
+      "004_sugar_box",
+      "006_mustard_bottle",
+      "013_apple",
+      "025_mug"
+    ],
+    "scales": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "open_fingers": {
+      "THJ3": -0.2501939709272457,
+      "THJ4": 0.12509698546362286,
+      "FFJ3": 0.08,
+      "FFJ4": 0.0,
+      "MFJ3": 0.08,
+      "MFJ4": 0.0,
+      "RFJ3": 0.08,
+      "RFJ4": 0.0,
+      "LFJ3": 0.08,
+      "LFJ4": 0.0,
+      "THJ1": 0.08,
+      "THJ2": 0.08,
+      "FFJ2": 0.08,
+      "MFJ2": 0.08,
+      "RFJ2": 0.08,
+      "LFJ2": 0.08
+    },
+    "grasp_fingers": {
+      "THJ3": -0.2501939709272457,
+      "THJ4": 0.12509698546362286,
+      "FFJ3": 0.8756788982453599,
+      "FFJ4": 0.0,
+      "MFJ3": 0.8256401040599108,
+      "MFJ4": 0.0,
+      "RFJ3": 0.7756013098744616,
+      "RFJ4": 0.0,
+      "LFJ3": 0.8756788982453599,
+      "LFJ4": 0.0,
+      "THJ1": 0.8756788982453599,
+      "THJ2": 0.12509698546362286,
+      "FFJ2": 0.8756788982453599,
+      "MFJ2": 0.8756788982453599,
+      "RFJ2": 0.8756788982453599,
+      "LFJ2": 0.8756788982453599
+    },
+    "squeeze_fingers": {
+      "THJ3": -0.2501939709272457,
+      "THJ4": 0.12509698546362286,
+      "FFJ3": 0.9756788982453599,
+      "FFJ4": 0.0,
+      "MFJ3": 0.9256401040599108,
+      "MFJ4": 0.0,
+      "RFJ3": 0.8756013098744616,
+      "RFJ4": 0.0,
+      "LFJ3": 0.9756788982453599,
+      "LFJ4": 0.0,
+      "THJ1": 0.9756788982453599,
+      "THJ2": 0.22509698546362286,
+      "FFJ2": 0.9756788982453599,
+      "MFJ2": 0.9756788982453599,
+      "RFJ2": 0.9756788982453599,
+      "LFJ2": 0.9756788982453599
+    },
+    "warmup_seconds": 1.0,
+    "pregrasp_clearance_m": 0.08,
+    "pregrasp_seconds": 3.0,
+    "descend_seconds": 2.0,
+    "grasp_seconds": 1.2,
+    "squeeze_seconds": 0.8,
+    "lift_seconds": 2.5,
+    "hold_seconds": 3.0,
+    "lift_height_m": 0.15,
+    "success_minimum_lift_m": 0.1,
+    "success_hold_seconds": 2.0,
+    "success_relative_tolerance_m": 0.1,
+    "reset_protocol": "fixed1s diagnostic warmup, report original strict velocity hold separately; original training guard unchanged"
+  },
+  "boya_protocol": {
+    "geometry_planner": "Local CPU geometric least squares; not original BODex optimizer; no force-closure guarantee",
+    "object_specific_privileged_geometry": true,
+    "active_wrist_dofs": 2,
+    "reset": "Separate fixed 1 s diagnostic warmup, original velocity window reported separately",
+    "all_12_reached_original_velocity_window_during_warmup": true,
+    "physics_seconds": 0.001,
+    "success_minimum_lift_m": 0.1,
+    "success_hold_seconds": 2,
+    "success_goal_tolerance_m": 0.1,
+    "success_requires_hand_object_contact_and_no_object_table_contact": true,
+    "object_external_forces": false,
+    "object_welds": false,
+    "live_rollout_state_clipping_or_pose_resets": false,
+    "training_defaults_changed": false,
+    "training_started": false,
+    "template_scope": "Read-only CanonDex named finger pose as initial template, not a demonstrated grasp; no wrist locks copied",
+    "nominal_cases_only": true,
+    "cases": 12,
+    "successes": 3,
+    "full_run_script_snapshot": "runs/cpu_stage_baseline_four_objects_20261024/script_at_run.py",
+    "script_evolution": "Unused feedback experiment code removed after full run; independent mug run used simplified execution; final edits only docstring/comment/dependency/test handling"
+  },
+  "boya_results": [
+    {
+      "object_id": "004_sugar_box",
+      "scale": 0.8,
+      "success": true,
+      "pregrasp_arrived": true,
+      "grasp_arrived": true,
+      "maximum_object_lift_m": 0.14049814983785136,
+      "longest_valid_hold_seconds": 3.5660000000000003,
+      "warmup_longest_velocity_hold_seconds": 0.277,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.42110325650524105,
+      "maximum_mimic_error_rad": 0.019879592655524636,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "004_sugar_box",
+      "scale": 1.0,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": false,
+      "maximum_object_lift_m": 0.0010957883611352193,
+      "longest_valid_hold_seconds": 0.0,
+      "warmup_longest_velocity_hold_seconds": 0.47300000000000003,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.8155325544514364,
+      "maximum_mimic_error_rad": 0.02062001521645107,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "004_sugar_box",
+      "scale": 1.2,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": false,
+      "maximum_object_lift_m": 0.09929099896769245,
+      "longest_valid_hold_seconds": 0.0,
+      "warmup_longest_velocity_hold_seconds": 0.531,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.6346859317917475,
+      "maximum_mimic_error_rad": 0.03852011929147381,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "006_mustard_bottle",
+      "scale": 0.8,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": true,
+      "maximum_object_lift_m": 0.0010494153362232694,
+      "longest_valid_hold_seconds": 0.0,
+      "warmup_longest_velocity_hold_seconds": 0.963,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.20193900086435623,
+      "maximum_mimic_error_rad": 0.00934518451308447,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "006_mustard_bottle",
+      "scale": 1.0,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": false,
+      "maximum_object_lift_m": 0.0033452177123368676,
+      "longest_valid_hold_seconds": 0.0,
+      "warmup_longest_velocity_hold_seconds": 0.978,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.43204188797642157,
+      "maximum_mimic_error_rad": 0.008620713191890061,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "006_mustard_bottle",
+      "scale": 1.2,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": false,
+      "maximum_object_lift_m": 0.01378624421389063,
+      "longest_valid_hold_seconds": 0.0,
+      "warmup_longest_velocity_hold_seconds": 0.978,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.7688669073979569,
+      "maximum_mimic_error_rad": 0.017752273384199324,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "013_apple",
+      "scale": 0.8,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": false,
+      "maximum_object_lift_m": 0.005583766599789652,
+      "longest_valid_hold_seconds": 0.0,
+      "warmup_longest_velocity_hold_seconds": 0.889,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.8009345932443966,
+      "maximum_mimic_error_rad": 0.02557380443733015,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "013_apple",
+      "scale": 1.0,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": false,
+      "maximum_object_lift_m": 0.138315031500998,
+      "longest_valid_hold_seconds": 1.258,
+      "warmup_longest_velocity_hold_seconds": 0.968,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.44537675161020274,
+      "maximum_mimic_error_rad": 0.008664385783081041,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "013_apple",
+      "scale": 1.2,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": true,
+      "maximum_object_lift_m": 0.006646304425144245,
+      "longest_valid_hold_seconds": 0.0,
+      "warmup_longest_velocity_hold_seconds": 0.988,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.4414129874388547,
+      "maximum_mimic_error_rad": 0.01484194563316854,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "025_mug",
+      "scale": 0.8,
+      "success": false,
+      "pregrasp_arrived": true,
+      "grasp_arrived": true,
+      "maximum_object_lift_m": 0.006347534228856588,
+      "longest_valid_hold_seconds": 0.0,
+      "warmup_longest_velocity_hold_seconds": 0.9570000000000001,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.23733879446507303,
+      "maximum_mimic_error_rad": 0.004723158530785254,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "025_mug",
+      "scale": 1.0,
+      "success": true,
+      "pregrasp_arrived": true,
+      "grasp_arrived": true,
+      "maximum_object_lift_m": 0.14070143503551313,
+      "longest_valid_hold_seconds": 3.559,
+      "warmup_longest_velocity_hold_seconds": 0.9550000000000001,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.2161949491383742,
+      "maximum_mimic_error_rad": 0.013746583105910481,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    },
+    {
+      "object_id": "025_mug",
+      "scale": 1.2,
+      "success": true,
+      "pregrasp_arrived": true,
+      "grasp_arrived": true,
+      "maximum_object_lift_m": 0.13211349897445512,
+      "longest_valid_hold_seconds": 3.446,
+      "warmup_longest_velocity_hold_seconds": 0.962,
+      "warmup_meets_original_velocity_hold": true,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_wrist_speed_rad_s": 0.5397450875564983,
+      "maximum_mimic_error_rad": 0.013509176633013098,
+      "object_external_force_applied": false,
+      "learned_policy": false,
+      "palmar_normal_force_feedback": false,
+      "preload_ready": null
+    }
+  ],
+  "boya_positive_sampled_contact_metrics": [
+    {
+      "object_id": "004_sugar_box",
+      "scale": 0.8,
+      "sampling_seconds": 0.01,
+      "sampled_minimum_hand_object_distance_mm": -2.0814046050021866,
+      "sampled_maximum_hand_table_contacts": 0
+    },
+    {
+      "object_id": "025_mug",
+      "scale": 1.0,
+      "sampling_seconds": 0.01,
+      "sampled_minimum_hand_object_distance_mm": -0.8436900320794356,
+      "sampled_maximum_hand_table_contacts": 0
+    },
+    {
+      "object_id": "025_mug",
+      "scale": 1.2,
+      "sampling_seconds": 0.01,
+      "sampled_minimum_hand_object_distance_mm": -0.9212926339608963,
+      "sampled_maximum_hand_table_contacts": 0
+    }
+  ],
+  "boya_independent_mug_repeat": {
+    "maximum_object_lift_m": {
+      "original": 0.14070143503551313,
+      "repeat": 0.14070143503551313,
+      "equal": true
+    },
+    "longest_valid_hold_seconds": {
+      "original": 3.559,
+      "repeat": 3.559,
+      "equal": true
+    },
+    "maximum_wrist_overrun_deg": {
+      "original": 0.0,
+      "repeat": 0.0,
+      "equal": true
+    },
+    "maximum_actual_wrist_speed_rad_s": {
+      "original": 0.2161949491383742,
+      "repeat": 0.2161949491383742,
+      "equal": true
+    },
+    "maximum_mimic_error_rad": {
+      "original": 0.013746583105910481,
+      "repeat": 0.013746583105910481,
+      "equal": true
+    }
+  },
+  "native_floating_results": [
+    {
+      "object_id": "core_bottle_523cddb320608c09a37f3fc191551700",
+      "success": true,
+      "sample_sha256": "f81e5dbc8b0fedf37e7a0c9dfb54c0af6363d76b33a8c13ea9b831e1a053f587",
+      "direction_count": 6,
+      "maximum_translation_m": 0.0059857046401463835,
+      "maximum_rotation_deg": 7.4769626904316615,
+      "minimum_hold_seconds": 2.0000000000000013
+    },
+    {
+      "object_id": "core_can_be67418a10003cc9eae3efbc9dbeea",
+      "success": true,
+      "sample_sha256": "c28db127a0b09f0f77e5b82b82c97cde208a93625bcbcd7907617bcc6f646ff9",
+      "direction_count": 6,
+      "maximum_translation_m": 0.006107731375248238,
+      "maximum_rotation_deg": 2.2677005353847606,
+      "minimum_hold_seconds": 2.0000000000000013
+    },
+    {
+      "object_id": "core_jar_58c9d6575d62fbaf12bc68f36f3bdd45",
+      "success": true,
+      "sample_sha256": "745671eed7eca57bb00f3e454b9e61bfa9da0d1dcc6f138c9dcd450fd37c5568",
+      "direction_count": 6,
+      "maximum_translation_m": 0.008032855048921528,
+      "maximum_rotation_deg": 5.1599121658245775,
+      "minimum_hold_seconds": 2.0000000000000013
+    },
+    {
+      "object_id": "sem_Piano_438f64dd9ff80bfddd5efa4c0e7932e",
+      "success": true,
+      "sample_sha256": "54b5cd9482d500dc6315b6cc76c538f15fd08c1a782eb75e087dccd6ff259011",
+      "direction_count": 6,
+      "maximum_translation_m": 0.00739449106444906,
+      "maximum_rotation_deg": 4.528159131721135,
+      "minimum_hold_seconds": 2.0000000000000013
+    },
+    {
+      "object_id": "sem_ToyFigure_a3087c9105fe0878d18a6b3b9816ca14",
+      "success": true,
+      "sample_sha256": "b023d5547262317598c0c0e33ba1b8d94134ae3b6b71b4672beac4a24dbd630f",
+      "direction_count": 6,
+      "maximum_translation_m": 0.005733135112137488,
+      "maximum_rotation_deg": 4.527111930178597,
+      "minimum_hold_seconds": 2.0000000000000013
+    }
+  ],
+  "native_tabletop_results": [
+    {
+      "object_id": "core_bottle_523cddb320608c09a37f3fc191551700",
+      "scale": 0.1,
+      "sample_sha256": "d5ea1e29c886a5e6af5e0ea563fa8a035fbf22530f970adbb55d2d6f0b70dad0",
+      "grasp_index": 0,
+      "native_endpoint_success": true,
+      "native_lift_m": 0.07753370985947826,
+      "extra_hold_seconds": 2.0,
+      "extra_hold_success": true,
+      "extra_hold_minimum_lift_m": 0.0967070531640909,
+      "object_downward_force_N": 1.0,
+      "original_global_gravity_disabled": true
+    },
+    {
+      "object_id": "core_can_be67418a10003cc9eae3efbc9dbeea",
+      "scale": 0.1,
+      "sample_sha256": "ea8576a84a39d811ad964652e26bd8bc1f8ca6754fa9d3e0a59f18b8aed5f9bd",
+      "grasp_index": 0,
+      "native_endpoint_success": true,
+      "native_lift_m": 0.07949530273953928,
+      "extra_hold_seconds": 2.0,
+      "extra_hold_success": true,
+      "extra_hold_minimum_lift_m": 0.09790819261123099,
+      "object_downward_force_N": 1.0,
+      "original_global_gravity_disabled": true
+    },
+    {
+      "object_id": "core_jar_58c9d6575d62fbaf12bc68f36f3bdd45",
+      "scale": 0.1,
+      "sample_sha256": "b75fdcffb05f84307c2c831a6bf6aac2d491a9024ec3e614754c114bbc8ac073",
+      "grasp_index": 0,
+      "native_endpoint_success": true,
+      "native_lift_m": 0.07931495808075713,
+      "extra_hold_seconds": 2.0,
+      "extra_hold_success": true,
+      "extra_hold_minimum_lift_m": 0.09742517445929756,
+      "object_downward_force_N": 1.0,
+      "original_global_gravity_disabled": true
+    },
+    {
+      "object_id": "sem_Piano_438f64dd9ff80bfddd5efa4c0e7932e",
+      "scale": 0.1,
+      "sample_sha256": "3c18445aa517009caf9c685cdb12c96a98b840ad959ae6d14e95a51231c8929a",
+      "grasp_index": 0,
+      "native_endpoint_success": true,
+      "native_lift_m": 0.07951408008115396,
+      "extra_hold_seconds": 2.0,
+      "extra_hold_success": true,
+      "extra_hold_minimum_lift_m": 0.09775929458225646,
+      "object_downward_force_N": 1.0,
+      "original_global_gravity_disabled": true
+    },
+    {
+      "object_id": "sem_ToyFigure_a3087c9105fe0878d18a6b3b9816ca14",
+      "scale": 0.1,
+      "sample_sha256": "1ea9f1e2bcb2b534c35e892c1ca7f418f2ec0d2e9738295a7754e436232cfae5",
+      "grasp_index": 0,
+      "native_endpoint_success": true,
+      "native_lift_m": 0.07568918186551653,
+      "extra_hold_seconds": 2.0,
+      "extra_hold_success": true,
+      "extra_hold_minimum_lift_m": 0.09526353298057338,
+      "object_downward_force_N": 1.0,
+      "original_global_gravity_disabled": true
+    }
+  ],
+  "production_hash_comparison": {
+    "reference": "runs/remaining_reset_trace_support_4096_20261024/report.json",
+    "all_28_unchanged": true,
+    "files": {
+      "configs/reproduction.toml": {
+        "before_sha256": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+        "current_sha256": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/__init__.py": {
+        "before_sha256": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+        "current_sha256": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/cli.py": {
+        "before_sha256": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+        "current_sha256": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/control.py": {
+        "before_sha256": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+        "current_sha256": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/datasets.py": {
+        "before_sha256": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+        "current_sha256": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/device_contacts.py": {
+        "before_sha256": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+        "current_sha256": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/diagnostics.py": {
+        "before_sha256": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+        "current_sha256": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/env.py": {
+        "before_sha256": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+        "current_sha256": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/graspxl.py": {
+        "before_sha256": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+        "current_sha256": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/landmarks.py": {
+        "before_sha256": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+        "current_sha256": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/learning.py": {
+        "before_sha256": "8087172e0710fd908ddc9ac925cfb036a165d18bc9196aac71939d5a75fbe335",
+        "current_sha256": "8087172e0710fd908ddc9ac925cfb036a165d18bc9196aac71939d5a75fbe335",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/mesh_audit.py": {
+        "before_sha256": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+        "current_sha256": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/networks.py": {
+        "before_sha256": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+        "current_sha256": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/observations.py": {
+        "before_sha256": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+        "current_sha256": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/prior.py": {
+        "before_sha256": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+        "current_sha256": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/retargeting.py": {
+        "before_sha256": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+        "current_sha256": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/retargeting_refinement.py": {
+        "before_sha256": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+        "current_sha256": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/robot.py": {
+        "before_sha256": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+        "current_sha256": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/settling.py": {
+        "before_sha256": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+        "current_sha256": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/surfaces.py": {
+        "before_sha256": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+        "current_sha256": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/task.py": {
+        "before_sha256": "622ed49c9d9d896823239853bd41f95b6cb6d0f45be2102528982e12138582db",
+        "current_sha256": "622ed49c9d9d896823239853bd41f95b6cb6d0f45be2102528982e12138582db",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/tensor_math.py": {
+        "before_sha256": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+        "current_sha256": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/train.py": {
+        "before_sha256": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+        "current_sha256": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/video.py": {
+        "before_sha256": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+        "current_sha256": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/visualization.py": {
+        "before_sha256": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+        "current_sha256": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/warp_backend.py": {
+        "before_sha256": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e",
+        "current_sha256": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/warp_collision.py": {
+        "before_sha256": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+        "current_sha256": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+        "unchanged": true
+      },
+      "src/boya_blind_grasp/warp_task.py": {
+        "before_sha256": "7e107bdccc3a771d027434ebe55ca916edc98fd8161502ab7b55a0aa39738863",
+        "current_sha256": "7e107bdccc3a771d027434ebe55ca916edc98fd8161502ab7b55a0aa39738863",
+        "unchanged": true
+      }
+    }
+  },
+  "validation": {
+    "initial_existing_cpu_suite": "105 passed, 30 skipped in 15.22s",
+    "new_planning_physical_test": "1 passed in 0.55s",
+    "final_complete_cpu_suite": "106 passed, 30 skipped in 15.80s",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "gpu_suite_rerun_this_turn": false,
+    "gpu_scope": "New standalone CPU scripts; production model/control/task files unchanged from prior audit",
+    "logs": [
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_cpu_baseline_final_tests_20261024.log",
+        "bytes": 193,
+        "sha256": "2ff0ea012bd67557acb8014b4d4189d3ae3235b9c85ec79eed6159fade9093d0"
+      },
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_cpu_baseline_planner_test_20261024.log",
+        "bytes": 98,
+        "sha256": "82c201bb904df7561785e93b567cf9f67336470fb20ba42c9846547bf1029aea"
+      },
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_cpu_baseline_tests_20261024.log",
+        "bytes": 193,
+        "sha256": "3adc883d76b070cbc995abb5989560b47704d96a2bf14509388316bf59a8eb9f"
+      },
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_cpu_mug_render_20261024.log",
+        "bytes": 72,
+        "sha256": "ae48944f46930381e33c57984c99b60394213409d71baff5ab83777ad65b1036"
+      },
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_cpu_stage_baseline_four_objects_20261024.log",
+        "bytes": 20109,
+        "sha256": "c55258e3f56cd356f319a3577eeca5e7c3996abbb97a809eeb322534f9e24976"
+      },
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_cpu_stage_baseline_mug_replay_20261024.log",
+        "bytes": 1602,
+        "sha256": "d2b74714c39d2eac6db9811aeb7d2e148a570bc7060a5f00b6d493cc6c625937"
+      },
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_dgb_native_grasp_20261024_v2.log",
+        "bytes": 8455,
+        "sha256": "af2b87dac40ea4f665fe8440393628c3395899f1ab9d6372910ac05ba9e0bcf4"
+      },
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_dgb_native_tabletop_20261024.log",
+        "bytes": 20572,
+        "sha256": "a2c7bbb51fd27955281bec34402ec02a1c9415bbe5cddb94726c4b7d267e09ae"
+      },
+      {
+        "path": "runs/cpu_grasp_baseline_20261024_logs/boya_dgb_tabletop_render_20261024.log",
+        "bytes": 70,
+        "sha256": "551169da72a7ad2b6b7c6ae82415db4196faa659ee936bf1249bc56b04ba70f5"
+      }
+    ]
+  },
+  "local_source_files": [
+    {
+      "path": "configs/cpu_grasp_baseline.json",
+      "bytes": 2341,
+      "sha256": "4e9313aa14a704ef16b7af2ae467a4506281632e656b62f0fce0f5d4e980d2a1"
+    },
+    {
+      "path": "scripts/run_cpu_grasp_baseline.py",
+      "bytes": 13044,
+      "sha256": "2adb057931d794042895d924b87afa5b224b5a9bedecda43fb596f252c4d5208"
+    },
+    {
+      "path": "scripts/plan_cpu_baseline_grasp.py",
+      "bytes": 5876,
+      "sha256": "e7d345587339214da6752e79f01cbec5e339ad90515d9a20a9995194b39c38fe"
+    },
+    {
+      "path": "scripts/run_dexgraspbench_reference.py",
+      "bytes": 6105,
+      "sha256": "4222b77778f29e8cbaf40f6ee39ea9b1cb0c0fa7969e7fd2507af9208a960574"
+    },
+    {
+      "path": "scripts/run_dexgraspbench_tabletop_reference.py",
+      "bytes": 5581,
+      "sha256": "20ff0e3c334c004735e8f396c15e58960203e0297c51c557ff9013e5f0631721"
+    },
+    {
+      "path": "scripts/render_cpu_baseline_trajectory.py",
+      "bytes": 2349,
+      "sha256": "9b7715c27be7a024d71ca5aac6712179fdb9475ec2f9583406c1dd32be388bf6"
+    },
+    {
+      "path": "tests/test_cpu_baseline_planning.py",
+      "bytes": 2314,
+      "sha256": "2fb16b53507b32fae28380bd1b1ae65cdaa7a73c96f62a7a1fe28f1a8d329dee"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 942,
+      "sha256": "e3308b1bbe733f1c34b9992258feecef569bc839eec0832836548e5a3a1a9e35"
+    }
+  ],
+  "result_artifacts": [
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_0.8/plan.json",
+      "bytes": 1106,
+      "sha256": "df15ff9904f23f1d681a9b29b7fc7da527852358e7183760346510977ba5f8b1"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_0.8/report.json",
+      "bytes": 2057,
+      "sha256": "e0a9ace07c4b01a3e8e53f61aeeeba3a2312ab039dc486ef98dcad0c6dd9d723"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_0.8/trajectory.npz",
+      "bytes": 1092714,
+      "sha256": "469c7656a73d01bbcb7e2d4f429944e2e4e5a9fa4ceafc829118d726f7dd2c61"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_1/plan.json",
+      "bytes": 1111,
+      "sha256": "fd4072dabb6f08793d3bf9f4488a05da7200d1bf75db18ee6527601774aea9e4"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_1/report.json",
+      "bytes": 2028,
+      "sha256": "29683f0f047fadc77ee9c8e76f53856f86f8dd21ecef77ff9dd85cbbd297ec50"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_1/trajectory.npz",
+      "bytes": 1225354,
+      "sha256": "415bedd8b87a963d4b616576379daa8dfe0b58faba72423d1517ca87fbb2fa4f"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_1.2/plan.json",
+      "bytes": 1105,
+      "sha256": "4128116f91d19ad4e0866b22d0c6b4185966bee3cce9ff3d0f24af73235ead0b"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_1.2/report.json",
+      "bytes": 2004,
+      "sha256": "afc29263b42f11578574eb89c98cefd89ba7a9281256d7266dc1be6c32dd1d9f"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/004_sugar_box_1.2/trajectory.npz",
+      "bytes": 1274239,
+      "sha256": "3d362becaf239f71ce707d2a5bb8f304ab38ed158f11ad7e436b04f6f2c38776"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_0.8/plan.json",
+      "bytes": 1104,
+      "sha256": "58027b423ab698809d69b582a6363a0979bcf219a9bfb22b5bc943e9ec992792"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_0.8/report.json",
+      "bytes": 2018,
+      "sha256": "e1ac631fc634bd3d209ae11b3dab2de63774c820dff706b3e76435d4c1677254"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_0.8/trajectory.npz",
+      "bytes": 1078412,
+      "sha256": "d1e1433d41bc22761470eed703176b8bfc5a5c3191c0e3b9b2cbfe0ffdad53e8"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_1/plan.json",
+      "bytes": 1111,
+      "sha256": "029e967eacbc52b58474a7772e4dd0c2342628d541310c59aa124f3e3db4dcde"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_1/report.json",
+      "bytes": 2038,
+      "sha256": "1121840f33e1e9034b0247636b097604a94fd33727bb9c2f7f3fcfde70c0e788"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_1/trajectory.npz",
+      "bytes": 1204523,
+      "sha256": "58e16a751e771f6dd136bce88ec5a046ac8ee14d157587e68149a73a44e32959"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_1.2/plan.json",
+      "bytes": 1116,
+      "sha256": "f1ff5c6889c562595758722c1a6801e3271c435650735d86cb33786eaa869b90"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_1.2/report.json",
+      "bytes": 2024,
+      "sha256": "8255bddee43d428754971975fbec6a90259f6d8773c5475e0d7ef5bcd38747fe"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/006_mustard_bottle_1.2/trajectory.npz",
+      "bytes": 1219744,
+      "sha256": "97824284bcdcf2e75678a8b72759da1951cfcf03fb487284749448f02d8af978"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_0.8/plan.json",
+      "bytes": 1108,
+      "sha256": "7ec060401a8235b450e42e71445babfcdd772250007435bcd2b15e944b261d51"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_0.8/report.json",
+      "bytes": 2016,
+      "sha256": "00bdb02475df570e6a2ce273977e7cf6ba89fe90ab99c40d9fe062ff86913800"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_0.8/trajectory.npz",
+      "bytes": 1256682,
+      "sha256": "0296294632ed75bc6cd2e64d3f814300c27042082a39cef78317cfefef1ce3fb"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_1/plan.json",
+      "bytes": 1115,
+      "sha256": "253efdb6a263adf440c20c5db70686d1f7746c3e924c3dd42373dd77cc66b540"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_1/report.json",
+      "bytes": 2019,
+      "sha256": "87bc138b9b93e20f862e9a434f1409af46ee34fa8406b0a1487665e40bb26046"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_1/trajectory.npz",
+      "bytes": 1269515,
+      "sha256": "32892f0383a1281c0f4f9c82e4a2f094ead431e1f0be3967432f44b5abbd2d9e"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_1.2/plan.json",
+      "bytes": 1106,
+      "sha256": "b902c368717874e30e7464bc0e66e552b54eb6cc0baa109044067550964f3141"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_1.2/report.json",
+      "bytes": 2001,
+      "sha256": "83d8e54c22a249915bdb52aca18c4e3d82e24538f13c4e9ebdff05800491306c"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/013_apple_1.2/trajectory.npz",
+      "bytes": 1109520,
+      "sha256": "3172dfff557ed7c38a6443c226166558557609a72e36df9df1daa70d3e85192a"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_0.8/plan.json",
+      "bytes": 1105,
+      "sha256": "ac5c4ad1f780192ede9e906ea4d4bc0fdcbaa7ffa969a59ce39221cf65558650"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_0.8/report.json",
+      "bytes": 2044,
+      "sha256": "836556dfde4020f13594d4ac73d06502ec5d98a6575e550faee6f260cf7e665f"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_0.8/trajectory.npz",
+      "bytes": 1089203,
+      "sha256": "d0421551958c5fb7d058e44b0296c50734710cca34938c030df407d83eeec5ac"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_1/plan.json",
+      "bytes": 1110,
+      "sha256": "fc9a4834b8913b38853988b44d3d332f26361979d7d28cee6614dcce474fb722"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_1/report.json",
+      "bytes": 2010,
+      "sha256": "e1b60303381be2b818af96101b348c13d21d29b66989195cbeecfbbc923f1fa4"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_1/trajectory.npz",
+      "bytes": 1106121,
+      "sha256": "96aaeaf00909b7cc79f7e14b1cd98cdd4c77ec516073d7fbe645c687013426dd"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_1.2/plan.json",
+      "bytes": 1106,
+      "sha256": "5826da93b181af4336f65d3fe8631e139bbcf73e697b053877a66e9c0cc2f614"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_1.2/report.json",
+      "bytes": 2002,
+      "sha256": "3b2eddc62e60d17295ac2f2dc4d7741933d6c9374b87c96dc15ef9dc8bf128a3"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/025_mug_1.2/trajectory.npz",
+      "bytes": 1088625,
+      "sha256": "07b32722160e18bbf61890b92367e7c2175fbf412a9dadab4d1b9cb8267a9ba0"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/configuration.json",
+      "bytes": 3702,
+      "sha256": "80ee7b42c153accb831bcacbc454a0e3e39a99b3374d72a9c309425991b9821c"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/profile.json",
+      "bytes": 2341,
+      "sha256": "4e9313aa14a704ef16b7af2ae467a4506281632e656b62f0fce0f5d4e980d2a1"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/report.json",
+      "bytes": 28591,
+      "sha256": "8af117eb0dc268eb09897078100d45fb7493da7c43bc598eea0b9bcef26e8a35"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_four_objects_20261024/script_at_run.py",
+      "bytes": 15884,
+      "sha256": "014105534c1aa6162ab953f2c640c2250891c4e0fb97fa309dbf105b6cfd5adc"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/025_mug_1/model.mjb",
+      "bytes": 142721839,
+      "sha256": "f339367743be7cffc08c4459dfc5306981b8eb14872ee0550ca2947058fb7e8e"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/025_mug_1/plan.json",
+      "bytes": 1110,
+      "sha256": "fc9a4834b8913b38853988b44d3d332f26361979d7d28cee6614dcce474fb722"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/025_mug_1/report.json",
+      "bytes": 1944,
+      "sha256": "da1d3908824bbb7801b9616216e6e99e9cee6b721d71d190eb99926e4342815a"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/025_mug_1/trajectory.npz",
+      "bytes": 1105809,
+      "sha256": "5857a27d7b60e8fb3a1cc882fb0536e357b360c6d787d87373ec2c03ef42c6ff"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/boya_mug_original_speed.mp4",
+      "bytes": 982243,
+      "sha256": "d5c8e05804961c1587b5af01a0ee789b37e21854c726824e917d781dc095ac3d"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/boya_mug_original_speed.png",
+      "bytes": 106079,
+      "sha256": "4923b105280ef92663bdf9070ef51fe6e6bb24ddb133efd6b4056aa756ae4fc1"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/configuration.json",
+      "bytes": 3610,
+      "sha256": "e0bcb446d84c97ddf5a057c613a293d0aabd185fcbfef5108fc8f186984fd73c"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/profile.json",
+      "bytes": 2341,
+      "sha256": "4e9313aa14a704ef16b7af2ae467a4506281632e656b62f0fce0f5d4e980d2a1"
+    },
+    {
+      "path": "runs/cpu_stage_baseline_mug_replay_20261024/report.json",
+      "bytes": 2958,
+      "sha256": "efa8526a726c07fded1703dcfa9ea2ab3b734b78ef745a0bdb337a263baa516e"
+    },
+    {
+      "path": "runs/dexgraspbench_native_grasp_20261024_v2/core_bottle_523cddb320608c09a37f3fc191551700_states.npy",
+      "bytes": 111008,
+      "sha256": "717bf81c8a75c1e768ac50fd2866e088844d8bb9872c38c18653b5ecc91ef6cd"
+    },
+    {
+      "path": "runs/dexgraspbench_native_grasp_20261024_v2/core_can_be67418a10003cc9eae3efbc9dbeea_states.npy",
+      "bytes": 111008,
+      "sha256": "b2bbd1e8c1462095b409a024ec6993b18105fad4997109529c680d5e2065db17"
+    },
+    {
+      "path": "runs/dexgraspbench_native_grasp_20261024_v2/core_jar_58c9d6575d62fbaf12bc68f36f3bdd45_states.npy",
+      "bytes": 111008,
+      "sha256": "f196ed9da7c2711b18138f15f08071690a1e05984d961623d6535147503563e8"
+    },
+    {
+      "path": "runs/dexgraspbench_native_grasp_20261024_v2/report.json",
+      "bytes": 14541,
+      "sha256": "f29264cf472b3774b54d99474c86cc1c556dc1de22c054d000b4a1f085445000"
+    },
+    {
+      "path": "runs/dexgraspbench_native_grasp_20261024_v2/sem_Piano_438f64dd9ff80bfddd5efa4c0e7932e_states.npy",
+      "bytes": 111008,
+      "sha256": "a0e08c13ac17c42d9c85a13b309e68fc9e9de991873211a03de92f6fc65a3d91"
+    },
+    {
+      "path": "runs/dexgraspbench_native_grasp_20261024_v2/sem_ToyFigure_a3087c9105fe0878d18a6b3b9816ca14_states.npy",
+      "bytes": 111008,
+      "sha256": "9398f40ecb6f70851881c10c9cf9700f7c96555b53e73102575624487a5a9173"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/bottle_original_speed.mp4",
+      "bytes": 339894,
+      "sha256": "1de09e8c4a680a109037a44ff8c7677a4afe8638287cd896fac094c89fd13d2f"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/bottle_original_speed.png",
+      "bytes": 83778,
+      "sha256": "8b3e23c696501c8341d0df9073b3495768e429896e0132cfb7c01747f3a2cd94"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/core_bottle_523cddb320608c09a37f3fc191551700/model.mjb",
+      "bytes": 49676303,
+      "sha256": "ae1a4e1f32f7fb8749afc1c1cd8c6daae8699a8f27be7718e7ff6133d722b74c"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/core_bottle_523cddb320608c09a37f3fc191551700/trajectory.npz",
+      "bytes": 56873,
+      "sha256": "32da141918118862a13fab6a635825f58055fc2dbedca2646d4ef08a99378a14"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/core_can_be67418a10003cc9eae3efbc9dbeea/trajectory.npz",
+      "bytes": 56633,
+      "sha256": "a6473a5ff8d366f2fcabf01d30b9e3fa2ed08b014428b0d63edbc103d09256e4"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/core_jar_58c9d6575d62fbaf12bc68f36f3bdd45/trajectory.npz",
+      "bytes": 57162,
+      "sha256": "460bd981fc5abc9b727a38acad2e779da9804e9ad1e49220b2fd1d9f81f211cc"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/report.json",
+      "bytes": 29746,
+      "sha256": "de2f948139d483e958892a682cce28bea83b87dd23b674afee5fa0491d84dd16"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/sem_Piano_438f64dd9ff80bfddd5efa4c0e7932e/trajectory.npz",
+      "bytes": 54649,
+      "sha256": "573adb3aafcc2d8b75a032d280fc52d784cfddcea85012960fb95ee964be4be0"
+    },
+    {
+      "path": "runs/dexgraspbench_native_tabletop_20261024/sem_ToyFigure_a3087c9105fe0878d18a6b3b9816ca14/trajectory.npz",
+      "bytes": 57110,
+      "sha256": "270ef4942b8eeaecd673952f8f723aeab80fd5e294ad55f232784f09e0232c3b"
+    }
+  ],
+  "video": {
+    "fps": 25,
+    "interpolation": false,
+    "method": "Recorded actual qpos with mj_forward, original physical timeline, no dynamics rerun during rendering"
+  },
+  "remaining_limitations": [
+    "9/12 nominal Boya cases failed; no full object distribution or randomized robustness result",
+    "Mug 1.0 geometric least-squares reached its iteration budget without numerical convergence; physical execution separately passed",
+    "Sampled contact depths are 10 ms measurements, not every-substep penetration maxima",
+    "Native references use known successful grasps and different physics/protocol from Boya",
+    "Existing Warp contact/constraint discrepancies remain independent open work; strict original training reset still fails",
+    "No original BODex optimizer, learned blind-grasp success, full 30 s paper evaluation or hardware validation"
+  ]
+}

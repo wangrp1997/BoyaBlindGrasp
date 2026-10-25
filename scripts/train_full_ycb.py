@@ -1,0 +1,342 @@
+"""Train the full-YCB teacher at 4096 worlds with an explicit, audited Boya prior.
+
+This is the paper-based reconstruction, not the unavailable original environment.
+The time/update budgets are run-management choices, not published paper settings.
+Diagnostics sample policy boundaries, with an optional per-substep wrist trace;
+the task always checks wrist angles at every physics substep. Task snapshots support failure replay;
+they do not include the learner/RNN state needed for exact training continuation.
+"""
+
+import argparse
+import json
+import os
+import signal
+import time
+import traceback
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+import torch
+import warp as wp
+
+from boya_blind_grasp.datasets import sha256
+from boya_blind_grasp.diagnostics import TaskSnapshot, enable_wrist_trace
+from boya_blind_grasp.learning import TeacherPPO
+from boya_blind_grasp.robot import MIMIC_JOINTS, repository_root
+from boya_blind_grasp.task import ObjectBank, load_config
+from boya_blind_grasp.warp_task import WarpTask
+
+
+def write_json(path, value):
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2) + "\n")
+    temporary.replace(path)
+
+
+def memory(device):
+    free, total = torch.cuda.mem_get_info(device)
+    return {
+        "free_gib": free / 2**30,
+        "total_gib": total / 2**30,
+        "torch_allocated_gib": torch.cuda.memory_allocated(device) / 2**30,
+        "torch_reserved_gib": torch.cuda.memory_reserved(device) / 2**30,
+        "torch_peak_allocated_gib": torch.cuda.max_memory_allocated(device) / 2**30,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, required=True)
+    parser.add_argument("--prior", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--worlds", type=int, default=4096)
+    parser.add_argument("--iterations", type=int, default=2000)
+    parser.add_argument("--max-hours", type=float, default=4.0)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--capture-failure-snapshot", action="store_true")
+    parser.add_argument(
+        "--palm-ik-reference",
+        choices=("measured", "command", "bounded", "command_margin"),
+        help="Override the palm reference in the reproduction config",
+    )
+    parser.add_argument("--trace-wrist", action="store_true")
+    args = parser.parse_args()
+    if args.worlds < 1 or args.iterations < 1 or args.max_hours <= 0:
+        parser.error("Positive world count, iterations and time budget required")
+    args.output.mkdir(parents=True, exist_ok=True)
+    # launcher.json/stdout.log may already have been created by the detached launcher.
+    if any((args.output / name).exists() for name in ("protocol.json", "metrics.jsonl")):
+        raise FileExistsError("Use a fresh run directory; this entry point does not resume")
+    torch.set_num_threads(2)
+    started = time.monotonic()
+    stop_requested = False
+    env = trainer = None
+    last_action = None
+    before_step = None
+    wrist_trace = None
+    step_count = 0
+    status = {"pid": os.getpid(), "stage": "initializing", "worlds": args.worlds}
+
+    def set_status(stage, **extra):
+        status.update(stage=stage, wall_seconds=time.monotonic() - started, **extra)
+        write_json(args.output / "status.json", status)
+        print(json.dumps(status), flush=True)
+
+    def stop(_number, _frame):
+        nonlocal stop_requested
+        stop_requested = True
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    set_status("building_full_object_bank")
+    try:
+        config = load_config()
+        palm_reference = args.palm_ik_reference or config["task"].get(
+            "palm_ik_reference", "measured"
+        )
+        config["task"]["palm_ik_reference"] = palm_reference
+        config["prior"]["path"] = str(args.prior.resolve())
+        config["objects"]["ids"] = []
+        config["ppo"]["worlds"] = args.worlds
+        bank = ObjectBank(args.data_root, config, dataset="ycb")
+        write_json(args.output / "configuration.json", config)
+        write_json(args.output / "assets.json", bank.metadata)
+        protocol = {
+            "kind": "full_YCB_recurrent_PPO_teacher",
+            "source": "2609.31323v1 paper-based reconstruction",
+            "original_paper_environment": False,
+            "worlds": args.worlds,
+            "object_ids": sorted({v.object_id for v in bank.variants}),
+            "object_variants": len(bank.variants),
+            "scales": config["objects"]["scales"],
+            "data_root": str(args.data_root.resolve()),
+            "prior_path": str(args.prior.resolve()),
+            "prior_sha256": sha256(args.prior),
+            "prior_choice": "expanded Position rank 6, explicitly chosen for this run",
+            "beta": config["prior"]["beta"],
+            "iterations_cap": args.iterations,
+            "wall_hours_cap": args.max_hours,
+            "budget_provenance": "engineering run budget; paper update count unpublished",
+            "seed": args.seed,
+            "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+            "physics_dt": config["task"]["physics_dt"],
+            "policy_dt": config["task"]["physics_dt"] * config["task"]["policy_steps"],
+            "diagnostic_scope": (
+                "policy boundaries and per-substep angle check; optional wrist trace includes "
+                "actual speed, mimic error and forces"
+            ),
+            "capture_before_each_policy_step": args.capture_failure_snapshot,
+            "palm_ik_reference": palm_reference,
+            "per_substep_wrist_trace": args.trace_wrist,
+            "script_sha256": sha256(Path(__file__)),
+            "source_sha256": {
+                str(path.relative_to(repository_root())): sha256(path)
+                for path in sorted((repository_root() / "src/boya_blind_grasp").glob("*.py"))
+            },
+        }
+        write_json(args.output / "protocol.json", protocol)
+        set_status("allocating_4096_world_physics", variants=len(bank.variants))
+        env = WarpTask(bank, worlds=args.worlds, device=args.device, seed=args.seed)
+        set_status("initializing_teacher_and_reset", memory=memory(env.device))
+        trainer = TeacherPPO(env, seed=args.seed)
+        if args.trace_wrist:
+            set_status("capturing_wrist_diagnostics")
+            wrist_trace = enable_wrist_trace(env)
+        set_status("starting_full_scale_rollout", memory=memory(env.device))
+        wrist_dofs = env.palm_dofs[-2:]
+        pairs = [
+            (
+                int(env.reference.model.joint(c).qposadr[0]),
+                int(env.reference.model.joint(p).qposadr[0]),
+            )
+            for c, p in MIMIC_JOINTS
+        ]
+        diagnostic_names = (
+            "reward_mean",
+            "coverage_mean",
+            "height_mean_m",
+            "hold_fraction",
+            "wrist_overrun_max_deg",
+            "boundary_wrist_speed_max_rad_s",
+            "boundary_mimic_error_max_rad",
+            "boundary_constraints_max_per_world",
+        )
+        original_step = env.step
+        diagnostics = []
+        substep_diagnostics = []
+        variant_episodes = torch.zeros(len(bank.variants), dtype=torch.long, device=env.device)
+        variant_successes = torch.zeros_like(variant_episodes)
+
+        def monitored_step(action):
+            nonlocal step_count, last_action, before_step
+            if args.capture_failure_snapshot:
+                before_step = TaskSnapshot.capture(env)
+            last_action = action.detach().clone()
+            result = original_step(action)
+            _, reward, terminated, truncated, info = result
+            done = terminated | truncated
+            variant_episodes.add_(
+                torch.bincount(env.variant_index[done], minlength=len(bank.variants))
+            )
+            variant_successes.add_(
+                torch.bincount(
+                    env.variant_index[done & info["success"]], minlength=len(bank.variants)
+                )
+            )
+            mimic = torch.stack([(env.qpos[:, c] - env.qpos[:, p]).abs().max() for c, p in pairs])
+            diagnostic = (
+                torch.stack(
+                    (
+                        reward.mean(),
+                        info["coverage"].mean(),
+                        info["height"].mean(),
+                        info["hold"].mean(),
+                        torch.rad2deg(info["wrist_limit_violation_rad"].max()),
+                        env.qvel[:, wrist_dofs].abs().max(),
+                        mimic.max(),
+                        wp.to_torch(env.physics.data.nefc).max().float(),
+                    )
+                )
+                .cpu()
+                .tolist()
+            )
+            diagnostics.append(diagnostic)
+            if wrist_trace is not None:
+                substep_diagnostics.append({
+                    "wrist_speed_max_rad_s": float(wrist_trace.values[
+                        ..., wrist_trace.names.index("velocity_after")
+                    ].abs().max()),
+                    "mimic_error_max_rad": float(wrist_trace.mimic_error.max()),
+                    "constraint_J_nnz_excess": int(wrist_trace.jacobian_nnz_excess),
+                })
+            step_count += 1
+            if step_count <= 2 or step_count % 8 == 0:
+                set_status(
+                    "collecting",
+                    policy_steps=step_count,
+                    iteration=trainer.progress.iterations + 1,
+                    latest_boundary_diagnostics=dict(zip(diagnostic_names, diagnostic)),
+                    memory=memory(env.device),
+                )
+            return result
+
+        env.step = monitored_step
+        with (args.output / "metrics.jsonl").open("w") as log:
+            for iteration in range(args.iterations):
+                diagnostics.clear()
+                substep_diagnostics.clear()
+                iteration_started = time.monotonic()
+                rollout = trainer.collect()
+                set_status("updating_PPO", iteration=iteration + 1)
+                training = trainer.update(rollout)
+                sampled = np.asarray(diagnostics)
+                record = {
+                    **asdict(trainer.progress),
+                    **training,
+                    "wall_seconds": time.monotonic() - started,
+                    "iteration_seconds": time.monotonic() - iteration_started,
+                    "rollout_reward_mean": float(rollout["reward"].mean()),
+                    "boundary_diagnostics_mean": dict(
+                        zip(diagnostic_names, sampled.mean(0).tolist())
+                    ),
+                    "boundary_diagnostics_max": dict(
+                        zip(diagnostic_names, sampled.max(0).tolist())
+                    ),
+                    "memory": memory(env.device),
+                }
+                if substep_diagnostics:
+                    record["substep_diagnostics_max"] = {
+                        key: max(row[key] for row in substep_diagnostics)
+                        for key in substep_diagnostics[0]
+                    }
+                log.write(json.dumps(record) + "\n")
+                log.flush()
+                trainer.save(args.output / "latest.pt")
+                if (iteration + 1) % 25 == 0:
+                    trainer.save(args.output / f"teacher_{iteration + 1:06d}.pt")
+                write_json(
+                    args.output / "per_variant_training_outcomes.json",
+                    [
+                        {
+                            "object_id": v.object_id,
+                            "scale": v.scale,
+                            "episodes": int(episodes),
+                            "successful_episodes": int(successes),
+                        }
+                        for v, episodes, successes in zip(
+                            bank.variants,
+                            variant_episodes.cpu().tolist(),
+                            variant_successes.cpu().tolist(),
+                            strict=True,
+                        )
+                    ],
+                )
+                set_status(
+                    "checkpoint_saved",
+                    progress=asdict(trainer.progress),
+                    memory=record["memory"],
+                    last_iteration_seconds=record["iteration_seconds"],
+                )
+                print(json.dumps(record), flush=True)
+                del rollout
+                if stop_requested or time.monotonic() - started >= args.max_hours * 3600:
+                    break
+        set_status(
+            "finished",
+            progress=asdict(trainer.progress),
+            reason="stop_requested" if stop_requested else "run_budget_reached",
+        )
+    except BaseException as error:
+        failure = {
+            "error": str(error),
+            "traceback": traceback.format_exc(),
+            "stage": status.get("stage"),
+            "progress": asdict(trainer.progress) if trainer is not None else None,
+        }
+        if env is not None:
+            failure["policy_steps_completed"] = step_count
+            failed_worlds = (env.wrist_violation > 0).nonzero().flatten().cpu().tolist()
+            failure["wrist_overrun_worlds"] = [
+                {
+                    "world": world,
+                    "overrun_deg": float(torch.rad2deg(env.wrist_violation[world])),
+                    "object_id": env.bank.variants[int(env.variant_index[world])].object_id,
+                    "scale": env.bank.variants[int(env.variant_index[world])].scale,
+                    "phase": "lift" if bool(env.phase[world]) else "reach",
+                    "engaged": bool(env.engaged[world]),
+                    "score": float(last_action[world, -1]) if last_action is not None else None,
+                    "palm_position": env.site_position[world].detach().cpu().tolist(),
+                    "active_palm_goal": env.active_goal[world].detach().cpu().tolist(),
+                    "object_position": env.object_position[world].detach().cpu().tolist(),
+                }
+                for world in failed_worlds
+            ]
+            np.savez_compressed(
+                args.output / "state_after_failure.npz",
+                qpos=env.qpos.detach().cpu().numpy(),
+                qvel=env.qvel.detach().cpu().numpy(),
+                variant_index=env.variant_index.detach().cpu().numpy(),
+                wrist_violation=env.wrist_violation.detach().cpu().numpy(),
+            )
+            if before_step is not None:
+                before_step.save(args.output / "before_failure.npz")
+            if wrist_trace is not None:
+                np.savez_compressed(
+                    args.output / "failure_wrist_trace.npz",
+                    values=wrist_trace.values.detach().cpu().numpy(),
+                    names=np.array(wrist_trace.names),
+                    mimic_error=wrist_trace.mimic_error.detach().cpu().numpy(),
+                )
+            if trainer is not None and last_action is not None:
+                np.save(
+                    args.output / "last_action.npy", last_action.cpu().numpy(), allow_pickle=False
+                )
+        write_json(args.output / "failure.json", failure)
+        set_status("failed", error=str(error), progress=failure["progress"])
+        raise
+
+
+if __name__ == "__main__":
+    main()

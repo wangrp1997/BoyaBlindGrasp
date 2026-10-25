@@ -200,7 +200,7 @@ class WristTrace:
             mask &= column == self.dofs[None, None, :]
         else:
             jacobian = jacobian[:, :, self.dofs]
-        limit = (jacobian * wp.to_torch(d.efc.force)[:, :, None] * mask).sum(dim=1)
+        limit = (jacobian * wp.to_torch(d.efc.force)[:, :, None]).masked_fill(~mask, 0).sum(1)
         contact = self._row_torque(env, (5, 6, 7))
         equality = self._row_torque(env, (0,))
         mimic = torch.zeros(env.worlds, device=env.device)
@@ -246,7 +246,7 @@ class WristTrace:
         jacobian = wp.to_torch(d.efc.J)
         if not env.physics.model.is_sparse:
             dense = jacobian[:, :, self.dofs]
-            return (dense * force[:, :, None] * mask[:, :, None]).sum(dim=1)
+            return (dense * force[:, :, None]).masked_fill(~mask[:, :, None], 0).sum(1)
         values, columns = jacobian[:, 0], wp.to_torch(d.efc.J_colind)[:, 0]
         row_address = wp.to_torch(d.efc.J_rowadr).long()
         row_count = wp.to_torch(d.efc.J_rownnz).long()
@@ -259,14 +259,17 @@ class WristTrace:
         for offset in range(24):
             address = (row_address + offset).clamp(0, width - 1)
             valid = mask & (row_count > offset)
-            entry = values.gather(1, address) * force * valid
+            entry = (values.gather(1, address) * force).masked_fill(~valid, 0)
             column = columns.gather(1, address)
             for index, dof in enumerate(self.dof_ids):
                 torque[:, index] = torque[:, index] + entry.masked_fill(column != dof, 0).sum(1)
         observed = row_count.masked_fill(~mask, 0)
-        self.jacobian_nnz_excess = torch.maximum(
+        # Keep the accumulator allocation alive through CUDA graph capture.
+        # Rebinding it can free the graph's first input and let later temporary
+        # tensors reuse that address, corrupting subsequent replay statistics.
+        self.jacobian_nnz_excess.copy_(torch.maximum(
             self.jacobian_nnz_excess, (observed - 24).clamp(min=0).max()
-        )
+        ))
         return torque
 
 
@@ -278,4 +281,5 @@ def enable_wrist_trace(env):
         saved = TaskSnapshot.capture(env)
         env._capture_physics()
         saved.restore(env)
+        env.wrist_trace.jacobian_nnz_excess.zero_()
     return env.wrist_trace

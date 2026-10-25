@@ -1,0 +1,334 @@
+{
+  "date": "2026-10-23",
+  "recorded_at_local": "2026-10-23T10:16:57.376371+08:00",
+  "source_baseline_commit": "db14bb50792c3ee010153243e276001b6a412499",
+  "source_baseline_clean_on_entry": true,
+  "paper": "2609.31323v1",
+  "paper_pdf_sha256": "87d802ff1e95e39a6b589eb04e0ffd4139f69c2cf9e75671491744164830dbd5",
+  "paper_url": "https://arxiv.org/html/2609.31323v1",
+  "project_url": "https://blindgraspreflex.github.io/",
+  "official_project_code_status_observed": "Code (Coming Soon)",
+  "formal_training_started_by_review": false,
+  "default_physics_or_control_changed": false,
+  "checks": {
+    "pip_check": "passed",
+    "ruff": "passed",
+    "inspect_asset_hashes": 69,
+    "pytest": {
+      "command": "CUDA_VISIBLE_DEVICES=0 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q",
+      "passed": 89,
+      "warnings": 1,
+      "seconds": 31.76,
+      "warning": "warp/_src/types.py:3728 RuntimeWarning: overflow encountered in cast",
+      "stage": "after_offline_script_fix"
+    },
+    "pytest_runs": [
+      {
+        "command": "CUDA_VISIBLE_DEVICES=0 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q",
+        "passed": 89,
+        "warnings": 4,
+        "seconds": 31.91,
+        "warning": "warp/_src/types.py:3728 RuntimeWarning: overflow encountered in cast",
+        "stage": "before_offline_script_fix"
+      },
+      {
+        "command": "CUDA_VISIBLE_DEVICES=0 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q",
+        "passed": 89,
+        "warnings": 1,
+        "seconds": 31.76,
+        "warning": "warp/_src/types.py:3728 RuntimeWarning: overflow encountered in cast",
+        "stage": "after_offline_script_fix"
+      }
+    ]
+  },
+  "sugar_recheck": {
+    "same_recorded_and_default_config": true,
+    "same_model_fingerprint": "f2b11034d9a17d07f4b1dad09a6d2b7ccd1baf377a8c34005c1e25e17b6bc37c",
+    "peak_abs_wrist_speed_rad_s": 15.75173736662004,
+    "peak_wrist_sample": {
+      "time": 4.759999999999924,
+      "lift_phase": 1.0,
+      "palm_x": 0.010190369598730894,
+      "palm_y": 0.10676140601947173,
+      "palm_z": 0.763584610377128,
+      "palm_vx": -0.6782788238831803,
+      "palm_vy": -0.4868292299055116,
+      "palm_vz": -1.2109227035373955,
+      "object_x": 0.18096300004589896,
+      "object_y": 0.21978268655033728,
+      "object_z": 0.7001628364096377,
+      "object_vx": 0.6597848685517005,
+      "object_vy": -0.49795960284559726,
+      "object_vz": 0.4276745060525604,
+      "FAJ3_q": -0.18316441972018463,
+      "FAJ1_q": -0.05017297229830006,
+      "FAJ3_qvel": -15.75173736662004,
+      "FAJ1_qvel": 14.917936344121074,
+      "FAJ3_qcmd": -0.2617775163613379,
+      "FAJ1_qcmd": -0.01622831731385643,
+      "mimic_error": 0.33562919769693134
+    },
+    "max_abs_palm_command_speed_rad_s": [
+      0.48174606232628814,
+      0.4885744754692112
+    ],
+    "max_mimic_error_rad": 0.33920204915234164,
+    "previous_trace_object_position_max_abs_difference_m": 0.0,
+    "case": {
+      "object": "004_sugar_box",
+      "scale": 1.2,
+      "seconds": 6.215999999999992,
+      "trained_policy": false,
+      "failure": null,
+      "initial_object": [
+        0.24976082721313395,
+        0.1502490450393252,
+        0.7032507589170348
+      ],
+      "first_engaged": {
+        "time": 1.8649999999999054,
+        "palm_target_error_m": 0.13889353519761694
+      },
+      "first_robot_object_contact": {
+        "time": 2.1219999999998773,
+        "engaged": true,
+        "palm_object_distance_m": 0.23470058398837013,
+        "bodies": [
+          "ffdistal",
+          "object"
+        ]
+      },
+      "max_penetration_m": {
+        "robot_table": 0.002338179953951691,
+        "robot_self": 0.014937435969691038,
+        "robot_object": 0.011959376912450526
+      },
+      "worst_self_contact": {
+        "bodies": [
+          "thdistal",
+          "ffmiddle"
+        ],
+        "time": 4.766999999999927
+      },
+      "wrist_min_deg": [
+        -13.740152355335075,
+        -13.634032142015391
+      ],
+      "wrist_max_deg": [
+        8.214397114603567,
+        9.019991661635519
+      ],
+      "max_wrist_violation_deg": 0.0,
+      "max_object_displacement_m": 0.1343913362409359,
+      "peak_object_lift_m": 0.012940741303988368,
+      "peak_inner_coverage": 5.0,
+      "object_goal_error_m": 0.6564252548132046,
+      "hold_seconds": 0.0,
+      "scripted_task_success": false,
+      "warnings": 0
+    }
+  },
+  "new_dexycb_fit": {
+    "unique_labels": 750,
+    "labels": 750,
+    "subjects": [
+      "20200709-subject-01",
+      "20200813-subject-02",
+      "20200820-subject-03",
+      "20200903-subject-04",
+      "20200908-subject-05",
+      "20200918-subject-06"
+    ],
+    "splits": [
+      "fit"
+    ],
+    "human_joints_finite": true,
+    "source_label_hashes_reverified": true,
+    "priors": {
+      "position": {
+        "samples": 999,
+        "new_converged": 750,
+        "prior_sha256": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1",
+        "prior_hash_matches_report": true,
+        "fit_sha256_matches_metadata": true,
+        "mean_matches_fit": true,
+        "orthogonal_max_abs_error": 9.992007221626409e-16,
+        "fit_subjects": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "test_subject_10_used": false,
+        "recomputed_validation_mix_clip": {
+          "frames": 125,
+          "over_2mm": 0,
+          "max_m": 0.00020067752752541982
+        },
+        "validation_matches_report": true,
+        "original_finite_only_filter_matches_saved_fit": false,
+        "fixed_convergence_filter_matches_saved_fit": true,
+        "fixed_reused_fit_frames": 249,
+        "excluded_reused_budget_exhausted": 1
+      },
+      "vector": {
+        "samples": 1000,
+        "new_converged": 750,
+        "prior_sha256": "ba942323d54362a00fde4ae9f12e3587662a392638c6e078efeb8bbb6728a242",
+        "prior_hash_matches_report": true,
+        "fit_sha256_matches_metadata": true,
+        "mean_matches_fit": true,
+        "orthogonal_max_abs_error": 1.1102230246251565e-15,
+        "fit_subjects": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "test_subject_10_used": false,
+        "recomputed_validation_mix_clip": {
+          "frames": 125,
+          "over_2mm": 2,
+          "max_m": 0.002411936293318066
+        },
+        "validation_matches_report": true,
+        "original_finite_only_filter_matches_saved_fit": true,
+        "fixed_convergence_filter_matches_saved_fit": true,
+        "fixed_reused_fit_frames": 250,
+        "excluded_reused_budget_exhausted": 0
+      }
+    }
+  },
+  "existing_learning_log_progress": [
+    {
+      "path": "runs/prior_pilot_2026-10-22/no_prior_seed0/metrics.jsonl",
+      "records": 2,
+      "final_progress": {
+        "iterations": 2,
+        "transitions": 4096,
+        "episodes": 0,
+        "successful_episodes": 0
+      }
+    },
+    {
+      "path": "runs/reproduction/final_student/metrics.jsonl",
+      "records": 1,
+      "final_progress": {
+        "iterations": 1,
+        "transitions": 64,
+        "episodes": 0,
+        "successful_episodes": 0
+      }
+    },
+    {
+      "path": "runs/reproduction/final_teacher/metrics.jsonl",
+      "records": 1,
+      "final_progress": {
+        "iterations": 1,
+        "transitions": 64,
+        "episodes": 0,
+        "successful_episodes": 0
+      }
+    },
+    {
+      "path": "runs/reproduction/student_smoke/metrics.jsonl",
+      "records": 2,
+      "final_progress": {
+        "iterations": 2,
+        "transitions": 128,
+        "episodes": 0,
+        "successful_episodes": 0
+      }
+    },
+    {
+      "path": "runs/reproduction/teacher_smoke/metrics.jsonl",
+      "records": 4,
+      "final_progress": {
+        "iterations": 4,
+        "transitions": 1024,
+        "episodes": 8,
+        "successful_episodes": 0
+      }
+    },
+    {
+      "path": "runs/wrist_runtime_v2_2026-10-22/ppo_no_prior_seed0/metrics.jsonl",
+      "records": 4,
+      "final_progress": {
+        "iterations": 4,
+        "transitions": 8192,
+        "episodes": 64,
+        "successful_episodes": 0
+      }
+    }
+  ],
+  "source_sha256": {
+    "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+    "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+    "src/boya_blind_grasp/control.py": "a9b1da820705896b68c48e12f2d14d090fc85955471a9962eba2cdacd11a0d41",
+    "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+    "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+    "src/boya_blind_grasp/diagnostics.py": "ced355baaf5c856f771b47bcdb2376ac1de4f6c709a7c992e82516ec50188ef5",
+    "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+    "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+    "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+    "src/boya_blind_grasp/learning.py": "53f2df7147a6914ee6ec6ee35014703063e9c07fbda8e7d9fa8cbfc2fee5c605",
+    "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+    "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+    "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+    "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+    "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+    "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+    "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+    "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+    "src/boya_blind_grasp/task.py": "df5c7fcf96309ee1f4ec82e57b3b9a706f3bfd9e2852373a909c28c78622ff26",
+    "src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+    "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+    "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+    "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+    "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+    "src/boya_blind_grasp/warp_task.py": "40923b754bbf06c81f52ab645b09d6de137d476c75aab27111fb8eb56f32f148"
+  },
+  "local_artifacts": {
+    "runs/handoff_review_20261023/prior_filter_check.json": "b30ca700ae988b0bea06eb5c59b08bda610a8c483ae585795526ba8c51903914",
+    "runs/handoff_review_20261023/recheck_sugar.py": "52fb306be64dae13ce00a074e6e9ae11bf40fdd4d9c9e8420ff3f5251d03e842",
+    "runs/handoff_review_20261023/sugar_dynamics_recheck.png": "add51dad8093dc084122c17f15f89fc3a6ad91465470ed19663c720d80ba87fa",
+    "runs/handoff_review_20261023/sugar_recheck.json": "fcdabd8b60f412e131f956d84cfcb09a297c31c9c7b0f387e79b0b0a0b83e796",
+    "runs/handoff_review_20261023/sugar_trace.npz": "03aee527fee48959148201098989a12688eaf119bf0f744d8b337cf335bc0c22"
+  },
+  "scope_limits": [
+    "Paper-based reconstruction; original MJCF and full numeric recipe unavailable",
+    "No formal PPO or DAgger training in this review",
+    "Existing successful physics checks do not validate all contacts or real hardware",
+    "Offline PCA collision audit is not a grasp performance result",
+    "Large dataset archives were not rehashed during this review"
+  ],
+  "offline_script_fix": {
+    "path": "scripts/expand_prior_coverage.py",
+    "sha256": "86c09ce545d51b3f9b5008a49a0336bc8d383df5c7ad6a9653cdd94987eb1d17",
+    "problem": "Finite-only filter reuses frozen Position original_index=74 despite NLopt status=5; saved prior had already excluded it",
+    "fix": "Read aligned frozen solver report and require convergence and finite postures",
+    "validation": {
+      "position": {
+        "reused_frames": 249,
+        "combined_frames": 999,
+        "saved_fit_postures_exact_match": true,
+        "excluded_budget_exhausted": 1
+      },
+      "vector": {
+        "reused_frames": 250,
+        "combined_frames": 1000,
+        "saved_fit_postures_exact_match": true,
+        "excluded_budget_exhausted": 0
+      }
+    },
+    "existing_prior_files_changed": false
+  }
+}

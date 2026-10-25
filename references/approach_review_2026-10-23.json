@@ -1,0 +1,120 @@
+{
+  "source_capture": "runs/wrist_peak_video_4096_20261023_135223",
+  "source_motion_sha256": "03f9dfdb4712adba657bae68844ad468b238c3a10c5810de78d93871b5ff4fe2",
+  "script_sha256": "166df7ea80674e8be57e61a9aaaaf29fe047355df5daf626c5c6f2dbe54bf0aa",
+  "random_draw_reconstruction": {
+    "variant": 200,
+    "offset": [
+      0.00011340260243741795,
+      0.07058645784854889,
+      0.13661932945251465
+    ],
+    "spawn_xy": [
+      0.23289108276367188,
+      0.1202029138803482
+    ],
+    "multipliers": {
+      "mass_multiplier": 1.163728952407837,
+      "gain_multiplier": 0.9704958200454712,
+      "speed_multiplier": 0.962582528591156
+    },
+    "events": [],
+    "reach_goal_max_error_m": 6.956811082758918e-08
+  },
+  "first_engaged_s": 1.7639999475479127,
+  "first_lift_s": 1.8489999303817748,
+  "first_robot_object_contact_geometry": {
+    "index": 1846,
+    "time_s": 1.8469999389648437,
+    "minimum_distance_m": -0.0003300562962516105,
+    "source": "CPU geometry on saved GPU pose; 2 ms sampling"
+  },
+  "max_unengaged_finger_error_rad": 0.000676039548125118,
+  "object_first_ms_speed_m_s": 0.15174539387226105,
+  "panels": [
+    {
+      "time_s": 0.001,
+      "engaged": false,
+      "phase": "reach",
+      "palm_estimate_distance_m": 0.5217100355476971,
+      "finger_max_deviation_from_open_deg": 0.0008298679841565492,
+      "index_flexion_deg": [
+        0.00031913398660550474,
+        -6.268968093316312e-05
+      ]
+    },
+    {
+      "time_s": 1.4999999732971192,
+      "engaged": false,
+      "phase": "reach",
+      "palm_estimate_distance_m": 0.30611156041532167,
+      "finger_max_deviation_from_open_deg": 0.0031245818434844056,
+      "index_flexion_deg": [
+        -0.00022088641677782812,
+        -0.00038839212667572134
+      ]
+    },
+    {
+      "time_s": 1.7639999475479127,
+      "engaged": true,
+      "phase": "reach",
+      "palm_estimate_distance_m": 0.2696190166530758,
+      "finger_max_deviation_from_open_deg": 0.00017386570866201434,
+      "index_flexion_deg": [
+        -1.6274460864280146e-05,
+        -2.6232089350798223e-06
+      ]
+    },
+    {
+      "time_s": 1.9999999217987061,
+      "engaged": true,
+      "phase": "lift",
+      "palm_estimate_distance_m": 0.2778882079945322,
+      "finger_max_deviation_from_open_deg": 19.74840769256113,
+      "index_flexion_deg": [
+        18.597840128757678,
+        18.602612723440227
+      ]
+    },
+    {
+      "time_s": 2.5000005855560303,
+      "engaged": true,
+      "phase": "reach",
+      "palm_estimate_distance_m": 0.26326294926816995,
+      "finger_max_deviation_from_open_deg": 50.03387542997422,
+      "index_flexion_deg": [
+        39.10598854571955,
+        36.10579380184559
+      ]
+    },
+    {
+      "time_s": 3.4930019130706786,
+      "engaged": true,
+      "phase": "reach",
+      "palm_estimate_distance_m": 0.16891536596521722,
+      "finger_max_deviation_from_open_deg": 56.64901353264818,
+      "index_flexion_deg": [
+        46.63516561501306,
+        42.14084649963131
+      ]
+    }
+  ],
+  "artifacts_sha256": {
+    "report.json": "00543d6b4e02dad1b8a7a28ff51c8b96ef2a77a24032b69907d7102a8ecb9646",
+    "approach_sequence.png": "702130e4eea18a9ba384e00b1faba88ed8e86b1e893cd48edf839840ac642bcc"
+  },
+  "validation": {
+    "ruff": "passed",
+    "saved_pose_rendering": true,
+    "physics_resimulation": false,
+    "task_or_controller_changes": false
+  },
+  "first_contact_original_gpu_trace": {
+    "time_s": 1.8469999389648437,
+    "torque_FAJ3_FAJ1_Nm": [
+      0.03205914422869682,
+      -0.07692625373601913
+    ],
+    "threshold_abs_Nm": 1e-06
+  }
+}

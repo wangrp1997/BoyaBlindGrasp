@@ -36,6 +36,15 @@ def euler_xyz_quat(euler):
     )
 
 
+def yaw_support_quat(yaw, template):
+    """Compose a world vertical yaw with a WXYZ stable-support quaternion."""
+    c, s = (yaw * .5).cos(), (yaw * .5).sin()
+    w, x, y, z = template.unbind(-1)
+    result = torch.stack((c * w - s * z, c * x - s * y,
+                          c * y + s * x, c * z + s * w), -1)
+    return result / torch.linalg.vector_norm(result, dim=-1, keepdim=True)
+
+
 def rotation_log(matrix):
     """SO(3) log including near pi; choose the best-conditioned quaternion chart."""
     m = matrix

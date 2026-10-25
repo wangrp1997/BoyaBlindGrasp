@@ -13,6 +13,7 @@ dependencies = ["numpy>=2.4,<3", "mujoco==3.16.0"]
 warp = ["mujoco-warp==3.16.0", "warp-lang==1.18.0"]
 assets = ["pycollada==0.9.3", "msgpack>=1.1,<2", "zstandard>=0.25,<1"]
 learning = ["torch>=2.6,<3"]
+baseline = ["scipy>=1.16,<2"]
 retargeting = ["dex-retargeting==0.5.0", "pin==4.1.0", "torch>=2.6,<3"]
 dev = ["pytest>=8,<10", "ruff>=0.17,<0.18"]
 

@@ -1,0 +1,4945 @@
+{
+  "date": "2026-10-24",
+  "scope": "object support diagnosis, no default task or installed package edits",
+  "versions": {
+    "mujoco": "3.16.0",
+    "mujoco-warp": "3.16.0",
+    "warp-lang": "1.18.0",
+    "numpy": "2.5.4",
+    "torch": "2.14.1"
+  },
+  "physical_gpu": 1,
+  "physics_dt": 0.001,
+  "seconds_per_trajectory": 1.0,
+  "runs": {
+    "object_support_cause_20261024_v1": {
+      "scope": "isolated recorded 4s object states, zero solver warmstart",
+      "diagnostic_only": true,
+      "results": [
+        {
+          "object_id": "073-g_lego_duplo",
+          "world": 745,
+          "case": "box",
+          "weight_N": 0.5403563544273376,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.9687144300139012,
+              "final_velocity": [
+                2.38116697096368e-08,
+                -1.155424526567898e-09,
+                -8.527181950945669e-13,
+                -2.2632349960427041e-10,
+                -5.356421375369446e-10,
+                -2.6979356896570632e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0010059897541212447,
+              "contact_normal_horizontal_p95": 9.22863098117086e-05,
+              "contact_distance_range_m": [
+                -0.0010763172832101153,
+                -2.0604861366124716e-05
+              ],
+              "mean_support_force_N": [
+                -2.052601901745762e-05,
+                -0.001860147747186298,
+                0.5395165719593712
+              ],
+              "support_force_z_range_N": [
+                0.35677665352581517,
+                0.9924795355153136
+              ],
+              "max_acceleration": [
+                1.612994535159199,
+                8.83940023966686,
+                8.208154384508738,
+                45.95396788869411,
+                392.89747154696573,
+                23.152938584969444
+              ],
+              "solver_iterations_range": [
+                0,
+                7
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.9687091400297869,
+              "final_velocity": [
+                2.4998432217343296e-08,
+                3.6853036011394607e-09,
+                -1.2332531441955588e-11,
+                -3.1400058265530987e-09,
+                -7.3361127552393875e-09,
+                6.00574404029207e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0010062878391026925,
+              "contact_normal_horizontal_p95": 9.225815575277935e-05,
+              "contact_distance_range_m": [
+                -0.0010763172832101153,
+                -2.060489458577397e-05
+              ],
+              "mean_support_force_N": [
+                -2.0525953647971227e-05,
+                -0.0018601474805483567,
+                0.5395165719587385
+              ],
+              "support_force_z_range_N": [
+                0.35706936050556437,
+                0.9925435697068737
+              ],
+              "max_acceleration": [
+                1.6129304094602255,
+                8.839494338614156,
+                8.20816041560981,
+                45.95491825062021,
+                392.89172541202595,
+                23.15412486123865
+              ],
+              "solver_iterations_range": [
+                0,
+                6
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 22.02522850036621,
+              "final_velocity": [
+                -0.0004701032012235373,
+                0.012228742241859436,
+                -0.011797617189586163,
+                -0.09808430075645447,
+                -0.7929024696350098,
+                -0.018741033971309662
+              ],
+              "contact_count_range": [
+                0,
+                3
+              ],
+              "steps_without_contacts": 38,
+              "contact_normal_horizontal_max": 0.06911193579435349,
+              "contact_normal_horizontal_p95": 0.06890948861837387,
+              "contact_distance_range_m": [
+                -0.0012170970439910889,
+                -0.0003247261047363281
+              ],
+              "mean_support_force_N": [
+                -4.785475175594911e-05,
+                -0.0011895601637661457,
+                0.5388825535774231
+              ],
+              "support_force_z_range_N": [
+                0.0,
+                1.6865949630737305
+              ],
+              "max_acceleration": [
+                2.8794915676116943,
+                8.366153717041016,
+                20.809595108032227,
+                185.87835693359375,
+                567.2825927734375,
+                59.743900299072266
+              ],
+              "solver_iterations_range": [
+                1,
+                10
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "world": 745,
+          "case": "plane",
+          "weight_N": 0.5403563544273376,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.9686170209221594,
+              "final_velocity": [
+                1.2655828904092487e-11,
+                5.1519261334760666e-11,
+                -8.433833783545245e-13,
+                -2.186363232704085e-10,
+                -5.174378961511889e-10,
+                1.198118318478766e-10
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.0010763172832101153,
+                -2.0604861305284494e-05
+              ],
+              "mean_support_force_N": [
+                -2.0527329919433182e-05,
+                -0.0018601476807051794,
+                0.5395165719593717
+              ],
+              "support_force_z_range_N": [
+                0.3567044059596194,
+                0.9927404638532047
+              ],
+              "max_acceleration": [
+                1.6173219070652405,
+                8.850670433165234,
+                8.212891457224842,
+                45.89089873527887,
+                392.6674456689475,
+                23.10794519428339
+              ],
+              "solver_iterations_range": [
+                0,
+                7
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.9686122709641496,
+              "final_velocity": [
+                1.1939003119622454e-09,
+                4.872590672424359e-09,
+                -1.2040624524436854e-11,
+                -3.061465192971707e-09,
+                -7.176647270646484e-09,
+                8.781340954973656e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.0010763172832101153,
+                -2.0604894514053562e-05
+              ],
+              "mean_support_force_N": [
+                -2.0527264853891597e-05,
+                -0.0018601474151499764,
+                0.539516571958755
+              ],
+              "support_force_z_range_N": [
+                0.35696499424870376,
+                0.9928037743466629
+              ],
+              "max_acceleration": [
+                1.6172585860275244,
+                8.850763615850026,
+                8.212897425627412,
+                45.89184264736211,
+                392.66174725983166,
+                23.109130668455304
+              ],
+              "solver_iterations_range": [
+                0,
+                6
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.9417001008987427,
+              "final_velocity": [
+                -0.0003866712504532188,
+                0.0017664068145677447,
+                0.0005061216070316732,
+                -0.003744871122762561,
+                0.07731609791517258,
+                -0.00345191010273993
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.001076340675354004,
+                -4.410743713378906e-06
+              ],
+              "mean_support_force_N": [
+                -5.87429640290793e-05,
+                -0.0017605304019525647,
+                0.5395551919937134
+              ],
+              "support_force_z_range_N": [
+                0.3140007257461548,
+                0.9928176999092102
+              ],
+              "max_acceleration": [
+                1.8508613109588623,
+                8.850988388061523,
+                8.213383674621582,
+                46.13324737548828,
+                392.66888427734375,
+                23.108768463134766
+              ],
+              "solver_iterations_range": [
+                1,
+                8
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "061_foam_brick",
+          "world": 579,
+          "case": "box",
+          "weight_N": 1.8861253022460933,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.6664681061603779,
+              "final_velocity": [
+                5.124486026730931e-07,
+                -4.902302342662556e-07,
+                2.2598992781066215e-12,
+                -4.5244009823276255e-09,
+                -2.7943078957997446e-09,
+                5.466980384578444e-07
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0019112606615280896,
+              "contact_normal_horizontal_p95": 0.0006843151801283031,
+              "contact_distance_range_m": [
+                -0.0007034748426383297,
+                -8.299655329890854e-06
+              ],
+              "mean_support_force_N": [
+                -0.00020607752347829485,
+                0.003000697616325601,
+                1.8848303589757163
+              ],
+              "support_force_z_range_N": [
+                1.5727828772514623,
+                3.6444327697864902
+              ],
+              "max_acceleration": [
+                0.9714916347137786,
+                2.7880684962171145,
+                9.145238173371407,
+                12.191073395477234,
+                93.65695073004015,
+                43.99534062098956
+              ],
+              "solver_iterations_range": [
+                0,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.666468106154577,
+              "final_velocity": [
+                5.141157605907911e-07,
+                -4.864338523238053e-07,
+                -1.1103831307404511e-10,
+                6.460657694856033e-08,
+                4.972649142418504e-08,
+                5.455020102355361e-07
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0019112606589728582,
+              "contact_normal_horizontal_p95": 0.0006843159717946714,
+              "contact_distance_range_m": [
+                -0.0007034748426383297,
+                -8.299657576427144e-06
+              ],
+              "mean_support_force_N": [
+                -0.0002060772029412171,
+                0.0030006983462391736,
+                1.8848303589539328
+              ],
+              "support_force_z_range_N": [
+                1.572782877251159,
+                3.6444327697895686
+              ],
+              "max_acceleration": [
+                0.9714916347222154,
+                2.7880684962144215,
+                9.145238173371933,
+                12.191073395588157,
+                93.65695072984798,
+                43.995340620941924
+              ],
+              "solver_iterations_range": [
+                0,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 8.668130874633789,
+              "final_velocity": [
+                -0.002886785427108407,
+                -6.967550871195272e-05,
+                -0.0024868447799235582,
+                0.22684268653392792,
+                0.3727506399154663,
+                -0.1488300859928131
+              ],
+              "contact_count_range": [
+                0,
+                3
+              ],
+              "steps_without_contacts": 15,
+              "contact_normal_horizontal_max": 0.023588059470057487,
+              "contact_normal_horizontal_p95": 0.023424753919243813,
+              "contact_distance_range_m": [
+                -0.0008679330348968506,
+                -0.0005334913730621338
+              ],
+              "mean_support_force_N": [
+                -0.0006838792469352484,
+                0.003055326407775283,
+                1.8846031427383423
+              ],
+              "support_force_z_range_N": [
+                0.0,
+                3.4384713172912598
+              ],
+              "max_acceleration": [
+                5.639423370361328,
+                7.548943996429443,
+                9.8100004196167,
+                402.38348388671875,
+                423.3194274902344,
+                49.32114791870117
+              ],
+              "solver_iterations_range": [
+                1,
+                7
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "061_foam_brick",
+          "world": 579,
+          "case": "plane",
+          "weight_N": 1.8861253022460933,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.6664603938921372,
+              "final_velocity": [
+                2.125204358718077e-11,
+                4.859447099822742e-11,
+                2.2754232886578698e-12,
+                -1.377538087659576e-09,
+                -1.0458347982132363e-09,
+                -1.4095111409415073e-10
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.0007034748426383297,
+                -8.29963385684529e-06
+              ],
+              "mean_support_force_N": [
+                -0.00020617604561810941,
+                0.003000791880067108,
+                1.8848303589757185
+              ],
+              "support_force_z_range_N": [
+                1.5728138842902946,
+                3.644541459095204
+              ],
+              "max_acceleration": [
+                0.9657189823142269,
+                2.787813961979941,
+                9.14580346085037,
+                12.269345144622736,
+                93.49767956518576,
+                44.00050059778154
+              ],
+              "solver_iterations_range": [
+                0,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.6664604049555153,
+              "final_velocity": [
+                1.6922033672032723e-09,
+                3.851151445731352e-09,
+                -1.1160821134239868e-10,
+                6.80394522247441e-08,
+                5.1634798686055964e-08,
+                -1.3991592019486499e-09
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.0007034748426383297,
+                -8.299636076181116e-06
+              ],
+              "mean_support_force_N": [
+                -0.00020617572435169065,
+                0.0030007926111679183,
+                1.8848303589538218
+              ],
+              "support_force_z_range_N": [
+                1.5728138842903827,
+                3.644541459098318
+              ],
+              "max_acceleration": [
+                0.9657189823228703,
+                2.78781396197717,
+                9.145803460850916,
+                12.269345144736489,
+                93.49767956498843,
+                44.000500597732874
+              ],
+              "solver_iterations_range": [
+                0,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.6661517024040222,
+              "final_velocity": [
+                2.087632253733318e-07,
+                -5.482390861288877e-07,
+                1.9430784959695302e-05,
+                -2.977936446768581e-06,
+                -1.933181738422718e-05,
+                -6.598152424430737e-08
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.0007035136222839355,
+                -8.58306884765625e-06
+              ],
+              "mean_support_force_N": [
+                -0.00020597064576577395,
+                0.0030004940927028656,
+                1.884832501411438
+              ],
+              "support_force_z_range_N": [
+                1.5727020502090454,
+                3.6447126865386963
+              ],
+              "max_acceleration": [
+                0.9658724665641785,
+                2.787738561630249,
+                9.146636009216309,
+                12.271373748779297,
+                93.49166870117188,
+                44.00075912475586
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "008_pudding_box",
+          "world": 764,
+          "case": "box",
+          "weight_N": 0.41552726660156264,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.488851646281621,
+              "final_velocity": [
+                0.0005979148161426403,
+                -0.0001690255835819168,
+                -0.0003862562849961135,
+                0.0011809873828099397,
+                -0.042087542442905995,
+                0.000869642156919162
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0017209533757608967,
+              "contact_normal_horizontal_p95": 0.0015864685245757506,
+              "contact_distance_range_m": [
+                -0.000527034322701736,
+                -1.4806955639379282e-05
+              ],
+              "mean_support_force_N": [
+                -0.00013349844078165005,
+                0.00015442043588336928,
+                0.4158941048622144
+              ],
+              "support_force_z_range_N": [
+                0.33880922709677236,
+                0.8358194698676655
+              ],
+              "max_acceleration": [
+                1.657350204597544,
+                1.3799489523674409,
+                9.922493288494495,
+                107.22860522495013,
+                134.6607689869476,
+                21.5699267341331
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.488851646281621,
+              "final_velocity": [
+                -0.0003397495358635356,
+                7.736574375850845e-06,
+                0.00022661852115457706,
+                -0.006174856060495093,
+                0.021609240101043627,
+                0.00020614978621602662
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0017209533757608967,
+              "contact_normal_horizontal_p95": 0.0015858374495515372,
+              "contact_distance_range_m": [
+                -0.000527034322701736,
+                -1.4806955639379282e-05
+              ],
+              "mean_support_force_N": [
+                -0.00017321557688550887,
+                0.00016190764244145134,
+                0.41592006471878573
+              ],
+              "support_force_z_range_N": [
+                0.3388092270967724,
+                0.8358194698676655
+              ],
+              "max_acceleration": [
+                1.6573502045975437,
+                1.3799489523674406,
+                9.922493288494495,
+                107.22860522495013,
+                134.66076898694763,
+                21.5699267341331
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 8.358784675598145,
+              "final_velocity": [
+                0.004911154508590698,
+                -0.003974602557718754,
+                -0.006586638744920492,
+                0.1521574705839157,
+                0.35862845182418823,
+                0.08246280997991562
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.02761521376669407,
+              "contact_normal_horizontal_p95": 0.027585918083786964,
+              "contact_distance_range_m": [
+                -0.0005397498607635498,
+                -0.00046455860137939453
+              ],
+              "mean_support_force_N": [
+                4.6756915253354236e-05,
+                -4.9765221774578094e-06,
+                0.4156459867954254
+              ],
+              "support_force_z_range_N": [
+                0.13505898416042328,
+                0.7970520853996277
+              ],
+              "max_acceleration": [
+                2.3546268939971924,
+                1.403647780418396,
+                9.00724983215332,
+                152.48109436035156,
+                382.79248046875,
+                10.908245086669922
+              ],
+              "solver_iterations_range": [
+                2,
+                5
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "008_pudding_box",
+          "world": 764,
+          "case": "plane",
+          "weight_N": 0.41552726660156264,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.48885464470611395,
+              "final_velocity": [
+                -0.00023655711052348813,
+                -0.0003169671963171187,
+                -1.9228488099088348e-05,
+                -0.02586451556662998,
+                0.00910369980043681,
+                0.0003320116387986544
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.0005270345825636458,
+                -1.4807188914889302e-05
+              ],
+              "mean_support_force_N": [
+                -0.00016884460171369078,
+                0.00014815399613245323,
+                0.4159096512492901
+              ],
+              "support_force_z_range_N": [
+                0.3387607987735597,
+                0.8358299332927517
+              ],
+              "max_acceleration": [
+                1.6602884151391868,
+                1.3788223041769692,
+                9.922740314883246,
+                107.1197913293205,
+                134.79772258290956,
+                21.56626857508418
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.48885464470611395,
+              "final_velocity": [
+                -0.0002071896036926261,
+                -0.00027784344036838624,
+                -1.6089227265126478e-05,
+                -0.02262279705160428,
+                0.008041918820433742,
+                0.00034548995319514536
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.0005270345825636458,
+                -1.4807188914889302e-05
+              ],
+              "mean_support_force_N": [
+                -0.00016760066696951847,
+                0.00014981118138918776,
+                0.4159097842205924
+              ],
+              "support_force_z_range_N": [
+                0.3387607987735597,
+                0.8358299332927517
+              ],
+              "max_acceleration": [
+                1.6602884151391868,
+                1.3788223041769692,
+                9.922740314883246,
+                107.1197913293205,
+                134.79772258290956,
+                21.56626857508418
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.4888363182544708,
+              "final_velocity": [
+                -0.00015897469711489975,
+                0.00041354401037096977,
+                0.00024620816111564636,
+                0.023260608315467834,
+                0.018178608268499374,
+                0.0001440209016436711
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -0.0005270242691040039,
+                -1.4901161193847656e-05
+              ],
+              "mean_support_force_N": [
+                -0.0001701696019154042,
+                0.00017064261191990227,
+                0.4159207046031952
+              ],
+              "support_force_z_range_N": [
+                0.3387540280818939,
+                0.8358268141746521
+              ],
+              "max_acceleration": [
+                1.6603277921676636,
+                1.3788782358169556,
+                9.922664642333984,
+                107.1259765625,
+                134.80165100097656,
+                21.5662899017334
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        }
+      ],
+      "script_sha256": "3a0c40081bbd51d2dbc227b6fb1266e0adc1f4cb370685082dc3f3708ca8144d"
+    },
+    "object_support_cause_20261024_controls": {
+      "scope": "isolated recorded 4s object states, zero solver warmstart",
+      "diagnostic_only": true,
+      "results": [
+        {
+          "object_id": "006_mustard_bottle",
+          "world": 336,
+          "case": "box",
+          "weight_N": 0.36664003212890633,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.1236960580139538,
+              "final_velocity": [
+                -0.00057659837261457,
+                -0.00023264499190017758,
+                1.2889694455228333e-05,
+                0.0035034378975712923,
+                -0.009694920404660088,
+                3.6988592333382524e-05
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0012332330102702933,
+              "contact_normal_horizontal_p95": 0.000395994156483711,
+              "contact_distance_range_m": [
+                -6.946938625551624e-05,
+                -2.0058025836378057e-05
+              ],
+              "mean_support_force_N": [
+                0.00013187307897211798,
+                -0.00013992706362995515,
+                0.3666141567061271
+              ],
+              "support_force_z_range_N": [
+                0.36299719285561466,
+                0.3754442387969698
+              ],
+              "max_acceleration": [
+                1.1339988651329607,
+                0.3906355288921912,
+                0.23556965918916176,
+                5.898848611684091,
+                17.71186182663044,
+                1.3856360196127933
+              ],
+              "solver_iterations_range": [
+                1,
+                2
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.12369490063971102,
+              "final_velocity": [
+                -0.0005765982349932823,
+                -0.00023264533298096208,
+                1.2889694458175178e-05,
+                0.0035034378975647698,
+                -0.009694920404627216,
+                3.698859235380564e-05
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0012332330102702933,
+              "contact_normal_horizontal_p95": 0.00039599410262700926,
+              "contact_distance_range_m": [
+                -6.946938625551624e-05,
+                -2.0057978234455653e-05
+              ],
+              "mean_support_force_N": [
+                0.00013187308411559173,
+                -0.00013992707637754616,
+                0.3666141567061282
+              ],
+              "support_force_z_range_N": [
+                0.36299719285561466,
+                0.3754442387969698
+              ],
+              "max_acceleration": [
+                1.1339988651329607,
+                0.39054976845109535,
+                0.23556965918916176,
+                5.912809790823896,
+                17.71186182663044,
+                1.3856360196127933
+              ],
+              "solver_iterations_range": [
+                1,
+                1
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.27660316228866577,
+              "final_velocity": [
+                -0.008460705168545246,
+                -0.001021128031425178,
+                0.0014832153683528304,
+                0.009090988896787167,
+                -0.1354769617319107,
+                -0.0006261931266635656
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.05149335414171219,
+              "contact_normal_horizontal_p95": 0.05108024179935455,
+              "contact_distance_range_m": [
+                -8.797645568847656e-05,
+                -7.62939453125e-06
+              ],
+              "mean_support_force_N": [
+                -0.00016006091027520597,
+                -0.00016425532521679997,
+                0.36667367815971375
+              ],
+              "support_force_z_range_N": [
+                0.3460707366466522,
+                0.4136878550052643
+              ],
+              "max_acceleration": [
+                2.184922933578491,
+                2.2428083419799805,
+                1.2588337659835815,
+                38.34673309326172,
+                35.14070129394531,
+                7.745406627655029
+              ],
+              "solver_iterations_range": [
+                1,
+                3
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "world": 336,
+          "case": "plane",
+          "weight_N": 0.36664003212890633,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.1237385695535249,
+              "final_velocity": [
+                -0.0005764390350748029,
+                -0.00023256192723344115,
+                1.2891912777027714e-05,
+                0.003504100387262138,
+                -0.009697044258699397,
+                3.7206120846162744e-05
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -6.946938625551624e-05,
+                -2.005869814936112e-05
+              ],
+              "mean_support_force_N": [
+                0.00013187903407106802,
+                -0.00013992395916185305,
+                0.3666141567890359
+              ],
+              "support_force_z_range_N": [
+                0.36299656528828406,
+                0.3754460081740506
+              ],
+              "max_acceleration": [
+                1.1342880445827095,
+                0.3906715240883988,
+                0.23561700150759698,
+                5.899991655645523,
+                17.706708761124005,
+                1.3814706196891386
+              ],
+              "solver_iterations_range": [
+                1,
+                2
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.12373747770173955,
+              "final_velocity": [
+                -0.0005764389053266627,
+                -0.00023256224882155373,
+                1.289191277582616e-05,
+                0.003504100387185672,
+                -0.009697044258652704,
+                3.720612084742837e-05
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -6.946938625551624e-05,
+                -2.005865322862732e-05
+              ],
+              "mean_support_force_N": [
+                0.00013187903892028976,
+                -0.00013992397118092327,
+                0.3666141567890353
+              ],
+              "support_force_z_range_N": [
+                0.36299656528828406,
+                0.3754460081740506
+              ],
+              "max_acceleration": [
+                1.1342880445827095,
+                0.3905907847231238,
+                0.23561700150759698,
+                5.913143804889405,
+                17.706708761124005,
+                1.3814706196891386
+              ],
+              "solver_iterations_range": [
+                1,
+                1
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.11864295601844788,
+              "final_velocity": [
+                -0.0006826926837675273,
+                -0.00026127550518140197,
+                4.582607289194129e-06,
+                0.0038191531784832478,
+                -0.011189819313585758,
+                3.302953336969949e-05
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -6.949901580810547e-05,
+                -1.8596649169921875e-05
+              ],
+              "mean_support_force_N": [
+                0.00012794525537174195,
+                -0.00014109232870396227,
+                0.36661434173583984
+              ],
+              "support_force_z_range_N": [
+                0.3629881739616394,
+                0.37544459104537964
+              ],
+              "max_acceleration": [
+                1.1349300146102905,
+                0.3879842460155487,
+                0.23557689785957336,
+                5.870916843414307,
+                17.717296600341797,
+                1.3813276290893555
+              ],
+              "solver_iterations_range": [
+                1,
+                1
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "025_mug",
+          "world": 3421,
+          "case": "box",
+          "weight_N": 1.0727708674987793,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.05783354618404659,
+              "final_velocity": [
+                -6.08841759036098e-07,
+                -4.1002279408453615e-07,
+                -1.7380310748713086e-12,
+                -2.927525183181689e-09,
+                7.33723145105833e-10,
+                -8.941399195425752e-07
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0005675827243152468,
+              "contact_normal_horizontal_p95": 0.000530838032147634,
+              "contact_distance_range_m": [
+                -9.081732958049482e-05,
+                -8.07757032939005e-06
+              ],
+              "mean_support_force_N": [
+                4.269689415230544e-07,
+                3.854716113459088e-07,
+                1.0725669760579908
+              ],
+              "support_force_z_range_N": [
+                1.0590714889732484,
+                1.1160963384478555
+              ],
+              "max_acceleration": [
+                0.010513352586753849,
+                0.0076463045761765575,
+                0.39619165926961525,
+                0.23363169786100535,
+                0.18516340343859605,
+                0.0004701821923473321
+              ],
+              "solver_iterations_range": [
+                0,
+                2
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.05783354618404659,
+              "final_velocity": [
+                -6.092986186236931e-07,
+                -4.065359682024023e-07,
+                -1.0324319050233576e-10,
+                -2.766093911227603e-08,
+                -9.815519506303942e-09,
+                -8.880467435754161e-07
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0005675827243152468,
+              "contact_normal_horizontal_p95": 0.0005308388110281771,
+              "contact_distance_range_m": [
+                -9.081732958049482e-05,
+                -8.077527305028198e-06
+              ],
+              "mean_support_force_N": [
+                4.2691898172120856e-07,
+                3.858529125922277e-07,
+                1.0725669760468914
+              ],
+              "support_force_z_range_N": [
+                1.0590714889732484,
+                1.1160963384478555
+              ],
+              "max_acceleration": [
+                0.010513352586753849,
+                0.0076463045761765575,
+                0.39619165926961525,
+                0.23363169786100535,
+                0.18516340343859605,
+                0.0004701821923473321
+              ],
+              "solver_iterations_range": [
+                0,
+                2
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.061457131057977676,
+              "final_velocity": [
+                -0.00014443835243582726,
+                -9.509427036391571e-05,
+                0.003253546077758074,
+                0.0027640280313789845,
+                -0.0024093519896268845,
+                -1.4502742487820797e-05
+              ],
+              "contact_count_range": [
+                0,
+                3
+              ],
+              "steps_without_contacts": 85,
+              "contact_normal_horizontal_max": 0.0009544236236251891,
+              "contact_normal_horizontal_p95": 0.000688270665705204,
+              "contact_distance_range_m": [
+                -0.00015234947204589844,
+                -1.2874603271484375e-05
+              ],
+              "mean_support_force_N": [
+                -1.5311048628063872e-05,
+                -9.967618098016828e-06,
+                1.0729236602783203
+              ],
+              "support_force_z_range_N": [
+                0.0,
+                1.9649004936218262
+              ],
+              "max_acceleration": [
+                0.1919489949941635,
+                0.13848695158958435,
+                9.8100004196167,
+                4.240349292755127,
+                3.3818109035491943,
+                0.005299325566738844
+              ],
+              "solver_iterations_range": [
+                1,
+                3
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "025_mug",
+          "world": 3421,
+          "case": "plane",
+          "weight_N": 1.0727708674987793,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.057837598287229536,
+              "final_velocity": [
+                -3.926965435428179e-12,
+                3.091497305764419e-11,
+                -1.728064678152772e-12,
+                -4.4379452866978143e-10,
+                -1.862787555138939e-10,
+                2.5632738257250246e-11
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -9.081732958049482e-05,
+                -8.0775547967038e-06
+              ],
+              "mean_support_force_N": [
+                4.935482982280994e-07,
+                4.303129643720878e-07,
+                1.0725669760579921
+              ],
+              "support_force_z_range_N": [
+                1.0590718187136439,
+                1.1160942250964703
+              ],
+              "max_acceleration": [
+                0.010860633164554392,
+                0.00790165291600016,
+                0.3961723336356678,
+                0.23284481809409074,
+                0.1844083058616861,
+                0.0005406633241120678
+              ],
+              "solver_iterations_range": [
+                0,
+                2
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.05783764690420113,
+              "final_velocity": [
+                -4.5824467213217583e-10,
+                3.499100909892868e-09,
+                -1.0270510412892907e-10,
+                -2.5040772459154477e-08,
+                -1.0674958686452144e-08,
+                6.096809407089906e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -9.081732958049482e-05,
+                -8.077511707949014e-06
+              ],
+              "mean_support_force_N": [
+                4.934986163932037e-07,
+                4.306922272503855e-07,
+                1.0725669760469496
+              ],
+              "support_force_z_range_N": [
+                1.0590718187136439,
+                1.1160942250964703
+              ],
+              "max_acceleration": [
+                0.010860633164554392,
+                0.00790165291600016,
+                0.3961723336356678,
+                0.23284481809409074,
+                0.1844083058616861,
+                0.0005406633241120678
+              ],
+              "solver_iterations_range": [
+                0,
+                2
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.05754296854138374,
+              "final_velocity": [
+                5.07317508890992e-07,
+                2.605614568551573e-08,
+                1.853837602538988e-05,
+                -3.7957497625029646e-06,
+                1.1110085324617103e-05,
+                -5.737848240983112e-08
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -9.083747863769531e-05,
+                -8.344650268554688e-06
+              ],
+              "mean_support_force_N": [
+                5.491190790962719e-07,
+                4.331755860675912e-07,
+                1.0725663900375366
+              ],
+              "support_force_z_range_N": [
+                1.059004545211792,
+                1.1161081790924072
+              ],
+              "max_acceleration": [
+                0.011022968217730522,
+                0.008092671632766724,
+                0.3963005542755127,
+                0.23731160163879395,
+                0.18719317018985748,
+                0.0005214934353716671
+              ],
+              "solver_iterations_range": [
+                1,
+                2
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "world": 3172,
+          "case": "box",
+          "weight_N": 0.7592014512062073,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.0012069296712605253,
+              "final_velocity": [
+                -1.2513831531541834e-08,
+                1.4779686038663392e-09,
+                -2.51454045135272e-13,
+                2.337362942469703e-10,
+                -8.94952746012396e-11,
+                8.279210024049612e-10
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 9.223560871636552e-06,
+              "contact_normal_horizontal_p95": 9.157367146281881e-06,
+              "contact_distance_range_m": [
+                -2.5064596980262088e-05,
+                -2.231083157633318e-05
+              ],
+              "mean_support_force_N": [
+                -1.8357374900039515e-08,
+                -1.1218723446816898e-08,
+                0.7591931370790062
+              ],
+              "support_force_z_range_N": [
+                0.7584970630461533,
+                0.7592014529707165
+              ],
+              "max_acceleration": [
+                3.268155113418793e-05,
+                0.00011634229599555431,
+                0.009101731614382685,
+                0.0008287888449261208,
+                0.0012024095671834367,
+                7.717710333832989e-06
+              ],
+              "solver_iterations_range": [
+                0,
+                1
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.001206931720085267,
+              "final_velocity": [
+                -9.64474242586661e-09,
+                -7.460503900227105e-10,
+                -3.204131239552312e-11,
+                2.8728324109670585e-08,
+                -1.0799875570838266e-08,
+                1.031573464891688e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 9.223560871636552e-06,
+              "contact_normal_horizontal_p95": 9.157435072037363e-06,
+              "contact_distance_range_m": [
+                -2.5064596980262088e-05,
+                -2.231074554892576e-05
+              ],
+              "mean_support_force_N": [
+                -1.8135334470613564e-08,
+                -1.1390841535264496e-08,
+                0.7591931370765451
+              ],
+              "support_force_z_range_N": [
+                0.7584970630461533,
+                0.7592016114842571
+              ],
+              "max_acceleration": [
+                3.268155113418793e-05,
+                0.00011634229599555431,
+                0.009101731614382685,
+                0.0008287888449261208,
+                0.0012024095671834367,
+                7.717710333832989e-06
+              ],
+              "solver_iterations_range": [
+                0,
+                1
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.06604194641113281,
+              "final_velocity": [
+                1.8058531168207992e-06,
+                1.4635872958024265e-07,
+                0.0011378423077985644,
+                1.910238825075794e-05,
+                7.81251674197847e-06,
+                3.764404343797878e-09
+              ],
+              "contact_count_range": [
+                0,
+                3
+              ],
+              "steps_without_contacts": 30,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -9.119510650634766e-05,
+                -2.2649765014648438e-05
+              ],
+              "mean_support_force_N": [
+                7.320363692997489e-07,
+                -2.0121689203733695e-07,
+                0.7592821717262268
+              ],
+              "support_force_z_range_N": [
+                0.0,
+                1.1785131692886353
+              ],
+              "max_acceleration": [
+                0.005941398441791534,
+                0.001035230467095971,
+                9.8100004196167,
+                0.07141132652759552,
+                0.009199615567922592,
+                4.120278754271567e-05
+              ],
+              "solver_iterations_range": [
+                1,
+                2
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "world": 3172,
+          "case": "plane",
+          "weight_N": 0.7592014512062073,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.0012069248622014843,
+              "final_velocity": [
+                3.109856620678955e-11,
+                -2.4050999241457558e-11,
+                -2.4913291044448964e-13,
+                2.2808096917996331e-10,
+                -8.52231299349387e-11,
+                4.502370590771979e-12
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -2.5064596980262088e-05,
+                -2.2310831529814834e-05
+              ],
+              "mean_support_force_N": [
+                -1.7386515660947614e-08,
+                -1.1334965593852543e-08,
+                0.7591931370790067
+              ],
+              "support_force_z_range_N": [
+                0.7584970627506407,
+                0.7592014529716918
+              ],
+              "max_acceleration": [
+                3.5877195235035165e-05,
+                0.00011684585685986381,
+                0.00910173543284183,
+                0.0008270618399155088,
+                0.0012038554892939315,
+                7.924980552007035e-06
+              ],
+              "solver_iterations_range": [
+                0,
+                1
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.001206957811000171,
+              "final_velocity": [
+                2.890824593037927e-09,
+                -2.240869534108979e-09,
+                -3.192321273096331e-11,
+                2.8621973674758418e-08,
+                -1.0758237374780015e-08,
+                2.0746822406659902e-10
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -2.5064596980262088e-05,
+                -2.231074493852514e-05
+              ],
+              "mean_support_force_N": [
+                -1.7165199845491747e-08,
+                -1.1506526434701902e-08,
+                0.7591931370765549
+              ],
+              "support_force_z_range_N": [
+                0.7584970627506407,
+                0.7592016114870876
+              ],
+              "max_acceleration": [
+                3.5877195235035165e-05,
+                0.00011684585685986381,
+                0.00910173543284183,
+                0.0008270618399155088,
+                0.0012038554892939315,
+                7.924980552007035e-06
+              ],
+              "solver_iterations_range": [
+                0,
+                1
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.00095367431640625,
+              "final_velocity": [
+                1.491188612590122e-07,
+                1.5017992893717746e-07,
+                1.6672955098329112e-05,
+                1.1292620456515579e-06,
+                2.161396196243004e-06,
+                5.594475549486333e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0,
+              "contact_normal_horizontal_p95": 0.0,
+              "contact_distance_range_m": [
+                -2.5093555450439453e-05,
+                -2.2590160369873047e-05
+              ],
+              "mean_support_force_N": [
+                -1.1974726099595046e-08,
+                -1.2149802941507915e-08,
+                0.7592002153396606
+              ],
+              "support_force_z_range_N": [
+                0.7585297226905823,
+                0.7592253684997559
+              ],
+              "max_acceleration": [
+                0.0008591219666413963,
+                0.0007248638430610299,
+                0.00868082046508789,
+                0.00826358050107956,
+                0.008000369183719158,
+                5.076098386780359e-05
+              ],
+              "solver_iterations_range": [
+                1,
+                1
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        }
+      ],
+      "face_angle_override_rad": null,
+      "script_sha256": "742da71613bbfbf432a92ab768b7edf7619d6fb1e32fd0444ce89d8f89517a09"
+    },
+    "object_support_cause_20261024_face0016": {
+      "scope": "isolated recorded 4s object states, zero solver warmstart",
+      "diagnostic_only": true,
+      "results": [
+        {
+          "object_id": "073-g_lego_duplo",
+          "world": 745,
+          "case": "box",
+          "weight_N": 0.5403563544273376,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.9687144300139012,
+              "final_velocity": [
+                2.38116697096368e-08,
+                -1.155424526567898e-09,
+                -8.527181950945669e-13,
+                -2.2632349960427041e-10,
+                -5.356421375369446e-10,
+                -2.6979356896570632e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0010059897541212447,
+              "contact_normal_horizontal_p95": 9.22863098117086e-05,
+              "contact_distance_range_m": [
+                -0.0010763172832101153,
+                -2.0604861366124716e-05
+              ],
+              "mean_support_force_N": [
+                -2.052601901745762e-05,
+                -0.001860147747186298,
+                0.5395165719593712
+              ],
+              "support_force_z_range_N": [
+                0.35677665352581517,
+                0.9924795355153136
+              ],
+              "max_acceleration": [
+                1.612994535159199,
+                8.83940023966686,
+                8.208154384508738,
+                45.95396788869411,
+                392.89747154696573,
+                23.152938584969444
+              ],
+              "solver_iterations_range": [
+                0,
+                7
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.9687091400297869,
+              "final_velocity": [
+                2.4998432217343296e-08,
+                3.6853036011394607e-09,
+                -1.2332531441955588e-11,
+                -3.1400058265530987e-09,
+                -7.3361127552393875e-09,
+                6.00574404029207e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0010062878391026925,
+              "contact_normal_horizontal_p95": 9.225815575277935e-05,
+              "contact_distance_range_m": [
+                -0.0010763172832101153,
+                -2.060489458577397e-05
+              ],
+              "mean_support_force_N": [
+                -2.0525953647971227e-05,
+                -0.0018601474805483567,
+                0.5395165719587385
+              ],
+              "support_force_z_range_N": [
+                0.35706936050556437,
+                0.9925435697068737
+              ],
+              "max_acceleration": [
+                1.6129304094602255,
+                8.839494338614156,
+                8.20816041560981,
+                45.95491825062021,
+                392.89172541202595,
+                23.15412486123865
+              ],
+              "solver_iterations_range": [
+                0,
+                6
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 2.978886842727661,
+              "final_velocity": [
+                0.00028237851802259684,
+                0.0050420151092112064,
+                0.00029352959245443344,
+                0.02997891791164875,
+                0.05065536126494408,
+                0.016404392197728157
+              ],
+              "contact_count_range": [
+                0,
+                3
+              ],
+              "steps_without_contacts": 12,
+              "contact_normal_horizontal_max": 0.0025773111265152693,
+              "contact_normal_horizontal_p95": 0.0016490769339725375,
+              "contact_distance_range_m": [
+                -0.0010763704776763916,
+                -3.8743019104003906e-07
+              ],
+              "mean_support_force_N": [
+                -2.318321458005812e-05,
+                -0.001592199900187552,
+                0.5395532846450806
+              ],
+              "support_force_z_range_N": [
+                0.0,
+                1.1080619096755981
+              ],
+              "max_acceleration": [
+                2.592111587524414,
+                8.839557647705078,
+                10.306492805480957,
+                119.11405944824219,
+                392.8937683105469,
+                31.135696411132812
+              ],
+              "solver_iterations_range": [
+                1,
+                8
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "061_foam_brick",
+          "world": 579,
+          "case": "box",
+          "weight_N": 1.8861253022460933,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.6664681061603779,
+              "final_velocity": [
+                5.124486026730931e-07,
+                -4.902302342662556e-07,
+                2.2598992781066215e-12,
+                -4.5244009823276255e-09,
+                -2.7943078957997446e-09,
+                5.466980384578444e-07
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0019112606615280896,
+              "contact_normal_horizontal_p95": 0.0006843151801283031,
+              "contact_distance_range_m": [
+                -0.0007034748426383297,
+                -8.299655329890854e-06
+              ],
+              "mean_support_force_N": [
+                -0.00020607752347829485,
+                0.003000697616325601,
+                1.8848303589757163
+              ],
+              "support_force_z_range_N": [
+                1.5727828772514623,
+                3.6444327697864902
+              ],
+              "max_acceleration": [
+                0.9714916347137786,
+                2.7880684962171145,
+                9.145238173371407,
+                12.191073395477234,
+                93.65695073004015,
+                43.99534062098956
+              ],
+              "solver_iterations_range": [
+                0,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.666468106154577,
+              "final_velocity": [
+                5.141157605907911e-07,
+                -4.864338523238053e-07,
+                -1.1103831307404511e-10,
+                6.460657694856033e-08,
+                4.972649142418504e-08,
+                5.455020102355361e-07
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0019112606589728582,
+              "contact_normal_horizontal_p95": 0.0006843159717946714,
+              "contact_distance_range_m": [
+                -0.0007034748426383297,
+                -8.299657576427144e-06
+              ],
+              "mean_support_force_N": [
+                -0.0002060772029412171,
+                0.0030006983462391736,
+                1.8848303589539328
+              ],
+              "support_force_z_range_N": [
+                1.572782877251159,
+                3.6444327697895686
+              ],
+              "max_acceleration": [
+                0.9714916347222154,
+                2.7880684962144215,
+                9.145238173371933,
+                12.191073395588157,
+                93.65695072984798,
+                43.995340620941924
+              ],
+              "solver_iterations_range": [
+                0,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.666510283946991,
+              "final_velocity": [
+                -9.062275552196297e-08,
+                -3.1993030802368594e-07,
+                1.8590282707009465e-05,
+                9.534108613706849e-08,
+                6.214098903001286e-06,
+                -3.810959015027038e-07
+              ],
+              "contact_count_range": [
+                2,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0015473306411877275,
+              "contact_normal_horizontal_p95": 0.0004944619722664356,
+              "contact_distance_range_m": [
+                -0.0007035136222839355,
+                -8.612871170043945e-06
+              ],
+              "mean_support_force_N": [
+                -0.00020559057884383947,
+                0.0030012649949640036,
+                1.8848276138305664
+              ],
+              "support_force_z_range_N": [
+                0.7097745537757874,
+                3.6446025371551514
+              ],
+              "max_acceleration": [
+                2.1316587924957275,
+                3.4742648601531982,
+                9.146062850952148,
+                223.83714294433594,
+                207.1890869140625,
+                43.995521545410156
+              ],
+              "solver_iterations_range": [
+                1,
+                5
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "008_pudding_box",
+          "world": 764,
+          "case": "box",
+          "weight_N": 0.41552726660156264,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.488851646281621,
+              "final_velocity": [
+                0.0005979148161426403,
+                -0.0001690255835819168,
+                -0.0003862562849961135,
+                0.0011809873828099397,
+                -0.042087542442905995,
+                0.000869642156919162
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0017209533757608967,
+              "contact_normal_horizontal_p95": 0.0015864685245757506,
+              "contact_distance_range_m": [
+                -0.000527034322701736,
+                -1.4806955639379282e-05
+              ],
+              "mean_support_force_N": [
+                -0.00013349844078165005,
+                0.00015442043588336928,
+                0.4158941048622144
+              ],
+              "support_force_z_range_N": [
+                0.33880922709677236,
+                0.8358194698676655
+              ],
+              "max_acceleration": [
+                1.657350204597544,
+                1.3799489523674409,
+                9.922493288494495,
+                107.22860522495013,
+                134.6607689869476,
+                21.5699267341331
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.488851646281621,
+              "final_velocity": [
+                -0.0003397495358635356,
+                7.736574375850845e-06,
+                0.00022661852115457706,
+                -0.006174856060495093,
+                0.021609240101043627,
+                0.00020614978621602662
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0017209533757608967,
+              "contact_normal_horizontal_p95": 0.0015858374495515372,
+              "contact_distance_range_m": [
+                -0.000527034322701736,
+                -1.4806955639379282e-05
+              ],
+              "mean_support_force_N": [
+                -0.00017321557688550887,
+                0.00016190764244145134,
+                0.41592006471878573
+              ],
+              "support_force_z_range_N": [
+                0.3388092270967724,
+                0.8358194698676655
+              ],
+              "max_acceleration": [
+                1.6573502045975437,
+                1.3799489523674406,
+                9.922493288494495,
+                107.22860522495013,
+                134.66076898694763,
+                21.5699267341331
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.5610294938087463,
+              "final_velocity": [
+                -1.9736236936296336e-05,
+                0.0010999327059835196,
+                0.004757641814649105,
+                0.06983133405447006,
+                0.025405338034033775,
+                0.0004606344155035913
+              ],
+              "contact_count_range": [
+                2,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0019382912432774901,
+              "contact_normal_horizontal_p95": 0.0016631805337965488,
+              "contact_distance_range_m": [
+                -0.0005270242691040039,
+                -3.516674041748047e-06
+              ],
+              "mean_support_force_N": [
+                -0.00016425095964223146,
+                0.00020164735906291753,
+                0.416113942861557
+              ],
+              "support_force_z_range_N": [
+                0.08364485949277878,
+                0.8358200192451477
+              ],
+              "max_acceleration": [
+                1.8807693719863892,
+                1.246397614479065,
+                9.922507286071777,
+                107.23335266113281,
+                245.4097137451172,
+                21.569942474365234
+              ],
+              "solver_iterations_range": [
+                1,
+                5
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        }
+      ],
+      "face_angle_override_rad": 0.0016,
+      "script_sha256": "742da71613bbfbf432a92ab768b7edf7619d6fb1e32fd0444ce89d8f89517a09"
+    },
+    "object_support_cause_20261024_bestface_v2": {
+      "scope": "isolated recorded 4s object states, zero solver warmstart",
+      "diagnostic_only": true,
+      "results": [
+        {
+          "object_id": "073-g_lego_duplo",
+          "world": 745,
+          "case": "box",
+          "weight_N": 0.5403563544273376,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.9687144300139012,
+              "final_velocity": [
+                2.38116697096368e-08,
+                -1.155424526567898e-09,
+                -8.527181950945669e-13,
+                -2.2632349960427041e-10,
+                -5.356421375369446e-10,
+                -2.6979356896570632e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0010059897541212447,
+              "contact_normal_horizontal_p95": 9.22863098117086e-05,
+              "contact_distance_range_m": [
+                -0.0010763172832101153,
+                -2.0604861366124716e-05
+              ],
+              "mean_support_force_N": [
+                -2.052601901745762e-05,
+                -0.001860147747186298,
+                0.5395165719593712
+              ],
+              "support_force_z_range_N": [
+                0.35677665352581517,
+                0.9924795355153136
+              ],
+              "max_acceleration": [
+                1.612994535159199,
+                8.83940023966686,
+                8.208154384508738,
+                45.95396788869411,
+                392.89747154696573,
+                23.152938584969444
+              ],
+              "solver_iterations_range": [
+                0,
+                7
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.9687091400297869,
+              "final_velocity": [
+                2.4998432217343296e-08,
+                3.6853036011394607e-09,
+                -1.2332531441955588e-11,
+                -3.1400058265530987e-09,
+                -7.3361127552393875e-09,
+                6.00574404029207e-09
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0010062878391026925,
+              "contact_normal_horizontal_p95": 9.225815575277935e-05,
+              "contact_distance_range_m": [
+                -0.0010763172832101153,
+                -2.060489458577397e-05
+              ],
+              "mean_support_force_N": [
+                -2.0525953647971227e-05,
+                -0.0018601474805483567,
+                0.5395165719587385
+              ],
+              "support_force_z_range_N": [
+                0.35706936050556437,
+                0.9925435697068737
+              ],
+              "max_acceleration": [
+                1.6129304094602255,
+                8.839494338614156,
+                8.20816041560981,
+                45.95491825062021,
+                392.89172541202595,
+                23.15412486123865
+              ],
+              "solver_iterations_range": [
+                0,
+                6
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.8866467475891113,
+              "final_velocity": [
+                0.0004187689337413758,
+                0.0061841122806072235,
+                -0.022797467187047005,
+                0.04535200819373131,
+                0.26002058386802673,
+                -0.011896197684109211
+              ],
+              "contact_count_range": [
+                0,
+                3
+              ],
+              "steps_without_contacts": 114,
+              "contact_normal_horizontal_max": 0.0014865160919725895,
+              "contact_normal_horizontal_p95": 0.0011918749660253525,
+              "contact_distance_range_m": [
+                -0.0010763704776763916,
+                -1.2755393981933594e-05
+              ],
+              "mean_support_force_N": [
+                -3.878614734276198e-06,
+                -0.0015185438096523285,
+                0.5382698178291321
+              ],
+              "support_force_z_range_N": [
+                0.0,
+                1.061964988708496
+              ],
+              "max_acceleration": [
+                1.9726438522338867,
+                8.839557647705078,
+                9.810001373291016,
+                46.2039680480957,
+                392.8937683105469,
+                23.15353012084961
+              ],
+              "solver_iterations_range": [
+                1,
+                7
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "061_foam_brick",
+          "world": 579,
+          "case": "box",
+          "weight_N": 1.8861253022460933,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.6664681061603779,
+              "final_velocity": [
+                5.124486026730931e-07,
+                -4.902302342662556e-07,
+                2.2598992781066215e-12,
+                -4.5244009823276255e-09,
+                -2.7943078957997446e-09,
+                5.466980384578444e-07
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0019112606615280896,
+              "contact_normal_horizontal_p95": 0.0006843151801283031,
+              "contact_distance_range_m": [
+                -0.0007034748426383297,
+                -8.299655329890854e-06
+              ],
+              "mean_support_force_N": [
+                -0.00020607752347829485,
+                0.003000697616325601,
+                1.8848303589757163
+              ],
+              "support_force_z_range_N": [
+                1.5727828772514623,
+                3.6444327697864902
+              ],
+              "max_acceleration": [
+                0.9714916347137786,
+                2.7880684962171145,
+                9.145238173371407,
+                12.191073395477234,
+                93.65695073004015,
+                43.99534062098956
+              ],
+              "solver_iterations_range": [
+                0,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.666468106154577,
+              "final_velocity": [
+                5.141157605907911e-07,
+                -4.864338523238053e-07,
+                -1.1103831307404511e-10,
+                6.460657694856033e-08,
+                4.972649142418504e-08,
+                5.455020102355361e-07
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0019112606589728582,
+              "contact_normal_horizontal_p95": 0.0006843159717946714,
+              "contact_distance_range_m": [
+                -0.0007034748426383297,
+                -8.299657576427144e-06
+              ],
+              "mean_support_force_N": [
+                -0.0002060772029412171,
+                0.0030006983462391736,
+                1.8848303589539328
+              ],
+              "support_force_z_range_N": [
+                1.572782877251159,
+                3.6444327697895686
+              ],
+              "max_acceleration": [
+                0.9714916347222154,
+                2.7880684962144215,
+                9.145238173371933,
+                12.191073395588157,
+                93.65695072984798,
+                43.995340620941924
+              ],
+              "solver_iterations_range": [
+                0,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.6661630272865295,
+              "final_velocity": [
+                -3.309119733785337e-08,
+                -4.446615946562815e-07,
+                1.8563156118034385e-05,
+                -2.4069467485787754e-07,
+                1.6985594584184582e-06,
+                -3.9835097709328693e-07
+              ],
+              "contact_count_range": [
+                3,
+                4
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0019365984480828047,
+              "contact_normal_horizontal_p95": 0.000477099179988727,
+              "contact_distance_range_m": [
+                -0.0007035136222839355,
+                -8.612871170043945e-06
+              ],
+              "mean_support_force_N": [
+                -0.00020602534641511738,
+                0.0030005231965333223,
+                1.8848217725753784
+              ],
+              "support_force_z_range_N": [
+                1.5727578401565552,
+                3.6446025371551514
+              ],
+              "max_acceleration": [
+                0.9717555046081543,
+                2.7880377769470215,
+                9.146062850952148,
+                12.191917419433594,
+                93.6532974243164,
+                43.995521545410156
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        },
+        {
+          "object_id": "008_pudding_box",
+          "world": 764,
+          "case": "box",
+          "weight_N": 0.41552726660156264,
+          "backends": {
+            "cpu": {
+              "position_excursion_mm": 0.488851646281621,
+              "final_velocity": [
+                0.0005979148161426403,
+                -0.0001690255835819168,
+                -0.0003862562849961135,
+                0.0011809873828099397,
+                -0.042087542442905995,
+                0.000869642156919162
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0017209533757608967,
+              "contact_normal_horizontal_p95": 0.0015864685245757506,
+              "contact_distance_range_m": [
+                -0.000527034322701736,
+                -1.4806955639379282e-05
+              ],
+              "mean_support_force_N": [
+                -0.00013349844078165005,
+                0.00015442043588336928,
+                0.4158941048622144
+              ],
+              "support_force_z_range_N": [
+                0.33880922709677236,
+                0.8358194698676655
+              ],
+              "max_acceleration": [
+                1.657350204597544,
+                1.3799489523674409,
+                9.922493288494495,
+                107.22860522495013,
+                134.6607689869476,
+                21.5699267341331
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "cpu_tolerance_1e-6": {
+              "position_excursion_mm": 0.488851646281621,
+              "final_velocity": [
+                -0.0003397495358635356,
+                7.736574375850845e-06,
+                0.00022661852115457706,
+                -0.006174856060495093,
+                0.021609240101043627,
+                0.00020614978621602662
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0017209533757608967,
+              "contact_normal_horizontal_p95": 0.0015858374495515372,
+              "contact_distance_range_m": [
+                -0.000527034322701736,
+                -1.4806955639379282e-05
+              ],
+              "mean_support_force_N": [
+                -0.00017321557688550887,
+                0.00016190764244145134,
+                0.41592006471878573
+              ],
+              "support_force_z_range_N": [
+                0.3388092270967724,
+                0.8358194698676655
+              ],
+              "max_acceleration": [
+                1.6573502045975437,
+                1.3799489523674406,
+                9.922493288494495,
+                107.22860522495013,
+                134.66076898694763,
+                21.5699267341331
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            },
+            "warp": {
+              "position_excursion_mm": 0.48883166909217834,
+              "final_velocity": [
+                0.0009793274803087115,
+                -0.00021769493469037116,
+                -0.0006479566800408065,
+                0.005292919930070639,
+                -0.0681440681219101,
+                0.0009660157957114279
+              ],
+              "contact_count_range": [
+                3,
+                3
+              ],
+              "steps_without_contacts": 0,
+              "contact_normal_horizontal_max": 0.0017176851397380233,
+              "contact_normal_horizontal_p95": 0.0016849229577928782,
+              "contact_distance_range_m": [
+                -0.0005270242691040039,
+                -1.4871358871459961e-05
+              ],
+              "mean_support_force_N": [
+                -0.00012188846449134871,
+                0.00014410501171369106,
+                0.4158835709095001
+              ],
+              "support_force_z_range_N": [
+                0.33879974484443665,
+                0.8358200192451477
+              ],
+              "max_acceleration": [
+                1.6574840545654297,
+                1.380051612854004,
+                9.922507286071777,
+                107.23335266113281,
+                134.65777587890625,
+                21.569942474365234
+              ],
+              "solver_iterations_range": [
+                1,
+                4
+              ],
+              "duration_seconds": 1.0
+            }
+          }
+        }
+      ],
+      "face_angle_override_rad": null,
+      "best_aligned_face_override": true,
+      "script_sha256": "5964792362513d344c9931f69750346a14d0f6b4238d5859f92244538c16e4a5"
+    }
+  },
+  "missing_contact_analysis": {
+    "runs": [
+      {
+        "run": "runs/object_support_cause_20261024_v1",
+        "results": [
+          {
+            "object_id": "073-g_lego_duplo",
+            "world": 745,
+            "case": "box",
+            "missing_contacts_at_identical_states": [
+              {
+                "step": 41,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010352228613877967
+              },
+              {
+                "step": 62,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009618328639713347
+              },
+              {
+                "step": 65,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009654712616508077
+              },
+              {
+                "step": 84,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00098256855388823
+              },
+              {
+                "step": 85,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.000970380709108154
+              },
+              {
+                "step": 104,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009831169221808933
+              },
+              {
+                "step": 109,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009873082808558031
+              },
+              {
+                "step": 143,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009904501121158482
+              },
+              {
+                "step": 144,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010141461002490804
+              },
+              {
+                "step": 194,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00104355993007621
+              },
+              {
+                "step": 195,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010387089898310498
+              },
+              {
+                "step": 524,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009997720483945205
+              },
+              {
+                "step": 533,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009785518849450003
+              },
+              {
+                "step": 535,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.001006209137012215
+              },
+              {
+                "step": 558,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009728043929529973
+              },
+              {
+                "step": 560,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009733554271799116
+              },
+              {
+                "step": 588,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009639940994089491
+              },
+              {
+                "step": 591,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009663673008261098
+              },
+              {
+                "step": 609,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009783693395617465
+              },
+              {
+                "step": 612,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009832894489983923
+              },
+              {
+                "step": 666,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010084376839821774
+              },
+              {
+                "step": 667,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009972973457964551
+              },
+              {
+                "step": 700,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009710393919565297
+              },
+              {
+                "step": 702,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009760364307672686
+              },
+              {
+                "step": 705,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010235474862555494
+              },
+              {
+                "step": 744,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009883225608369184
+              },
+              {
+                "step": 748,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009809722939870813
+              },
+              {
+                "step": 751,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009984010611912009
+              },
+              {
+                "step": 752,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.000994752778754604
+              },
+              {
+                "step": 774,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010186228227521132
+              },
+              {
+                "step": 781,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010735875864915645
+              },
+              {
+                "step": 800,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010025441374067467
+              },
+              {
+                "step": 804,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.001024295271354947
+              },
+              {
+                "step": 821,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010156002943993991
+              },
+              {
+                "step": 823,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0010654546400870046
+              },
+              {
+                "step": 858,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009740454468711857
+              },
+              {
+                "step": 859,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.001008186886559792
+              },
+              {
+                "step": 879,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0009775262383620031
+              }
+            ],
+            "cpu_contact_present_when_warp_missing": 38,
+            "tail_0p2s_max_displacement_mm": 4.448446780776521,
+            "tail_0p2s_max_rotation_deg": 0.2924837615431105,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0656160498370269,
+                -0.02003832004618363,
+                0.9976437238481037
+              ],
+              "nearest_mesh_polygon_index": 8,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                0.06561624488305012,
+                -0.020036975020748027,
+                0.9976437380345077
+              ],
+              "contact_mesh_normal_angle_deg": 7.78808183200504e-05,
+              "stored_newell_normal_angle_deg": 1.344524082641768e-05,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "073-g_lego_duplo",
+            "world": 745,
+            "case": "plane",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.07152089989064239,
+            "tail_0p2s_max_rotation_deg": 0.030387705587559866,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "nearest_mesh_polygon_index": 291,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                -0.0004202576726174268,
+                0.00037761034468553463,
+                0.9999998403969453
+              ],
+              "contact_mesh_normal_angle_deg": 0.032371158004024035,
+              "stored_newell_normal_angle_deg": 8.537736462515939e-07,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "061_foam_brick",
+            "world": 579,
+            "case": "box",
+            "missing_contacts_at_identical_states": [
+              {
+                "step": 35,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0006950094395783424
+              },
+              {
+                "step": 48,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007247641842400565
+              },
+              {
+                "step": 67,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007396480516743686
+              },
+              {
+                "step": 68,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007373002679761376
+              },
+              {
+                "step": 89,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007570048357314896
+              },
+              {
+                "step": 151,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0006813560705940525
+              },
+              {
+                "step": 212,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007123287956023461
+              },
+              {
+                "step": 385,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007163926249249553
+              },
+              {
+                "step": 394,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007562470963690116
+              },
+              {
+                "step": 399,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007440130756078966
+              },
+              {
+                "step": 400,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0007583883334104646
+              },
+              {
+                "step": 451,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007291527839032863
+              },
+              {
+                "step": 634,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0007302479404871498
+              },
+              {
+                "step": 709,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.000718251749785126
+              },
+              {
+                "step": 769,
+                "cpu_contact_count": 4,
+                "cpu_minimum_distance_m": -0.0006907408685921101
+              }
+            ],
+            "cpu_contact_present_when_warp_missing": 15,
+            "tail_0p2s_max_displacement_mm": 1.730011535322702,
+            "tail_0p2s_max_rotation_deg": 1.614149622305021,
+            "initial_normal_audit": {
+              "contact_normal": [
+                -0.004800439636411949,
+                -0.0045057226184698086,
+                0.9999783268866294
+              ],
+              "nearest_mesh_polygon_index": 235,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                -0.004782810870255176,
+                -0.004505724531516321,
+                0.9999784113502779
+              ],
+              "contact_mesh_normal_angle_deg": 0.001010065463081803,
+              "stored_newell_normal_angle_deg": 1.7075472925031877e-06,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "061_foam_brick",
+            "world": 579,
+            "case": "plane",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.0,
+            "tail_0p2s_max_rotation_deg": 5.5335687789488614e-06,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "nearest_mesh_polygon_index": 374,
+              "mesh_polygon_vertices": 4,
+              "opposed_mesh_normal_world": [
+                0.0009161420772751976,
+                -0.00025549980066287645,
+                0.9999995477016709
+              ],
+              "contact_mesh_normal_angle_deg": 0.054494182054143,
+              "stored_newell_normal_angle_deg": 0.002592927852956896,
+              "first_triangle_area_over_polygon_area": 0.865540132986579
+            }
+          },
+          {
+            "object_id": "008_pudding_box",
+            "world": 764,
+            "case": "box",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 1.6769975472829584,
+            "tail_0p2s_max_rotation_deg": 0.8258413753568211,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.006549260641565576,
+                5.457717322570608e-05,
+                0.9999785518731794
+              ],
+              "nearest_mesh_polygon_index": 404,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                0.006535493078633859,
+                5.453430596094452e-05,
+                0.9999786419500313
+              ],
+              "contact_mesh_normal_angle_deg": 0.0007888434200670196,
+              "stored_newell_normal_angle_deg": 2.2588727439225506e-06,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "008_pudding_box",
+            "world": 764,
+            "case": "plane",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.007658037142400106,
+            "tail_0p2s_max_rotation_deg": 0.02649468089930103,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "nearest_mesh_polygon_index": 741,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                5.718559490165571e-05,
+                0.0009027656444736193,
+                0.9999995908719157
+              ],
+              "contact_mesh_normal_angle_deg": 0.051828339056745866,
+              "stored_newell_normal_angle_deg": 7.3444386094852035e-06,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "run": "runs/object_support_cause_20261024_controls",
+        "results": [
+          {
+            "object_id": "006_mustard_bottle",
+            "world": 336,
+            "case": "box",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.1388604352829537,
+            "tail_0p2s_max_rotation_deg": 0.12559009282050984,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.011064908787913262,
+                0.028584348322990945,
+                0.9995301410285059
+              ],
+              "nearest_mesh_polygon_index": 1392,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                0.011010368073641884,
+                0.02856472188935875,
+                0.9995313043913465
+              ],
+              "contact_mesh_normal_angle_deg": 0.003321791664875086,
+              "stored_newell_normal_angle_deg": 4.2748404691376206e-05,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "006_mustard_bottle",
+            "world": 336,
+            "case": "plane",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.008147065945922802,
+            "tail_0p2s_max_rotation_deg": 0.007584533619611971,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "nearest_mesh_polygon_index": 2331,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                -0.0007373892888782113,
+                -0.0009884941548206903,
+                0.9999992395678822
+              ],
+              "contact_mesh_normal_angle_deg": 0.07065906455013041,
+              "stored_newell_normal_angle_deg": 1.1675179017869926e-05,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "025_mug",
+            "world": 3421,
+            "case": "box",
+            "missing_contacts_at_identical_states": [
+              {
+                "step": 3,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.335492163391578e-05
+              },
+              {
+                "step": 15,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.117938139051706e-05
+              },
+              {
+                "step": 28,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.639571614814766e-05
+              },
+              {
+                "step": 29,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.341512946197227e-05
+              },
+              {
+                "step": 47,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.288331944183991e-05
+              },
+              {
+                "step": 57,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.372940170409127e-05
+              },
+              {
+                "step": 69,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.124617637450537e-05
+              },
+              {
+                "step": 80,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.202744091512226e-05
+              },
+              {
+                "step": 91,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.29361547618479e-05
+              },
+              {
+                "step": 104,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.74892275757777e-05
+              },
+              {
+                "step": 114,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.244101668897219e-05
+              },
+              {
+                "step": 126,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.090926142056976e-05
+              },
+              {
+                "step": 137,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.191706415050515e-05
+              },
+              {
+                "step": 148,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.287721059752062e-05
+              },
+              {
+                "step": 161,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.742893573969845e-05
+              },
+              {
+                "step": 187,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -4.8647329219719815e-05
+              },
+              {
+                "step": 188,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -5.709891205563089e-05
+              },
+              {
+                "step": 189,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.538526116912525e-05
+              },
+              {
+                "step": 211,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.344663393633489e-05
+              },
+              {
+                "step": 221,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.314668915609946e-05
+              },
+              {
+                "step": 233,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.092276021842704e-05
+              },
+              {
+                "step": 244,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.183701253539066e-05
+              },
+              {
+                "step": 255,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.281219774042281e-05
+              },
+              {
+                "step": 266,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.317865854834405e-05
+              },
+              {
+                "step": 277,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.348012737746657e-05
+              },
+              {
+                "step": 288,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.35399598180242e-05
+              },
+              {
+                "step": 299,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.35991060968988e-05
+              },
+              {
+                "step": 311,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.066394585726222e-05
+              },
+              {
+                "step": 322,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.167215852739051e-05
+              },
+              {
+                "step": 333,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.275624192022324e-05
+              },
+              {
+                "step": 346,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.737063428703284e-05
+              },
+              {
+                "step": 360,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.178235676219558e-05
+              },
+              {
+                "step": 371,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.710035583818886e-05
+              },
+              {
+                "step": 385,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.269059196257643e-05
+              },
+              {
+                "step": 394,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.230859299362958e-05
+              },
+              {
+                "step": 407,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.905954828579809e-05
+              },
+              {
+                "step": 417,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.328765652421133e-05
+              },
+              {
+                "step": 430,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.839209333326824e-05
+              },
+              {
+                "step": 444,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.214318083947902e-05
+              },
+              {
+                "step": 456,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.465013252605512e-05
+              },
+              {
+                "step": 466,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.184241832842609e-05
+              },
+              {
+                "step": 477,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.378698414557295e-05
+              },
+              {
+                "step": 489,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.097211841973095e-05
+              },
+              {
+                "step": 501,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.898193810174092e-05
+              },
+              {
+                "step": 516,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.010607538282532e-05
+              },
+              {
+                "step": 517,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.730156473506611e-05
+              },
+              {
+                "step": 536,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.759890913183742e-05
+              },
+              {
+                "step": 545,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.359433110716186e-05
+              },
+              {
+                "step": 557,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.215009623435687e-05
+              },
+              {
+                "step": 568,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.245055807765134e-05
+              },
+              {
+                "step": 581,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.736435483141069e-05
+              },
+              {
+                "step": 594,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.441843169331275e-05
+              },
+              {
+                "step": 607,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.345903365552076e-05
+              },
+              {
+                "step": 608,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.065919725197546e-05
+              },
+              {
+                "step": 630,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -6.937179207844313e-05
+              },
+              {
+                "step": 631,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.626099302515676e-05
+              },
+              {
+                "step": 649,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.00948943505686e-05
+              },
+              {
+                "step": 668,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -6.004645489776639e-05
+              },
+              {
+                "step": 669,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -6.772034315538633e-05
+              },
+              {
+                "step": 686,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.173089349350349e-05
+              },
+              {
+                "step": 696,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.36195434855691e-05
+              },
+              {
+                "step": 708,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.131169170078056e-05
+              },
+              {
+                "step": 719,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.208899876704923e-05
+              },
+              {
+                "step": 730,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.293570855177901e-05
+              },
+              {
+                "step": 742,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.036590724469495e-05
+              },
+              {
+                "step": 754,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.874043033750944e-05
+              },
+              {
+                "step": 764,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.358439534461581e-05
+              },
+              {
+                "step": 776,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.138972785076692e-05
+              },
+              {
+                "step": 787,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.209697226324586e-05
+              },
+              {
+                "step": 798,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.293818104621042e-05
+              },
+              {
+                "step": 809,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.330014658053386e-05
+              },
+              {
+                "step": 820,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.347998945990032e-05
+              },
+              {
+                "step": 831,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.35387417610356e-05
+              },
+              {
+                "step": 842,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.359739882679573e-05
+              },
+              {
+                "step": 853,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.359747025610265e-05
+              },
+              {
+                "step": 864,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.359884325581657e-05
+              },
+              {
+                "step": 875,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.359844406025108e-05
+              },
+              {
+                "step": 886,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.359806381930124e-05
+              },
+              {
+                "step": 897,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.359842264216155e-05
+              },
+              {
+                "step": 908,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.359870595042729e-05
+              },
+              {
+                "step": 920,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -8.066449893018302e-05
+              },
+              {
+                "step": 962,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.711156646224456e-05
+              },
+              {
+                "step": 987,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -4.418000307293557e-05
+              },
+              {
+                "step": 990,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -6.374437401091004e-05
+              },
+              {
+                "step": 991,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -7.788656153273621e-05
+              }
+            ],
+            "cpu_contact_present_when_warp_missing": 85,
+            "tail_0p2s_max_displacement_mm": 0.05682433904077842,
+            "tail_0p2s_max_rotation_deg": 0.0024676029839497955,
+            "initial_normal_audit": {
+              "contact_normal": [
+                -0.0004621071390629753,
+                -0.0003176986526488275,
+                0.9999998427622667
+              ],
+              "nearest_mesh_polygon_index": 579,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                -0.0004671807797161637,
+                -0.00032232323491104755,
+                0.9999998389249127
+              ],
+              "contact_mesh_normal_angle_deg": 0.00039333677119822045,
+              "stored_newell_normal_angle_deg": 2.2588727439225506e-06,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "025_mug",
+            "world": 3421,
+            "case": "plane",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.0,
+            "tail_0p2s_max_rotation_deg": 3.248278621040242e-06,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "nearest_mesh_polygon_index": 579,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                -0.0004671807797161637,
+                -0.00032232323491104755,
+                0.9999998389249127
+              ],
+              "contact_mesh_normal_angle_deg": 0.03252009635620529,
+              "stored_newell_normal_angle_deg": 2.2588727439225506e-06,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "072-a_toy_airplane",
+            "world": 3172,
+            "case": "box",
+            "missing_contacts_at_identical_states": [
+              {
+                "step": 14,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.410834983246346e-05
+              },
+              {
+                "step": 15,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.388333225839979e-05
+              },
+              {
+                "step": 83,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4525396124963628e-05
+              },
+              {
+                "step": 84,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.430037665252961e-05
+              },
+              {
+                "step": 147,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.482339277054546e-05
+              },
+              {
+                "step": 148,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.4538751653601096e-05
+              },
+              {
+                "step": 219,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4346530932528587e-05
+              },
+              {
+                "step": 220,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.4121513358353894e-05
+              },
+              {
+                "step": 284,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.476363512804447e-05
+              },
+              {
+                "step": 285,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.4479011010613014e-05
+              },
+              {
+                "step": 356,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4346506425243497e-05
+              },
+              {
+                "step": 357,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.4121488851179826e-05
+              },
+              {
+                "step": 420,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4823396481132853e-05
+              },
+              {
+                "step": 421,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.453875726255884e-05
+              },
+              {
+                "step": 486,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.470414991295744e-05
+              },
+              {
+                "step": 487,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.441952579574803e-05
+              },
+              {
+                "step": 556,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4465734354106594e-05
+              },
+              {
+                "step": 557,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.424071488156155e-05
+              },
+              {
+                "step": 620,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.482328852837501e-05
+              },
+              {
+                "step": 621,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.453864741131962e-05
+              },
+              {
+                "step": 686,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4704053264601455e-05
+              },
+              {
+                "step": 687,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.4419429147392044e-05
+              },
+              {
+                "step": 758,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4346589612034286e-05
+              },
+              {
+                "step": 759,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.412158903770557e-05
+              },
+              {
+                "step": 823,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4763758009527237e-05
+              },
+              {
+                "step": 824,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.4479133892206804e-05
+              },
+              {
+                "step": 896,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4286816954322e-05
+              },
+              {
+                "step": 897,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.4061799380147306e-05
+              },
+              {
+                "step": 967,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -2.4405993624965205e-05
+              },
+              {
+                "step": 968,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -3.4180976050901535e-05
+              }
+            ],
+            "cpu_contact_present_when_warp_missing": 30,
+            "tail_0p2s_max_displacement_mm": 0.06073713302612305,
+            "tail_0p2s_max_rotation_deg": 4.395470799943223e-05,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "nearest_mesh_polygon_index": 320,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                -9.149010930758626e-06,
+                1.170331300821875e-06,
+                0.999999999957463
+              ],
+              "contact_mesh_normal_angle_deg": 0.0005284707147457925,
+              "stored_newell_normal_angle_deg": 3.91248236030638e-06,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "072-a_toy_airplane",
+            "world": 3172,
+            "case": "plane",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.0,
+            "tail_0p2s_max_rotation_deg": 2.0019301209336372e-06,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "nearest_mesh_polygon_index": 320,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                -9.149010930758626e-06,
+                1.170331300821875e-06,
+                0.999999999957463
+              ],
+              "contact_mesh_normal_angle_deg": 0.0005284707147457925,
+              "stored_newell_normal_angle_deg": 3.91248236030638e-06,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "run": "runs/object_support_cause_20261024_bestface_v2",
+        "results": [
+          {
+            "object_id": "073-g_lego_duplo",
+            "world": 745,
+            "case": "box",
+            "missing_contacts_at_identical_states": [
+              {
+                "step": 51,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00022208327341488587
+              },
+              {
+                "step": 54,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021815713936246262
+              },
+              {
+                "step": 58,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021801592333448028
+              },
+              {
+                "step": 59,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002231762213396049
+              },
+              {
+                "step": 72,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00016815675052117562
+              },
+              {
+                "step": 75,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00016202517499763758
+              },
+              {
+                "step": 76,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00016804296525541051
+              },
+              {
+                "step": 92,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023304252037825712
+              },
+              {
+                "step": 110,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00019643639827138237
+              },
+              {
+                "step": 112,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00020417345673684473
+              },
+              {
+                "step": 118,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002097971169625623
+              },
+              {
+                "step": 125,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00018777157954275037
+              },
+              {
+                "step": 126,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00020126672683462576
+              },
+              {
+                "step": 145,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002703991601729072
+              },
+              {
+                "step": 150,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002632842506639088
+              },
+              {
+                "step": 157,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00025445061715911876
+              },
+              {
+                "step": 168,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00028857748871247146
+              },
+              {
+                "step": 175,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002581206493460497
+              },
+              {
+                "step": 183,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00022392817170246992
+              },
+              {
+                "step": 194,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00025049849216507436
+              },
+              {
+                "step": 195,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002641217483388969
+              },
+              {
+                "step": 218,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024113653177193495
+              },
+              {
+                "step": 220,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.000248060767142122
+              },
+              {
+                "step": 221,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00026697976770528875
+              },
+              {
+                "step": 238,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024405248834780124
+              },
+              {
+                "step": 240,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002381708771953539
+              },
+              {
+                "step": 249,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002380076309256296
+              },
+              {
+                "step": 250,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023760583257514956
+              },
+              {
+                "step": 264,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002523229345918754
+              },
+              {
+                "step": 270,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023889219686190621
+              },
+              {
+                "step": 277,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024273214413916833
+              },
+              {
+                "step": 281,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023142086989036414
+              },
+              {
+                "step": 289,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002285027675802409
+              },
+              {
+                "step": 306,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00020468077951452113
+              },
+              {
+                "step": 308,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.000207034225555347
+              },
+              {
+                "step": 309,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021626379186057143
+              },
+              {
+                "step": 322,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021134747399287335
+              },
+              {
+                "step": 323,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021158319833636252
+              },
+              {
+                "step": 338,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00022260466626455866
+              },
+              {
+                "step": 339,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023089876587500946
+              },
+              {
+                "step": 367,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021047260484063912
+              },
+              {
+                "step": 370,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021947164736413338
+              },
+              {
+                "step": 373,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024104367233268587
+              },
+              {
+                "step": 374,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00025256122857086893
+              },
+              {
+                "step": 393,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024830707241885186
+              },
+              {
+                "step": 394,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024376196884312584
+              },
+              {
+                "step": 404,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023371968208274474
+              },
+              {
+                "step": 422,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002590128388938462
+              },
+              {
+                "step": 438,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024237958491823974
+              },
+              {
+                "step": 441,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023989572732852071
+              },
+              {
+                "step": 445,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024192427294866814
+              },
+              {
+                "step": 446,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024685406441671276
+              },
+              {
+                "step": 466,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021748137860133632
+              },
+              {
+                "step": 470,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021307962606142983
+              },
+              {
+                "step": 478,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002553620885171748
+              },
+              {
+                "step": 487,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002412841010746014
+              },
+              {
+                "step": 488,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024113031203931712
+              },
+              {
+                "step": 499,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023039196203888945
+              },
+              {
+                "step": 508,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00025023452648931244
+              },
+              {
+                "step": 519,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023978444659189524
+              },
+              {
+                "step": 526,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002514317461147497
+              },
+              {
+                "step": 537,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002426661947648734
+              },
+              {
+                "step": 538,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00025004249088689257
+              },
+              {
+                "step": 557,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00019650150282857215
+              },
+              {
+                "step": 562,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00020106970586064588
+              },
+              {
+                "step": 569,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.000266669055088431
+              },
+              {
+                "step": 610,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00016213888806537735
+              },
+              {
+                "step": 614,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00019718030664483965
+              },
+              {
+                "step": 619,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021533388018379895
+              },
+              {
+                "step": 621,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002313048175175414
+              },
+              {
+                "step": 633,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023151006171084898
+              },
+              {
+                "step": 634,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023787003074993152
+              },
+              {
+                "step": 648,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00025226127101618534
+              },
+              {
+                "step": 655,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023528770821168443
+              },
+              {
+                "step": 656,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023723884022452957
+              },
+              {
+                "step": 668,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00022983822705446855
+              },
+              {
+                "step": 700,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00025377842994656064
+              },
+              {
+                "step": 701,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024963184296011853
+              },
+              {
+                "step": 709,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023912790072411205
+              },
+              {
+                "step": 711,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002458217292163889
+              },
+              {
+                "step": 723,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.000241449527080273
+              },
+              {
+                "step": 728,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023511033723133679
+              },
+              {
+                "step": 763,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00026339372789541127
+              },
+              {
+                "step": 775,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024242774943239453
+              },
+              {
+                "step": 781,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002301785453883154
+              },
+              {
+                "step": 784,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00022457434665634768
+              },
+              {
+                "step": 785,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002296241090813389
+              },
+              {
+                "step": 796,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0001918981255585317
+              },
+              {
+                "step": 799,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00018344031761741153
+              },
+              {
+                "step": 806,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0001664033933646003
+              },
+              {
+                "step": 807,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00016934287414571703
+              },
+              {
+                "step": 821,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00020809819488198933
+              },
+              {
+                "step": 822,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002236635420487243
+              },
+              {
+                "step": 850,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023983026956586606
+              },
+              {
+                "step": 853,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002456241403577808
+              },
+              {
+                "step": 856,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00025269953015705227
+              },
+              {
+                "step": 868,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00022096632009593886
+              },
+              {
+                "step": 869,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021851350362100952
+              },
+              {
+                "step": 870,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00022589542367090765
+              },
+              {
+                "step": 897,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00024214748112694195
+              },
+              {
+                "step": 898,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002417355703239199
+              },
+              {
+                "step": 899,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002510988034755135
+              },
+              {
+                "step": 914,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.000246382935023326
+              },
+              {
+                "step": 920,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.000255103788511013
+              },
+              {
+                "step": 929,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002607698464072161
+              },
+              {
+                "step": 942,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002757680413565389
+              },
+              {
+                "step": 948,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002562369660731312
+              },
+              {
+                "step": 952,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.0002451935918790227
+              },
+              {
+                "step": 961,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021820235572789226
+              },
+              {
+                "step": 962,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00022203933044384616
+              },
+              {
+                "step": 973,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00021724545699419728
+              },
+              {
+                "step": 993,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00018389094774751147
+              },
+              {
+                "step": 996,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00018087747751949212
+              },
+              {
+                "step": 999,
+                "cpu_contact_count": 3,
+                "cpu_minimum_distance_m": -0.00023365842850076035
+              }
+            ],
+            "cpu_contact_present_when_warp_missing": 114,
+            "tail_0p2s_max_displacement_mm": 0.08437776440550859,
+            "tail_0p2s_max_rotation_deg": 0.0426964100395356,
+            "initial_normal_audit": {
+              "contact_normal": [
+                -0.0004153168159948287,
+                0.0003807070910298706,
+                0.999999841287014
+              ],
+              "nearest_mesh_polygon_index": 291,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                -0.0004202576726174268,
+                0.00037761034468553463,
+                0.9999998403969453
+              ],
+              "contact_mesh_normal_angle_deg": 0.0003340983297309225,
+              "stored_newell_normal_angle_deg": 8.537736462515939e-07,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          },
+          {
+            "object_id": "061_foam_brick",
+            "world": 579,
+            "case": "box",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.0,
+            "tail_0p2s_max_rotation_deg": 1.457102626146175e-06,
+            "initial_normal_audit": {
+              "contact_normal": [
+                0.0009319660113420222,
+                -0.0002554963601015026,
+                0.9999995330803728
+              ],
+              "nearest_mesh_polygon_index": 374,
+              "mesh_polygon_vertices": 4,
+              "opposed_mesh_normal_world": [
+                0.0009161420772751976,
+                -0.00025549980066287645,
+                0.9999995477016709
+              ],
+              "contact_mesh_normal_angle_deg": 0.0009066449036211666,
+              "stored_newell_normal_angle_deg": 0.002592927852956896,
+              "first_triangle_area_over_polygon_area": 0.865540132986579
+            }
+          },
+          {
+            "object_id": "008_pudding_box",
+            "world": 764,
+            "case": "box",
+            "missing_contacts_at_identical_states": [],
+            "cpu_contact_present_when_warp_missing": 0,
+            "tail_0p2s_max_displacement_mm": 0.010735715293142389,
+            "tail_0p2s_max_rotation_deg": 0.03516257053915079,
+            "initial_normal_audit": {
+              "contact_normal": [
+                5.755062400542566e-05,
+                0.0009028253872550195,
+                0.9999995907970393
+              ],
+              "nearest_mesh_polygon_index": 741,
+              "mesh_polygon_vertices": 3,
+              "opposed_mesh_normal_world": [
+                5.718559490165571e-05,
+                0.0009027656444736193,
+                0.9999995908719157
+              ],
+              "contact_mesh_normal_angle_deg": 2.119010463505997e-05,
+              "stored_newell_normal_angle_deg": 7.3444386094852035e-06,
+              "first_triangle_area_over_polygon_area": 1.0
+            }
+          }
+        ]
+      }
+    ],
+    "script_sha256": "b66ba65e0d33a325365e1d82c026dab04b037daf1b7c3af9c62c24cf2d3f8791"
+  },
+  "frozen_phase_probe": {
+    "phase_wrappers": true,
+    "results": [
+      {
+        "object_id": "073-g_lego_duplo",
+        "step": 41,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -0.0010352228613877967,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "073-g_lego_duplo",
+        "step": 62,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -0.0009618328639713347,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "073-g_lego_duplo",
+        "step": 65,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -0.0009654712616508077,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "061_foam_brick",
+        "step": 35,
+        "cpu_contacts": 4,
+        "cpu_min_distance": -0.0006950094395783424,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "061_foam_brick",
+        "step": 48,
+        "cpu_contacts": 4,
+        "cpu_min_distance": -0.0007247641842400565,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "061_foam_brick",
+        "step": 67,
+        "cpu_contacts": 4,
+        "cpu_min_distance": -0.0007396480516743686,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "025_mug",
+        "step": 3,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -8.335492163391578e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "025_mug",
+        "step": 15,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -8.117938139051706e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "025_mug",
+        "step": 28,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -7.639571614814766e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "072-a_toy_airplane",
+        "step": 14,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -2.410834983246346e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "072-a_toy_airplane",
+        "step": 15,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -3.388333225839979e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "072-a_toy_airplane",
+        "step": 83,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -2.4525396124963628e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "script_sha256": "c45a4da79b16867949135bf5974d68b1667e909837ecdbfc679ccd7279fb9765"
+  },
+  "doubled_ccd_budget_probe": {
+    "phase_wrappers": true,
+    "results": [
+      {
+        "object_id": "073-g_lego_duplo",
+        "step": 41,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -0.0010352228613877967,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "073-g_lego_duplo",
+        "step": 62,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -0.0009618328639713347,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "073-g_lego_duplo",
+        "step": 65,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -0.0009654712616508077,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "061_foam_brick",
+        "step": 35,
+        "cpu_contacts": 4,
+        "cpu_min_distance": -0.0006950094395783424,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "061_foam_brick",
+        "step": 48,
+        "cpu_contacts": 4,
+        "cpu_min_distance": -0.0007247641842400565,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "061_foam_brick",
+        "step": 67,
+        "cpu_contacts": 4,
+        "cpu_min_distance": -0.0007396480516743686,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "025_mug",
+        "step": 3,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -8.335492163391578e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "025_mug",
+        "step": 15,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -8.117938139051706e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "025_mug",
+        "step": 28,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -7.639571614814766e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "072-a_toy_airplane",
+        "step": 14,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -2.410834983246346e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "072-a_toy_airplane",
+        "step": 15,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -3.388333225839979e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "object_id": "072-a_toy_airplane",
+        "step": 83,
+        "cpu_contacts": 3,
+        "cpu_min_distance": -2.4525396124963628e-05,
+        "warp_broadphase_candidates": 1,
+        "warp_contacts": 0,
+        "warp_constraint_force": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ccd_iterations_override": 70,
+    "script_sha256": "e5c580b67ae499e470439a31e64da2476f75a1bdaf12e7a7b60c5fc3f9fcdb4e"
+  },
+  "raw_gjk_output_same_at_35_and_70_iterations": true,
+  "preinvestigation_source_hash_matches": {
+    "/home/wangrenpeng/BoyaBlindGrasp/scripts/compare_object_rest_backends.py": true,
+    "src/boya_blind_grasp/task.py": true,
+    "src/boya_blind_grasp/warp_task.py": true,
+    "configs/reproduction.toml": true
+  },
+  "source_sha256": {
+    "scripts/diagnose_object_support.py": "5964792362513d344c9931f69750346a14d0f6b4238d5859f92244538c16e4a5",
+    "scripts/analyze_object_support.py": "f8351d35146ca7ea3c066654144ca605e2f93c9f1141d04b3b003e2196e77eaa",
+    "scripts/probe_object_support.py": "e5c580b67ae499e470439a31e64da2476f75a1bdaf12e7a7b60c5fc3f9fcdb4e",
+    "src/boya_blind_grasp/task.py": "ade813d3f1d1fc740a07e602a06e1e2ed67c4883162af3e847ae8282a383757b",
+    "src/boya_blind_grasp/warp_task.py": "ca9ac9f5f22e6a83877e9aba1a43fac0ec551d2eae71ca25ec811245d157309e",
+    "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+    "src/boya_blind_grasp/settling.py": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+    "configs/reproduction.toml": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+    "assets/scene.xml": "9fb7f94412d0684f9035c6278b17ab4d353c46650d6e4a2c8a2ca435a5b4a56d",
+    "assets/robot.xml": "e328fc7188ab15aed015474ec35b2a18d77bc5ce9ec56e7dbc78102a8ef25c7f"
+  },
+  "installed_upstream_source_sha256": {
+    ".venv/lib/python3.12/site-packages/mujoco_warp/_src/collision_gjk.py": "c288f8f37e4b7f8f9e0e48a92a46c3eee0d0efc6dd7fac65bba2522e11f39e48",
+    ".venv/lib/python3.12/site-packages/mujoco_warp/_src/collision_convex.py": "3fd288f0cab3f5f444924d724362fd2cd2eab1281ab2dcb6bc3b48b9b3f30b92",
+    ".venv/lib/python3.12/site-packages/mujoco_warp/_src/io.py": "fd956e1fbb35f8571d118edd162b2ddb2287c3a6971fc1aa629f91384fa5082d"
+  },
+  "artifact_sha256": {
+    "runs/object_support_cause_20261024_analysis.json": "3c412f1b042e41170ed9fb847feace9b808e9152594f8ed0b9bc5f1779dcdea0",
+    "runs/object_support_cause_20261024_bestface_v2/008_pudding_box_box.xml": "7f9f4d96ec376d881d463fe5e5c0cdf78b0b7876d5838e6c850498a795eba5c2",
+    "runs/object_support_cause_20261024_bestface_v2/008_pudding_box_box_cpu.npz": "ed61adf8806fb5adceb622d0d2f8bf57a6e23896fa3d509aae22d051633c3d11",
+    "runs/object_support_cause_20261024_bestface_v2/008_pudding_box_box_cpu_tolerance_1e-6.npz": "a2c59195e769671d57a14148f8b7352af21a34ab675eb83037fe95931e896ad0",
+    "runs/object_support_cause_20261024_bestface_v2/008_pudding_box_box_warp.npz": "21b28855e74f3d1447ba05c0878b1cde42b83c699bc79968c1bfc1c301dcf9d6",
+    "runs/object_support_cause_20261024_bestface_v2/061_foam_brick_box.xml": "ae7a0b3b7f99e69b9cab721a903b2d4cd6105503cf4e6f6784a360ea48d6af9c",
+    "runs/object_support_cause_20261024_bestface_v2/061_foam_brick_box_cpu.npz": "8fb3834d900ddeb311acee36f09f3b59f0efc40715a140d097f65b3577674563",
+    "runs/object_support_cause_20261024_bestface_v2/061_foam_brick_box_cpu_tolerance_1e-6.npz": "f0358eec0a1136c0cf4244839434c0e56d43589ec0e8dc49f80d81e7ede2a129",
+    "runs/object_support_cause_20261024_bestface_v2/061_foam_brick_box_warp.npz": "4846fa5efc4c06e23286fb1cc1a659607c628c5b07b6518af29529f5d6ca4688",
+    "runs/object_support_cause_20261024_bestface_v2/073-g_lego_duplo_box.xml": "499a6016a6f928bee14d5998856eb6e126e4739a30267b57507803324d6406f9",
+    "runs/object_support_cause_20261024_bestface_v2/073-g_lego_duplo_box_cpu.npz": "32ea695bac497d14dd9eb4706c7e5295168b1a7987e7396e1d215958af734e96",
+    "runs/object_support_cause_20261024_bestface_v2/073-g_lego_duplo_box_cpu_tolerance_1e-6.npz": "c4db72a91b2b1faf3e270c50c07a7f1166dc5a14dde93cf2a1a35a6741f706e9",
+    "runs/object_support_cause_20261024_bestface_v2/073-g_lego_duplo_box_warp.npz": "ffe87870cbcfeefc568777bf854f7cd06edc969f9784f6a8c4fd15a0566c775a",
+    "runs/object_support_cause_20261024_bestface_v2/report.json": "d9d6da49f78fad6d36cad00935a016902aed4900fd9605f9edf35f4fdee8d5ec",
+    "runs/object_support_cause_20261024_controls/006_mustard_bottle_box.xml": "405cb64fe9ebf60e773d97f2b2d6673cef822f5d64a38ba92b903757cc826caf",
+    "runs/object_support_cause_20261024_controls/006_mustard_bottle_box_cpu.npz": "db911de12d18fc988bd2967bd1339d32bc4c463fdb56bba8b2a322be8c2892d2",
+    "runs/object_support_cause_20261024_controls/006_mustard_bottle_box_cpu_tolerance_1e-6.npz": "75bd93801ead3120b74107bd0c322974d1b89c8279e42ecc6d8ad353c1248a0a",
+    "runs/object_support_cause_20261024_controls/006_mustard_bottle_box_warp.npz": "cfb1869c54cb40d93b3cfedf7bc574418bddd70ae8b86a8722151d3cedb3e14a",
+    "runs/object_support_cause_20261024_controls/006_mustard_bottle_plane.xml": "75757478e85670b135975eee997aae6bb3e951e366ef8cdb56bd885c5f1c4da3",
+    "runs/object_support_cause_20261024_controls/006_mustard_bottle_plane_cpu.npz": "57edca01bd6be8360d2f20f0fbbbbc4ef37e763c7c8a458bf0039335601f4daf",
+    "runs/object_support_cause_20261024_controls/006_mustard_bottle_plane_cpu_tolerance_1e-6.npz": "9ea47787735748e1ae257d853ae7af8fb11834430b489211d60f0a693edbcfda",
+    "runs/object_support_cause_20261024_controls/006_mustard_bottle_plane_warp.npz": "3705987f06d4e899e6d5804a207761d88beb305ab5902ed72f1c7a8b57d38dab",
+    "runs/object_support_cause_20261024_controls/025_mug_box.xml": "6aae3c73b0e1bec15c3390f8aac214d30f1ec16f5d1b6501325ac2ce1d23e99c",
+    "runs/object_support_cause_20261024_controls/025_mug_box_cpu.npz": "259e063c7b56d8894df2fedbf4ca1fccf60af7f6a94bb98bb37aa8d6fbb54a7a",
+    "runs/object_support_cause_20261024_controls/025_mug_box_cpu_tolerance_1e-6.npz": "2dd4a44cfdfa578075b06775a11752fb8ddf21bf1384a5f6aa6f0f7d23a4c4c6",
+    "runs/object_support_cause_20261024_controls/025_mug_box_warp.npz": "69738249bc66a7be99f2d66ba24a1f280d507b675821e47c2e04c2467419e651",
+    "runs/object_support_cause_20261024_controls/025_mug_plane.xml": "9289ba258d5117f1de8e54181fa06bf8a8be3d405342f47fcf68ac0ac7b5e6dc",
+    "runs/object_support_cause_20261024_controls/025_mug_plane_cpu.npz": "ce904556dc43c1e3bc30f8c2f2884942d476cf8b562071f0f8a20fb42309c857",
+    "runs/object_support_cause_20261024_controls/025_mug_plane_cpu_tolerance_1e-6.npz": "f19d0d20063fd548a875b83d65265fb266c003e1549a0174e773d7f4af3b7a94",
+    "runs/object_support_cause_20261024_controls/025_mug_plane_warp.npz": "dab6d48afe00fd1cfbf3e38eda2db141ff582f4defa95794bccd61c1620d34c5",
+    "runs/object_support_cause_20261024_controls/072-a_toy_airplane_box.xml": "7125cd955b6e597767134ce0e244bab51a4bd44d630322c5d3f56b04648c30b6",
+    "runs/object_support_cause_20261024_controls/072-a_toy_airplane_box_cpu.npz": "d2942a6d628069a48f60e9cca0c4eefe165c4d572a581757520022196677516a",
+    "runs/object_support_cause_20261024_controls/072-a_toy_airplane_box_cpu_tolerance_1e-6.npz": "7f00ecbfb2bf0ee90cc30e3bdbddf97905e7a8ad19c34b41aa2a6117dffcfd6d",
+    "runs/object_support_cause_20261024_controls/072-a_toy_airplane_box_warp.npz": "ca7f0357cf69392caf3b3257f0ad2b93f3a654a479e07f13a35fd3756f1e8829",
+    "runs/object_support_cause_20261024_controls/072-a_toy_airplane_plane.xml": "75926085c520f562d7de101dea1cdf39c062d1273bbdacbd7f4103dce7bdfd4d",
+    "runs/object_support_cause_20261024_controls/072-a_toy_airplane_plane_cpu.npz": "c282e5c931fe3d875f9c0d4b46423d3f94eb94c9ebe5529acb42a67d26ce4bdb",
+    "runs/object_support_cause_20261024_controls/072-a_toy_airplane_plane_cpu_tolerance_1e-6.npz": "67188a05cee5e0d00c3a2dff7b1af3512593c4e2dc9fc2bcf6d69406ea1dcfae",
+    "runs/object_support_cause_20261024_controls/072-a_toy_airplane_plane_warp.npz": "b0a13a451562508ab93d2c7d5340d252cd3e6198d8954293d68d14571a0502ac",
+    "runs/object_support_cause_20261024_controls/report.json": "3f3c6a297eabfde6e9c62d3496810744c9539d14919e87bc9077968ad5bd0744",
+    "runs/object_support_cause_20261024_face0016/008_pudding_box_box.xml": "7f9f4d96ec376d881d463fe5e5c0cdf78b0b7876d5838e6c850498a795eba5c2",
+    "runs/object_support_cause_20261024_face0016/008_pudding_box_box_cpu.npz": "ed61adf8806fb5adceb622d0d2f8bf57a6e23896fa3d509aae22d051633c3d11",
+    "runs/object_support_cause_20261024_face0016/008_pudding_box_box_cpu_tolerance_1e-6.npz": "a2c59195e769671d57a14148f8b7352af21a34ab675eb83037fe95931e896ad0",
+    "runs/object_support_cause_20261024_face0016/008_pudding_box_box_warp.npz": "c5f08f012e3664bd52bb3cf058c20e0487ca3c6dd5bd9b6ac819ec9d77426ced",
+    "runs/object_support_cause_20261024_face0016/061_foam_brick_box.xml": "ae7a0b3b7f99e69b9cab721a903b2d4cd6105503cf4e6f6784a360ea48d6af9c",
+    "runs/object_support_cause_20261024_face0016/061_foam_brick_box_cpu.npz": "8fb3834d900ddeb311acee36f09f3b59f0efc40715a140d097f65b3577674563",
+    "runs/object_support_cause_20261024_face0016/061_foam_brick_box_cpu_tolerance_1e-6.npz": "f0358eec0a1136c0cf4244839434c0e56d43589ec0e8dc49f80d81e7ede2a129",
+    "runs/object_support_cause_20261024_face0016/061_foam_brick_box_warp.npz": "d8d6441e173dfff7b44f951b5a5e83f68fb3a06a30d9c7ddeb45870a424ddbf1",
+    "runs/object_support_cause_20261024_face0016/073-g_lego_duplo_box.xml": "499a6016a6f928bee14d5998856eb6e126e4739a30267b57507803324d6406f9",
+    "runs/object_support_cause_20261024_face0016/073-g_lego_duplo_box_cpu.npz": "32ea695bac497d14dd9eb4706c7e5295168b1a7987e7396e1d215958af734e96",
+    "runs/object_support_cause_20261024_face0016/073-g_lego_duplo_box_cpu_tolerance_1e-6.npz": "c4db72a91b2b1faf3e270c50c07a7f1166dc5a14dde93cf2a1a35a6741f706e9",
+    "runs/object_support_cause_20261024_face0016/073-g_lego_duplo_box_warp.npz": "3df2668e6125d778ead1644adaf038a027b281f781483833fe385498b578cae6",
+    "runs/object_support_cause_20261024_face0016/report.json": "c7d19297e1728a9563b4a0d6c00607911180c96e4418d99bbdd9f313fed4fd72",
+    "runs/object_support_cause_20261024_logs/baseline.log": "2d4471df5254edb41f2acdb9e2715ad8c0df302d232ff76f81fb65b4232b2de1",
+    "runs/object_support_cause_20261024_logs/best_face.log": "49e8202ae188103e72f1d62c77c860518962e91171c93b8d2895f597f596c267",
+    "runs/object_support_cause_20261024_logs/controls.log": "2c89c9e2413950066376f33d084c7a5182ad73395c4a7d5b29d09f962809282b",
+    "runs/object_support_cause_20261024_logs/phase_probe_35.log": "3307d7cdb2f4aa4356ff2673d313ee42092fedfdd112f2cbb8a7a94afe8bc32e",
+    "runs/object_support_cause_20261024_logs/phase_probe_70.log": "13fcb74b3ccbb0235941599a343045a2f235798f13e98d8efe803ff6af5cebf8",
+    "runs/object_support_cause_20261024_missing_probe.json": "c742af146511c1996e7e7eee9b5205ba63a2fd67a8c28cd6221ac2db6d959cab",
+    "runs/object_support_cause_20261024_phase_probe.json": "09f842103594d3015ed1f696e440a7844c1db3a6f5cb2cc6969dc13fb1953129",
+    "runs/object_support_cause_20261024_phase_probe_70.json": "ec7d383673a8ff48169691323472a3502e614c4a5bf9c67bff7813d5b887ccd3",
+    "runs/object_support_cause_20261024_phase_probe_v2.json": "51d62419cb282271c3b0392eb149f82262c7338531ba9fdb3512a32e137d32e7",
+    "runs/object_support_cause_20261024_v1/008_pudding_box_box.xml": "7f9f4d96ec376d881d463fe5e5c0cdf78b0b7876d5838e6c850498a795eba5c2",
+    "runs/object_support_cause_20261024_v1/008_pudding_box_box_cpu.npz": "ed61adf8806fb5adceb622d0d2f8bf57a6e23896fa3d509aae22d051633c3d11",
+    "runs/object_support_cause_20261024_v1/008_pudding_box_box_cpu_tolerance_1e-6.npz": "a2c59195e769671d57a14148f8b7352af21a34ab675eb83037fe95931e896ad0",
+    "runs/object_support_cause_20261024_v1/008_pudding_box_box_warp.npz": "831bb48e24157f7f7e2b24add34636a583a85e83a137479233fd684568333230",
+    "runs/object_support_cause_20261024_v1/008_pudding_box_plane.xml": "62ed7e4a64616479fe0af204daa012cf8b6a1202490b7b104914fbe01983e558",
+    "runs/object_support_cause_20261024_v1/008_pudding_box_plane_cpu.npz": "abb04cdfd089f215f6a7b8071609a69f3eebc001cce065f0cafb46aedca41464",
+    "runs/object_support_cause_20261024_v1/008_pudding_box_plane_cpu_tolerance_1e-6.npz": "65d1385504fecc8ba84c8b42599f892ff87fa50cdb8c488b1dd9397c7fe47d1f",
+    "runs/object_support_cause_20261024_v1/008_pudding_box_plane_warp.npz": "5772db123d09bfa7079bf97cdb0235d6aa893a20e12659f23c2763bddf7aaae3",
+    "runs/object_support_cause_20261024_v1/061_foam_brick_box.xml": "ae7a0b3b7f99e69b9cab721a903b2d4cd6105503cf4e6f6784a360ea48d6af9c",
+    "runs/object_support_cause_20261024_v1/061_foam_brick_box_cpu.npz": "8fb3834d900ddeb311acee36f09f3b59f0efc40715a140d097f65b3577674563",
+    "runs/object_support_cause_20261024_v1/061_foam_brick_box_cpu_tolerance_1e-6.npz": "f0358eec0a1136c0cf4244839434c0e56d43589ec0e8dc49f80d81e7ede2a129",
+    "runs/object_support_cause_20261024_v1/061_foam_brick_box_warp.npz": "69ddc23b275d07398ec8d7a298d5285c9f00147ed57e819f9f1ad49ea4021bf3",
+    "runs/object_support_cause_20261024_v1/061_foam_brick_plane.xml": "3a6413ec1e06d8ecbcbc766a807d05d578047e56d6c1ca9e7850b0250e52ad42",
+    "runs/object_support_cause_20261024_v1/061_foam_brick_plane_cpu.npz": "6faa18f98c95e3e45e0dae6a15423ea137d5d473f01234d1f60c2d79d1865f04",
+    "runs/object_support_cause_20261024_v1/061_foam_brick_plane_cpu_tolerance_1e-6.npz": "a03abd7a352462a9e2720e9553b97fdef556ed56d0c188aed929bd96769abfe8",
+    "runs/object_support_cause_20261024_v1/061_foam_brick_plane_warp.npz": "928008ffc0753f3a7d19325fa47d41d78814b27941a65826ecfd120cce9b266c",
+    "runs/object_support_cause_20261024_v1/073-g_lego_duplo_box.xml": "499a6016a6f928bee14d5998856eb6e126e4739a30267b57507803324d6406f9",
+    "runs/object_support_cause_20261024_v1/073-g_lego_duplo_box_cpu.npz": "32ea695bac497d14dd9eb4706c7e5295168b1a7987e7396e1d215958af734e96",
+    "runs/object_support_cause_20261024_v1/073-g_lego_duplo_box_cpu_tolerance_1e-6.npz": "c4db72a91b2b1faf3e270c50c07a7f1166dc5a14dde93cf2a1a35a6741f706e9",
+    "runs/object_support_cause_20261024_v1/073-g_lego_duplo_box_warp.npz": "e5e0e89631f51770d75f8c797df1fabe65fccefb3b72749721e399a4fa3edf57",
+    "runs/object_support_cause_20261024_v1/073-g_lego_duplo_plane.xml": "188d90089c4c76833f463175f954bd44efce09d23f56c6643b37db024165dbb1",
+    "runs/object_support_cause_20261024_v1/073-g_lego_duplo_plane_cpu.npz": "53356c024af28499af83463ecb98105c15ce181c497d45a2c558efc133055f31",
+    "runs/object_support_cause_20261024_v1/073-g_lego_duplo_plane_cpu_tolerance_1e-6.npz": "3b1d5976d32072534b5515044d12264da38c46a6cfe186c8aa4fd9e43578d78b",
+    "runs/object_support_cause_20261024_v1/073-g_lego_duplo_plane_warp.npz": "4c66027c27ea1f3e73b04f424f8884ae24953ec44391b3ecb0e8927e769db4ed",
+    "runs/object_support_cause_20261024_v1/report.json": "30ccc15cf6e78c373654c36cb8f9e30ecc6d9580c61cdbd9a7c0640ae082a71a"
+  },
+  "web_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco/3.16.0/src/engine/engine_collision_gjk.c",
+      "finding": "alignedFaces searches minimum dot product across all candidate normals; read through web tool, direct download failed"
+    },
+    {
+      "url": "https://mujoco.readthedocs.io/en/latest/mjwarp/index.html#differences-from-mujoco",
+      "finding": "solver tolerance clamp and warmstart differences"
+    },
+    {
+      "url": "https://github.com/google-deepmind/mujoco/issues/3691",
+      "finding": "related polygon normal defect; sampled triangle normals do not reproduce this mechanism"
+    },
+    {
+      "url": "https://github.com/google-deepmind/mujoco_warp/issues/1526",
+      "finding": "related historical EPA degeneracy; frozen probes in this investigation skip EPA"
+    },
+    {
+      "url": "https://github.com/google-deepmind/mujoco_warp/pull/1532",
+      "finding": "historical EPA polytope fallback fix"
+    },
+    {
+      "url": "https://github.com/google-deepmind/mujoco_warp/issues/1546",
+      "finding": "pair-local origin fix visible in installed collision code"
+    },
+    {
+      "url": "https://mujoco.readthedocs.io/en/stable/modeling.html#cslowslippage",
+      "finding": "regularized friction does not imply exact zero slip"
+    }
+  ],
+  "verification": {
+    "ruff": "passed",
+    "cpu_cuda_diagnostics": "completed",
+    "full_pytest_rerun": false,
+    "default_physics_modified": false,
+    "new_4096_stationary_acceptance_pass": false
+  },
+  "limits": [
+    "isolated object state replay, zero warmstart, not original full-state replay",
+    "face selection causal evidence on three drifting samples; not all 237 variants",
+    "exact internal GJK source of positive residual remains unresolved",
+    "diagnostic plane and process-local overrides are not default environment changes"
+  ]
+}

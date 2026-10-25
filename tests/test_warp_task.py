@@ -10,9 +10,13 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def test_device_palm_control_matches_cpu_and_partial_reset_preserves_other_world(object_bank):
+@pytest.mark.parametrize("ik_reference", ["measured", "command", "bounded", "command_margin"])
+def test_device_palm_control_matches_cpu_and_partial_reset_preserves_other_world(
+    object_bank, ik_reference
+):
     from boya_blind_grasp.warp_task import WarpTask
 
+    object_bank.config["task"]["palm_ik_reference"] = ik_reference
     env = WarpTask(object_bank, worlds=2, evaluation=True)
     reference = env.reference
     expected_velocity = reference.palm.velocity(
@@ -48,6 +52,35 @@ def test_device_palm_control_matches_cpu_and_partial_reset_preserves_other_world
         torch.testing.assert_close(getattr(env, name)[0], value, rtol=0, atol=0)
     assert env.variant_index.tolist() == [0, 1]
     assert env.elapsed[1] == 0
+
+
+@pytest.mark.parametrize("ik_reference", ["command", "bounded", "command_margin"])
+def test_command_reference_gpu_matches_cpu_for_deflected_actual_states(object_bank, ik_reference):
+    import mujoco
+
+    from boya_blind_grasp.warp_task import WarpTask
+
+    object_bank.config["task"]["palm_ik_reference"] = ik_reference
+    env = WarpTask(object_bank, worlds=2, evaluation=True, capture_physics=False)
+    env.qpos[:, env.palm_qpos[3]] += torch.tensor([0.25, -0.2], device=env.device)
+    env.palm_command[1, 0] += 0.08
+    env.physics.mw.forward(env.physics.model, env.physics.data)
+    saved = {name: getattr(env, name).clone() for name in ("qpos", "qvel", "ctrl")}
+    actual = env.palm_velocity(env.reach_position).cpu().numpy()
+    expected = []
+    for world in range(env.worlds):
+        cpu = env.reference
+        cpu.data.qpos[:] = env.qpos[world].cpu().numpy()
+        mujoco.mj_forward(cpu.model, cpu.data)
+        command = env.palm_command[world].cpu().numpy()
+        following = cpu.palm.command(
+            cpu.data, command, env.reach_position[world].cpu().numpy(),
+            env.home_rotation[world].cpu().numpy(), env.task["physics_dt"],
+        )
+        expected.append((following - command) / env.task["physics_dt"])
+    np.testing.assert_allclose(actual, expected, atol=3e-5)
+    for name, value in saved.items():
+        torch.testing.assert_close(getattr(env, name), value, rtol=0, atol=0)
 
 
 def test_gpu_coverage_filters_match_cpu_for_object_table_and_self_contacts(object_bank):
@@ -187,7 +220,10 @@ def test_cuda_loaded_wrist_stops_preserve_all_four_hardware_bounds(object_bank):
     from boya_blind_grasp.warp_backend import WarpPhysics
 
     reference = PaperTaskEnv(object_bank)
-    physics = WarpPhysics(reference.model, reference.data, worlds=4)
+    physics = WarpPhysics(
+        reference.model, reference.data, worlds=4,
+        collision_kernel=object_bank.config["simulation"].get("warp_collision_kernel", "legacy"),
+    )
     wp.set_stream(wp.stream_from_torch(torch.cuda.current_stream()))
     qpos = wp.to_torch(physics.data.qpos)
     control = wp.to_torch(physics.data.ctrl)
@@ -231,20 +267,23 @@ def test_gpu_transient_wrist_overrun_is_rejected_even_when_final_angle_recovers(
     assert env.qpos[0, env.palm_qpos[-1]] >= env.palm_limits[-1, 0]
 
 
-def test_gpu_reallocates_saturated_wrist_commands_like_cpu(object_bank):
+@pytest.mark.parametrize("ik_reference", ["measured", "command", "bounded", "command_margin"])
+def test_gpu_reallocates_saturated_wrist_commands_like_cpu(object_bank, ik_reference):
     from boya_blind_grasp.warp_task import WarpTask
 
+    object_bank.config["task"]["palm_ik_reference"] = ik_reference
     env = WarpTask(object_bank, worlds=2, evaluation=True, capture_physics=False)
     reference = env.reference
     reference.palm_command[-2:] = reference.palm.limits[-2:, 0]
     env.palm_command[:, -2:] = env.palm_limits[-2:, 0]
-    expected = reference.palm.velocity(
+    following = reference.palm.command(
         reference.data,
+        reference.palm_command,
         reference.reach_position,
         reference.reach_rotation,
-        command=reference.palm_command,
-        dt=reference.task["physics_dt"],
+        reference.task["physics_dt"],
     )
+    expected = (following - reference.palm_command) / reference.task["physics_dt"]
     actual = env.palm_velocity(env.reach_position).cpu().numpy()
     np.testing.assert_allclose(actual, np.broadcast_to(expected, actual.shape), atol=3e-5)
     assert np.all(actual[:, -2:] >= 0)

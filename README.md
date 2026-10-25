@@ -4,9 +4,13 @@
 Robotic Hands** 的独立实现，机器人采用 **UR16e + Boya V3.2 右手**。
 
 当前已接入公开对象资产、完整 GPU 任务、recurrent PPO 教师与在线 DAgger 学生。
-仅完成实现和小批数值验收，尚无可靠的学习抓取结果；原论文未公开的环境与参数仍需补齐。
-当前主要卡点是实际腕速尖峰；腕角在已测工况内通过，完整动力学适配尚未完成。
-见 [腕部问题与参考核查](docs/arm_hand_reference_2026-10-22.md)。
+2026-10-25 新增 [稳定支撑恢复配置](configs/verified_support.toml)：保留全部79个YCB型号、
+237个尺度变体，CPU237/237及两组GPU各4096/4096复位通过；新种子复位后再自由静置5秒，
+全部仍在0.5 mm/0.5°内。完整CPU/CUDA回归159项通过，保留12条已有Warp转换告警。
+下一阶段是在修复后的环境训练有效教师；尚无收敛的盲抓策略、论文性能复现或真机结果。
+原论文未公开的环境与参数仍需补齐；手接触、实际腕速和mimic响应仍需在学习轨迹中监测。
+见 [静置恢复与边界](docs/object_rest_recovery_2026-10-25.md)、
+[飞机B修复对照](docs/airplane_b_comparison_2026-10-25.md) 和 [当前状态](docs/status.md)。
 
 实验室部署和接手请先读根目录 [AGENTS.md](AGENTS.md)：先检查并复用服务器已有兼容环境，再安装项目。
 
@@ -59,9 +63,15 @@ pytest
 - GraspXL：对象包已按官方 SHA-256 验证；固定抽取 3028 个实例，清单不是作者未公开的原评估列表。
 - 全部 79 个 YCB × 3 尺度及 3028 个 GraspXL 原尺度模型均已构建通过；完整策略评估尚未开展。
 - DexYCB：现已取得全量包及 01–10 号目录、models/calibration/bop；大小与标签抽查见
-  [最新本地核查](references/datasets/dexycb_local_2026-10-22.json)。已完成的重定向实验仍使用冻结的
-  07–10 子集；碰撞处理后固定验证明显改善，Position/Vector 保留为先验候选，正式 Boya PCA 尚未批准。
-  见 [三模式同等比较](docs/retargeting_modes_2026-10-22.md)。
+  [最新本地核查](references/datasets/dexycb_local_2026-10-22.json)。试验先验已扩展到01–08拟合、
+  09验证、10留出；扩大后的Position使用999个拟合帧，仍属待学习验证的试验候选。
+  见 [先验覆盖](docs/prior_coverage_2026-10-23.md) 和
+  [三模式同等比较](docs/retargeting_modes_2026-10-22.md)。
+
+以下任务命令显式选择 `configs/verified_support.toml`，使用碰撞修复、验证支撑姿态和
+连续2秒的位姿验收。该配置用每变体一个稳定倾角加随机yaw，属于重建环境适配，
+不代表作者未知的reset分布。`configs/reproduction.toml`仍保留历史mesh_frame/legacy路径。
+GraspXL需要独立建立其支撑姿态清单；YCB清单不能直接用于其泛化评估。
 
 ```bash
 # 可重复下载；大型数据不纳入 Git。
@@ -79,23 +89,29 @@ pytest
 
 # 完整设备任务的脚本检查，和策略训练分开。
 CUDA_VISIBLE_DEVICES=1 .venv/bin/python -m boya_blind_grasp.train task-smoke \
+  --config configs/verified_support.toml \
   --objects 013_apple 025_mug --scales 1 --worlds 8 \
   --seconds 5 --output runs/task_smoke
 
 # 正式先验尚未批准：这里显式选择无先验消融，只作链路诊断。
 CUDA_VISIBLE_DEVICES=1 .venv/bin/python -m boya_blind_grasp.train teacher \
+  --config configs/verified_support.toml \
   --objects 013_apple 025_mug --scales 1 --worlds 8 --iterations 1 \
   --no-prior-ablation --output runs/teacher_check
 CUDA_VISIBLE_DEVICES=1 .venv/bin/python -m boya_blind_grasp.train student \
+  --config configs/verified_support.toml \
   --objects 013_apple 025_mug --scales 1 --worlds 8 --iterations 1 \
   --checkpoint runs/teacher_check/latest.pt --output runs/student_check
 ```
 
 正式带先验训练需使用真实 DexYCB 重定向结果，通过 `--prior` 提供经审计的 Boya PCA。
+本机扩大后的Position候选为 `runs/prior_coverage_20261023/position_rank6.npz`；该文件不随Git发布，
+新机器需要根据先验覆盖文档重新生成或取得对应运行产物。
 训练入口默认 8 worlds 便于诊断；论文目标 4096 写在配置中，需明确传 `--worlds 4096`。
 小批 checkpoint 不代表训练收敛；评估单独使用 `train evaluate`，30 秒窗口、10 cm 内持续 2 秒。
 
-[实现与验证详情](docs/reproduction.md) · [论文事实与工程参数配置](configs/reproduction.toml)
+[实现与验证详情](docs/reproduction.md) · [当前恢复配置](configs/verified_support.toml) ·
+[历史重建配置](configs/reproduction.toml) · [独立CPU抓取基线](docs/cpu_grasp_baseline_2026-10-24.md)
 
 新机器先按 [AGENTS.md](AGENTS.md) 检查可复用环境；没有合适环境时，从仓库根目录安装：
 

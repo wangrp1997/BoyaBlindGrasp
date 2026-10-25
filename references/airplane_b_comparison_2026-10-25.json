@@ -1,0 +1,59 @@
+{
+  "scope": "Recorded airplane B collision comparison visualization; no training or physics changes",
+  "object_id": "072-b_toy_airplane",
+  "scale": 0.8,
+  "world": 314,
+  "initial_object_state_equal": true,
+  "only_configuration_difference": "simulation.warp_collision_kernel: legacy -> support_v1",
+  "metrics": {
+    "before": {
+      "full": {
+        "max_position_mm": 36.50286386817548,
+        "net_position_mm": 36.50286386817548,
+        "max_rotation_deg": 8.825670313003837
+      },
+      "last_second": {
+        "max_position_mm": 6.857230346069757,
+        "net_position_mm": 6.857230346069757,
+        "max_rotation_deg": 1.3688719428159553
+      }
+    },
+    "after": {
+      "full": {
+        "max_position_mm": 2.1299999905439644,
+        "net_position_mm": 1.987883394026868,
+        "max_rotation_deg": 4.638649655499561
+      },
+      "last_second": {
+        "max_position_mm": 0.0,
+        "net_position_mm": 0.0,
+        "max_rotation_deg": 4.517745487845101e-06
+      }
+    }
+  },
+  "source_runs": [
+    "runs/initial_object_motion_4096_20261023",
+    "runs/remaining_reset_trace_support_4096_20261024"
+  ],
+  "video_decode_check": "passed",
+  "visual_preview_check": "passed",
+  "artifact_sha256": {
+    "runs/airplane_b_comparison_20261025/comparison.gif": "3d6acd01b161a0329018d09ca389d7044f9636cfb4fc8cb89e8a866b064907bc",
+    "runs/airplane_b_comparison_20261025/comparison.mp4": "7cc1cea424f13eed66483ad42fcf3873d03be7a990fa3cb6438db416ab980b86",
+    "runs/airplane_b_comparison_20261025/comparison.png": "3b55a557bfa606f670d8f014cd7cd050f6830d9bca8ad5b04d8823eb2fdc4780",
+    "runs/airplane_b_comparison_20261025/initial.png": "b1ef6e10cea135b36c59281c85e0152a783c8814a8d0d83bd789c12e96e51e12",
+    "runs/airplane_b_comparison_20261025/recorded_motion.npz": "ca6019a01b26d3ad5cb8af444cacd6e2d3a1150f230f6052b4e57e9b722c1cf1",
+    "runs/airplane_b_comparison_20261025/report.json": "67f53ab16295cc64dd5513a7f4d1eaf160fec324aa9f53e20deff06bc2dd6546",
+    "runs/airplane_b_comparison_20261025/script_at_render.py": "f0c39289727a4c81eefc4bc71cc20964b50e1cf42b47931c02621d58640eb12e"
+  },
+  "source_sha256": {
+    "scripts/render_object_rest_comparison.py": "f0c39289727a4c81eefc4bc71cc20964b50e1cf42b47931c02621d58640eb12e",
+    "docs/airplane_b_comparison_2026-10-25.md": "db5ba8340b3c668494d048b5a0cc6f12ccee53e00b8eb7443d35e8ba1377c844"
+  },
+  "limitations": [
+    "Selected demonstration; not an aggregate success rate.",
+    "float32 recorded positions, zero recorded displacement is not mathematical rest.",
+    "Saved object poses are rendered; robot motion was not recorded and is hidden.",
+    "This isolates collision repair in mesh_frame, not the later support-pose adaptation."
+  ]
+}

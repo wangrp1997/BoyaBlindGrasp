@@ -38,10 +38,13 @@ def penetration(geometry, poses):
     }
 
 
-def finite_rows(poses, mask):
-    chosen = poses[mask]
-    good = np.isfinite(chosen).all(axis=1)
-    return chosen[good]
+def converged_rows(poses, mask, rows):
+    if len(poses) != len(rows) or np.shape(mask) != (len(poses),):
+        raise ValueError("Postures, split mask and solver rows must align")
+    converged = np.array(
+        [row.get("converged", False) and row.get("failure") is None for row in rows], dtype=bool
+    )
+    return poses[mask & converged & np.isfinite(poses).all(axis=1)]
 
 
 def solve_new_frames(adapter, geometry, human, records):
@@ -82,6 +85,11 @@ def main():
         type=Path,
         default=Path("runs/retargeting_2026-10-22/comparison.npz"),
     )
+    parser.add_argument(
+        "--frozen-report",
+        type=Path,
+        default=Path("runs/three_mode_palm_comparison_2026-10-22/report.json"),
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists() and any(args.output.iterdir()):
@@ -100,12 +108,20 @@ def main():
     frames = np.load(args.frozen_frames, allow_pickle=False)
     frozen_records = json.loads(str(frames["records"]))
     bank = np.load(args.frozen_postures, allow_pickle=False)
+    frozen_report = json.loads(args.frozen_report.read_text())
     variants = [str(name) for name in bank["variants"]]
     selected = [
         i for i, record in enumerate(frozen_records) if record["split"] in ("fit", "validation")
     ]
     if list(bank["original_indices"]) != selected:
         raise RuntimeError("Frozen posture rows do not match the frozen frame order")
+    for spec in FROZEN_VARIANTS.values():
+        rows = frozen_report["rows"][spec["name"]]
+        if len(rows) != len(selected) or any(
+            row["original_index"] != index or row["label"] != frozen_records[index]["label"]
+            for row, index in zip(rows, selected, strict=True)
+        ):
+            raise RuntimeError("Frozen solver report does not match the posture frame order")
     fit_mask = np.array([frozen_records[i]["split"] == "fit" for i in selected])
     validation_mask = np.array([frozen_records[i]["split"] == "validation" for i in selected])
     if set(
@@ -140,6 +156,7 @@ def main():
         "added_rejected_annotations": len(selection["rejected_annotations"]),
         "frozen_postures_sha256": sha256(args.frozen_postures),
         "frozen_frames_sha256": sha256(args.frozen_frames),
+        "frozen_report_sha256": sha256(args.frozen_report),
         "variants": {},
     }
     for mode, spec in FROZEN_VARIANTS.items():
@@ -147,8 +164,14 @@ def main():
         number = variants.index(spec["name"])
         adapter = RefinedRetargeter(mode, urdf, collision_weight=spec["weight"])
         new_postures, new_rows = solve_new_frames(adapter, geometry, added_human, added_records)
-        old_fit = finite_rows(bank["postures"][number], fit_mask)
-        new_fit = new_postures[np.isfinite(new_postures).all(axis=1)]
+        frozen_rows = frozen_report["rows"][spec["name"]]
+        old_fit = converged_rows(bank["postures"][number], fit_mask, frozen_rows)
+        new_fit = converged_rows(new_postures, np.ones(len(new_rows), dtype=bool), new_rows)
+        excluded_budget = sum(
+            bool(row.get("budget_exhausted"))
+            for row, is_fit in zip(frozen_rows, fit_mask, strict=True)
+            if is_fit
+        )
         combined = np.vstack((new_fit, old_fit))
         posture_path = args.output / f"{mode}_fit_postures.npy"
         np.save(posture_path, combined, allow_pickle=False)
@@ -158,7 +181,8 @@ def main():
             "retargeted": True,
             "joint_names": list(FINGER_JOINTS),
             "postures_sha256": sha256(posture_path),
-            "retargeting_method": f"{spec['name']} uniform_palm; subjects 01-08 fit",
+            "retargeting_method": f"{spec['name']} uniform_palm; subjects 01-08 fit"
+            + ("; budget-exhausted frame excluded" if excluded_budget else ""),
             "fit_subjects": [1, 2, 3, 4, 5, 6, 7, 8],
             "validation_subjects": [9],
             "test_subject_10_used": False,
@@ -169,7 +193,7 @@ def main():
         }
         prior_path = args.output / f"{mode}_rank6.npz"
         prior = fit_prior(combined, metadata, 6, prior_path)
-        validation = finite_rows(bank["postures"][number], validation_mask)
+        validation = converged_rows(bank["postures"][number], validation_mask, frozen_rows)
         mixed = np.clip(prior.project(validation), *geometry.limits.T)
         old_prior = PosturePrior.fit(old_fit, 6, beta=0.5)
         old_mixed = np.clip(old_prior.project(validation), *geometry.limits.T)
@@ -180,6 +204,8 @@ def main():
             "new_converged": sum(row.get("converged") for row in new_rows),
             "new_failures": sum(row["failure"] is not None for row in new_rows),
             "reused_fit_frames": int(len(old_fit)),
+            "excluded_reused_budget_exhausted": excluded_budget,
+            "excluded_new_nonconverged": int(len(new_rows) - len(new_fit)),
             "combined_fit_frames": int(len(combined)),
             "validation_frames": int(len(validation)),
             "old_fit_validation_mix_clip": penetration(geometry, old_mixed),

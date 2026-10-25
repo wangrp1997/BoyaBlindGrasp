@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 
 import pytest
 
@@ -57,5 +58,13 @@ def object_bank(tmp_path):
         )
     )
     config = load_config()
+    # Keep the existing regression coverage on its historical velocity gate.
+    # Pose-window behavior is exercised explicitly in test_reset_settling.py.
+    config["task"]["settle_mode"] = "stationary_v1"
+    kernel = os.environ.get("BOYA_TEST_COLLISION_KERNEL")
+    if kernel is not None:
+        if kernel not in ("legacy", "support_v1"):
+            raise ValueError("Unknown test collision kernel")
+        config["simulation"]["warp_collision_kernel"] = kernel
     config["objects"]["scales"] = [1.0, 0.8]
     return ObjectBank(tmp_path, config)

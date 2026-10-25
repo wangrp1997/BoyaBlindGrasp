@@ -55,3 +55,48 @@ def test_batched_device_reallocation_matches_cpu_with_different_active_limits():
     result = device_dls(*(torch.tensor(x) for x in (jacobian, twist, reference, lower, upper)))
     np.testing.assert_allclose(result.numpy(), expected, atol=2e-12)
     assert np.all(expected >= lower) and np.all(expected <= upper)
+
+
+@pytest.mark.parametrize("ik_reference", ["command", "command_margin"])
+def test_command_reference_does_not_drift_past_reached_goal_when_actual_arm_is_blocked(
+    object_bank, ik_reference
+):
+    import mujoco
+
+    from boya_blind_grasp.task import PaperTaskEnv
+
+    object_bank.config["task"]["palm_ik_reference"] = ik_reference
+    env = PaperTaskEnv(object_bank, evaluation=True)
+    env.reset(variant=0, randomize=False)
+    position = env.data.site_xpos[env.index.palm_site].copy()
+    rotation = env.data.site_xmat[env.index.palm_site].reshape(3, 3).copy()
+    command = env.palm_command.copy()
+    # The servo cannot reach its already-correct command in this hypothetical
+    # blocked state. Its measured pose must not make that command drift away.
+    env.data.qpos[env.index.palm_qpos[3]] += 0.25
+    mujoco.mj_forward(env.model, env.data)
+    saved = {name: getattr(env.data, name).copy() for name in ("qpos", "qvel", "ctrl")}
+    for _ in range(1000):
+        command = env.palm.command(env.data, command, position, rotation, 0.001)
+    np.testing.assert_allclose(command, env.palm_command, atol=1e-7)
+    for name, value in saved.items():
+        np.testing.assert_array_equal(getattr(env.data, name), value)
+
+
+def test_bounded_reference_limits_ur_position_error_without_changing_blocked_state(object_bank):
+    from boya_blind_grasp.task import PaperTaskEnv
+
+    object_bank.config["task"]["palm_ik_reference"] = "bounded"
+    env = PaperTaskEnv(object_bank, evaluation=True)
+    env.reset(variant=0, randomize=False)
+    qpos = env.data.qpos.copy()
+    command = env.palm_command.copy()
+    goal = env.reach_position + [0.3, 0.2, -0.2]
+    for _ in range(1000):
+        following = env.palm.command(env.data, command, goal, env.reach_rotation, 0.001)
+        assert np.all(abs(following - command) <= env.palm.speed * 0.001 + 1e-12)
+        error = following[:6] - qpos[env.index.palm_qpos[:6]]
+        assert np.all(error >= env.palm.arm_tracking_limits[:, 0] - 1e-12)
+        assert np.all(error <= env.palm.arm_tracking_limits[:, 1] + 1e-12)
+        command = following
+    np.testing.assert_array_equal(env.data.qpos, qpos)

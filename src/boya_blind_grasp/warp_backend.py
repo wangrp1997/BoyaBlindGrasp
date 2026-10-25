@@ -19,12 +19,16 @@ class WarpPhysics:
         batch_sizes=None,
         contacts_per_world=128,
         constraints_per_world=512,
+        collision_kernel="legacy",
     ):
         import mujoco_warp as mw
         import warp as wp
 
+        from .warp_collision import configure_collision_kernels
+
         if worlds < 1:
             raise ValueError("Positive world count required")
+        configure_collision_kernels(collision_kernel)
         self.wp, self.mw = wp, mw
         cache = repository_root() / "runs/warp_cache"
         cache.mkdir(parents=True, exist_ok=True)

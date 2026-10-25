@@ -101,3 +101,69 @@ def test_ppo_updates_and_online_dagger_executes_student_and_resets_teacher(objec
     assert np.isfinite(statistics["full_action_mse"])
     for key, value in student.teacher.state_dict().items():
         torch.testing.assert_close(value, teacher_before[key])
+
+
+@pytest.mark.parametrize("reference", [None, "command", "command_margin"])
+def test_checkpoint_rejects_a_different_palm_control_reference(object_bank, tmp_path, reference):
+    from boya_blind_grasp.learning import load_checkpoint
+
+    if reference is None:
+        object_bank.config["task"].pop("palm_ik_reference", None)  # Legacy measured configuration.
+    else:
+        object_bank.config["task"]["palm_ik_reference"] = reference
+    env = CPUVectorTask(object_bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    checkpoint = tmp_path / "teacher.pt"
+    trainer.save(checkpoint)
+    load_checkpoint(checkpoint, env)
+    env.config["task"]["palm_ik_reference"] = "command" if reference is None else "measured"
+    with pytest.raises(ValueError, match="palm IK reference"):
+        load_checkpoint(checkpoint, env)
+
+
+def test_checkpoint_rejects_missing_collision_hull_compilation_mode(object_bank, tmp_path):
+    from boya_blind_grasp.learning import load_checkpoint
+
+    env = CPUVectorTask(object_bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    path = tmp_path / "teacher.pt"
+    trainer.save(path)
+    checkpoint = torch.load(path, weights_only=False)
+    checkpoint["assets"].pop("collision_mesh_compilation")
+    torch.save(checkpoint, path)
+    with pytest.raises(ValueError, match="object collision compilation"):
+        load_checkpoint(path, env)
+
+
+def test_checkpoint_rejects_a_different_collision_kernel(object_bank, tmp_path):
+    from boya_blind_grasp.learning import load_checkpoint
+
+    env = CPUVectorTask(object_bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    path = tmp_path / "teacher.pt"
+    trainer.save(path)
+    checkpoint = torch.load(path, weights_only=False)
+    current = env.bank.metadata.get("warp_collision_kernel", "legacy")
+    checkpoint["assets"]["warp_collision_kernel"] = (
+        "legacy" if current == "support_v1" else "support_v1"
+    )
+    torch.save(checkpoint, path)
+    with pytest.raises(ValueError, match="Warp collision kernel"):
+        load_checkpoint(path, env)
+
+
+@pytest.mark.parametrize("mode", ["stationary_v1", "pose_window_v1"])
+def test_checkpoint_rejects_a_different_pose_acceptance_policy(object_bank, tmp_path, mode):
+    from boya_blind_grasp.learning import load_checkpoint
+
+    object_bank.config["task"]["settle_mode"] = mode
+    env = CPUVectorTask(object_bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    path = tmp_path / "teacher.pt"
+    trainer.save(path)
+    load_checkpoint(path, env)
+    env.config["task"]["settle_mode"] = (
+        "pose_window_v1" if mode == "stationary_v1" else "stationary_v1"
+    )
+    with pytest.raises(ValueError, match="reset acceptance"):
+        load_checkpoint(path, env)

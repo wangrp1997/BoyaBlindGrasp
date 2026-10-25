@@ -1,0 +1,1622 @@
+{
+  "date": "2026-10-23",
+  "run": "runs/initial_object_motion_4096_20261023",
+  "worlds": 4096,
+  "variants": 237,
+  "trajectory_seconds": 5.0,
+  "sample_seconds": 0.001,
+  "strict_gate_failed": 3483,
+  "strict_gate_passed": 613,
+  "windows": {
+    "0.2": {
+      "duration_seconds": 0.2,
+      "percentiles": {
+        "max_position_excursion_m": {
+          "0": 0.0,
+          "25": 1.9828816220979206e-05,
+          "50": 5.800313738291152e-05,
+          "75": 0.00022354768589138985,
+          "95": 0.0013101913500577211,
+          "100": 0.0045217773877084255
+        },
+        "max_horizontal_excursion_m": {
+          "0": 0.0,
+          "25": 8.918049388739746e-06,
+          "50": 4.606255970429629e-05,
+          "75": 0.0002153589011868462,
+          "95": 0.0013101465301588178,
+          "100": 0.004513980820775032
+        },
+        "max_vertical_excursion_m": {
+          "0": 0.0,
+          "25": 3.56137752532959e-06,
+          "50": 1.5348196029663086e-05,
+          "75": 4.610419273376465e-05,
+          "95": 0.00012101233005523682,
+          "100": 0.00038379430770874023
+        },
+        "net_position_drift_m": {
+          "0": 0.0,
+          "25": 9.119806236412842e-06,
+          "50": 3.50385598721914e-05,
+          "75": 0.00017036506324075162,
+          "95": 0.0013011308619752526,
+          "100": 0.0045217773877084255
+        },
+        "position_path_length_m": {
+          "0": 0.0,
+          "25": 0.00021908173221163452,
+          "50": 0.0006628414266742766,
+          "75": 0.001120403641834855,
+          "95": 0.00201942166313529,
+          "100": 0.004893885925412178
+        },
+        "max_rotation_excursion_deg": {
+          "0": 0.0,
+          "25": 0.016642877832055092,
+          "50": 0.06854237616062164,
+          "75": 0.27123236656188965,
+          "95": 0.9332910180091858,
+          "100": 5.397953987121582
+        }
+      },
+      "descriptive_counts_not_acceptance_thresholds": [
+        {
+          "position_mm": 0.1,
+          "rotation_deg": 0.1,
+          "within_both": 2055
+        },
+        {
+          "position_mm": 0.5,
+          "rotation_deg": 0.5,
+          "within_both": 3287
+        },
+        {
+          "position_mm": 1,
+          "rotation_deg": 1,
+          "within_both": 3706
+        },
+        {
+          "position_mm": 2,
+          "rotation_deg": 2,
+          "within_both": 4017
+        },
+        {
+          "position_mm": 5,
+          "rotation_deg": 5,
+          "within_both": 4095
+        }
+      ],
+      "strict_failures_within_1mm_and_1deg": 3093
+    },
+    "1.0": {
+      "duration_seconds": 1.0,
+      "percentiles": {
+        "max_position_excursion_m": {
+          "0": 0.0,
+          "25": 4.30050931754522e-05,
+          "50": 0.00013830237730871886,
+          "75": 0.0007676845998503268,
+          "95": 0.006354011595249176,
+          "100": 0.022455986589193344
+        },
+        "max_horizontal_excursion_m": {
+          "0": 0.0,
+          "25": 1.731785960146226e-05,
+          "50": 0.00011902891856152564,
+          "75": 0.0007673858781345189,
+          "95": 0.006353998091071844,
+          "100": 0.02245575375854969
+        },
+        "max_vertical_excursion_m": {
+          "0": 0.0,
+          "25": 4.887580871582031e-06,
+          "50": 2.09808349609375e-05,
+          "75": 6.350874900817871e-05,
+          "95": 0.00015468895435333252,
+          "100": 0.00048595666885375977
+        },
+        "net_position_drift_m": {
+          "0": 0.0,
+          "25": 1.712672383291647e-05,
+          "50": 0.00010085944086313248,
+          "75": 0.000697341572958976,
+          "95": 0.006226113997399807,
+          "100": 0.022455986589193344
+        },
+        "position_path_length_m": {
+          "0": 0.0,
+          "25": 0.0011549730552360415,
+          "50": 0.0033380775712430477,
+          "75": 0.005611575208604336,
+          "95": 0.010044845752418041,
+          "100": 0.023979391902685165
+        },
+        "max_rotation_excursion_deg": {
+          "0": 0.0,
+          "25": 0.028801510110497475,
+          "50": 0.15205344557762146,
+          "75": 0.8208727836608887,
+          "95": 3.7253785133361816,
+          "100": 12.887090682983398
+        }
+      },
+      "descriptive_counts_not_acceptance_thresholds": [
+        {
+          "position_mm": 0.1,
+          "rotation_deg": 0.1,
+          "within_both": 1302
+        },
+        {
+          "position_mm": 0.5,
+          "rotation_deg": 0.5,
+          "within_both": 2531
+        },
+        {
+          "position_mm": 1,
+          "rotation_deg": 1,
+          "within_both": 2898
+        },
+        {
+          "position_mm": 2,
+          "rotation_deg": 2,
+          "within_both": 3252
+        },
+        {
+          "position_mm": 5,
+          "rotation_deg": 5,
+          "within_both": 3764
+        }
+      ],
+      "strict_failures_within_1mm_and_1deg": 2287
+    },
+    "4.0": {
+      "duration_seconds": 4.0,
+      "percentiles": {
+        "max_position_excursion_m": {
+          "0": 0.0,
+          "25": 0.00016994688485283405,
+          "50": 0.0006466909544542432,
+          "75": 0.005139326676726341,
+          "95": 0.027518941089510918,
+          "100": 0.21240288019180298
+        },
+        "max_horizontal_excursion_m": {
+          "0": 0.0,
+          "25": 0.00012650189455598593,
+          "50": 0.0006452922243624926,
+          "75": 0.0051375385373830795,
+          "95": 0.027494488283991814,
+          "100": 0.1977979987859726
+        },
+        "max_vertical_excursion_m": {
+          "0": 0.0,
+          "25": 1.1026859283447266e-05,
+          "50": 4.70280647277832e-05,
+          "75": 0.00011247396469116211,
+          "95": 0.00039511919021606445,
+          "100": 0.08771950006484985
+        },
+        "net_position_drift_m": {
+          "0": 0.0,
+          "25": 9.468227653997019e-05,
+          "50": 0.0005550605128519237,
+          "75": 0.004566608928143978,
+          "95": 0.027378983795642853,
+          "100": 0.1808931529521942
+        },
+        "position_path_length_m": {
+          "0": 0.0,
+          "25": 0.00595783069729805,
+          "50": 0.01653195545077324,
+          "75": 0.02515973150730133,
+          "95": 0.04974023997783661,
+          "100": 0.4202643632888794
+        },
+        "max_rotation_excursion_deg": {
+          "0": 3.2710735808905156e-07,
+          "25": 0.11101432144641876,
+          "50": 0.9247887134552002,
+          "75": 4.875760555267334,
+          "95": 20.4425106048584,
+          "100": 135.97421264648438
+        }
+      },
+      "descriptive_counts_not_acceptance_thresholds": [
+        {
+          "position_mm": 0.1,
+          "rotation_deg": 0.1,
+          "within_both": 727
+        },
+        {
+          "position_mm": 0.5,
+          "rotation_deg": 0.5,
+          "within_both": 1512
+        },
+        {
+          "position_mm": 1,
+          "rotation_deg": 1,
+          "within_both": 1850
+        },
+        {
+          "position_mm": 2,
+          "rotation_deg": 2,
+          "within_both": 2272
+        },
+        {
+          "position_mm": 5,
+          "rotation_deg": 5,
+          "within_both": 2773
+        }
+      ],
+      "strict_failures_within_1mm_and_1deg": 1355
+    }
+  },
+  "last_second_position_exceedances": [
+    {
+      "threshold_mm": 1,
+      "worlds": 942,
+      "object_ids": 23,
+      "counts_by_object": {
+        "073-d_lego_duplo": 57,
+        "035_power_drill": 53,
+        "040_large_marker": 68,
+        "038_padlock": 58,
+        "059_chain": 51,
+        "008_pudding_box": 53,
+        "037_scissors": 58,
+        "057_racquetball": 30,
+        "031_spoon": 52,
+        "042_adjustable_wrench": 39,
+        "072-b_toy_airplane": 54,
+        "010_potted_meat_can": 49,
+        "016_pear": 66,
+        "065-i_cups": 55,
+        "063-b_marbles": 4,
+        "073-e_lego_duplo": 51,
+        "061_foam_brick": 46,
+        "055_baseball": 4,
+        "073-b_lego_duplo": 22,
+        "073-g_lego_duplo": 40,
+        "054_softball": 6,
+        "053_mini_soccer_ball": 8,
+        "004_sugar_box": 18
+      }
+    },
+    {
+      "threshold_mm": 5,
+      "worlds": 249,
+      "object_ids": 8,
+      "counts_by_object": {
+        "008_pudding_box": 53,
+        "072-b_toy_airplane": 54,
+        "010_potted_meat_can": 49,
+        "061_foam_brick": 46,
+        "073-g_lego_duplo": 40,
+        "053_mini_soccer_ball": 4,
+        "057_racquetball": 2,
+        "065-i_cups": 1
+      }
+    },
+    {
+      "threshold_mm": 10,
+      "worlds": 41,
+      "object_ids": 2,
+      "counts_by_object": {
+        "073-g_lego_duplo": 40,
+        "053_mini_soccer_ball": 1
+      }
+    }
+  ],
+  "last_second_by_object": [
+    {
+      "object_id": "002_master_chef_can",
+      "worlds": 48,
+      "strict_gate_failed": 12,
+      "position_mm_percentiles_50_95_max": [
+        0.0,
+        0.13576690289482937,
+        0.18003623699769378
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.9570454696804518e-06,
+        0.006117969658225773,
+        0.008382472209632397
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "003_cracker_box",
+      "worlds": 65,
+      "strict_gate_failed": 29,
+      "position_mm_percentiles_50_95_max": [
+        0.12069192598573864,
+        0.18349190359003842,
+        0.2089750487357378
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.09467791020870209,
+        0.16614971458911892,
+        0.18972429633140564
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "004_sugar_box",
+      "worlds": 51,
+      "strict_gate_failed": 42,
+      "position_mm_percentiles_50_95_max": [
+        0.07651606574654579,
+        2.837777487002313,
+        3.025112906470895
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.09405161440372467,
+        4.3992226123809814,
+        4.7835540771484375
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "005_tomato_soup_can",
+      "worlds": 45,
+      "strict_gate_failed": 45,
+      "position_mm_percentiles_50_95_max": [
+        0.13973114255350083,
+        0.1801768346922472,
+        0.2522667055018246
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.38937970995903015,
+        0.4595616161823272,
+        0.5099876523017883
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "006_mustard_bottle",
+      "worlds": 42,
+      "strict_gate_failed": 42,
+      "position_mm_percentiles_50_95_max": [
+        0.06871907316963188,
+        0.21631007693940751,
+        0.2768066478893161
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.16944192349910736,
+        0.28783646076917646,
+        0.29195737838745117
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "007_tuna_fish_can",
+      "worlds": 71,
+      "strict_gate_failed": 71,
+      "position_mm_percentiles_50_95_max": [
+        0.1216452001244761,
+        0.22977211483521387,
+        0.26711015379987657
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.023774854838848114,
+        0.04809640720486641,
+        0.07881741225719452
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "008_pudding_box",
+      "worlds": 53,
+      "strict_gate_failed": 53,
+      "position_mm_percentiles_50_95_max": [
+        6.189628504216671,
+        8.056909963488579,
+        8.353764191269875
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        3.559380531311035,
+        4.024933528900147,
+        4.1177544593811035
+      ],
+      "position_above_5mm": 53
+    },
+    {
+      "object_id": "009_gelatin_box",
+      "worlds": 62,
+      "strict_gate_failed": 5,
+      "position_mm_percentiles_50_95_max": [
+        0.0,
+        0.0741164341889089,
+        0.1451452699257061
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        3.759489345611655e-06,
+        0.00401220025960356,
+        0.005741150584071875
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "010_potted_meat_can",
+      "worlds": 49,
+      "strict_gate_failed": 49,
+      "position_mm_percentiles_50_95_max": [
+        6.545669864863157,
+        7.613621465861797,
+        7.710753474384546
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        2.132218360900879,
+        2.4687304019927976,
+        2.5768141746520996
+      ],
+      "position_above_5mm": 49
+    },
+    {
+      "object_id": "011_banana",
+      "worlds": 45,
+      "strict_gate_failed": 45,
+      "position_mm_percentiles_50_95_max": [
+        0.5428784061223269,
+        0.6414867471903563,
+        0.7602264522574842
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.2818286716938019,
+        1.5434153556823729,
+        1.611693024635315
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "012_strawberry",
+      "worlds": 47,
+      "strict_gate_failed": 47,
+      "position_mm_percentiles_50_95_max": [
+        0.06727000436512753,
+        0.12549913808470592,
+        0.16638622037135065
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.4212181568145752,
+        0.6015102326869964,
+        0.6611145734786987
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "013_apple",
+      "worlds": 41,
+      "strict_gate_failed": 4,
+      "position_mm_percentiles_50_95_max": [
+        0.0,
+        0.08519988477928564,
+        0.8574521052651107
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.009166532196104527,
+        0.01483425684273243,
+        1.7191373109817505
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "014_lemon",
+      "worlds": 43,
+      "strict_gate_failed": 38,
+      "position_mm_percentiles_50_95_max": [
+        0.01710752803774085,
+        0.05510781884368043,
+        0.22308238840196282
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.07798450440168381,
+        0.3969464153051376,
+        0.47649481892585754
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "015_peach",
+      "worlds": 54,
+      "strict_gate_failed": 54,
+      "position_mm_percentiles_50_95_max": [
+        0.04277231892046984,
+        0.14521785196848214,
+        0.16292936925310642
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.0873473472893238,
+        0.34575489312410346,
+        0.4113018214702606
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "016_pear",
+      "worlds": 68,
+      "strict_gate_failed": 68,
+      "position_mm_percentiles_50_95_max": [
+        1.28045747987926,
+        1.3855199445970356,
+        1.4119292609393597
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.5023735165596008,
+        0.6749341875314713,
+        0.7213373780250549
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "017_orange",
+      "worlds": 54,
+      "strict_gate_failed": 53,
+      "position_mm_percentiles_50_95_max": [
+        0.11151607759529725,
+        0.12437408950063397,
+        0.15028945927042514
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.1463799774646759,
+        0.1574610948562622,
+        0.1664670705795288
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "018_plum",
+      "worlds": 49,
+      "strict_gate_failed": 49,
+      "position_mm_percentiles_50_95_max": [
+        0.09812530333874747,
+        0.1186173249152489,
+        0.15215684834402055
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.13377507030963898,
+        0.32429119944572443,
+        0.3668316900730133
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "019_pitcher_base",
+      "worlds": 53,
+      "strict_gate_failed": 50,
+      "position_mm_percentiles_50_95_max": [
+        0.12189408880658448,
+        0.2227494231192395,
+        0.23268609947990626
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.29972413182258606,
+        0.6837363362312316,
+        0.7605592608451843
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "021_bleach_cleanser",
+      "worlds": 46,
+      "strict_gate_failed": 3,
+      "position_mm_percentiles_50_95_max": [
+        0.010797516551974695,
+        0.026875058665609686,
+        0.11307141539873555
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.02517117280513048,
+        0.034675586968660355,
+        0.03572257235646248
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "022_windex_bottle",
+      "worlds": 59,
+      "strict_gate_failed": 58,
+      "position_mm_percentiles_50_95_max": [
+        0.11177456326549873,
+        0.8250487153418362,
+        0.8471551118418574
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.17216740548610687,
+        0.8933322370052326,
+        1.3341931104660034
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "024_bowl",
+      "worlds": 59,
+      "strict_gate_failed": 59,
+      "position_mm_percentiles_50_95_max": [
+        0.18145670765079558,
+        0.2000183420022949,
+        0.2183423493988812
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.08623021841049194,
+        0.12061210274696349,
+        0.13032659888267517
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "025_mug",
+      "worlds": 61,
+      "strict_gate_failed": 4,
+      "position_mm_percentiles_50_95_max": [
+        0.0,
+        0.015479352441616356,
+        0.06545474025188014
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        3.882764303853037e-06,
+        0.0007847633096389472,
+        0.0021897656843066216
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "026_sponge",
+      "worlds": 57,
+      "strict_gate_failed": 57,
+      "position_mm_percentiles_50_95_max": [
+        0.7965345866978168,
+        0.8366486988961697,
+        0.8477992960251868
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.6085677742958069,
+        0.8144352555274963,
+        0.8374656438827515
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "027_skillet",
+      "worlds": 49,
+      "strict_gate_failed": 49,
+      "position_mm_percentiles_50_95_max": [
+        0.03478859434835613,
+        0.1840962300775571,
+        0.27305929688736796
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.011763379909098148,
+        0.025607957690954197,
+        0.03959161043167114
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "028_skillet_lid",
+      "worlds": 62,
+      "strict_gate_failed": 62,
+      "position_mm_percentiles_50_95_max": [
+        0.03329048013256397,
+        0.14522346027661107,
+        0.27699058409780264
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.009938757866621017,
+        0.021915210969746107,
+        0.03219600021839142
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "029_plate",
+      "worlds": 45,
+      "strict_gate_failed": 45,
+      "position_mm_percentiles_50_95_max": [
+        0.2171466767322272,
+        0.24269316636491567,
+        0.2468047314323485
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.092893585562706,
+        0.10915879011154175,
+        0.11179543286561966
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "030_fork",
+      "worlds": 61,
+      "strict_gate_failed": 61,
+      "position_mm_percentiles_50_95_max": [
+        0.15765403804834932,
+        0.18845433078240603,
+        0.22996607003733516
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.17028631269931793,
+        0.3330237567424774,
+        0.4193643629550934
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "031_spoon",
+      "worlds": 52,
+      "strict_gate_failed": 52,
+      "position_mm_percentiles_50_95_max": [
+        2.413879963569343,
+        2.4948182282969356,
+        2.555530285462737
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.4782257676124573,
+        0.6044055789709091,
+        0.606401801109314
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "032_knife",
+      "worlds": 37,
+      "strict_gate_failed": 37,
+      "position_mm_percentiles_50_95_max": [
+        0.04298325802665204,
+        0.046347152965608984,
+        0.04795245695277117
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.030436156317591667,
+        0.03159655556082726,
+        0.03281065821647644
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "033_spatula",
+      "worlds": 50,
+      "strict_gate_failed": 50,
+      "position_mm_percentiles_50_95_max": [
+        0.6820870039518923,
+        0.7196542574092746,
+        0.7407176890410483
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.07742110267281532,
+        0.12081436552107334,
+        0.17423893511295319
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "035_power_drill",
+      "worlds": 53,
+      "strict_gate_failed": 53,
+      "position_mm_percentiles_50_95_max": [
+        3.590082749724388,
+        3.6588172428309917,
+        3.662253264337778
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.8837385773658752,
+        1.1078102350234986,
+        1.108640193939209
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "036_wood_block",
+      "worlds": 53,
+      "strict_gate_failed": 53,
+      "position_mm_percentiles_50_95_max": [
+        0.13194089115131646,
+        0.19521660287864506,
+        0.23841597430873662
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.08116648346185684,
+        0.11235716193914413,
+        0.11720259487628937
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "037_scissors",
+      "worlds": 58,
+      "strict_gate_failed": 58,
+      "position_mm_percentiles_50_95_max": [
+        1.1589066707529128,
+        1.1975852714385837,
+        1.2156431330367923
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.4701346158981323,
+        1.913365799188614,
+        1.9423788785934448
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "038_padlock",
+      "worlds": 58,
+      "strict_gate_failed": 58,
+      "position_mm_percentiles_50_95_max": [
+        4.542818758636713,
+        4.7156465239822865,
+        4.764874931424856
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        3.180501937866211,
+        3.8701989531517027,
+        3.9922192096710205
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "040_large_marker",
+      "worlds": 68,
+      "strict_gate_failed": 68,
+      "position_mm_percentiles_50_95_max": [
+        3.166285459883511,
+        3.3719883649609983,
+        3.5027158446609974
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        4.004971742630005,
+        5.194812512397766,
+        5.578152179718018
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "042_adjustable_wrench",
+      "worlds": 39,
+      "strict_gate_failed": 39,
+      "position_mm_percentiles_50_95_max": [
+        2.3958473466336727,
+        2.5488167302682996,
+        2.7531408704817295
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        2.364304780960083,
+        3.0771421432495116,
+        3.12599515914917
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "043_phillips_screwdriver",
+      "worlds": 59,
+      "strict_gate_failed": 22,
+      "position_mm_percentiles_50_95_max": [
+        0.003926024874090217,
+        0.05472259836096782,
+        0.055506166972918436
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.005245664622634649,
+        0.011366828717291352,
+        0.02631206437945366
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "044_flat_screwdriver",
+      "worlds": 53,
+      "strict_gate_failed": 6,
+      "position_mm_percentiles_50_95_max": [
+        0.014901161193847656,
+        0.02811476479109842,
+        0.032590851333225146
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.012709338217973709,
+        0.06440089046955107,
+        0.08715285360813141
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "048_hammer",
+      "worlds": 56,
+      "strict_gate_failed": 1,
+      "position_mm_percentiles_50_95_max": [
+        0.0,
+        0.0,
+        0.07385015487670898
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        8.954030477070773e-07,
+        4.489806201490865e-06,
+        0.0001438849576516077
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "050_medium_clamp",
+      "worlds": 45,
+      "strict_gate_failed": 45,
+      "position_mm_percentiles_50_95_max": [
+        0.017137119357357733,
+        0.02017133592744358,
+        0.020476803911151364
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.038133829832077026,
+        0.052797286212444304,
+        0.05494679510593414
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "051_large_clamp",
+      "worlds": 55,
+      "strict_gate_failed": 55,
+      "position_mm_percentiles_50_95_max": [
+        0.20259602752048522,
+        0.31955034064594645,
+        0.49445038894191384
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.4228057861328125,
+        1.9935072898864745,
+        2.5981223583221436
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "052_extra_large_clamp",
+      "worlds": 51,
+      "strict_gate_failed": 51,
+      "position_mm_percentiles_50_95_max": [
+        0.009971282452170271,
+        0.014351556728797732,
+        0.02964499799418263
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.02349904738366604,
+        0.039471544325351715,
+        0.05047384649515152
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "053_mini_soccer_ball",
+      "worlds": 44,
+      "strict_gate_failed": 31,
+      "position_mm_percentiles_50_95_max": [
+        0.24671998107805848,
+        5.8870724868029365,
+        10.138585232198238
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.2947213053703308,
+        4.865603637695314,
+        9.667426109313965
+      ],
+      "position_above_5mm": 4
+    },
+    {
+      "object_id": "054_softball",
+      "worlds": 45,
+      "strict_gate_failed": 45,
+      "position_mm_percentiles_50_95_max": [
+        0.1402134948875755,
+        1.528375572524964,
+        2.199548063799739
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.17925353348255157,
+        1.5717396974563596,
+        3.3350718021392822
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "055_baseball",
+      "worlds": 49,
+      "strict_gate_failed": 8,
+      "position_mm_percentiles_50_95_max": [
+        0.012220960343256593,
+        1.8485425040125825,
+        3.948706667870283
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.018638694658875465,
+        3.2931464672088553,
+        6.26206636428833
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "056_tennis_ball",
+      "worlds": 50,
+      "strict_gate_failed": 50,
+      "position_mm_percentiles_50_95_max": [
+        0.037407346098916605,
+        0.07599211348860989,
+        0.08419268124271184
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.07949350029230118,
+        0.1374214448034763,
+        0.17617526650428772
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "057_racquetball",
+      "worlds": 60,
+      "strict_gate_failed": 60,
+      "position_mm_percentiles_50_95_max": [
+        1.085976924514398,
+        4.5236674370244145,
+        6.598259322345257
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        2.364832878112793,
+        9.562274360656737,
+        12.887090682983398
+      ],
+      "position_above_5mm": 2
+    },
+    {
+      "object_id": "058_golf_ball",
+      "worlds": 62,
+      "strict_gate_failed": 62,
+      "position_mm_percentiles_50_95_max": [
+        0.16457630408694968,
+        0.44704911124426844,
+        0.5613818066194654
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.40654633939266205,
+        1.2578502655029296,
+        1.9048426151275635
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "059_chain",
+      "worlds": 51,
+      "strict_gate_failed": 51,
+      "position_mm_percentiles_50_95_max": [
+        2.3212837986648083,
+        2.329438808374107,
+        2.330839168280363
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.11972574889659882,
+        0.16770552098751068,
+        0.16969792544841766
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "061_foam_brick",
+      "worlds": 46,
+      "strict_gate_failed": 46,
+      "position_mm_percentiles_50_95_max": [
+        8.396620396524668,
+        8.738957112655044,
+        8.870701305568218
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        8.88044023513794,
+        11.620527744293213,
+        11.843076705932617
+      ],
+      "position_above_5mm": 46
+    },
+    {
+      "object_id": "062_dice",
+      "worlds": 56,
+      "strict_gate_failed": 56,
+      "position_mm_percentiles_50_95_max": [
+        0.22254970826907083,
+        0.2618960716063157,
+        0.29325418290682137
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.8414583206176758,
+        1.0013809204101562,
+        1.034963846206665
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "063-a_marbles",
+      "worlds": 59,
+      "strict_gate_failed": 59,
+      "position_mm_percentiles_50_95_max": [
+        0.08481998520437628,
+        0.15806492883712053,
+        0.1865219383034855
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.21406318247318268,
+        0.37665916085243195,
+        0.526849627494812
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "063-b_marbles",
+      "worlds": 57,
+      "strict_gate_failed": 57,
+      "position_mm_percentiles_50_95_max": [
+        0.24812438641674817,
+        1.029444253072142,
+        1.329356455244124
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.8919482231140137,
+        3.197144556045531,
+        3.7801592350006104
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-a_cups",
+      "worlds": 46,
+      "strict_gate_failed": 46,
+      "position_mm_percentiles_50_95_max": [
+        0.1505795880802907,
+        0.24155778373824432,
+        0.2533031511120498
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.1260098814964294,
+        1.4840409457683563,
+        1.4941154718399048
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-b_cups",
+      "worlds": 52,
+      "strict_gate_failed": 52,
+      "position_mm_percentiles_50_95_max": [
+        0.23761714692227542,
+        0.2679863740922883,
+        0.31626474810764194
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.3699105232954025,
+        0.4191829234361648,
+        0.42644330859184265
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-c_cups",
+      "worlds": 47,
+      "strict_gate_failed": 47,
+      "position_mm_percentiles_50_95_max": [
+        0.11551354691619053,
+        0.1929315563756972,
+        0.2418338553979993
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.028897970914840698,
+        0.07960604056715956,
+        0.08796049654483795
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-d_cups",
+      "worlds": 49,
+      "strict_gate_failed": 49,
+      "position_mm_percentiles_50_95_max": [
+        0.08119150152197108,
+        0.19358313293196253,
+        0.2581046719569713
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.10792385041713715,
+        0.1354317545890808,
+        0.14338983595371246
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-e_cups",
+      "worlds": 49,
+      "strict_gate_failed": 49,
+      "position_mm_percentiles_50_95_max": [
+        0.06737562216585502,
+        0.21768186707049605,
+        0.32520576496608555
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.015191896818578243,
+        0.028512312099337567,
+        0.0358278714120388
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-f_cups",
+      "worlds": 54,
+      "strict_gate_failed": 54,
+      "position_mm_percentiles_50_95_max": [
+        0.10800634481711313,
+        0.20714620186481622,
+        0.2437339280731976
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.029991816729307175,
+        0.04462704565376037,
+        0.059299223124980927
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-g_cups",
+      "worlds": 54,
+      "strict_gate_failed": 54,
+      "position_mm_percentiles_50_95_max": [
+        0.08688158777658828,
+        0.12186225758341605,
+        0.16009343380574137
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.37130552530288696,
+        0.44945826530456545,
+        0.4587818384170532
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-h_cups",
+      "worlds": 45,
+      "strict_gate_failed": 45,
+      "position_mm_percentiles_50_95_max": [
+        0.0678965516272001,
+        0.2597452083136885,
+        0.2823647519107908
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.024595465511083603,
+        0.04716253951191902,
+        0.048192255198955536
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "065-i_cups",
+      "worlds": 55,
+      "strict_gate_failed": 55,
+      "position_mm_percentiles_50_95_max": [
+        4.222762770950794,
+        4.686949076130985,
+        5.072209518402815
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.31612735986709595,
+        0.4270249009132385,
+        0.44810134172439575
+      ],
+      "position_above_5mm": 1
+    },
+    {
+      "object_id": "065-j_cups",
+      "worlds": 44,
+      "strict_gate_failed": 6,
+      "position_mm_percentiles_50_95_max": [
+        0.0,
+        0.13321849655767448,
+        0.23747725936118513
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        3.2870494806047645e-06,
+        0.008020637650042777,
+        0.021172048524022102
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "070-a_colored_wood_blocks",
+      "worlds": 50,
+      "strict_gate_failed": 50,
+      "position_mm_percentiles_50_95_max": [
+        0.10448801549500786,
+        0.2755192792392336,
+        0.5666557117365301
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.048807526007294655,
+        0.2329612612724303,
+        0.4173182547092438
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "070-b_colored_wood_blocks",
+      "worlds": 53,
+      "strict_gate_failed": 7,
+      "position_mm_percentiles_50_95_max": [
+        0.0,
+        0.11011650058208029,
+        0.18115167040377855
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.5354709830717184e-05,
+        0.006285785231739282,
+        0.012613212689757347
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "071_nine_hole_peg_test",
+      "worlds": 45,
+      "strict_gate_failed": 37,
+      "position_mm_percentiles_50_95_max": [
+        0.028906904844916426,
+        0.07671016355743632,
+        0.0902033134480007
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.015880145132541656,
+        0.02465154267847538,
+        0.0268210768699646
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "072-a_toy_airplane",
+      "worlds": 46,
+      "strict_gate_failed": 38,
+      "position_mm_percentiles_50_95_max": [
+        0.013917684555053711,
+        0.03303854919067817,
+        0.06562471389770508
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        9.823430900723906e-06,
+        5.577176852966659e-05,
+        0.005185268819332123
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "072-b_toy_airplane",
+      "worlds": 54,
+      "strict_gate_failed": 54,
+      "position_mm_percentiles_50_95_max": [
+        6.861746311187744,
+        7.036794349551201,
+        7.067037280648947
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.3932915925979614,
+        1.6477842807769776,
+        1.7599619626998901
+      ],
+      "position_above_5mm": 54
+    },
+    {
+      "object_id": "072-c_toy_airplane",
+      "worlds": 44,
+      "strict_gate_failed": 44,
+      "position_mm_percentiles_50_95_max": [
+        0.06225244214874692,
+        0.2147104481991846,
+        0.27711375150829554
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.06825193017721176,
+        0.292479542642832,
+        0.4480966329574585
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "072-d_toy_airplane",
+      "worlds": 55,
+      "strict_gate_failed": 55,
+      "position_mm_percentiles_50_95_max": [
+        0.12948393123224378,
+        0.1834621842135675,
+        0.208548954105936
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.315271258354187,
+        1.5652288436889648,
+        1.6491557359695435
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "072-e_toy_airplane",
+      "worlds": 52,
+      "strict_gate_failed": 52,
+      "position_mm_percentiles_50_95_max": [
+        0.2896525547839701,
+        0.3440015119849704,
+        0.37555137532763183
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        2.0813517570495605,
+        2.3764326930046082,
+        2.5109176635742188
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "073-a_lego_duplo",
+      "worlds": 37,
+      "strict_gate_failed": 2,
+      "position_mm_percentiles_50_95_max": [
+        0.0,
+        0.022282807913142712,
+        0.15979082672856748
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        2.8162551188870566e-06,
+        0.018632290680397602,
+        0.16816683113574982
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "073-b_lego_duplo",
+      "worlds": 43,
+      "strict_gate_failed": 43,
+      "position_mm_percentiles_50_95_max": [
+        1.0047360556200147,
+        1.2243414879776537,
+        1.2338656233623624
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.7316049337387085,
+        2.336441993713379,
+        2.895965576171875
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "073-c_lego_duplo",
+      "worlds": 52,
+      "strict_gate_failed": 52,
+      "position_mm_percentiles_50_95_max": [
+        0.19668568711495027,
+        0.5634058237774298,
+        0.7271127542480826
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.2750769704580307,
+        0.7065882265567779,
+        0.7480111122131348
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "073-d_lego_duplo",
+      "worlds": 57,
+      "strict_gate_failed": 57,
+      "position_mm_percentiles_50_95_max": [
+        4.106810782104731,
+        4.429916199296713,
+        4.4505400583148
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        5.975327014923096,
+        8.186756896972657,
+        8.266358375549316
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "073-e_lego_duplo",
+      "worlds": 60,
+      "strict_gate_failed": 60,
+      "position_mm_percentiles_50_95_max": [
+        3.0432756757363677,
+        3.8612649659626186,
+        3.9054949302226305
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        2.8148235082626343,
+        3.2104058146476744,
+        3.253129720687866
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "073-f_lego_duplo",
+      "worlds": 53,
+      "strict_gate_failed": 53,
+      "position_mm_percentiles_50_95_max": [
+        0.10080334322992712,
+        0.18154003482777625,
+        0.2340371866011992
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.12317731231451035,
+        0.18317990899085998,
+        0.23365063965320587
+      ],
+      "position_above_5mm": 0
+    },
+    {
+      "object_id": "073-g_lego_duplo",
+      "worlds": 40,
+      "strict_gate_failed": 40,
+      "position_mm_percentiles_50_95_max": [
+        20.98314929753542,
+        21.72134704887867,
+        22.455986589193344
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        1.2944205403327942,
+        1.7140618979930877,
+        1.7644299268722534
+      ],
+      "position_above_5mm": 40
+    },
+    {
+      "object_id": "077_rubiks_cube",
+      "worlds": 55,
+      "strict_gate_failed": 55,
+      "position_mm_percentiles_50_95_max": [
+        0.4321473534218967,
+        0.5850359739270061,
+        0.6236624321900308
+      ],
+      "rotation_deg_percentiles_50_95_max": [
+        0.3095906376838684,
+        0.38596147298812866,
+        0.41185814142227173
+      ],
+      "position_above_5mm": 0
+    }
+  ],
+  "worlds_with_robot_object_contact": 0,
+  "worlds_with_other_world_object_contact": 0,
+  "interpretation": "strict acceptance failure is distinct from large pose drift; descriptive position/rotation bins are not new acceptance criteria",
+  "independent_numpy_pose_metrics_verified": true,
+  "default_physics_or_gate_changed": false,
+  "original_paper_environment": false,
+  "source_sha256_at_run": {
+    "scripts/diagnose_initial_object_motion.py": "37519a916d76f409658d8dec71d9ec8defc76b8b290f35d32cf4b8f8b9caed19",
+    "configs/reproduction.toml": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+    "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+    "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+    "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+    "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+    "src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+    "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+    "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+    "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+    "src/boya_blind_grasp/learning.py": "bd859442a9feef008a88478019e6cdd21b1df6988daa846465323f1cec3aa36e",
+    "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+    "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+    "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+    "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+    "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+    "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+    "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+    "src/boya_blind_grasp/settling.py": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+    "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+    "src/boya_blind_grasp/task.py": "ade813d3f1d1fc740a07e602a06e1e2ed67c4883162af3e847ae8282a383757b",
+    "src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+    "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+    "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+    "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+    "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+    "src/boya_blind_grasp/warp_task.py": "ca9ac9f5f22e6a83877e9aba1a43fac0ec551d2eae71ca25ec811245d157309e"
+  },
+  "raw_sha256": {
+    "configuration.json": "2ebdc0f5ecc0528ff0be89e2514408b02aec03defd742a4209490ac8ab816865",
+    "report.json": "3982183c02bf95928220ff358e6386a3890418882160fcd0456a8b051a2ce320",
+    "object_motion_1ms.npy": "b27c78e68b48235eb65d64b66863579f074cdd6302b37df35693dff23a844fb5",
+    "object_generalized_constraint.npy": "fb64195322e28c2f2a82e6a4d9d6bbca0d9473590ced54063b935cda48470d5f",
+    "contact_counts_1ms.npy": "0b2b9782ce705e901574b060598e5deb394181e49436cefd212e429b7227511f",
+    "variant_index.npy": "0cec65811d2d943a4a1e85bc5c7123a8e1ffcd59a5499ae74f0e3fffb2be9275",
+    "motion_summary.png": "9d4ab3f8b1f056ae9d30d67dfdda822e4ad36cc33c1065a7a813f6aaa1e5a0c5"
+  }
+}

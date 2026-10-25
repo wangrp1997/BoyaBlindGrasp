@@ -11,6 +11,7 @@ from torch import nn
 
 from .networks import Student, Teacher, decode_action, distillation_loss
 from .robot import FINGER_JOINTS
+from .settling import Settling
 from .task import PaperTaskEnv
 
 
@@ -392,6 +393,31 @@ def save_checkpoint(path, env, kind, model, optimizer, progress, seed, **extra):
 def load_checkpoint(path, env, *, require_same_assets=True):
     # Checkpoints are locally generated training artifacts; never load unknown pickles.
     checkpoint = torch.load(path, map_location=env.device, weights_only=False)
+    previous_settling = Settling.from_task(checkpoint["configuration"]["task"])
+    current_settling = Settling.from_task(env.config["task"])
+    if "pose_window_v1" in (previous_settling.mode, current_settling.mode):
+        if previous_settling != current_settling:
+            raise ValueError("Checkpoint reset acceptance differs from current task")
+    previous_reference = checkpoint["configuration"]["task"].get("palm_ik_reference", "measured")
+    current_reference = env.config["task"].get("palm_ik_reference", "measured")
+    if previous_reference != current_reference:
+        raise ValueError("Checkpoint palm IK reference differs from current task")
+    previous_pose = checkpoint["assets"].get("spawn_orientation", "mesh_frame")
+    current_pose = env.bank.metadata.get("spawn_orientation", "mesh_frame")
+    if previous_pose != current_pose:
+        raise ValueError("Checkpoint object spawn orientation differs from current task")
+    if (require_same_assets and current_pose != "mesh_frame"
+            and checkpoint["assets"].get("support_pose_catalog_sha256")
+            != env.bank.metadata.get("support_pose_catalog_sha256")):
+        raise ValueError("Checkpoint support pose catalog differs from current task")
+    if checkpoint["assets"].get("warp_collision_kernel", "legacy") != (
+        env.bank.metadata.get("warp_collision_kernel", "legacy")
+    ):
+        raise ValueError("Checkpoint Warp collision kernel differs from current task")
+    if checkpoint["assets"].get("collision_mesh_compilation", "referenced_only_legacy") != (
+        env.bank.metadata.get("collision_mesh_compilation", "referenced_only_legacy")
+    ):
+        raise ValueError("Checkpoint object collision compilation differs from current task")
     if checkpoint["assets"].get("object_frame") != env.bank.metadata.get("object_frame"):
         raise ValueError("Checkpoint object coordinate convention differs from current task")
     if checkpoint["assets"].get("wrist_constraints") != env.bank.metadata.get("wrist_constraints"):

@@ -13,9 +13,44 @@ import warp as wp
 
 from .device_contacts import DeviceContacts
 from .robot import HOME
+from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
 from .task import BODY_FIELDS, GEOM_FIELDS, PaperTaskEnv
-from .tensor_math import bound_norm, euler_xyz_quat, quat_to_matrix, rotation_log, saturated_dls
+from .tensor_math import (
+    bound_norm,
+    euler_xyz_quat,
+    quat_to_matrix,
+    rotation_log,
+    saturated_dls,
+    yaw_support_quat,
+)
 from .warp_backend import WarpPhysics
+
+
+class _PalmPlanner:
+    """Derived command kinematics, recomputed before every optional IK solve.
+
+    This data never advances dynamics or shares integration arrays with physics.
+    It needs no snapshot/reset state: qpos is overwritten from the current task
+    before use, and kinematics/com_pos rebuild all fields consumed by palm IK.
+    """
+
+    def __init__(self, env):
+        with wp.ScopedDevice(env.physics.device):
+            self.data = env.physics.mw.make_data(
+                env.reference.model, nworld=env.worlds, nconmax=1, njmax=1
+            )
+        self.qpos = wp.to_torch(self.data.qpos)
+        self.position = wp.to_torch(self.data.site_xpos)[:, env.index.palm_site]
+        self.rotation = wp.to_torch(self.data.site_xmat)[:, env.index.palm_site]
+        self.cdof = wp.to_torch(self.data.cdof)
+        self.subtree_com = wp.to_torch(self.data.subtree_com)
+
+    def update(self, env):
+        self.qpos.copy_(env.qpos)
+        self.qpos[:, env.palm_qpos] = env.palm_command
+        with wp.ScopedDevice(env.physics.device):
+            env.physics.mw.kinematics(env.physics.model, self.data)
+            env.physics.mw.com_pos(env.physics.model, self.data)
 
 
 class WarpTask:
@@ -48,6 +83,7 @@ class WarpTask:
             batch_sizes={field: worlds for field in fields},
             contacts_per_world=self.config["simulation"]["contacts_per_world"],
             constraints_per_world=self.config["simulation"]["constraints_per_world"],
+            collision_kernel=self.config["simulation"].get("warp_collision_kernel", "legacy"),
         )
         # Use one CUDA stream for Warp kernels and zero-copy Torch tensor views.
         wp.set_stream(wp.stream_from_torch(torch.cuda.current_stream(self.device)))
@@ -103,6 +139,9 @@ class WarpTask:
         self.variant_material = self.tensor(
             [v.material_id for v in bank.variants], dtype=torch.int32
         )
+        self.support_quaternions = (
+            None if bank.support_quaternions is None else self.tensor(bank.support_quaternions)
+        )
         vertex_count = max(len(v.vertices) for v in bank.variants)
         padded = np.zeros((len(bank.variants), vertex_count, 3), dtype=np.float32)
         self.vertex_valid = torch.zeros(
@@ -119,6 +158,18 @@ class WarpTask:
         self.initial_qpos[self.finger_qpos] = self.tensor(self.reference.open_pose)
         self.open_pose = self.tensor(self.reference.open_pose)
         self.palm_command = self.ctrl[:, self.palm_act].clone()
+        self.palm_planner = (
+            _PalmPlanner(self)
+            if self.reference.palm.ik_reference in ("command", "command_margin") else None
+        )
+        self.palm_command_limits = (
+            self.tensor(self.reference.palm.command_limits)
+            if self.reference.palm.ik_reference == "command_margin" else None
+        )
+        self.arm_tracking_limits = (
+            self.tensor(self.reference.palm.arm_tracking_limits)
+            if self.reference.palm.arm_tracking_limits is not None else None
+        )
         self.finger_command = self.ctrl[:, self.finger_act].clone()
         self.finger_velocity = torch.zeros_like(self.finger_command)
         self.active_target = self.finger_command.clone()
@@ -146,6 +197,13 @@ class WarpTask:
         self.object_estimate = self.object_position.clone()
         self.goal = self.tensor(self.reference.goal).expand(worlds, 3).clone()
         self.rest_height = torch.full((worlds,), self.reference.rest_height, device=self.device)
+        # Legacy configs keep their historical field layout for saved replay.
+        self.reset_ready = self.settling_steps = None
+        if Settling.from_task(self.task).mode != "fixed":
+            self.reset_ready = torch.ones(worlds, dtype=torch.bool, device=self.device)
+            self.settling_steps = torch.full(
+                (worlds,), self.reference.settling_steps, dtype=torch.long, device=self.device
+            )
         self.prior = self.reference.prior
         if self.prior:
             self.prior_mean, self.prior_basis = (
@@ -182,6 +240,8 @@ class WarpTask:
             raise ValueError("Reset mask must have one entry per world")
         if not bool(mask.any()):
             return self.observations()
+        if self.reset_ready is not None:
+            self.reset_ready.masked_fill_(mask, False)
         randomized = randomize and not self.evaluation
         choices = (
             torch.randint(
@@ -265,7 +325,10 @@ class WarpTask:
             euler[:, 2] = (self.uniform((self.worlds,)) * 2 - 1) * self.randomization[
                 "object_yaw_halfwidth"
             ]
-        quat = euler_xyz_quat(euler)
+        quat = (
+            euler_xyz_quat(euler) if self.support_quaternions is None
+            else yaw_support_quat(euler[:, 2], self.support_quaternions[choices])
+        )
         rotation = quat_to_matrix(quat)
         vertex_z = (self.vertices[choices] * rotation[:, None, 2, :]).sum(-1)
         bottom = vertex_z.masked_fill(~self.vertex_valid[choices], torch.inf).min(-1).values
@@ -273,18 +336,34 @@ class WarpTask:
         table_top = (
             self.reference.model.geom_pos[table, 2] + self.reference.model.geom_size[table, 2]
         )
-        position = torch.cat((xy, (table_top - bottom + 0.001)[:, None]), -1)
+        position = torch.cat((xy, (table_top - bottom + spawn_clearance(self.task))[:, None]), -1)
         address = self.index.object_qpos
         self.qpos[:, address : address + 7] = torch.where(
             mask[:, None], torch.cat((position, quat), -1), self.qpos[:, address : address + 7]
         )
         self.physics.mw.forward(self.physics.model, d)
-        for _ in range(round(self.task["settle_seconds"] / self.task["physics_dt"])):
-            self.physics.step()
-        for name, before in preserved.items():
-            value = wp.to_torch(getattr(d, name))
-            condition = mask.reshape((self.worlds,) + (1,) * (value.ndim - 1))
-            value.copy_(torch.where(condition, value, before))
+        settings = Settling.from_task(self.task)
+        completed = False
+        try:
+            if settings.mode == "fixed":
+                for _ in range(round(settings.minimum / self.task["physics_dt"])):
+                    self.physics.step()
+            else:
+                self._settle_reset(mask, preserved, table, table_top, settings)
+            completed = True
+        finally:
+            # Even a failed partial reset must preserve the other episodes.
+            if not completed and self.reset_ready is not None:
+                self.reset_ready.masked_fill_(mask, False)
+            for name, before in preserved.items():
+                value = wp.to_torch(getattr(d, name))
+                if settings.mode == "fixed" or not completed:
+                    condition = mask.reshape((self.worlds,) + (1,) * (value.ndim - 1))
+                    value.copy_(torch.where(condition, value, before))
+                else:
+                    value.copy_(before)
+            if not completed:
+                self.physics.mw.forward(self.physics.model, d)
         wp.to_torch(d.time).masked_fill_(mask, 0)
         self.physics.mw.forward(self.physics.model, d)
         self.elapsed.masked_fill_(mask, 0)
@@ -333,21 +412,109 @@ class WarpTask:
         )
         return self.observations()
 
+    def _settle_reset(self, mask, accepted_state, table, table_top, settings):
+        """Save each world at acceptance; waiting for others must not move it.
+
+        Unselected worlds retain their pre-reset integration state. Selected
+        worlds advance under ordinary dynamics until continuously stationary.
+        No qpos/qvel clipping, welding, resampling or object exclusion occurs.
+        """
+        dt = self.task["physics_dt"]
+        minimum = round(settings.minimum / dt)
+        maximum = round(settings.maximum / dt)
+        required = max(1, int(np.ceil(settings.hold / dt)))
+        remaining = mask.clone()
+        consecutive = torch.zeros(self.worlds, dtype=torch.long, device=self.device)
+        center = self.tensor(self.reference.model.geom_pos[table, :2])
+        halfwidth = self.tensor(self.reference.model.geom_size[table, :2])
+        address, dof = self.index.object_qpos, self.index.object_dof
+        pose_reference = self.qpos[:, address:address + 7].clone()
+        for step in range(maximum):
+            self.physics.step()
+            velocity = self.qvel[:, dof:dof + 6]
+            linear = torch.linalg.vector_norm(velocity[:, :3], dim=-1)
+            angular = torch.linalg.vector_norm(velocity[:, 3:], dim=-1)
+            position = self.qpos[:, address:address + 3]
+            on_table = (
+                (position[:, 2] >= table_top)
+                & ((position[:, :2] - center).abs() <= halfwidth).all(-1)
+            )
+            if settings.mode == "pose_window_v1":
+                stable = on_table & within_pose_window(
+                    self.qpos[:, address:address + 7], pose_reference, settings
+                )
+                pose_reference.copy_(torch.where(
+                    stable[:, None], pose_reference, self.qpos[:, address:address + 7]
+                ))
+            else:
+                stable = (
+                    (linear <= settings.linear_speed) & (angular <= settings.angular_speed)
+                    & on_table
+                )
+            consecutive.copy_(torch.where(stable, consecutive + 1, 0))
+            newly = remaining & (consecutive >= required) & (step + 1 >= minimum)
+            for name, destination in accepted_state.items():
+                value = wp.to_torch(getattr(self.physics.data, name))
+                condition = newly.reshape((self.worlds,) + (1,) * (value.ndim - 1))
+                destination.copy_(torch.where(condition, value, destination))
+            # Accepted worlds stop accumulating; failures retain the actual
+            # attempted wait instead of the CPU reference/previous reset count.
+            self.settling_steps.copy_(torch.where(remaining, step + 1, self.settling_steps))
+            self.reset_ready |= newly
+            remaining &= ~newly
+            # Check completion in small blocks; acceptance is still per substep.
+            if (step + 1) % 10 == 0 and not bool(remaining.any()):
+                break
+        if bool(remaining.any()):
+            failed = remaining.nonzero().flatten().cpu().tolist()
+            details = [{
+                "world": world,
+                "object_id": self.bank.variants[int(self.variant_index[world])].object_id,
+                "scale": self.bank.variants[int(self.variant_index[world])].scale,
+                "linear_m_s": float(linear[world]), "angular_rad_s": float(angular[world]),
+            } for world in failed]
+            raise ResetNotSettledError(
+                f"{len(details)} objects did not settle within {settings.maximum:g}s; "
+                f"first failures: {details[:8]}", failures=details,
+            )
+
     def palm_velocity(self, goal):
-        cdof = self.cdof[:, self.palm_dofs]
-        offset = self.site_position - self.subtree_com[:, self.palm_root]
+        position, rotation = self.site_position, self.site_rotation
+        cdof, subtree_com, qpos = self.cdof, self.subtree_com, self.qpos
+        if self.palm_planner is not None:
+            self.palm_planner.update(self)
+            position, rotation = self.palm_planner.position, self.palm_planner.rotation
+            cdof, subtree_com = self.palm_planner.cdof, self.palm_planner.subtree_com
+            qpos = self.palm_planner.qpos
+        cdof = cdof[:, self.palm_dofs]
+        offset = position - subtree_com[:, self.palm_root]
         linear_jacobian = cdof[..., 3:] + torch.linalg.cross(
             cdof[..., :3], offset[:, None, :].expand_as(cdof[..., :3])
         )
         jacobian = torch.cat((linear_jacobian.transpose(1, 2), cdof[..., :3].transpose(1, 2)), 1)
-        linear = bound_norm(3 * (goal - self.site_position), 0.15)
+        linear = bound_norm(3 * (goal - position), 0.15)
         angular = bound_norm(
-            3 * rotation_log(self.home_rotation @ self.site_rotation.transpose(1, 2)), 0.6
+            3 * rotation_log(self.home_rotation @ rotation.transpose(1, 2)), 0.6
         )
         dt = self.task["physics_dt"]
         lower = torch.maximum(-self.palm_speed, (self.palm_limits[:, 0] - self.palm_command) / dt)
         upper = torch.minimum(self.palm_speed, (self.palm_limits[:, 1] - self.palm_command) / dt)
-        reference = 0.2 * (self.home - self.qpos[:, self.palm_qpos])
+        if self.palm_command_limits is not None:
+            lower = ((self.palm_command_limits[:, 0] - self.palm_command) / dt).clamp(
+                -self.palm_speed, self.palm_speed
+            )
+            upper = ((self.palm_command_limits[:, 1] - self.palm_command) / dt).clamp(
+                -self.palm_speed, self.palm_speed
+            )
+        if self.arm_tracking_limits is not None:
+            tracking = (
+                qpos[:, self.palm_qpos[:6], None] + self.arm_tracking_limits
+                - self.palm_command[:, :6, None]
+            ) / dt
+            arm_lower, arm_upper = lower[:, :6].clone(), upper[:, :6].clone()
+            lower[:, :6] = tracking[..., 0].clamp(arm_lower, arm_upper)
+            upper[:, :6] = tracking[..., 1].clamp(arm_lower, arm_upper)
+        reference = 0.2 * (self.home - qpos[:, self.palm_qpos])
         return saturated_dls(jacobian, torch.cat((linear, angular), -1), reference, lower, upper)
 
     def _physics_loop(self):
@@ -464,6 +631,8 @@ class WarpTask:
 
     @torch.no_grad()
     def step(self, action):
+        if self.reset_ready is not None and not bool(self.reset_ready.all()):
+            raise ResetNotSettledError("Reset has unaccepted worlds; policy step refused")
         action = torch.as_tensor(action, dtype=torch.float32, device=self.device)
         if action.shape != (self.worlds, 17):
             raise ValueError("Expected [worlds, 17] physical actions")

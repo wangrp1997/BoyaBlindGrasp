@@ -27,6 +27,8 @@ from .robot import (
     configure_wrist_constraints,
     repository_root,
 )
+from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
+from .support_poses import load_support_poses, spawn_orientation
 from .surfaces import InnerSurfaces
 
 
@@ -35,6 +37,13 @@ def load_config(path=None):
     with path.open("rb") as stream:
         config = tomllib.load(stream)
     task = config["task"]
+    if config["simulation"].get("warp_collision_kernel", "legacy") not in (
+        "legacy", "support_v1"
+    ):
+        raise ValueError("Unknown Warp collision kernel mode")
+    Settling.from_task(task)
+    spawn_clearance(task)
+    spawn_orientation(task)
     if not np.isclose(task["physics_dt"] * task["policy_steps"], 0.084):
         raise ValueError("Reproduction must preserve the paper's 84 ms policy period")
     if task["history_frames"] != 5:
@@ -45,6 +54,10 @@ def load_config(path=None):
         raise ValueError(
             "Original MJCF has not been obtained; do not label reconstruction original"
         )
+    if task.get("palm_ik_reference", "measured") not in (
+        "measured", "command", "bounded", "command_margin"
+    ):
+        raise ValueError("Unknown palm IK reference")
     for section, key in (
         ("randomization", "mass_multiplier"),
         ("randomization", "gain_multiplier"),
@@ -89,6 +102,12 @@ class ObjectBank:
 
     def __init__(self, data_root, config=None, object_ids=None, scales=None, dataset="ycb"):
         self.config = config or load_config()
+        compilation = self.config["objects"].get(
+            "collision_mesh_compilation", "referenced_only_legacy"
+        )
+        if compilation not in ("referenced_only_legacy", "all_convex_hulls_v1"):
+            raise ValueError("Unknown object collision mesh compilation mode")
+        force_hulls = compilation == "all_convex_hulls_v1"
         data_root = Path(data_root).resolve()
         if dataset not in ("ycb", "graspxl"):
             raise ValueError("Supported object datasets are YCB and GraspXL")
@@ -135,7 +154,15 @@ class ObjectBank:
             for scale in scales or self.config["objects"]["scales"]:
                 mesh_name = f"ycb_{len(self.variants)}"
                 scale_text = " ".join([str(scale)] * 3)
-                ET.SubElement(assets, "mesh", name=mesh_name, file=str(path), scale=scale_text)
+                mesh_asset = ET.SubElement(
+                    assets, "mesh", name=mesh_name, file=str(path), scale=scale_text
+                )
+                if force_hulls:
+                    # Only mesh 0 is referenced by the initial collision geom.
+                    # Convex inertia requests hull/polygon compilation even for
+                    # the other assets. Physical body inertia is retained from
+                    # the legacy template below, not inferred from this flag.
+                    mesh_asset.set("inertia", "convex")
                 minimal = ET.Element("mujoco")
                 ET.SubElement(minimal, "compiler", angle="radian")
                 asset = ET.SubElement(minimal, "asset")
@@ -153,6 +180,12 @@ class ObjectBank:
                 # and a fixed palm offset have the same meaning across datasets.
                 template_geom.set("pos", " ".join(str(-value) for value in source_center))
                 template = mujoco.MjModel.from_xml_string(ET.tostring(minimal, encoding="unicode"))
+                inertial_template = template
+                if force_hulls:
+                    asset.find("mesh").set("inertia", "convex")
+                    template = mujoco.MjModel.from_xml_string(
+                        ET.tostring(minimal, encoding="unicode")
+                    )
                 rotation = np.empty(9)
                 mujoco.mju_quat2Mat(rotation, template.geom_quat[0])
                 vertices = template.mesh_vert @ rotation.reshape(3, 3).T + template.geom_pos[0]
@@ -167,10 +200,10 @@ class ObjectBank:
                             for field in GEOM_FIELDS
                         },
                         {
-                            field: np.array(getattr(template, field)[1], copy=True)
+                            field: np.array(getattr(inertial_template, field)[1], copy=True)
                             for field in BODY_FIELDS
                         },
-                        template.dof_invweight0.copy(),
+                        inertial_template.dof_invweight0.copy(),
                         entry["mesh_sha256"],
                         source_center,
                     )
@@ -213,8 +246,20 @@ class ObjectBank:
         for variant in self.variants:
             variant.mesh_id = self.model.mesh(variant.mesh_name).id
             variant.material_id = self.model.material("ycb_material_" + variant.object_id).id
+            if force_hulls and (
+                self.model.mesh_graphadr[variant.mesh_id] < 0
+                or self.model.mesh_polynum[variant.mesh_id] == 0
+            ):
+                raise ValueError(f"Missing compiled collision hull: {variant.mesh_name}")
+        self.support_quaternions, support_metadata = load_support_poses(
+            self.config["task"], self.variants
+        )
         self.fingerprint = hashlib.sha256(
-            (xml + json.dumps(wrist_constraints, sort_keys=True)).encode()
+            (xml + json.dumps(wrist_constraints, sort_keys=True)
+             + ("support_v1" if self.config["simulation"].get(
+                 "warp_collision_kernel", "legacy"
+             ) == "support_v1" else "")
+             + (json.dumps(support_metadata, sort_keys=True) if support_metadata else "")).encode()
         ).hexdigest()
         self.metadata = {
             "object_dataset": dataset,
@@ -235,8 +280,21 @@ class ObjectBank:
             ],
             "mass_source": "configured nominal mass; original paper masses unpublished",
             "collision": "MuJoCo convex hull of source mesh; author's decomposition unknown",
+            "collision_mesh_compilation": compilation,
+            "object_inertia_source": (
+                "legacy source-mesh template; preserved during hull compilation"
+            ),
             "table_source": "user-specified ROS table; original paper geometry unknown",
         }
+        if not force_hulls:
+            # Exact legacy metadata is part of saved TaskSnapshot identities.
+            self.metadata.pop("collision_mesh_compilation")
+            self.metadata.pop("object_inertia_source")
+        kernel = self.config["simulation"].get("warp_collision_kernel", "legacy")
+        if kernel != "legacy":
+            self.metadata["warp_collision_kernel"] = kernel
+        if support_metadata:
+            self.metadata.update(support_metadata)
 
 
 class PaperTaskEnv:
@@ -257,7 +315,10 @@ class PaperTaskEnv:
             and np.all(self.model.actuator_gear[self.robot_act, 1:] == 0)
         ):
             raise ValueError("Velocity reference correction requires the audited unit-gear robot")
-        self.palm = PalmController(self.model, self.index, HOME)
+        self.palm = PalmController(
+            self.model, self.index, HOME,
+            reference=self.task.get("palm_ik_reference", "measured"),
+        )
         pregrasp = self.config.get("pregrasp", {})
         if set(pregrasp) != set(FINGER_JOINTS):
             raise ValueError("Pregrasp must specify exactly the 16 named Boya finger joints")
@@ -291,6 +352,7 @@ class PaperTaskEnv:
         return self.task["physics_dt"] * self.task["policy_steps"]
 
     def reset(self, *, seed=None, variant=None, randomize=True):
+        self.reset_ready = False
         if seed is not None:
             self.rng = np.random.default_rng(seed)
         self.variant_index = (
@@ -338,18 +400,62 @@ class PaperTaskEnv:
             euler[:2] = self.rng.uniform(-1, 1, 2) * self.randomization["roll_pitch_halfwidth"]
             euler[2] = self.rng.uniform(-1, 1) * self.randomization["object_yaw_halfwidth"]
         quat, rotation = np.empty(4), np.empty(9)
-        mujoco.mju_euler2Quat(quat, euler, "xyz")
+        if self.bank.support_quaternions is None:
+            mujoco.mju_euler2Quat(quat, euler, "xyz")
+        else:
+            yaw = np.array([np.cos(euler[2] / 2), 0., 0., np.sin(euler[2] / 2)])
+            mujoco.mju_mulQuat(quat, yaw, self.bank.support_quaternions[self.variant_index])
         mujoco.mju_quat2Mat(rotation, quat)
         table = self.model.geom("table").id
         table_top = self.model.geom_pos[table, 2] + self.model.geom_size[table, 2]
         bottom = float(np.min((item.vertices @ rotation.reshape(3, 3).T)[:, 2]))
         address = self.index.object_qpos
-        self.data.qpos[address : address + 3] = [*xy, table_top - bottom + 0.001]
+        self.data.qpos[address : address + 3] = [
+            *xy, table_top - bottom + spawn_clearance(self.task)
+        ]
         self.data.qpos[address + 3 : address + 7] = quat
         mujoco.mj_forward(self.model, self.data)
-        # Settling is part of reset only. No object teleports or welds during the episode.
-        for _ in range(round(self.task["settle_seconds"] / self.task["physics_dt"])):
+        # Accept a physically settled state, then establish the episode's estimate
+        # and clock. Never zero measured velocity to make this check pass.
+        settings = Settling.from_task(self.task)
+        dt = self.task["physics_dt"]
+        minimum = round(settings.minimum / dt)
+        maximum = round(settings.maximum / dt)
+        required = max(1, int(np.ceil(settings.hold / dt)))
+        consecutive = 0
+        pose_reference = self.data.qpos[address:address + 7].copy()
+        self.settling_steps = 0
+        for step in range(maximum):
             mujoco.mj_step(self.model, self.data)
+            self.settling_steps = step + 1
+            if settings.mode == "fixed":
+                continue
+            velocity = self.data.qvel[self.index.object_dof:self.index.object_dof + 6]
+            linear, angular = np.linalg.norm(velocity[:3]), np.linalg.norm(velocity[3:])
+            position = self.data.qpos[address:address + 3]
+            on_table = (
+                position[2] >= table_top
+                and np.all(abs(position[:2] - self.model.geom_pos[table, :2])
+                           <= self.model.geom_size[table, :2])
+            )
+            if settings.mode == "pose_window_v1":
+                stable = bool(within_pose_window(
+                    self.data.qpos[address:address + 7], pose_reference, settings
+                ))
+                if not stable or not on_table:
+                    pose_reference[:] = self.data.qpos[address:address + 7]
+            else:
+                stable = linear <= settings.linear_speed and angular <= settings.angular_speed
+            consecutive = consecutive + 1 if stable and on_table else 0
+            if self.settling_steps >= minimum and consecutive >= required:
+                break
+        else:
+            if settings.mode != "fixed":
+                raise ResetNotSettledError(
+                    f"Object did not settle: {item.object_id} scale={item.scale}, "
+                    f"linear={linear:.6g} m/s, angular={angular:.6g} rad/s, "
+                    f"wait={settings.maximum:g} s"
+                )
         mujoco.mj_forward(self.model, self.data)
         self.data.time = 0
         self.elapsed = self.hold_time = 0.0
@@ -375,6 +481,7 @@ class PaperTaskEnv:
         self.lift_position = self.home_palm + [0, 0, self.task["lift_height"]]
         self.goal = self.lift_position + self.reach_rotation @ self.task["object_in_palm"]
         self.rest_height = float(self.object_estimate[2])
+        self.reset_ready = True
         return self.observations() if hasattr(self, "surfaces") else None
 
     def observations(self):
@@ -397,6 +504,8 @@ class PaperTaskEnv:
         }
 
     def step(self, action, *, observer=None):
+        if not self.reset_ready:
+            raise ResetNotSettledError("Reset has not produced an accepted initial state")
         action = np.asarray(action, dtype=float)
         if action.shape != (17,) or not np.all(np.isfinite(action)) or not 0 <= action[-1] <= 1:
             raise ValueError("Expected 16 physical finger targets and a score in [0,1]")

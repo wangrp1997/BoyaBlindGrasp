@@ -1,0 +1,280 @@
+{
+  "date": "2026-10-23",
+  "scope": "Palm control implementation and explicit command margin; not original author environment or hardware calibration",
+  "current_default_reference": "command_margin",
+  "physics_parameters_changed": false,
+  "actual_qpos_or_qvel_clipped": false,
+  "wrists_fixed_or_removed": false,
+  "finger_command_integration_or_student_interface_changed": false,
+  "primary_sources": {
+    "controllers": [
+      "https://github.com/ARISE-Initiative/robosuite/blob/master/robosuite/controllers/parts/arm/ik.py",
+      "https://github.com/kevinzakka/mjctrl/blob/f1c82c257248e2e52b0e6c1beaf23c6a2026e4f2/diffik.py"
+    ],
+    "limit_margin": "https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-joint-margin",
+    "paper": "https://arxiv.org/html/2609.31323v1"
+  },
+  "free_pose_checks": [
+    {
+      "mode": "measured",
+      "palm_position_error_m": 0.0007940751396831593,
+      "palm_orientation_error_deg": 0.36594969151224976,
+      "actual_wrists_deg": [
+        -13.0009117703049,
+        -13.003718609414287
+      ],
+      "command_wrists_deg": [
+        -14.56348629417657,
+        -14.99997778074544
+      ],
+      "command_limits_deg": [
+        [
+          -14.99997778074544,
+          14.99997778074544
+        ],
+        [
+          -14.99997778074544,
+          40.000017143027186
+        ]
+      ]
+    },
+    {
+      "mode": "command",
+      "palm_position_error_m": 0.0003748283419400339,
+      "palm_orientation_error_deg": 2.0137530144875533,
+      "actual_wrists_deg": [
+        -13.00014408612504,
+        -13.019658026216236
+      ],
+      "command_wrists_deg": [
+        -13.228874799328626,
+        -14.99997778074544
+      ],
+      "command_limits_deg": [
+        [
+          -14.99997778074544,
+          14.99997778074544
+        ],
+        [
+          -14.99997778074544,
+          40.000017143027186
+        ]
+      ]
+    },
+    {
+      "mode": "bounded",
+      "palm_position_error_m": 0.0007940751396831593,
+      "palm_orientation_error_deg": 0.36594969151224976,
+      "actual_wrists_deg": [
+        -13.0009117703049,
+        -13.003718609414287
+      ],
+      "command_wrists_deg": [
+        -14.56348629417657,
+        -14.99997778074544
+      ],
+      "command_limits_deg": [
+        [
+          -14.99997778074544,
+          14.99997778074544
+        ],
+        [
+          -14.99997778074544,
+          40.000017143027186
+        ]
+      ]
+    },
+    {
+      "mode": "command_margin",
+      "palm_position_error_m": 0.0008151049201634831,
+      "palm_orientation_error_deg": 0.02312305512310684,
+      "actual_wrists_deg": [
+        -12.999976562704873,
+        -12.999973538059702
+      ],
+      "command_wrists_deg": [
+        -12.99997778074544,
+        -12.99997778074544
+      ],
+      "command_limits_deg": [
+        [
+          -12.99997778074544,
+          12.99997778074544
+        ],
+        [
+          -12.99997778074544,
+          38.000017143027186
+        ]
+      ]
+    }
+  ],
+  "CPU_script_cases": {
+    "measured": {
+      "path": "runs/palm_configuration_baseline_v2_20261023/report.json",
+      "sha256": "2a21e67685804ab8c6da7f25ebc7e498cab1dfd85f30c41c63b411aa622c6920",
+      "wrist_speed_peak_rad_s": 15.75173736662004,
+      "UR_tracking_error_peak_rad": 0.5150473733047294,
+      "mimic_error_peak_rad": 0.33920204915234164,
+      "max_lift_m": 0.012940741303988368,
+      "hold_seconds": 0.0,
+      "success": false,
+      "wrist_angle_overrun_deg": 0.0
+    },
+    "command": {
+      "path": "runs/palm_configuration_command_kinematics_20261023/report.json",
+      "sha256": "435bc95621e7c7b80bab13539159853dad51d28ef6fac66fba6429f99514ed0f",
+      "wrist_speed_peak_rad_s": 6.1618492343318225,
+      "UR_tracking_error_peak_rad": 0.046193088269334215,
+      "mimic_error_peak_rad": 0.11965870984390325,
+      "max_lift_m": 0.07304095012480438,
+      "hold_seconds": 0.0,
+      "success": false,
+      "wrist_angle_overrun_deg": 0.0
+    },
+    "bounded": {
+      "path": "runs/palm_bounded_sugar_20261023/report.json",
+      "sha256": "308d8273a95642ebea988893fd2891aa2a7e52f5ca5e73f8166280e9203e2fc4",
+      "wrist_speed_peak_rad_s": 30.69056936361747,
+      "UR_tracking_error_peak_rad": 0.5341167259352021,
+      "mimic_error_peak_rad": 0.26548011941543825,
+      "max_lift_m": 0.0026443739645561903,
+      "hold_seconds": 0.0,
+      "success": false,
+      "wrist_angle_overrun_deg": 0.0
+    },
+    "command_margin": {
+      "path": "runs/palm_command_margin_sugar_20261023/report.json",
+      "sha256": "9829d7d355f4a5bb9021f17f6ada081dd5943aaa932afdf8ce2432c3ce712d3f",
+      "wrist_speed_peak_rad_s": 5.83582524172139,
+      "UR_tracking_error_peak_rad": 0.043329904701643995,
+      "mimic_error_peak_rad": 0.16967623669542942,
+      "max_lift_m": 0.07304014398510528,
+      "hold_seconds": 0.0,
+      "success": false,
+      "wrist_angle_overrun_deg": 0.0
+    }
+  },
+  "full_scale_command": {
+    "path": "runs/palm_command_full_ycb_4096_20261023_125007",
+    "status": {
+      "pid": 3490160,
+      "stage": "finished",
+      "worlds": 4096,
+      "wall_seconds": 416.54706892743707,
+      "variants": 237,
+      "memory": {
+        "free_gib": 83.7890625,
+        "total_gib": 94.97064208984375,
+        "torch_allocated_gib": 1.2229766845703125,
+        "torch_reserved_gib": 3.283203125,
+        "torch_peak_allocated_gib": 1.9792876243591309
+      },
+      "policy_steps": 128,
+      "iteration": 4,
+      "latest_boundary_diagnostics": {
+        "reward_mean": 3.09592633129796e-06,
+        "coverage_mean": 0.0,
+        "height_mean_m": 3.6856261431239545e-05,
+        "hold_fraction": 0.0,
+        "wrist_overrun_max_deg": 0.0,
+        "boundary_wrist_speed_max_rad_s": 0.19143255054950714,
+        "boundary_mimic_error_max_rad": 3.931492642550438e-07,
+        "boundary_constraints_max_per_world": 15.0
+      },
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0
+      },
+      "last_iteration_seconds": 94.23654256854206,
+      "reason": "run_budget_reached"
+    },
+    "configuration_sha256": "46f9d5fb8c91421b9115c1058ed32645ea5514a7ca145f203403eac40d2f930f",
+    "protocol_sha256": "355537e8b3fddb7a0960da2d24fe8011f1b4651815b2d3b010266bec3bb54015",
+    "metrics_sha256": "e4ef256ede05d84e9c56a417db85ee3a21f365913690b843504b37d8eddde55c",
+    "peak_substep_wrist_speed_rad_s": 19.18400764465332,
+    "peak_substep_mimic_error_rad": 0.3839697241783142,
+    "maximum_recorded_wrist_overrun_deg": 0.0,
+    "sparse_counter_valid": false,
+    "sparse_counter_max": null,
+    "note": "Old graph accumulator rebound storage; all constraint_J_nnz_excess values discarded; no torque inference from this run."
+  },
+  "full_scale_command_margin": {
+    "path": "runs/palm_command_margin_full_ycb_4096_20261023_131956",
+    "status": {
+      "pid": 3543836,
+      "stage": "finished",
+      "worlds": 4096,
+      "wall_seconds": 585.6507495399565,
+      "variants": 237,
+      "memory": {
+        "free_gib": 66.40301513671875,
+        "total_gib": 94.97064208984375,
+        "torch_allocated_gib": 1.222977638244629,
+        "torch_reserved_gib": 3.283203125,
+        "torch_peak_allocated_gib": 1.9792890548706055
+      },
+      "policy_steps": 128,
+      "iteration": 4,
+      "latest_boundary_diagnostics": {
+        "reward_mean": 3.1304005005949875e-06,
+        "coverage_mean": 0.0,
+        "height_mean_m": 3.7266669096425176e-05,
+        "hold_fraction": 0.0,
+        "wrist_overrun_max_deg": 0.0,
+        "boundary_wrist_speed_max_rad_s": 0.19144278764724731,
+        "boundary_mimic_error_max_rad": 3.951187750317331e-07,
+        "boundary_constraints_max_per_world": 15.0
+      },
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0
+      },
+      "last_iteration_seconds": 136.5303873149678,
+      "reason": "run_budget_reached"
+    },
+    "configuration_sha256": "decce14e7153ca14445492a8eeee34f307642909df953f38d39c21fc381a1896",
+    "protocol_sha256": "38bac55e9fa859735ba970f738c6efdbe763f104e775dbc7affdc59dc042e02a",
+    "metrics_sha256": "9778d74c3d28c8d6bf474733dbd10331469a12f9a19199b75d89692754c755b5",
+    "peak_substep_wrist_speed_rad_s": 21.385616302490234,
+    "peak_substep_mimic_error_rad": 0.3131701946258545,
+    "maximum_recorded_wrist_overrun_deg": 0.0,
+    "sparse_counter_valid": true,
+    "sparse_counter_max": 0,
+    "note": null
+  },
+  "tests": {
+    "initial_port_full_suite": "93 passed, 2 existing Warp warnings, 31.86 s",
+    "extended_suite_before_CPU_fixture_refresh_fix": "112 passed; one deflected-state test used stale CPU transforms; corrected fixture, all three deflected-state cases passed in 4.27 s",
+    "final_default_suite": {
+      "passed": 115,
+      "existing_warp_runtime_warnings": 7,
+      "seconds": 98.65,
+      "device": "physical GPU 0",
+      "ruff": "passed"
+    }
+  },
+  "source_sha256": {
+    "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "src/boya_blind_grasp/task.py": "6887e2975d485d76105bbe7bf798754a4defbb824828b48aa8cd21023e134016",
+    "src/boya_blind_grasp/warp_task.py": "6499f1931b15e4cab03d450ddef7c0f8f39aef0a9e50a81e69291ccc15a7717b",
+    "src/boya_blind_grasp/learning.py": "4229dd6fcd2693e539c034b4ff4b37b231468bd2e0af4baa3ee6fbec6615a17c",
+    "src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+    "scripts/train_full_ycb.py": "7debc19f5277a3a6cbb7a74dcee43863f4d8dedccb31f126b1fad6ddd12989c8",
+    "scripts/diagnose_palm_configuration.py": "8f2385c61a138923112e6817877a9b403fd40f74b926e7c71baf04256b21777d",
+    "configs/reproduction.toml": "e2a6bf735222d8959b2006d94d6ad366ededd5fd3e3a39c422124c8f760ff32f"
+  },
+  "remaining_limits": [
+    "No converged policy or independent grasp success",
+    "Wrist contact speeds remain above descriptive hardware speed",
+    "Mimic error and self-penetration remain substantial",
+    "Control candidate is an explicit reconstruction adaptation, not author source"
+  ],
+  "default_matches_validated_configuration_with_full_worlds_and_prior": true,
+  "validated_control_core_hashes_match_current": true,
+  "post_validation_trace_hardening": "Inactive solver rows explicitly masked to avoid NaN times zero in optional force statistics; physical state and reported angle/speed/mimic results unchanged.",
+  "snapshot_equality": "All allocated state restored bitwise, including NaN payloads in unused solver arrays; actual qpos/qvel checked finite separately."
+}

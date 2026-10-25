@@ -1,0 +1,443 @@
+{
+  "date": "2026-10-23",
+  "scope": "static source review; no third-party installation, execution, or default physics change",
+  "repositories": {
+    "zdchan/RobustDexGrasp": "b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+    "mani-skill/ManiSkill": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+    "ARISE-Initiative/robosuite": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+    "JYChen18/DexGraspBench": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+    "stepjam/RLBench": "02720bba4c73fe02eb75df946b8791b806028a9d"
+  },
+  "files_verified": 16,
+  "source_retrieval": "GitHub commits/HEAD checked, then Contents API ref=commit; decoded bytes checked against Git blob SHA and local SHA-256",
+  "sources": [
+    {
+      "repo": "zdchan/RobustDexGrasp",
+      "path": "raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/Environment.hpp",
+      "url": "https://raw.githubusercontent.com/zdchan/RobustDexGrasp/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/Environment.hpp",
+      "commit": "b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "raw_download_error": "<urlopen error [Errno 104] Connection reset by peer>",
+      "sha256": "346f3a59fc8dcfce8e82c7b64f5166294ff605a9828c807e910a2da0405af1f7",
+      "git_blob_sha": "ae76171e2264e9affb6524553825b1ce002673a1",
+      "api_url": "https://api.github.com/repos/zdchan/RobustDexGrasp/contents/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/Environment.hpp?ref=b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "local_path": "downloads/reset_references_2026-10-23/zdchan__RobustDexGrasp/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/Environment.hpp",
+      "github_url": "https://github.com/zdchan/RobustDexGrasp/blob/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/Environment.hpp",
+      "evidence_locations": [
+        {
+          "needle": "arctic->setState(init_arcticCoord, Eigen::VectorXd::Zero",
+          "lines": [
+            400
+          ]
+        },
+        {
+          "needle": "arcticVel = Eigen::VectorXd::Zero",
+          "lines": [
+            501
+          ]
+        },
+        {
+          "needle": "arctic->setState(arcticCoord, arcticVel)",
+          "lines": [
+            510
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "zdchan/RobustDexGrasp",
+      "path": "raisimGymTorch/raisimGymTorch/env/envs/allegro_student/Environment.hpp",
+      "url": "https://raw.githubusercontent.com/zdchan/RobustDexGrasp/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/env/envs/allegro_student/Environment.hpp",
+      "commit": "b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "raw_download_error": "<urlopen error [Errno 104] Connection reset by peer>",
+      "sha256": "10a188eaa2e94c767766581e61765b8a6bc2fd7f9d6f85710b7d51635281851d",
+      "git_blob_sha": "d3f6774b07ef60387699feb38f5d636fd2d1331e",
+      "api_url": "https://api.github.com/repos/zdchan/RobustDexGrasp/contents/raisimGymTorch/raisimGymTorch/env/envs/allegro_student/Environment.hpp?ref=b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "local_path": "downloads/reset_references_2026-10-23/zdchan__RobustDexGrasp/raisimGymTorch/raisimGymTorch/env/envs/allegro_student/Environment.hpp",
+      "github_url": "https://github.com/zdchan/RobustDexGrasp/blob/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/env/envs/allegro_student/Environment.hpp",
+      "evidence_locations": []
+    },
+    {
+      "repo": "mani-skill/ManiSkill",
+      "path": "mani_skill/envs/tasks/tabletop/pick_single_ycb.py",
+      "url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/pick_single_ycb.py",
+      "commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+      "raw_download_error": "<urlopen error [Errno 104] Connection reset by peer>",
+      "sha256": "21a7955c3cd8a64caeef11334a1b858cf4ef069e84e0949295f86cee74872d33",
+      "git_blob_sha": "ff8f5989ada4feaa9780e03bb610eb6315d1c47f",
+      "api_url": "https://api.github.com/repos/mani-skill/ManiSkill/contents/mani_skill/envs/tasks/tabletop/pick_single_ycb.py?ref=62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+      "local_path": "downloads/reset_references_2026-10-23/mani-skill__ManiSkill/mani_skill/envs/tasks/tabletop/pick_single_ycb.py",
+      "github_url": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/pick_single_ycb.py",
+      "evidence_locations": [
+        {
+          "needle": "self.object_zs.append",
+          "lines": [
+            168
+          ]
+        },
+        {
+          "needle": "lock_x=True",
+          "lines": [
+            178
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "mani-skill/ManiSkill",
+      "path": "mani_skill/envs/sapien_env.py",
+      "url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/sapien_env.py",
+      "commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+      "raw_download_error": "<urlopen error [Errno 104] Connection reset by peer>",
+      "sha256": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+      "git_blob_sha": "fdaa43b4963e1bbc4aca856d45c5d0eb7b2ff8d4",
+      "api_url": "https://api.github.com/repos/mani-skill/ManiSkill/contents/mani_skill/envs/sapien_env.py?ref=62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+      "local_path": "downloads/reset_references_2026-10-23/mani-skill__ManiSkill/mani_skill/envs/sapien_env.py",
+      "github_url": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/sapien_env.py",
+      "evidence_locations": [
+        {
+          "needle": "def _clear_sim_state",
+          "lines": [
+            1031
+          ]
+        },
+        {
+          "needle": "actor.set_linear_velocity",
+          "lines": [
+            1035
+          ]
+        },
+        {
+          "needle": "actor.set_angular_velocity",
+          "lines": [
+            1036
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "mani-skill/ManiSkill",
+      "path": "mani_skill/utils/building/actors/ycb.py",
+      "url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/utils/building/actors/ycb.py",
+      "commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+      "raw_download_error": "<urlopen error [Errno 104] Connection reset by peer>",
+      "sha256": "ea21d2a4789c75f5e593b466544b61504cc64ad7e3e9c486387a0749cdfb3e37",
+      "git_blob_sha": "2a3d22a153c74a5cdc4ca92d4e34b15cd7d8a5f4",
+      "api_url": "https://api.github.com/repos/mani-skill/ManiSkill/contents/mani_skill/utils/building/actors/ycb.py?ref=62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+      "local_path": "downloads/reset_references_2026-10-23/mani-skill__ManiSkill/mani_skill/utils/building/actors/ycb.py",
+      "github_url": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/utils/building/actors/ycb.py",
+      "evidence_locations": [
+        {
+          "needle": "add_multiple_convex_collisions_from_file",
+          "lines": [
+            33
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "ARISE-Initiative/robosuite",
+      "path": "robosuite/utils/placement_samplers.py",
+      "url": "https://raw.githubusercontent.com/ARISE-Initiative/robosuite/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/utils/placement_samplers.py",
+      "commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+      "raw_download_error": "<urlopen error [Errno 104] Connection reset by peer>",
+      "sha256": "78ec03ae439bb6a8c67a370a0608e0909289fa899d62293e2a05f35f4f0b4bbe",
+      "git_blob_sha": "366fa13acaa3e9cd32f2128aa74bffdd71b87643",
+      "api_url": "https://api.github.com/repos/ARISE-Initiative/robosuite/contents/robosuite/utils/placement_samplers.py?ref=5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+      "local_path": "downloads/reset_references_2026-10-23/ARISE-Initiative__robosuite/robosuite/utils/placement_samplers.py",
+      "github_url": "https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/utils/placement_samplers.py",
+      "evidence_locations": [
+        {
+          "needle": "rotation_axis=\"z\"",
+          "lines": [
+            137,
+            361
+          ]
+        },
+        {
+          "needle": "object_z -= bottom_offset",
+          "lines": [
+            279
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "ARISE-Initiative/robosuite",
+      "path": "robosuite/environments/base.py",
+      "url": "https://raw.githubusercontent.com/ARISE-Initiative/robosuite/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/environments/base.py",
+      "commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+      "raw_download_error": "<urlopen error [Errno 104] Connection reset by peer>",
+      "sha256": "5a8265704f91c4f7ac1a9cf07f8f532ba9df28b8d13eb5c08255acd2c9ca1c40",
+      "git_blob_sha": "09d6c299cd0f0ce2abe0079661b12b38d24d8cfe",
+      "api_url": "https://api.github.com/repos/ARISE-Initiative/robosuite/contents/robosuite/environments/base.py?ref=5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+      "local_path": "downloads/reset_references_2026-10-23/ARISE-Initiative__robosuite/robosuite/environments/base.py",
+      "github_url": "https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/environments/base.py",
+      "evidence_locations": [
+        {
+          "needle": "self.sim.reset()",
+          "lines": [
+            298
+          ]
+        },
+        {
+          "needle": "self.sim.forward()",
+          "lines": [
+            272,
+            303,
+            315,
+            498
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "ARISE-Initiative/robosuite",
+      "path": "robosuite/environments/manipulation/lift.py",
+      "url": "https://raw.githubusercontent.com/ARISE-Initiative/robosuite/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/environments/manipulation/lift.py",
+      "commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+      "raw_download_error": "<urlopen error [Errno 104] Connection reset by peer>",
+      "sha256": "2d88a5e350a68d32461e08b3f24d00bdf5d269257b33f9db5da86e8aea19ce7e",
+      "git_blob_sha": "87c65dad826ed5138d3bbe0d5cb3c916579b6cef",
+      "api_url": "https://api.github.com/repos/ARISE-Initiative/robosuite/contents/robosuite/environments/manipulation/lift.py?ref=5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+      "local_path": "downloads/reset_references_2026-10-23/ARISE-Initiative__robosuite/robosuite/environments/manipulation/lift.py",
+      "github_url": "https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/environments/manipulation/lift.py",
+      "evidence_locations": [
+        {
+          "needle": "z_offset=0.01",
+          "lines": [
+            334
+          ]
+        },
+        {
+          "needle": "self.sim.data.set_joint_qpos",
+          "lines": [
+            415
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "src/task/eval_func/base.py",
+      "url": "https://raw.githubusercontent.com/JYChen18/DexGraspBench/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/task/eval_func/base.py",
+      "sha256": "765aa5eb7762782beba189f90d4da6ad98528aa60bfa62b80f920029b326a07c",
+      "git_blob_sha": "83420febc5b42dfb959a9fac8eb07a0f7e158617",
+      "api_url": "https://api.github.com/repos/JYChen18/DexGraspBench/contents/src/task/eval_func/base.py?ref=d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "local_path": "downloads/reset_references_2026-10-23/JYChen18__DexGraspBench/src/task/eval_func/base.py",
+      "github_url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/task/eval_func/base.py",
+      "evidence_locations": []
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "src/task/eval_func/tabletop_arm.py",
+      "url": "https://raw.githubusercontent.com/JYChen18/DexGraspBench/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/task/eval_func/tabletop_arm.py",
+      "sha256": "c4593081ea87f346aa8921ec891ee6cd60feedf2958b2fbb72a240550f3a3e91",
+      "git_blob_sha": "38e8995b1962b722fed417e6a88da40c45904dc1",
+      "api_url": "https://api.github.com/repos/JYChen18/DexGraspBench/contents/src/task/eval_func/tabletop_arm.py?ref=d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "local_path": "downloads/reset_references_2026-10-23/JYChen18__DexGraspBench/src/task/eval_func/tabletop_arm.py",
+      "github_url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/task/eval_func/tabletop_arm.py",
+      "evidence_locations": [
+        {
+          "needle": "external_force_direction =",
+          "lines": [
+            12
+          ]
+        },
+        {
+          "needle": "10 * external_force_direction",
+          "lines": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "src/util/hand_util.py",
+      "url": "https://raw.githubusercontent.com/JYChen18/DexGraspBench/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/util/hand_util.py",
+      "sha256": "baf127225319a539de611a776c10526f27fcd44fdc992384e447f928b6ff05a2",
+      "git_blob_sha": "007e3175ad7bc7e6096d83e71e7c61d78041c24f",
+      "api_url": "https://api.github.com/repos/JYChen18/DexGraspBench/contents/src/util/hand_util.py?ref=d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "local_path": "downloads/reset_references_2026-10-23/JYChen18__DexGraspBench/src/util/hand_util.py",
+      "github_url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/util/hand_util.py",
+      "evidence_locations": [
+        {
+          "needle": "mjDSBL_GRAVITY",
+          "lines": [
+            35
+          ]
+        },
+        {
+          "needle": "obj_body.add_freejoint",
+          "lines": [
+            141
+          ]
+        },
+        {
+          "needle": "def reset_pose_qpos",
+          "lines": [
+            260
+          ]
+        },
+        {
+          "needle": "self.model.key_qvel[0] = 0",
+          "lines": [
+            264
+          ]
+        },
+        {
+          "needle": "mujoco.mj_resetDataKeyframe",
+          "lines": [
+            68,
+            270
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "zdchan/RobustDexGrasp",
+      "commit": "b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "path": "raisimGymTorch/raisimGymTorch/helper/initial_pose_final.py",
+      "api_url": "https://api.github.com/repos/zdchan/RobustDexGrasp/contents/raisimGymTorch/raisimGymTorch/helper/initial_pose_final.py?ref=b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "url": "https://raw.githubusercontent.com/zdchan/RobustDexGrasp/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/helper/initial_pose_final.py",
+      "sha256": "d9f7272cac2f85ace772abcf221ddba912e9add56760f564d30bc06a7e563f3e",
+      "git_blob_sha": "a32efa3875bed075675e4c51363f1083a4931597",
+      "local_path": "downloads/reset_references_2026-10-23/zdchan__RobustDexGrasp/raisimGymTorch/raisimGymTorch/helper/initial_pose_final.py",
+      "github_url": "https://github.com/zdchan/RobustDexGrasp/blob/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/helper/initial_pose_final.py",
+      "evidence_locations": []
+    },
+    {
+      "repo": "zdchan/RobustDexGrasp",
+      "commit": "b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "path": "raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/train.py",
+      "api_url": "https://api.github.com/repos/zdchan/RobustDexGrasp/contents/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/train.py?ref=b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "url": "https://raw.githubusercontent.com/zdchan/RobustDexGrasp/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/train.py",
+      "sha256": "ffad76e68b80ff8afda59d4d54718b1c0f5435f9914a6100b3dbd1f07f100bd3",
+      "git_blob_sha": "7b82c3d0897ef54f6ead2d3f54684e8ca40cf06e",
+      "local_path": "downloads/reset_references_2026-10-23/zdchan__RobustDexGrasp/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/train.py",
+      "github_url": "https://github.com/zdchan/RobustDexGrasp/blob/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/train.py",
+      "evidence_locations": [
+        {
+          "needle": "/lowest_point_new.txt",
+          "lines": [
+            248
+          ]
+        },
+        {
+          "needle": "0.773 - lowest_points",
+          "lines": [
+            393
+          ]
+        },
+        {
+          "needle": "axis_angles[0, 2]",
+          "lines": [
+            399
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "zdchan/RobustDexGrasp",
+      "commit": "b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "path": "raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/visual_eval.py",
+      "api_url": "https://api.github.com/repos/zdchan/RobustDexGrasp/contents/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/visual_eval.py?ref=b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742",
+      "url": "https://raw.githubusercontent.com/zdchan/RobustDexGrasp/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/visual_eval.py",
+      "sha256": "573c226302917c03790a64ac28dc6c7dbffcd4699d0443e17130b01b3c7e009c",
+      "git_blob_sha": "93061331d27c24548098904fde4b1b265f98d357",
+      "local_path": "downloads/reset_references_2026-10-23/zdchan__RobustDexGrasp/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/visual_eval.py",
+      "github_url": "https://github.com/zdchan/RobustDexGrasp/blob/b00a6cdb162d35a9e6d4feccf6526b5e6b4b8742/raisimGymTorch/raisimGymTorch/env/envs/allegro_teacher/visual_eval.py",
+      "evidence_locations": []
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "src/task/data_collect.py",
+      "api_url": "https://api.github.com/repos/JYChen18/DexGraspBench/contents/src/task/data_collect.py?ref=d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "url": "https://raw.githubusercontent.com/JYChen18/DexGraspBench/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/task/data_collect.py",
+      "sha256": "5bc33fc37a30ed676bfa91687440d93917ccee37b0a26dc055ac555b09b4ce99",
+      "git_blob_sha": "ce9552c50e525ac4911e6d110a32fc7529eec992",
+      "local_path": "downloads/reset_references_2026-10-23/JYChen18__DexGraspBench/src/task/data_collect.py",
+      "github_url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/task/data_collect.py",
+      "evidence_locations": []
+    },
+    {
+      "repo": "stepjam/RLBench",
+      "commit": "02720bba4c73fe02eb75df946b8791b806028a9d",
+      "path": "rlbench/backend/scene.py",
+      "url": "https://raw.githubusercontent.com/stepjam/RLBench/02720bba4c73fe02eb75df946b8791b806028a9d/rlbench/backend/scene.py",
+      "api_url": "https://api.github.com/repos/stepjam/RLBench/contents/rlbench/backend/scene.py?ref=02720bba4c73fe02eb75df946b8791b806028a9d",
+      "sha256": "d95fe8c900d9a5f7efc77bf7cd3d8697514ddbc59d3fa885b60523b4695d690d",
+      "git_blob_sha": "96fc1ddd154ac5ed0b3cd0670a274409994286a2",
+      "local_path": "downloads/reset_references_2026-10-23/stepjam__RLBench/rlbench/backend/scene.py",
+      "github_url": "https://github.com/stepjam/RLBench/blob/02720bba4c73fe02eb75df946b8791b806028a9d/rlbench/backend/scene.py",
+      "evidence_locations": [
+        {
+          "needle": "STEPS_BEFORE_EPISODE_START = 10",
+          "lines": [
+            22
+          ]
+        },
+        {
+          "needle": "# Let objects come to rest",
+          "lines": [
+            148
+          ]
+        },
+        {
+          "needle": "self.pyrep.step() for _ in range(STEPS_BEFORE_EPISODE_START)",
+          "lines": [
+            149
+          ]
+        }
+      ]
+    }
+  ],
+  "paper": {
+    "url": "https://arxiv.org/html/2609.31323v1",
+    "local_pdf_sha256": "87d802ff1e95e39a6b589eb04e0ffd4139f69c2cf9e75671491744164830dbd5",
+    "table_I": "z_rest is settled height at episode start",
+    "initialization_algorithm_publicly_specified": false,
+    "project_url": "https://blindgraspreflex.github.io/",
+    "project_code_status_on_recheck": "Coming Soon"
+  },
+  "findings": [
+    {
+      "repo": "mani-skill/ManiSkill",
+      "initialization": "collision-bottom alignment, xy/yaw randomization, reset linear/angular velocity zero",
+      "asset_difference": "preprocessed multiple convex collisions",
+      "caveat": "task excludes some YCB objects; cannot copy exclusions or assume identical pose distribution"
+    },
+    {
+      "repo": "zdchan/RobustDexGrasp",
+      "initialization": "lowest-point metadata, fixed source roll/pitch, random xy/yaw, zero reset velocity",
+      "backend": "RaiSim",
+      "caveat": "does not establish target-paper reset procedure"
+    },
+    {
+      "repo": "ARISE-Initiative/robosuite",
+      "initialization": "object bottom_offset plus reference surface and yaw sampling; reset physics state",
+      "caveat": "default Lift includes 0.01 m clearance; not a guarantee of stationary first policy step"
+    },
+    {
+      "repo": "stepjam/RLBench",
+      "initialization": "restore state, place and validate task, then 10 physics steps before episode",
+      "caveat": "fixed warm-up, not a continuous speed acceptance test"
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "initialization": "given object pose, zero keyframe velocity, free object joint",
+      "caveat": "global gravity disabled; tabletop evaluator explicitly applies equivalent downward force; not a normal-gravity PPO training template"
+    }
+  ],
+  "local_interpretation": {
+    "strict_velocity_gate": "engineering diagnostic; not paper-provided and not proof that every failed object visibly slides",
+    "next_evidence": "no-hand-contact pose drift, rotation, support contacts and forces; compare collision asset semantics",
+    "collision_asset_root_cause_proven": false,
+    "stable_pose_cache_is_original_paper_method": false,
+    "default_configuration_changed_in_this_review": false
+  }
+}

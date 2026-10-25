@@ -1,0 +1,887 @@
+{
+  "date": "2026-10-24",
+  "scope": "Confirm native DexGraspBench tabletop support; test no support and plane on recorded object initial states",
+  "upstream": {
+    "repository": "https://github.com/JYChen18/DexGraspBench",
+    "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+    "files": [
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/src/util/hand_util.py",
+        "bytes": 14276,
+        "sha256": "baf127225319a539de611a776c10526f27fcd44fdc992384e447f928b6ff05a2"
+      },
+      {
+        "path": "downloads/dexgraspbench_rest_20261024/source/src/task/eval_func/tabletop_arm.py",
+        "bytes": 1722,
+        "sha256": "c4593081ea87f346aa8921ec891ee6cd60feedf2958b2fbb72a240550f3a3e91"
+      }
+    ],
+    "tabletop_support": "has_floor_z0 creates a z=0 mjGEOM_PLANE; object has freejoint and compound convex collision geometry",
+    "gravity": "Global gravity disabled, tabletop evaluator explicitly applies downward 10*object_mass; 0.1 kg nominal -> 1 N",
+    "cpu_contact_options": {
+      "noslip_iterations": 2,
+      "impratio": 10
+    },
+    "interpretation": "Tabletop objects really rest on support; gravity flag alone is not proof of floating or no object force"
+  },
+  "local_protocol": {
+    "recorded_worlds": [
+      863,
+      358,
+      3199,
+      595,
+      3177
+    ],
+    "gravity": [
+      0,
+      0,
+      -9.81
+    ],
+    "new_object_external_force": false,
+    "qvel_zeroed_during_rollout": false,
+    "object_pose_scripted_during_rollout": false,
+    "plane_height_m": 0.6,
+    "plane_seconds": 5,
+    "no_support_seconds": 0.1,
+    "warp_collision_kernel": "support_v1",
+    "full_robot_or_4096_world_replay": false,
+    "model_export_precision": "Same existing MJCF roundtrip, physical fields rtol 2e-5",
+    "native_dexgraspbench_full_protocol_copied": false
+  },
+  "results": {
+    "recorded_plane_support_cpu_20261024": {
+      "scope": "Compare support-box thickness, a plane, or no support for recorded reset states.\n\nIsolated object/table diagnostic, not a full-world or robot replay. Keeps the\noriginal top, xy, object shape, initial state, mass, inertia and contact settings.\n",
+      "backend": "cpu",
+      "kernel": "support_v1",
+      "support": "plane",
+      "seconds": 5.0,
+      "mujoco_version": "3.16.0",
+      "script_sha256": "606c798907f8d5c2287a4996f5040ea863703b4ca8db953099bbe2d6bd7c35ba",
+      "source_report_sha256": "233fc32262a8c951d0d5fd8b1609084bdd94b49de9c1f9d63c237e5b9e80897a",
+      "results": [
+        {
+          "world": 863,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.188474,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world863_plane.npz",
+          "last_second_position_excursion_mm": 7.4301948246997425,
+          "last_second_rotation_excursion_deg": 9.747176390850054,
+          "last_second_maximum_linear_mm_s": 76.00889321772344,
+          "last_second_maximum_angular_rad_s": 1.7396603827162784,
+          "longest_original_velocity_hold_seconds": 0.003,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false
+        },
+        {
+          "world": 358,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.113728,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world358_plane.npz",
+          "last_second_position_excursion_mm": 7.747472860555425,
+          "last_second_rotation_excursion_deg": 10.157920894145828,
+          "last_second_maximum_linear_mm_s": 76.59368930236394,
+          "last_second_maximum_angular_rad_s": 1.753036576349416,
+          "longest_original_velocity_hold_seconds": 0.003,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false
+        },
+        {
+          "world": 3199,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.0836072,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world3199_plane.npz",
+          "last_second_position_excursion_mm": 4.1359391826913425,
+          "last_second_rotation_excursion_deg": 5.373471739646835,
+          "last_second_maximum_linear_mm_s": 73.38876370206559,
+          "last_second_maximum_angular_rad_s": 1.681386388394178,
+          "longest_original_velocity_hold_seconds": 0.045,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false
+        },
+        {
+          "world": 595,
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.11328,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world595_plane.npz",
+          "last_second_position_excursion_mm": 2.213830065651068,
+          "last_second_rotation_excursion_deg": 3.0018698364268004,
+          "last_second_maximum_linear_mm_s": 17.18354361163732,
+          "last_second_maximum_angular_rad_s": 0.4312360504962617,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false
+        },
+        {
+          "world": 3177,
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.0257214,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world3177_plane.npz",
+          "last_second_position_excursion_mm": 4.689601360161292e-08,
+          "last_second_rotation_excursion_deg": 2.4148365394514667e-06,
+          "last_second_maximum_linear_mm_s": 6.977450642812908e-08,
+          "last_second_maximum_angular_rad_s": 2.7557407594468043e-09,
+          "longest_original_velocity_hold_seconds": 4.899,
+          "meets_original_velocity_window": true,
+          "last_second_all_velocity_samples_quiet": true
+        }
+      ]
+    },
+    "recorded_plane_support_warp_20261024": {
+      "scope": "Compare support-box thickness, a plane, or no support for recorded reset states.\n\nIsolated object/table diagnostic, not a full-world or robot replay. Keeps the\noriginal top, xy, object shape, initial state, mass, inertia and contact settings.\n",
+      "backend": "warp",
+      "kernel": "support_v1",
+      "support": "plane",
+      "seconds": 5.0,
+      "mujoco_version": "3.16.0",
+      "script_sha256": "606c798907f8d5c2287a4996f5040ea863703b4ca8db953099bbe2d6bd7c35ba",
+      "source_report_sha256": "233fc32262a8c951d0d5fd8b1609084bdd94b49de9c1f9d63c237e5b9e80897a",
+      "results": [
+        {
+          "world": 863,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.188474,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world863_plane.npz",
+          "last_second_position_excursion_mm": 7.395742213467902,
+          "last_second_rotation_excursion_deg": 9.701630551048028,
+          "last_second_maximum_linear_mm_s": 75.50976154507921,
+          "last_second_maximum_angular_rad_s": 1.7281333833901933,
+          "longest_original_velocity_hold_seconds": 0.004,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false
+        },
+        {
+          "world": 358,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.113728,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world358_plane.npz",
+          "last_second_position_excursion_mm": 0.0,
+          "last_second_rotation_excursion_deg": 2.4148365394514667e-06,
+          "last_second_maximum_linear_mm_s": 0.02288832166005887,
+          "last_second_maximum_angular_rad_s": 7.730469588178852e-05,
+          "longest_original_velocity_hold_seconds": 2.273,
+          "meets_original_velocity_window": true,
+          "last_second_all_velocity_samples_quiet": true
+        },
+        {
+          "world": 3199,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.0836072,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world3199_plane.npz",
+          "last_second_position_excursion_mm": 3.4432396194549963,
+          "last_second_rotation_excursion_deg": 4.469852019852042,
+          "last_second_maximum_linear_mm_s": 66.6683852178557,
+          "last_second_maximum_angular_rad_s": 1.5248460357520532,
+          "longest_original_velocity_hold_seconds": 0.058,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false
+        },
+        {
+          "world": 595,
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.11328,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world595_plane.npz",
+          "last_second_position_excursion_mm": 2.152830282282699,
+          "last_second_rotation_excursion_deg": 2.982182339766697,
+          "last_second_maximum_linear_mm_s": 17.186699523638474,
+          "last_second_maximum_angular_rad_s": 0.4312617153915747,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false
+        },
+        {
+          "world": 3177,
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "support": "plane",
+          "table_halfheight_m": null,
+          "mass_kg": 0.0257214,
+          "last_second_contact_gaps": 0,
+          "trajectory": "world3177_plane.npz",
+          "last_second_position_excursion_mm": 0.16711865065861567,
+          "last_second_rotation_excursion_deg": 0.071567586792131,
+          "last_second_maximum_linear_mm_s": 14.082591854678983,
+          "last_second_maximum_angular_rad_s": 0.434668670611889,
+          "longest_original_velocity_hold_seconds": 0.023,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false
+        }
+      ]
+    },
+    "recorded_no_support_cpu_20261024": {
+      "scope": "Compare support-box thickness, a plane, or no support for recorded reset states.\n\nIsolated object/table diagnostic, not a full-world or robot replay. Keeps the\noriginal top, xy, object shape, initial state, mass, inertia and contact settings.\n",
+      "backend": "cpu",
+      "kernel": "support_v1",
+      "support": "none",
+      "seconds": 0.1,
+      "mujoco_version": "3.16.0",
+      "script_sha256": "606c798907f8d5c2287a4996f5040ea863703b4ca8db953099bbe2d6bd7c35ba",
+      "source_report_sha256": "233fc32262a8c951d0d5fd8b1609084bdd94b49de9c1f9d63c237e5b9e80897a",
+      "results": [
+        {
+          "world": 863,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.188474,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world863_none.npz",
+          "last_second_position_excursion_mm": 49.540499999999874,
+          "last_second_rotation_excursion_deg": 0.0,
+          "last_second_maximum_linear_mm_s": 980.9999999999991,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540499999999876,
+          "freefall_error_m": 1.3183898417423734e-16
+        },
+        {
+          "world": 358,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.113728,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world358_none.npz",
+          "last_second_position_excursion_mm": 49.540499999999874,
+          "last_second_rotation_excursion_deg": 2.4148365394514667e-06,
+          "last_second_maximum_linear_mm_s": 980.9999999999991,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540499999999876,
+          "freefall_error_m": 1.3183898417423734e-16
+        },
+        {
+          "world": 3199,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.0836072,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world3199_none.npz",
+          "last_second_position_excursion_mm": 49.540499999999874,
+          "last_second_rotation_excursion_deg": 1.7075472925031877e-06,
+          "last_second_maximum_linear_mm_s": 980.9999999999991,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540499999999876,
+          "freefall_error_m": 1.3183898417423734e-16
+        },
+        {
+          "world": 595,
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.11328,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world595_none.npz",
+          "last_second_position_excursion_mm": 49.540499999999874,
+          "last_second_rotation_excursion_deg": 1.7075472925031877e-06,
+          "last_second_maximum_linear_mm_s": 980.9999999999991,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540499999999876,
+          "freefall_error_m": 1.3183898417423734e-16
+        },
+        {
+          "world": 3177,
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.0257214,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world3177_none.npz",
+          "last_second_position_excursion_mm": 49.540499999999874,
+          "last_second_rotation_excursion_deg": 0.0,
+          "last_second_maximum_linear_mm_s": 980.9999999999991,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540499999999876,
+          "freefall_error_m": 1.3183898417423734e-16
+        }
+      ]
+    },
+    "recorded_no_support_warp_20261024": {
+      "scope": "Compare support-box thickness, a plane, or no support for recorded reset states.\n\nIsolated object/table diagnostic, not a full-world or robot replay. Keeps the\noriginal top, xy, object shape, initial state, mass, inertia and contact settings.\n",
+      "backend": "warp",
+      "kernel": "support_v1",
+      "support": "none",
+      "seconds": 0.1,
+      "mujoco_version": "3.16.0",
+      "script_sha256": "606c798907f8d5c2287a4996f5040ea863703b4ca8db953099bbe2d6bd7c35ba",
+      "source_report_sha256": "233fc32262a8c951d0d5fd8b1609084bdd94b49de9c1f9d63c237e5b9e80897a",
+      "results": [
+        {
+          "world": 863,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.188474,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world863_none.npz",
+          "last_second_position_excursion_mm": 49.540579319000244,
+          "last_second_rotation_excursion_deg": 0.0,
+          "last_second_maximum_linear_mm_s": 981.0015559196472,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540579319000244,
+          "freefall_error_m": 7.931900023600003e-08
+        },
+        {
+          "world": 358,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.113728,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world358_none.npz",
+          "last_second_position_excursion_mm": 49.540579319000244,
+          "last_second_rotation_excursion_deg": 2.4148365394514667e-06,
+          "last_second_maximum_linear_mm_s": 981.0015559196472,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540579319000244,
+          "freefall_error_m": 7.931900023600003e-08
+        },
+        {
+          "world": 3199,
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.0836072,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world3199_none.npz",
+          "last_second_position_excursion_mm": 49.540579319000244,
+          "last_second_rotation_excursion_deg": 1.7075472925031877e-06,
+          "last_second_maximum_linear_mm_s": 981.0015559196472,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540579319000244,
+          "freefall_error_m": 7.931900023600003e-08
+        },
+        {
+          "world": 595,
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.11328,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world595_none.npz",
+          "last_second_position_excursion_mm": 49.540579319000244,
+          "last_second_rotation_excursion_deg": 1.7075472925031877e-06,
+          "last_second_maximum_linear_mm_s": 981.0015559196472,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540579319000244,
+          "freefall_error_m": 7.931900023600003e-08
+        },
+        {
+          "world": 3177,
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "support": "none",
+          "table_halfheight_m": null,
+          "mass_kg": 0.0257214,
+          "last_second_contact_gaps": 100,
+          "trajectory": "world3177_none.npz",
+          "last_second_position_excursion_mm": 49.540579319000244,
+          "last_second_rotation_excursion_deg": 0.0,
+          "last_second_maximum_linear_mm_s": 981.0015559196472,
+          "last_second_maximum_angular_rad_s": 0.0,
+          "longest_original_velocity_hold_seconds": 0.0,
+          "meets_original_velocity_window": false,
+          "last_second_all_velocity_samples_quiet": false,
+          "expected_vertical_displacement_m": -0.04954050000000001,
+          "measured_vertical_displacement_m": -0.049540579319000244,
+          "freefall_error_m": 7.931900023600003e-08
+        }
+      ]
+    }
+  },
+  "summary": {
+    "completed_finite_rollouts": 20,
+    "cpu_plane_original_velocity_window_passes": 1,
+    "warp_plane_original_velocity_window_passes": 1,
+    "cpu_freefall_maximum_error_m": 1.3183898417423734e-16,
+    "warp_freefall_maximum_error_m": 7.931900023600003e-08,
+    "plane_is_a_validated_general_fix": false,
+    "original_static_problem_solved": false
+  },
+  "production_files": {
+    "configs/reproduction.toml": {
+      "recorded_sha256": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+      "current_sha256": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/__init__.py": {
+      "recorded_sha256": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+      "current_sha256": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/cli.py": {
+      "recorded_sha256": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+      "current_sha256": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/control.py": {
+      "recorded_sha256": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+      "current_sha256": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/datasets.py": {
+      "recorded_sha256": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+      "current_sha256": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/device_contacts.py": {
+      "recorded_sha256": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+      "current_sha256": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/diagnostics.py": {
+      "recorded_sha256": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+      "current_sha256": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/env.py": {
+      "recorded_sha256": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+      "current_sha256": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/graspxl.py": {
+      "recorded_sha256": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+      "current_sha256": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/landmarks.py": {
+      "recorded_sha256": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+      "current_sha256": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/learning.py": {
+      "recorded_sha256": "8087172e0710fd908ddc9ac925cfb036a165d18bc9196aac71939d5a75fbe335",
+      "current_sha256": "8087172e0710fd908ddc9ac925cfb036a165d18bc9196aac71939d5a75fbe335",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/mesh_audit.py": {
+      "recorded_sha256": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+      "current_sha256": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/networks.py": {
+      "recorded_sha256": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+      "current_sha256": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/observations.py": {
+      "recorded_sha256": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+      "current_sha256": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/prior.py": {
+      "recorded_sha256": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+      "current_sha256": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/retargeting.py": {
+      "recorded_sha256": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+      "current_sha256": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/retargeting_refinement.py": {
+      "recorded_sha256": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+      "current_sha256": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/robot.py": {
+      "recorded_sha256": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+      "current_sha256": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/settling.py": {
+      "recorded_sha256": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+      "current_sha256": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/surfaces.py": {
+      "recorded_sha256": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+      "current_sha256": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/task.py": {
+      "recorded_sha256": "622ed49c9d9d896823239853bd41f95b6cb6d0f45be2102528982e12138582db",
+      "current_sha256": "622ed49c9d9d896823239853bd41f95b6cb6d0f45be2102528982e12138582db",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/tensor_math.py": {
+      "recorded_sha256": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+      "current_sha256": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/train.py": {
+      "recorded_sha256": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+      "current_sha256": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/video.py": {
+      "recorded_sha256": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+      "current_sha256": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/visualization.py": {
+      "recorded_sha256": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+      "current_sha256": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/warp_backend.py": {
+      "recorded_sha256": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e",
+      "current_sha256": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/warp_collision.py": {
+      "recorded_sha256": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+      "current_sha256": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+      "unchanged": true
+    },
+    "src/boya_blind_grasp/warp_task.py": {
+      "recorded_sha256": "7e107bdccc3a771d027434ebe55ca916edc98fd8161502ab7b55a0aa39738863",
+      "current_sha256": "7e107bdccc3a771d027434ebe55ca916edc98fd8161502ab7b55a0aa39738863",
+      "unchanged": true
+    }
+  },
+  "default_model_gravity_guard_changed": false,
+  "training_started": false,
+  "source_files": [
+    {
+      "path": "scripts/compare_recorded_support_thickness.py",
+      "bytes": 6345,
+      "sha256": "bea2b4d397c8f3609d8f295740184ce355725a2c41db3a0fa2297b58656625bf"
+    },
+    {
+      "path": "scripts/compare_reference_tabletop_rest.py",
+      "bytes": 8936,
+      "sha256": "f1edca82a4811a6bb395b69d94cde18993126ea3c1b12cd09a822af9c92b8be2"
+    }
+  ],
+  "run_script_note": "Final docstring clarified after simulation; physics execution unchanged",
+  "validation": {
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "freefall_analytic_assertions": "all 10 pass",
+    "finite_rollouts": 20
+  },
+  "logs": [
+    {
+      "path": "runs/dexgraspbench_plane_comparison_20261024_logs/boya_recorded_no_support_cpu_20261024.log",
+      "bytes": 3522,
+      "sha256": "82896e100e81febdd017a9fcbf482a8d7b3791efd8c4cf97867adf5e6ff331b2"
+    },
+    {
+      "path": "runs/dexgraspbench_plane_comparison_20261024_logs/boya_recorded_no_support_warp_20261024.log",
+      "bytes": 6922,
+      "sha256": "e1ac3bf4bc75f7b4a504d2cd155fed99f9761443bafa8115f69e166e5d520f07"
+    },
+    {
+      "path": "runs/dexgraspbench_plane_comparison_20261024_logs/boya_recorded_plane_support_cpu_20261024.log",
+      "bytes": 2825,
+      "sha256": "b64a81d7308dc888b5bfccb1a97de63fbb8289416b5104c07b1d17f28f8ab84c"
+    },
+    {
+      "path": "runs/dexgraspbench_plane_comparison_20261024_logs/boya_recorded_plane_support_warp_20261024.log",
+      "bytes": 6313,
+      "sha256": "8826ad0977e03887dfd03d4d9989655a92eb8250c9551d470d70bce4ddfa0600"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/report.json",
+      "bytes": 3911,
+      "sha256": "e39043ad5bdee40db1236f22a706f54f001257c9e0987d92b3dd9e2202cd336c"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world3177_original.xml",
+      "bytes": 863,
+      "sha256": "4c2bfadc308ccb887a9458c6f822f655c75f03f29558831398cff8bb7ec15ebd"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world3177_plane.npz",
+      "bytes": 382531,
+      "sha256": "5732adc65f08f7cd0bdf1e5cf5ee97f4f896ef54de9df27cd36f2ea477c2b93d"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world3199_original.xml",
+      "bytes": 859,
+      "sha256": "5888d68eab984e398e3c3fa9180b3ca57f304230100cf2c30cf98131a75d0bf9"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world3199_plane.npz",
+      "bytes": 525208,
+      "sha256": "371cf3ec8d6e50deab962fab24d9c95cf033087b09dfbde6309e9bbd39b43d4c"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world358_original.xml",
+      "bytes": 858,
+      "sha256": "0df84d4363dbe2cb55f845e00f6a1960889c8620ce7bab95fcd23c41840b1b54"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world358_plane.npz",
+      "bytes": 525224,
+      "sha256": "d9fdb7566e1417f7e7baa102b47dc7db05b8704a162dadb8d469fac439a3b1f9"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world595_original.xml",
+      "bytes": 849,
+      "sha256": "aa67c7c36102a988d85e8caffb446a49153efd388592eba99b84bc7a05e5f841"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world595_plane.npz",
+      "bytes": 465539,
+      "sha256": "b64f9516b94c87d859280f58cbde81fa9eab32cb6dc48b86a9f1d508f1cf5989"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world863_original.xml",
+      "bytes": 855,
+      "sha256": "1a7fe12d9cebd9f24b0eeec066c8f145385b1c90ed32f34f7a3eb8b06c28c146"
+    },
+    {
+      "path": "runs/recorded_plane_support_cpu_20261024/world863_plane.npz",
+      "bytes": 526515,
+      "sha256": "fb665fd7442b526945ffef182e51a3c8eb4e2b05c34146b5a5eea58461c9e03a"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/report.json",
+      "bytes": 3892,
+      "sha256": "f6319c01c2770eb2d55532f58e646694b0436f7b8c72cdacf8f78aefe9ca915f"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world3177_original.xml",
+      "bytes": 863,
+      "sha256": "4c2bfadc308ccb887a9458c6f822f655c75f03f29558831398cff8bb7ec15ebd"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world3177_plane.npz",
+      "bytes": 273390,
+      "sha256": "f23e59b578925f522bf4ae9d0f5c87c9498a57599c0666c58b062e38bc7fb8af"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world3199_original.xml",
+      "bytes": 859,
+      "sha256": "5888d68eab984e398e3c3fa9180b3ca57f304230100cf2c30cf98131a75d0bf9"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world3199_plane.npz",
+      "bytes": 288838,
+      "sha256": "e4d348ab6ae872d062c5b04bc259b19ac1dc57d2de9e137ae4e99fb542386681"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world358_original.xml",
+      "bytes": 858,
+      "sha256": "0df84d4363dbe2cb55f845e00f6a1960889c8620ce7bab95fcd23c41840b1b54"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world358_plane.npz",
+      "bytes": 207532,
+      "sha256": "84347873ba71b4dc37f51104cab265d72a363a38b1358295e3a2f49a95a02859"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world595_original.xml",
+      "bytes": 849,
+      "sha256": "aa67c7c36102a988d85e8caffb446a49153efd388592eba99b84bc7a05e5f841"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world595_plane.npz",
+      "bytes": 265695,
+      "sha256": "62c92d035cb9b5c1f8bf9149a58847badf329a3d1370de1e1d010637cd971524"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world863_original.xml",
+      "bytes": 855,
+      "sha256": "1a7fe12d9cebd9f24b0eeec066c8f145385b1c90ed32f34f7a3eb8b06c28c146"
+    },
+    {
+      "path": "runs/recorded_plane_support_warp_20261024/world863_plane.npz",
+      "bytes": 287411,
+      "sha256": "8e00ec0918d40e94032f0e1896b0b8dacef1b5ea5e12979e9fb0b1004f561105"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/report.json",
+      "bytes": 4697,
+      "sha256": "dbd341ce528f213df9bed75f946e5f0acaf602eaa151fee9d329b38ca4b2a747"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world3177_none.npz",
+      "bytes": 2249,
+      "sha256": "b80fce753dff6b5ca9e6c9682f725eb6e7b48e3bb9d6720b204b2fcb96cf0abb"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world3177_original.xml",
+      "bytes": 863,
+      "sha256": "4c2bfadc308ccb887a9458c6f822f655c75f03f29558831398cff8bb7ec15ebd"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world3199_none.npz",
+      "bytes": 2244,
+      "sha256": "653dd6e1c530d9b03d618e2f13e63944c6f0ff8108b3be7d168607bc32a53d9e"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world3199_original.xml",
+      "bytes": 859,
+      "sha256": "5888d68eab984e398e3c3fa9180b3ca57f304230100cf2c30cf98131a75d0bf9"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world358_none.npz",
+      "bytes": 2239,
+      "sha256": "74408f62b59db896c1b9b435b1bc172a042a833325f8a734ff99e69336e5f060"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world358_original.xml",
+      "bytes": 858,
+      "sha256": "0df84d4363dbe2cb55f845e00f6a1960889c8620ce7bab95fcd23c41840b1b54"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world595_none.npz",
+      "bytes": 2250,
+      "sha256": "088fc5927a32d20bf020ec92246ea53d69dabccb1330d66a7840822350e2fe2b"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world595_original.xml",
+      "bytes": 849,
+      "sha256": "aa67c7c36102a988d85e8caffb446a49153efd388592eba99b84bc7a05e5f841"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world863_none.npz",
+      "bytes": 2252,
+      "sha256": "8b9d4e8db5e355c3ec2ec301c3e0b85596c19655f15f6a073524ce6b671f28c5"
+    },
+    {
+      "path": "runs/recorded_no_support_cpu_20261024/world863_original.xml",
+      "bytes": 855,
+      "sha256": "1a7fe12d9cebd9f24b0eeec066c8f145385b1c90ed32f34f7a3eb8b06c28c146"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/report.json",
+      "bytes": 4693,
+      "sha256": "2a64c209b6ddff20b0a9eb032401de386f7bb06457b527c8fb57ccc0a9e151d0"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world3177_none.npz",
+      "bytes": 1634,
+      "sha256": "d68bf5d2829ff7d7d862a73a5cd851253cbd5c469ea2938c2a4109d7661d8905"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world3177_original.xml",
+      "bytes": 863,
+      "sha256": "4c2bfadc308ccb887a9458c6f822f655c75f03f29558831398cff8bb7ec15ebd"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world3199_none.npz",
+      "bytes": 1625,
+      "sha256": "72b7ed65275fec2109e4fe20ae9c29c30bdb5b41179d2d4da5c699f7c1841e1e"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world3199_original.xml",
+      "bytes": 859,
+      "sha256": "5888d68eab984e398e3c3fa9180b3ca57f304230100cf2c30cf98131a75d0bf9"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world358_none.npz",
+      "bytes": 1617,
+      "sha256": "325d114a77d7137209040debe8177a7233c3293e2a9646ed3fd4d464a54424b8"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world358_original.xml",
+      "bytes": 858,
+      "sha256": "0df84d4363dbe2cb55f845e00f6a1960889c8620ce7bab95fcd23c41840b1b54"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world595_none.npz",
+      "bytes": 1624,
+      "sha256": "f0df33f33f49b9f81ae856577abf2029aec7eb4f8870876510abb6bb2e99b1ce"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world595_original.xml",
+      "bytes": 849,
+      "sha256": "aa67c7c36102a988d85e8caffb446a49153efd388592eba99b84bc7a05e5f841"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world863_none.npz",
+      "bytes": 1628,
+      "sha256": "30ff6dd0db3a82104052a5ca392b5e71f98cdd6dd13211ea8b7ef5b1b73dca7c"
+    },
+    {
+      "path": "runs/recorded_no_support_warp_20261024/world863_original.xml",
+      "bytes": 855,
+      "sha256": "1a7fe12d9cebd9f24b0eeec066c8f145385b1c90ed32f34f7a3eb8b06c28c146"
+    }
+  ]
+}

@@ -1,0 +1,4861 @@
+{
+  "date": "2026-10-23",
+  "original_paper_environment": false,
+  "direct_placement_default": true,
+  "default_table_friction_unchanged": [
+    0.5,
+    0.0,
+    0.0
+  ],
+  "friction_1_branch_diagnostic_only": true,
+  "default_roll_pitch_randomization_unchanged": 0.15,
+  "initial_object_velocity_zero_verified_before_first_physics_step": [
+    "CPU",
+    "Warp CUDA"
+  ],
+  "thresholds_are_unpublished_reconstruction_choices": true,
+  "same_variant_selection_in_all_branches": true,
+  "comparison_scope": "one seed, non-bitwise-deterministic GPU contacts; no statistical harm claim",
+  "conclusion": "Direct placement implemented; doubling table sliding friction did not resolve full reset acceptance.",
+  "runs": [
+    {
+      "run": "runs/reset_stability_4096_20261023_v1",
+      "worlds": 4096,
+      "seed": 0,
+      "spawn_clearance_m": 0.001,
+      "roll_pitch_halfwidth_rad": 0.15,
+      "table_friction": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "table_parameters_explicit_in_raw_report": false,
+      "table_friction_override": null,
+      "passed_full_reset_acceptance": false,
+      "batch_admitted_to_policy": false,
+      "unsettled_worlds": 3480,
+      "passed_individual_gate": 616,
+      "represented_variants": 237,
+      "compiled_hulls": 237,
+      "world369_passed_individual_gate": true,
+      "failed_final_speeds_percentiles_0_50_95_100": {
+        "linear_m_s": [
+          1.57935810420895e-05,
+          0.003163856570608914,
+          0.01283626481890678,
+          0.04247109591960907
+        ],
+        "angular_rad_s": [
+          2.2972596980253e-06,
+          0.08373843878507614,
+          0.6144200712442389,
+          1.9070128202438354
+        ]
+      },
+      "failed_final_linear_speed_exceeding_threshold": 2269,
+      "of_those_vertical_greater_than_horizontal": 643,
+      "failure_counts_by_variant": [
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.2,
+          "count": 6
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.0,
+          "count": 9
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.2,
+          "count": 8
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.0,
+          "count": 11
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 0.8,
+          "count": 32
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 0.8,
+          "count": 3
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.0,
+          "count": 3
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 0.8,
+          "count": 11
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 0.8,
+          "count": 9
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.0,
+          "count": 10
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.0,
+          "count": 28
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 0.8,
+          "count": 26
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.0,
+          "count": 9
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.2,
+          "count": 9
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.0,
+          "count": 23
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 0.8,
+          "count": 24
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.0,
+          "count": 23
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.2,
+          "count": 30
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.0,
+          "count": 12
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.0,
+          "count": 8
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 0.8,
+          "count": 6
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.2,
+          "count": 10
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 0.8,
+          "count": 3
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.0,
+          "count": 5
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.2,
+          "count": 26
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.0,
+          "count": 7
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.2,
+          "count": 25
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.0,
+          "count": 6
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 0.8,
+          "count": 24
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.0,
+          "count": 11
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 0.8,
+          "count": 3
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.0,
+          "count": 4
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.2,
+          "count": 6
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.2,
+          "count": 8
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.0,
+          "count": 24
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.2,
+          "count": 20
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.2,
+          "count": 15
+        }
+      ],
+      "world3_final_object_velocity": [
+        3.161956328767701e-06,
+        -2.1866711108486925e-07,
+        -8.829022408463061e-05,
+        -3.819297853624448e-05,
+        5.464901278173784e-06,
+        5.905959454821641e-08
+      ],
+      "wall_seconds_including_allocation": 168.20975590776652,
+      "raw_sha256": {
+        "configuration.json": "214f7680eb25dba6ad03251f5e07829ab6fdc39300e8535a0d238dc042596b8c",
+        "report.json": "65ca6dab46f942e18ba717e2a0f543c5f8bc3656eaa7dda477d37bb489f0e9a4",
+        "unaccepted_states.npz": "bf92211940f10e70699b0b32dda6453ae6643d6eb07150a8d7dbb4635403eb96"
+      },
+      "source_sha256_at_run": {
+        "scripts/audit_reset_stability.py": "4bec5410eee630088c577b3f526cf923b1d7749d3b3da41c06fa26b99b6d6b5f",
+        "configs/reproduction.toml": "fc6c140872b0fa2849be7de0f49244618fb95cf53349d620278606ad0e194585",
+        "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+        "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+        "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+        "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+        "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+        "src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+        "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+        "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+        "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+        "src/boya_blind_grasp/learning.py": "bd859442a9feef008a88478019e6cdd21b1df6988daa846465323f1cec3aa36e",
+        "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+        "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+        "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+        "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+        "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+        "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+        "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+        "src/boya_blind_grasp/settling.py": "0eb756c5aa3b6acde4b65ff14c3b4363b4af51534e447e920fdc3c01839f97f4",
+        "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+        "src/boya_blind_grasp/task.py": "de6ee5f534d39fc4832f46eb006e1b9fffaf8773395f6a352d4e12ccd4f4cebb",
+        "src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+        "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+        "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+        "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+        "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+        "src/boya_blind_grasp/warp_task.py": "cf862dce306c3809b84dfe9134ed86ce3f56411badb1fc02c741d2e0d67b2c8b"
+      },
+      "prior_sha256": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1"
+    },
+    {
+      "run": "runs/direct_placement_4096_20261023_gap0",
+      "worlds": 4096,
+      "seed": 0,
+      "spawn_clearance_m": 0.0,
+      "roll_pitch_halfwidth_rad": 0.15,
+      "table_friction": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "table_parameters_explicit_in_raw_report": false,
+      "table_friction_override": null,
+      "passed_full_reset_acceptance": false,
+      "batch_admitted_to_policy": false,
+      "unsettled_worlds": 3475,
+      "passed_individual_gate": 621,
+      "represented_variants": 237,
+      "compiled_hulls": 237,
+      "world369_passed_individual_gate": true,
+      "failed_final_speeds_percentiles_0_50_95_100": {
+        "linear_m_s": [
+          1.4997802281868644e-05,
+          0.0031752195209264755,
+          0.013257691729813805,
+          0.032924722880125046
+        ],
+        "angular_rad_s": [
+          1.7405020571459318e-06,
+          0.08713341504335403,
+          0.6164563834667204,
+          1.9566872119903564
+        ]
+      },
+      "failed_final_linear_speed_exceeding_threshold": 2299,
+      "of_those_vertical_greater_than_horizontal": 614,
+      "failure_counts_by_variant": [
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.0,
+          "count": 2
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.2,
+          "count": 3
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.0,
+          "count": 8
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.2,
+          "count": 10
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.2,
+          "count": 10
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.0,
+          "count": 11
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 0.8,
+          "count": 32
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.0,
+          "count": 2
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 0.8,
+          "count": 11
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 0.8,
+          "count": 9
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.0,
+          "count": 10
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.2,
+          "count": 10
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.0,
+          "count": 29
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 0.8,
+          "count": 26
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.0,
+          "count": 9
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.2,
+          "count": 9
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.0,
+          "count": 23
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 0.8,
+          "count": 24
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.0,
+          "count": 23
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.2,
+          "count": 30
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.0,
+          "count": 12
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.0,
+          "count": 9
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 0.8,
+          "count": 6
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.0,
+          "count": 4
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.2,
+          "count": 10
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.2,
+          "count": 26
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.0,
+          "count": 7
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.2,
+          "count": 25
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.0,
+          "count": 6
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 0.8,
+          "count": 24
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.0,
+          "count": 11
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.0,
+          "count": 3
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 0.8,
+          "count": 3
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.0,
+          "count": 5
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.0,
+          "count": 24
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.2,
+          "count": 20
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.2,
+          "count": 15
+        }
+      ],
+      "world3_final_object_velocity": [
+        -4.719343849046709e-07,
+        -9.388578803282144e-08,
+        -0.0037831105291843414,
+        5.2609198064601514e-06,
+        6.393356102307735e-07,
+        -4.0514844812378215e-09
+      ],
+      "wall_seconds_including_allocation": 226.03547075390816,
+      "raw_sha256": {
+        "configuration.json": "2ebdc0f5ecc0528ff0be89e2514408b02aec03defd742a4209490ac8ab816865",
+        "report.json": "3cc228146ea618443484e08783b5a747f564eaeb4a60008c9c006851f45822d9",
+        "unaccepted_states.npz": "985f8c8e886d6ad42cfb1929f31d46bc3f5e1473c856fcce83f8beecd553bad8"
+      },
+      "source_sha256_at_run": {
+        "scripts/audit_reset_stability.py": "c6ae71cadd884bbeca5c3f01041927604e910500f1dffc50247fab9c0f47a593",
+        "configs/reproduction.toml": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+        "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+        "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+        "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+        "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+        "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+        "src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+        "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+        "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+        "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+        "src/boya_blind_grasp/learning.py": "bd859442a9feef008a88478019e6cdd21b1df6988daa846465323f1cec3aa36e",
+        "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+        "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+        "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+        "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+        "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+        "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+        "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+        "src/boya_blind_grasp/settling.py": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+        "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+        "src/boya_blind_grasp/task.py": "ade813d3f1d1fc740a07e602a06e1e2ed67c4883162af3e847ae8282a383757b",
+        "src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+        "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+        "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+        "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+        "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+        "src/boya_blind_grasp/warp_task.py": "ca9ac9f5f22e6a83877e9aba1a43fac0ec551d2eae71ca25ec811245d157309e"
+      },
+      "prior_sha256": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1"
+    },
+    {
+      "run": "runs/direct_placement_4096_20261023_flat",
+      "worlds": 4096,
+      "seed": 0,
+      "spawn_clearance_m": 0.0,
+      "roll_pitch_halfwidth_rad": 0.0,
+      "table_friction": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "table_parameters_explicit_in_raw_report": false,
+      "table_friction_override": null,
+      "passed_full_reset_acceptance": false,
+      "batch_admitted_to_policy": false,
+      "unsettled_worlds": 3473,
+      "passed_individual_gate": 623,
+      "represented_variants": 237,
+      "compiled_hulls": 237,
+      "world369_passed_individual_gate": false,
+      "failed_final_speeds_percentiles_0_50_95_100": {
+        "linear_m_s": [
+          1.682032052485738e-05,
+          0.0031339256092906,
+          0.012984083965420693,
+          0.03281452879309654
+        ],
+        "angular_rad_s": [
+          1.4586321412934922e-06,
+          0.08329778909683228,
+          0.6287599086761474,
+          1.791632056236267
+        ]
+      },
+      "failed_final_linear_speed_exceeding_threshold": 2249,
+      "of_those_vertical_greater_than_horizontal": 614,
+      "failure_counts_by_variant": [
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.0,
+          "count": 3
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.2,
+          "count": 5
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.0,
+          "count": 6
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.2,
+          "count": 6
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.0,
+          "count": 11
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 0.8,
+          "count": 32
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.0,
+          "count": 3
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 0.8,
+          "count": 11
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 0.8,
+          "count": 9
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.2,
+          "count": 3
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.0,
+          "count": 10
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.2,
+          "count": 9
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.0,
+          "count": 29
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 1.2,
+          "count": 3
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 0.8,
+          "count": 26
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.0,
+          "count": 2
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.0,
+          "count": 9
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.2,
+          "count": 9
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.0,
+          "count": 23
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 0.8,
+          "count": 24
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.0,
+          "count": 23
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.2,
+          "count": 30
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.0,
+          "count": 12
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 0.8,
+          "count": 10
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.0,
+          "count": 6
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 0.8,
+          "count": 7
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.2,
+          "count": 26
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.0,
+          "count": 7
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.0,
+          "count": 6
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 0.8,
+          "count": 24
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.0,
+          "count": 11
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 0.8,
+          "count": 4
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.0,
+          "count": 3
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.2,
+          "count": 8
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.0,
+          "count": 24
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.2,
+          "count": 20
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.2,
+          "count": 15
+        }
+      ],
+      "world3_final_object_velocity": [
+        -2.486195853634854e-06,
+        -2.2743033412098157e-07,
+        0.0032863449305295944,
+        2.9719707526965067e-05,
+        4.639724409116752e-07,
+        -2.2586878145602896e-08
+      ],
+      "wall_seconds_including_allocation": 225.33179050963372,
+      "raw_sha256": {
+        "configuration.json": "351da39f415ff983276c21f8a7ae72757550ba2358dc19da3e5298a1b93ed0f1",
+        "report.json": "c72f0c13c01ff04cc7397051a55548ff447cb4b3470d755258f339799b19e203",
+        "unaccepted_states.npz": "92e3464f40988d978d97eefcb653c026cf2fe8a3c2a32e24e7e0fcad41a9afa5"
+      },
+      "source_sha256_at_run": {
+        "scripts/audit_reset_stability.py": "c6ae71cadd884bbeca5c3f01041927604e910500f1dffc50247fab9c0f47a593",
+        "configs/reproduction.toml": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+        "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+        "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+        "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+        "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+        "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+        "src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+        "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+        "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+        "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+        "src/boya_blind_grasp/learning.py": "bd859442a9feef008a88478019e6cdd21b1df6988daa846465323f1cec3aa36e",
+        "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+        "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+        "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+        "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+        "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+        "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+        "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+        "src/boya_blind_grasp/settling.py": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+        "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+        "src/boya_blind_grasp/task.py": "ade813d3f1d1fc740a07e602a06e1e2ed67c4883162af3e847ae8282a383757b",
+        "src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+        "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+        "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+        "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+        "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+        "src/boya_blind_grasp/warp_task.py": "ca9ac9f5f22e6a83877e9aba1a43fac0ec551d2eae71ca25ec811245d157309e"
+      },
+      "prior_sha256": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1"
+    },
+    {
+      "run": "runs/direct_placement_4096_20261023_friction1",
+      "worlds": 4096,
+      "seed": 0,
+      "spawn_clearance_m": 0.0,
+      "roll_pitch_halfwidth_rad": 0.15,
+      "table_friction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "table_parameters_explicit_in_raw_report": true,
+      "table_friction_override": 1.0,
+      "passed_full_reset_acceptance": false,
+      "batch_admitted_to_policy": false,
+      "unsettled_worlds": 3485,
+      "passed_individual_gate": 611,
+      "represented_variants": 237,
+      "compiled_hulls": 237,
+      "world369_passed_individual_gate": true,
+      "failed_final_speeds_percentiles_0_50_95_100": {
+        "linear_m_s": [
+          3.203347296221182e-05,
+          0.0031901272013783455,
+          0.01210697758942842,
+          0.039340246468782425
+        ],
+        "angular_rad_s": [
+          5.011896178075403e-07,
+          0.08886217325925827,
+          0.5987385034561135,
+          2.007415771484375
+        ]
+      },
+      "failed_final_linear_speed_exceeding_threshold": 2279,
+      "of_those_vertical_greater_than_horizontal": 715,
+      "failure_counts_by_variant": [
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.2,
+          "count": 3
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.0,
+          "count": 8
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.0,
+          "count": 11
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 0.8,
+          "count": 32
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.0,
+          "count": 3
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 0.8,
+          "count": 11
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 0.8,
+          "count": 9
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 0.8,
+          "count": 2
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.0,
+          "count": 10
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.2,
+          "count": 10
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.0,
+          "count": 29
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 0.8,
+          "count": 26
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.0,
+          "count": 9
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.2,
+          "count": 9
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.0,
+          "count": 23
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.2,
+          "count": 18
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 0.8,
+          "count": 24
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.0,
+          "count": 23
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.2,
+          "count": 30
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.0,
+          "count": 12
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 0.8,
+          "count": 9
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.0,
+          "count": 9
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 0.8,
+          "count": 6
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.0,
+          "count": 13
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 0.8,
+          "count": 3
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.0,
+          "count": 4
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.2,
+          "count": 2
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 0.8,
+          "count": 20
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.2,
+          "count": 26
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 0.8,
+          "count": 16
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.0,
+          "count": 7
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.0,
+          "count": 21
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.2,
+          "count": 17
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.2,
+          "count": 25
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.0,
+          "count": 6
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.2,
+          "count": 23
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.2,
+          "count": 19
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.0,
+          "count": 19
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 0.8,
+          "count": 24
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.0,
+          "count": 14
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.2,
+          "count": 24
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.0,
+          "count": 11
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.2,
+          "count": 21
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 0.8,
+          "count": 1
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.0,
+          "count": 2
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.2,
+          "count": 3
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 0.8,
+          "count": 19
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.0,
+          "count": 16
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 0.8,
+          "count": 7
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.0,
+          "count": 2
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.2,
+          "count": 1
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 0.8,
+          "count": 12
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 0.8,
+          "count": 21
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.2,
+          "count": 15
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 0.8,
+          "count": 14
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 0.8,
+          "count": 15
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.0,
+          "count": 24
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.2,
+          "count": 16
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.2,
+          "count": 13
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 1.0,
+          "count": 1
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.0,
+          "count": 15
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.2,
+          "count": 11
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.2,
+          "count": 12
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 0.8,
+          "count": 18
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.2,
+          "count": 22
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 0.8,
+          "count": 22
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.0,
+          "count": 18
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.2,
+          "count": 20
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 0.8,
+          "count": 17
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.0,
+          "count": 22
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.2,
+          "count": 14
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "count": 13
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.0,
+          "count": 20
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.2,
+          "count": 7
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 0.8,
+          "count": 23
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.0,
+          "count": 17
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.2,
+          "count": 15
+        }
+      ],
+      "world3_final_object_velocity": [
+        -4.584791497563856e-07,
+        -1.5987592405508622e-07,
+        0.0025889952667057514,
+        5.689526915375609e-06,
+        1.513199322289438e-06,
+        5.959858828674669e-09
+      ],
+      "wall_seconds_including_allocation": 154.87641762942076,
+      "raw_sha256": {
+        "configuration.json": "2ebdc0f5ecc0528ff0be89e2514408b02aec03defd742a4209490ac8ab816865",
+        "report.json": "475df9423d872af55aa47343ff251477e9259b2daec783890fc6bcbcd22f496c",
+        "unaccepted_states.npz": "842e897451f2e0061761aeac2963bec213fadbdcee65e608472f1b1aea5d38c5"
+      },
+      "source_sha256_at_run": {
+        "scripts/audit_reset_stability.py": "d6cb87c7cdfccd5bd1b47b1404a1d44d04840baea33889c6295207a185fdc532",
+        "configs/reproduction.toml": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+        "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+        "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+        "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+        "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+        "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+        "src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+        "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+        "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+        "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+        "src/boya_blind_grasp/learning.py": "bd859442a9feef008a88478019e6cdd21b1df6988daa846465323f1cec3aa36e",
+        "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+        "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+        "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+        "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+        "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+        "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+        "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+        "src/boya_blind_grasp/settling.py": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+        "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+        "src/boya_blind_grasp/task.py": "ade813d3f1d1fc740a07e602a06e1e2ed67c4883162af3e847ae8282a383757b",
+        "src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+        "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+        "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+        "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+        "src/boya_blind_grasp/warp_backend.py": "ebfa0ba4ca974a8cff80d8ca1537efb2af2d3eaf1e2596416cbb633c09bdb327",
+        "src/boya_blind_grasp/warp_task.py": "ca9ac9f5f22e6a83877e9aba1a43fac0ec551d2eae71ca25ec811245d157309e"
+      },
+      "prior_sha256": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1"
+    }
+  ],
+  "validation": {
+    "command": "CUDA_VISIBLE_DEVICES=0 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q --tb=short",
+    "passed": 131,
+    "existing_warp_cast_warnings": 13,
+    "seconds": 79.5,
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "local_sources_sha256": {
+    "configs/reproduction.toml": "baf3a28a1a0ea8f4925396708066e77ca3f68b2b3305eb44681b93421e891d69",
+    "assets/robot.xml": "e328fc7188ab15aed015474ec35b2a18d77bc5ce9ec56e7dbc78102a8ef25c7f",
+    "assets/scene.xml": "9fb7f94412d0684f9035c6278b17ab4d353c46650d6e4a2c8a2ca435a5b4a56d",
+    "src/boya_blind_grasp/settling.py": "15eb0db501f39ecb0eca57053050ed4bbec087c5ad0c0346ac845ef34b08e0c7",
+    "src/boya_blind_grasp/task.py": "ade813d3f1d1fc740a07e602a06e1e2ed67c4883162af3e847ae8282a383757b",
+    "src/boya_blind_grasp/warp_task.py": "ca9ac9f5f22e6a83877e9aba1a43fac0ec551d2eae71ca25ec811245d157309e",
+    "scripts/audit_reset_stability.py": "d6cb87c7cdfccd5bd1b47b1404a1d44d04840baea33889c6295207a185fdc532",
+    "tests/test_reset_settling.py": "8b043d17c2449b5c76fb75dde4477c3650312cec9438c74690b8fa92118908a6",
+    "docs/direct_placement_2026-10-23.md": "41984b897356e5bcc3e0fe65ecd53e395c5ba78549ff1f4b6b7ade6a38941708"
+  },
+  "official_documentation": [
+    "https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-geom-friction",
+    "https://mujoco.readthedocs.io/en/stable/modeling.html#contact-parameters"
+  ]
+}

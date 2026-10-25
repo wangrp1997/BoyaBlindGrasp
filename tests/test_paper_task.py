@@ -230,7 +230,11 @@ def test_fixed_pregrasp_overrides_finger_action_before_engage(object_bank):
     np.testing.assert_array_equal(env.finger_target.q, env.open_pose)
 
 
-def test_open_pregrasp_reaches_position_and_orientation_without_pushing_object(object_bank):
+@pytest.mark.parametrize("ik_reference", ["measured", "bounded", "command_margin"])
+def test_open_pregrasp_reaches_position_and_orientation_without_pushing_object(
+    object_bank, ik_reference
+):
+    object_bank.config["task"]["palm_ik_reference"] = ik_reference
     env = PaperTaskEnv(object_bank, evaluation=True)
     env.reset(randomize=False, variant=0)
     initial_object = env.data.xpos[env.index.object_body].copy()

@@ -1,0 +1,2238 @@
+{
+  "date": "2026-10-24",
+  "scope": "Remaining stationary-reset failures under support_v1; diagnostics only",
+  "configuration": {
+    "collision_kernel": "support_v1",
+    "default_collision_kernel": "legacy",
+    "worlds": 4096,
+    "seed": 0,
+    "variants": 237,
+    "seconds": 5,
+    "physics_dt": 0.001,
+    "guard_changed": false,
+    "physics_parameters_changed": false,
+    "training_started": false
+  },
+  "strict_gate_failed": 1474,
+  "strict_gate_passed": 2622,
+  "previous_nominal_configuration_failed": 1455,
+  "gpu_contact_bitwise_deterministic": false,
+  "initial_applied_force_max_abs": {
+    "qfrc_applied": 0.0,
+    "xfrc_applied": 0.0
+  },
+  "robot_object_contact_worlds": 0,
+  "last_second_descriptive_bins_not_acceptance": [
+    {
+      "position_mm": 0.1,
+      "rotation_deg": 0.1,
+      "failed_within_both": 1241,
+      "all_within_both": 3841
+    },
+    {
+      "position_mm": 0.5,
+      "rotation_deg": 0.5,
+      "failed_within_both": 1388,
+      "all_within_both": 4004
+    },
+    {
+      "position_mm": 1,
+      "rotation_deg": 1,
+      "failed_within_both": 1447,
+      "all_within_both": 4065
+    },
+    {
+      "position_mm": 2,
+      "rotation_deg": 2,
+      "failed_within_both": 1457,
+      "all_within_both": 4077
+    },
+    {
+      "position_mm": 5,
+      "rotation_deg": 5,
+      "failed_within_both": 1471,
+      "all_within_both": 4093
+    }
+  ],
+  "last_second_table_gap_worlds": 0,
+  "full_gap_steps_by_second": [
+    21885,
+    667,
+    51,
+    0,
+    0
+  ],
+  "failed_over5mm_last_second": 3,
+  "last_second_zero_constraint_worlds": 25,
+  "last_second_zero_constraint_steps": 47,
+  "early_frozen_gap_states": 48,
+  "early_frozen_gap_states_cpu_has_contact": 1,
+  "zero_constraint_frozen_probes": [
+    {
+      "world": 63,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4312,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.000891596748790472,
+        0.0005304269661918284,
+        1.9266006032212468,
+        7.390301897722447e-06,
+        -1.9364015708957985e-06,
+        -8.253758635309392e-06
+      ]
+    },
+    {
+      "world": 63,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4633,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0007501084965150367,
+        0.0005646766098449385,
+        1.9266258819663682,
+        6.474795595689338e-06,
+        -2.8652058777406746e-06,
+        -6.34953968187914e-06
+      ]
+    },
+    {
+      "world": 63,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4885,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0008949941293348931,
+        0.00045121576098449377,
+        1.9266350691943375,
+        7.591366139005334e-06,
+        -1.6065106653065478e-06,
+        -6.8800429050866e-06
+      ]
+    },
+    {
+      "world": 63,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4983,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0008828373376688521,
+        0.000561697526700303,
+        1.9265514026198554,
+        7.94588530810984e-06,
+        -3.660276529719779e-06,
+        -3.2828952123085863e-06
+      ]
+    },
+    {
+      "world": 227,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4755,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.0056956888161613095,
+        0.0031289555156466227,
+        1.1715067364155543,
+        1.997333071721344e-05,
+        4.081121961894175e-05,
+        4.267287258517163e-06
+      ]
+    },
+    {
+      "world": 309,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4313,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0025557584019417455,
+        -0.0008779235722804453,
+        1.1345337069157868,
+        1.3521834910106039e-05,
+        1.0110138245158983e-05,
+        -5.033557624786407e-06
+      ]
+    },
+    {
+      "world": 309,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4368,
+      "warp_table_contact_count": 1,
+      "cpu_contact_count": 1,
+      "cpu_constraint_force": [
+        0.007904686099122721,
+        0.0038125659723932583,
+        1.1561217307696368,
+        -3.553375899965959e-05,
+        -5.1474408581662565e-05,
+        -1.082726644055174e-05
+      ]
+    },
+    {
+      "world": 309,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4633,
+      "warp_table_contact_count": 1,
+      "cpu_contact_count": 1,
+      "cpu_constraint_force": [
+        0.007895756672341981,
+        0.003382441643432324,
+        1.151773583652872,
+        -3.8428603311977164e-05,
+        -5.0848605136711396e-05,
+        -1.0539328858650803e-05
+      ]
+    },
+    {
+      "world": 309,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4893,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.007215833928887815,
+        -0.0034093291676103774,
+        1.168662920957668,
+        3.275104773395096e-05,
+        4.8444192409983046e-05,
+        6.8431909768843366e-06
+      ]
+    },
+    {
+      "world": 863,
+      "object_id": "022_windex_bottle",
+      "pre_step_frame": 4709,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.1757521926332872,
+        0.07043432797452143,
+        1.81947319900204,
+        -0.005165702169168174,
+        -0.0014727502902772312,
+        0.004253549353830054
+      ]
+    },
+    {
+      "world": 985,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4179,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.000842144789792314,
+        0.000610863531950806,
+        0.7235073430580821,
+        -8.596667534391855e-06,
+        4.1760337412152275e-07,
+        -4.759029733054527e-06
+      ]
+    },
+    {
+      "world": 985,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4815,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0004215769342159406,
+        0.00044195281608859667,
+        0.7238922051958979,
+        -3.083157641586258e-06,
+        -4.038351235528783e-06,
+        -7.1687630057557425e-06
+      ]
+    },
+    {
+      "world": 985,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4864,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.000349499005458324,
+        0.0003331149833562079,
+        0.7242373246424815,
+        1.5401877816674422e-07,
+        -2.9566458343220265e-06,
+        -2.974982195090509e-06
+      ]
+    },
+    {
+      "world": 1406,
+      "object_id": "057_racquetball",
+      "pre_step_frame": 4218,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 3,
+      "cpu_constraint_force": [
+        0.016025916938248695,
+        0.00870113209088382,
+        1.63232001013595,
+        -0.0001588193751301273,
+        0.0001812935618486756,
+        -9.635369809046224e-06
+      ]
+    },
+    {
+      "world": 1493,
+      "object_id": "063-a_marbles",
+      "pre_step_frame": 4357,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.024896648019744762,
+        -0.06027500336467463,
+        1.959241016721719,
+        -0.0011632603979774656,
+        -0.0009417361215766696,
+        -2.087804072144973e-05
+      ]
+    },
+    {
+      "world": 1575,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4103,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -4.1299386156598355e-05,
+        -0.002162462762893032,
+        0.7885595578745775,
+        1.1687273135396685e-05,
+        9.987842387528854e-06,
+        -7.219060686092899e-07
+      ]
+    },
+    {
+      "world": 1686,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4810,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.007020152251381625,
+        -0.005308612756300256,
+        0.5252516598821122,
+        -4.53701836305813e-05,
+        2.2470069577336395e-05,
+        7.105326406788951e-06
+      ]
+    },
+    {
+      "world": 2182,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4216,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.002848680950553669,
+        0.006051486203669319,
+        0.39495270186331644,
+        -3.342343387598975e-05,
+        1.409984550804433e-05,
+        4.7640512232491315e-06
+      ]
+    },
+    {
+      "world": 2182,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4771,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.003547673916600308,
+        -0.0024752797812427727,
+        0.395757793479786,
+        1.4972084835801387e-05,
+        1.9460618524205202e-05,
+        3.5475803432363943e-06
+      ]
+    },
+    {
+      "world": 2182,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4835,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 3,
+      "cpu_constraint_force": [
+        0.0031043775725669463,
+        0.005821862506117903,
+        0.3949929367828353,
+        -3.216166138694302e-05,
+        1.757104005975467e-05,
+        5.390816621097566e-06
+      ]
+    },
+    {
+      "world": 2258,
+      "object_id": "057_racquetball",
+      "pre_step_frame": 4542,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.004869100005269557,
+        -0.009970551827342411,
+        1.5611422703552744,
+        -0.0001420160024717128,
+        2.3217714352464678e-05,
+        -4.539048139121649e-05
+      ]
+    },
+    {
+      "world": 2258,
+      "object_id": "057_racquetball",
+      "pre_step_frame": 4830,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.004483686193225773,
+        -0.00967015805032147,
+        1.5587306753109629,
+        -0.00014896287459526393,
+        1.226397541907021e-05,
+        -4.720856998650736e-05
+      ]
+    },
+    {
+      "world": 2415,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4279,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0017704385025474768,
+        0.0005527765032754665,
+        0.4412172173547252,
+        8.431858078708133e-06,
+        8.50237366380289e-06,
+        5.07583440902174e-07
+      ]
+    },
+    {
+      "world": 2475,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4668,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 3,
+      "cpu_constraint_force": [
+        0.0029734058101922437,
+        0.004187189576303638,
+        0.3040051296846785,
+        -2.5443615345777666e-05,
+        1.2407499057142333e-05,
+        4.02013283003204e-06
+      ]
+    },
+    {
+      "world": 2475,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4818,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 3,
+      "cpu_constraint_force": [
+        0.002947374136734283,
+        0.004222768786620729,
+        0.30395900299643613,
+        -2.557577710457886e-05,
+        1.2340668797367183e-05,
+        4.020415411474883e-06
+      ]
+    },
+    {
+      "world": 2576,
+      "object_id": "057_racquetball",
+      "pre_step_frame": 4812,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 3,
+      "cpu_constraint_force": [
+        -0.00227107537658521,
+        -0.004586591172625624,
+        0.7571711242820653,
+        -6.256244019660313e-05,
+        -4.272668269894326e-07,
+        -1.860914447883419e-05
+      ]
+    },
+    {
+      "world": 2605,
+      "object_id": "053_mini_soccer_ball",
+      "pre_step_frame": 4471,
+      "warp_table_contact_count": 1,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.002249805761618799,
+        0.0007062028243479477,
+        0.2769731896060886,
+        1.3825128026107969e-05,
+        3.0556759432732246e-05,
+        -3.7400094195415575e-05
+      ]
+    },
+    {
+      "world": 2672,
+      "object_id": "053_mini_soccer_ball",
+      "pre_step_frame": 4715,
+      "warp_table_contact_count": 1,
+      "cpu_contact_count": 1,
+      "cpu_constraint_force": [
+        0.003237084161759661,
+        0.0010431490482492353,
+        0.4101004103753048,
+        8.273081775645764e-05,
+        -1.8288400477571907e-05,
+        -4.7050823989498966e-05
+      ]
+    },
+    {
+      "world": 2905,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4121,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.006270754233109906,
+        -1.5220555153847405e-05,
+        0.5644034595540443,
+        2.203160096995722e-05,
+        2.8315276062816367e-05,
+        5.002016200498947e-06
+      ]
+    },
+    {
+      "world": 2905,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4368,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.005892158913322531,
+        1.7118493223008e-06,
+        0.5641223338873451,
+        2.100809192721827e-05,
+        2.685752339807039e-05,
+        4.7431995539323945e-06
+      ]
+    },
+    {
+      "world": 2905,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4640,
+      "warp_table_contact_count": 1,
+      "cpu_contact_count": 1,
+      "cpu_constraint_force": [
+        0.003924145979029365,
+        -0.00015140953846274957,
+        0.5376545242344734,
+        -1.774724278132779e-05,
+        -2.0940503295345774e-05,
+        -4.250035761475285e-06
+      ]
+    },
+    {
+      "world": 3000,
+      "object_id": "057_racquetball",
+      "pre_step_frame": 4666,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.013462522292926809,
+        -0.002725462533444769,
+        2.024028420711186,
+        -0.0001750239509440834,
+        2.0105919021281363e-05,
+        -5.17579299353235e-05
+      ]
+    },
+    {
+      "world": 3020,
+      "object_id": "055_baseball",
+      "pre_step_frame": 4258,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -7.55783419154419e-05,
+        -3.2476227783389405e-06,
+        0.5291515578734864,
+        1.326052244076985e-06,
+        1.5989204928736546e-07,
+        3.5799342713006397e-06
+      ]
+    },
+    {
+      "world": 3020,
+      "object_id": "055_baseball",
+      "pre_step_frame": 4730,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -8.113129511856708e-05,
+        8.440707390574252e-06,
+        0.5291713739481205,
+        1.2417582749235748e-06,
+        2.1065355122563445e-08,
+        3.5038820848706595e-06
+      ]
+    },
+    {
+      "world": 3020,
+      "object_id": "055_baseball",
+      "pre_step_frame": 4996,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -3.000163670513305e-08,
+        -3.688608245528205e-05,
+        0.5294783663417241,
+        2.170604247746146e-07,
+        -8.875099262476904e-07,
+        2.4680323726384757e-06
+      ]
+    },
+    {
+      "world": 3142,
+      "object_id": "053_mini_soccer_ball",
+      "pre_step_frame": 4110,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0008281392354578821,
+        0.01114509832966215,
+        0.7707004682074587,
+        0.00026893805439155276,
+        -0.00021306997721793396,
+        -7.850535714326511e-05
+      ]
+    },
+    {
+      "world": 3171,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4173,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        7.693867980692465e-05,
+        -0.0009784710071173005,
+        1.5751060515077544,
+        7.0284896201736025e-06,
+        -3.585555712928704e-06,
+        -2.5139165598103024e-06
+      ]
+    },
+    {
+      "world": 3171,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4421,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        9.598580392443726e-05,
+        -0.0009661764202534839,
+        1.5751147049156398,
+        7.002610714027321e-06,
+        -2.895207649539428e-06,
+        -3.7807219137685183e-06
+      ]
+    },
+    {
+      "world": 3171,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4494,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0003667795578540592,
+        -0.0009552221813299566,
+        1.5746043493549506,
+        4.862490720529189e-06,
+        -6.356128622520463e-06,
+        -2.881838655137783e-06
+      ]
+    },
+    {
+      "world": 3171,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4569,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.00013464493431747035,
+        -0.0009545400536313158,
+        1.5746113501134125,
+        6.093039518818892e-06,
+        -4.824793586873522e-06,
+        -2.1368979388169986e-06
+      ]
+    },
+    {
+      "world": 3171,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4942,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        0.0001774406774417911,
+        -0.0007179679476174089,
+        1.5752024962354112,
+        5.474583176229498e-06,
+        -2.3112686047817668e-06,
+        -1.4014553686171176e-06
+      ]
+    },
+    {
+      "world": 3543,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4474,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.000744225617300304,
+        -0.0003896489358628033,
+        1.9621568844968718,
+        6.313096246543862e-06,
+        2.219979357116536e-06,
+        -6.942970341016477e-06
+      ]
+    },
+    {
+      "world": 3543,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4943,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.001522618348952477,
+        0.0013604781023946293,
+        1.959904256769969,
+        -4.612734483227374e-06,
+        -5.73228365116643e-06,
+        -2.415313083501401e-05
+      ]
+    },
+    {
+      "world": 3548,
+      "object_id": "063-b_marbles",
+      "pre_step_frame": 4787,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 2,
+      "cpu_constraint_force": [
+        -0.0033514577138376174,
+        -0.002249262983507484,
+        0.4032795487416296,
+        1.4036939509171326e-05,
+        1.7829414568455982e-05,
+        3.172103513843279e-06
+      ]
+    },
+    {
+      "world": 3900,
+      "object_id": "057_racquetball",
+      "pre_step_frame": 4014,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 3,
+      "cpu_constraint_force": [
+        0.010831765742677309,
+        -0.0014281360948314292,
+        1.392195288927272,
+        -0.00014017572317579028,
+        2.8200055739991254e-05,
+        -4.2199756789197736e-05
+      ]
+    },
+    {
+      "world": 3900,
+      "object_id": "057_racquetball",
+      "pre_step_frame": 4632,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 3,
+      "cpu_constraint_force": [
+        0.009647700621766639,
+        -0.0006018975846747016,
+        1.3854384392205508,
+        -0.00011899873979976483,
+        1.3374651103038212e-05,
+        -3.5547790656556235e-05
+      ]
+    },
+    {
+      "world": 3924,
+      "object_id": "063-a_marbles",
+      "pre_step_frame": 4592,
+      "warp_table_contact_count": 2,
+      "cpu_contact_count": 3,
+      "cpu_constraint_force": [
+        -0.012214234270857355,
+        -0.024433995630359806,
+        0.8191913000227355,
+        -0.0004876817248481122,
+        -0.00039262868575367645,
+        -9.17730099942041e-06
+      ]
+    }
+  ],
+  "isolated_cpu_comparisons": [
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 0.0002527715076190741,
+        "net_drift_mm": 0.0002527715076190741,
+        "rotation_excursion_deg": 2.3162298399097525e-05
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 264.94633344688975,
+        "net_drift_mm": 225.1818142689298,
+        "rotation_excursion_deg": 131.13330274467663
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 2285,
+      "object_id": "019_pitcher_base",
+      "scale": 1.2,
+      "mass_multiplier": 1.3951311111450195,
+      "mass_kg": 0.19286292480468747,
+      "inertia_kg_m2": [
+        0.0015132819510676198,
+        0.0013677454527748591,
+        0.0005891989751757801
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.0004048301812678354,
+        "net_drift_mm": 0.0004048301812678354,
+        "rotation_excursion_deg": 5.590750785517761e-05
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.007450580596923828,
+        "net_drift_mm": 0.007450580596923828,
+        "rotation_excursion_deg": 0.0
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1567,
+          "time_seconds": 1.567,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1607,
+          "time_seconds": 1.607,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1683,
+          "time_seconds": 1.683,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 2861,
+          "time_seconds": 2.861,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 0.0002946563150445011,
+        "net_drift_mm": 0.0002946563150445011,
+        "rotation_excursion_deg": 3.226315605981829e-05
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 218.14309824018068,
+        "net_drift_mm": 190.24789172507286,
+        "rotation_excursion_deg": 133.36790408517143
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 266,
+      "object_id": "019_pitcher_base",
+      "scale": 1.0,
+      "mass_multiplier": 1.2058688402175903,
+      "mass_kg": 0.09646950721740723,
+      "inertia_kg_m2": [
+        0.0005256524241833433,
+        0.00047509898099929343,
+        0.00020466369099888282
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.00037085925998948406,
+        "net_drift_mm": 0.000370859259989484,
+        "rotation_excursion_deg": 5.320866415544656e-05
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.0,
+        "net_drift_mm": 0.0,
+        "rotation_excursion_deg": 0.0
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1404,
+          "time_seconds": 1.4040000000000001,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1441,
+          "time_seconds": 1.441,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1672,
+          "time_seconds": 1.672,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 2779,
+          "time_seconds": 2.779,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 0.00220951782744474,
+        "net_drift_mm": 0.00220951782744474,
+        "rotation_excursion_deg": 0.0006932368626385208
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 249.54984985784887,
+        "net_drift_mm": 245.46022670325755,
+        "rotation_excursion_deg": 113.63066155110886
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 2018,
+      "object_id": "022_windex_bottle",
+      "scale": 1.2,
+      "mass_multiplier": 0.7140023708343506,
+      "mass_kg": 0.09870368774414061,
+      "inertia_kg_m2": [
+        0.0008242542753702643,
+        0.0007948839412163795,
+        9.641836191729579e-05
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.0022613514868685307,
+        "net_drift_mm": 0.0022613514868685307,
+        "rotation_excursion_deg": 0.0006939325978062898
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.001862645149230957,
+        "net_drift_mm": 0.001862645149230957,
+        "rotation_excursion_deg": 0.0
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 603,
+          "time_seconds": 0.603,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 710,
+          "time_seconds": 0.71,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 741,
+          "time_seconds": 0.741,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1195,
+          "time_seconds": 1.195,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 0.0022095177706185415,
+        "net_drift_mm": 0.0022095177706185415,
+        "rotation_excursion_deg": 0.0006932347596616483
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 246.5603417308656,
+        "net_drift_mm": 240.9881687170715,
+        "rotation_excursion_deg": 106.62138931999056
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 3195,
+      "object_id": "022_windex_bottle",
+      "scale": 1.2,
+      "mass_multiplier": 1.3848707675933838,
+      "mass_kg": 0.19144453491210933,
+      "inertia_kg_m2": [
+        0.0015987140906692763,
+        0.0015417477291197555,
+        0.00018701194328314146
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.002237100143126864,
+        "net_drift_mm": 0.002237100143126864,
+        "rotation_excursion_deg": 0.000694193056217036
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.002076849341392517,
+        "net_drift_mm": 0.002076849341392517,
+        "rotation_excursion_deg": 0.0
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 508,
+          "time_seconds": 0.508,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 686,
+          "time_seconds": 0.686,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 752,
+          "time_seconds": 0.752,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 807,
+          "time_seconds": 0.807,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1299,
+          "time_seconds": 1.299,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 0.0007756248946691985,
+        "net_drift_mm": 0.0007756248946691985,
+        "rotation_excursion_deg": 0.0002465026532065652
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 223.013926635716,
+        "net_drift_mm": 220.9967042514921,
+        "rotation_excursion_deg": 128.5341375408247
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 863,
+      "object_id": "022_windex_bottle",
+      "scale": 1.2,
+      "mass_multiplier": 1.3633806705474854,
+      "mass_kg": 0.18847374389648433,
+      "inertia_kg_m2": [
+        0.0015739056235104002,
+        0.001517823252486709,
+        0.0001841099361760951
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 7.828542442930474,
+        "net_drift_mm": 3.6788085643004247,
+        "rotation_excursion_deg": 10.258628341774074
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 7.828583717346191,
+        "net_drift_mm": 3.6851627826690674,
+        "rotation_excursion_deg": 10.258727968272403
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 952,
+          "time_seconds": 0.9520000000000001,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 994,
+          "time_seconds": 0.994,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1021,
+          "time_seconds": 1.0210000000000001,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 1173,
+          "time_seconds": 1.173,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 2.025607081854873,
+        "net_drift_mm": 2.025607081854873,
+        "rotation_excursion_deg": 2.944157499378513
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 139.3530349324755,
+        "net_drift_mm": 139.3530349324755,
+        "rotation_excursion_deg": 98.61042088958743
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 595,
+      "object_id": "004_sugar_box",
+      "scale": 1.0,
+      "mass_multiplier": 1.4160047769546509,
+      "mass_kg": 0.11328038215637207,
+      "inertia_kg_m2": [
+        0.0003580432588141662,
+        0.00029993075264708995,
+        8.945424414214998e-05
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 2.479955369752531,
+        "net_drift_mm": 2.479955369752531,
+        "rotation_excursion_deg": 3.440521210541096
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 2.7574334144592285,
+        "net_drift_mm": 2.7574336528778076,
+        "rotation_excursion_deg": 3.9094758809538748
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 863,
+          "time_seconds": 0.863,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 896,
+          "time_seconds": 0.896,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 921,
+          "time_seconds": 0.921,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 943,
+          "time_seconds": 0.9430000000000001,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 3.366859682021821,
+        "net_drift_mm": 2.561784907519972,
+        "rotation_excursion_deg": 2.664100021080723
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 71.44185169696065,
+        "net_drift_mm": 46.42783469164516,
+        "rotation_excursion_deg": 55.664691739106786
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 3584,
+      "object_id": "053_mini_soccer_ball",
+      "scale": 1.2,
+      "mass_multiplier": 1.1947158575057983,
+      "mass_kg": 0.16515752014160154,
+      "inertia_kg_m2": [
+        0.00038842452144642294,
+        0.00037590042742576457,
+        0.0003697987933322499
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 1.7798697566181967,
+        "net_drift_mm": 0.7632007835285005,
+        "rotation_excursion_deg": 1.4186606933069186
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 1.779768943786621,
+        "net_drift_mm": 0.767794132232666,
+        "rotation_excursion_deg": 1.4186479401824583
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 0.2840185484114278,
+        "net_drift_mm": 0.19817275804723908,
+        "rotation_excursion_deg": 0.5207814526352438
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 7.720720747019284,
+        "net_drift_mm": 6.323260974872187,
+        "rotation_excursion_deg": 13.89204501016851
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 1676,
+      "object_id": "014_lemon",
+      "scale": 1.2,
+      "mass_multiplier": 0.9658268690109253,
+      "mass_kg": 0.13351590637207028,
+      "inertia_kg_m2": [
+        6.772186974505257e-05,
+        6.738156068841509e-05,
+        5.531096743802445e-05
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.48143216986145737,
+        "net_drift_mm": 0.19133192664451062,
+        "rotation_excursion_deg": 0.8672515099952225
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.4798341393470764,
+        "net_drift_mm": 0.17462357878684998,
+        "rotation_excursion_deg": 0.8679997903437969
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 0.2770102936183591,
+        "net_drift_mm": 0.03821790709041016,
+        "rotation_excursion_deg": 0.5735595509737913
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 0.51419801325442,
+        "net_drift_mm": 0.4356342865083517,
+        "rotation_excursion_deg": 1.0561711588215899
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 746,
+      "object_id": "057_racquetball",
+      "scale": 1.0,
+      "mass_multiplier": 0.6542151570320129,
+      "mass_kg": 0.052337212562561033,
+      "inertia_kg_m2": [
+        1.6349989330993497e-05,
+        1.6338476375796024e-05,
+        1.6233249084868686e-05
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.4566043152751289,
+        "net_drift_mm": 0.29200811452130593,
+        "rotation_excursion_deg": 0.9411157270492149
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.45686206221580505,
+        "net_drift_mm": 0.30352306365966797,
+        "rotation_excursion_deg": 0.9412180753603568
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 1,
+          "cpu_active_contact_count": 1,
+          "cpu_contact_min_distance_m": -5.9419277276262505e-09,
+          "cpu_constraint_force": [
+            0.006879128207785245,
+            -0.005843624405959506,
+            0.46183425413640283,
+            -8.179144273006442e-06,
+            0.00010978872560336446,
+            2.1112527932152805e-05
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 2.9788570229893164e-05,
+        "net_drift_mm": 2.9788570229893164e-05,
+        "rotation_excursion_deg": 1.7075472925031877e-06
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 5.9168156571299715,
+        "net_drift_mm": 5.043266356604132,
+        "rotation_excursion_deg": 6.096481785660197
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 3177,
+      "object_id": "073-g_lego_duplo",
+      "scale": 0.8,
+      "mass_multiplier": 0.6279630661010742,
+      "mass_kg": 0.025721367187500007,
+      "inertia_kg_m2": [
+        8.93165712151493e-05,
+        7.876997996362192e-05,
+        1.4102044512262193e-05
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.11486723305259851,
+        "net_drift_mm": 0.11486320675433788,
+        "rotation_excursion_deg": 0.0486838817916544
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.09804833680391312,
+        "net_drift_mm": 0.03926951065659523,
+        "rotation_excursion_deg": 0.04914172966943771
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 1,
+          "time_seconds": 0.001,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 8,
+          "time_seconds": 0.008,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 15,
+          "time_seconds": 0.015,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 22,
+          "time_seconds": 0.022,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 29,
+          "time_seconds": 0.029,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 2.978851626687033e-05,
+        "net_drift_mm": 2.978851626687033e-05,
+        "rotation_excursion_deg": 1.7075472925031877e-06
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 7.491116790124046,
+        "net_drift_mm": 6.350465184371761,
+        "rotation_excursion_deg": 7.156734257409218
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 1758,
+      "object_id": "073-g_lego_duplo",
+      "scale": 0.8,
+      "mass_multiplier": 1.314650058746338,
+      "mass_kg": 0.05384806640625001,
+      "inertia_kg_m2": [
+        0.00018698557595761225,
+        0.00016490612963845178,
+        2.9522840828197632e-05
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.08811410218082308,
+        "net_drift_mm": 0.08810992148719717,
+        "rotation_excursion_deg": 0.03686773853161313
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.08740519732236862,
+        "net_drift_mm": 0.07083582878112793,
+        "rotation_excursion_deg": 0.04102928166857158
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 16,
+          "time_seconds": 0.016,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 26,
+          "time_seconds": 0.026000000000000002,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 34,
+          "time_seconds": 0.034,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 38,
+          "time_seconds": 0.038,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    },
+    {
+      "cpu_from_reset_last_second": {
+        "position_excursion_mm": 2.3838357254565677e-05,
+        "net_drift_mm": 2.3838357254565677e-05,
+        "rotation_excursion_deg": 1.7075472925031877e-06
+      },
+      "cpu_from_reset_full_trajectory": {
+        "position_excursion_mm": 18.844912882465113,
+        "net_drift_mm": 16.673779674854615,
+        "rotation_excursion_deg": 10.694013686034847
+      },
+      "cpu_from_reset_last_second_without_contacts": 0,
+      "world": 2558,
+      "object_id": "073-g_lego_duplo",
+      "scale": 1.0,
+      "mass_multiplier": 0.7657338380813599,
+      "mass_kg": 0.06125870704650879,
+      "inertia_kg_m2": [
+        0.00033237308296193724,
+        0.0002931261324653086,
+        5.247783190553202e-05
+      ],
+      "cpu_continuation": {
+        "position_excursion_mm": 0.09823551237536948,
+        "net_drift_mm": 0.0982324373189923,
+        "rotation_excursion_deg": 0.03650662668792173
+      },
+      "warp_continuation": {
+        "position_excursion_mm": 0.07183476537466049,
+        "net_drift_mm": 0.042784273624420166,
+        "rotation_excursion_deg": 0.046097477035179024
+      },
+      "cpu_steps_without_contacts": 0,
+      "frozen_gap_probes": [
+        {
+          "pre_step_frame": 0,
+          "time_seconds": 0.0,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 17,
+          "time_seconds": 0.017,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 26,
+          "time_seconds": 0.026000000000000002,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 36,
+          "time_seconds": 0.036000000000000004,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        },
+        {
+          "pre_step_frame": 47,
+          "time_seconds": 0.047,
+          "cpu_contact_count": 0,
+          "cpu_active_contact_count": 0,
+          "cpu_contact_min_distance_m": null,
+          "cpu_constraint_force": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "warp_counted_table_contacts": 0
+        }
+      ]
+    }
+  ],
+  "complete_scene_cpu_comparisons": [
+    {
+      "world": 863,
+      "object_id": "022_windex_bottle",
+      "scale": 1.2,
+      "initial_object_state_max_abs_error": 0.0,
+      "cpu_last_second": {
+        "position_excursion_mm": 0.0007756248946691985,
+        "net_drift_mm": 0.0007756248946691985,
+        "rotation_excursion_deg": 0.0002465026532065652
+      },
+      "warp_last_second": {
+        "position_excursion_mm": 7.828583717346191,
+        "net_drift_mm": 3.6851627826690674,
+        "rotation_excursion_deg": 10.258727968272403
+      },
+      "first_position_difference_above_mm_seconds": {
+        "0.001": 0.5640000000000001,
+        "0.01": 0.804,
+        "0.1": 0.867,
+        "1.0": 1.177,
+        "5.0": 1.7850000000000001
+      }
+    },
+    {
+      "world": 358,
+      "object_id": "022_windex_bottle",
+      "scale": 1.2,
+      "initial_object_state_max_abs_error": 0.0,
+      "cpu_last_second": {
+        "position_excursion_mm": 0.0007756242845034507,
+        "net_drift_mm": 0.0007756242845034507,
+        "rotation_excursion_deg": 0.0002465026532065652
+      },
+      "warp_last_second": {
+        "position_excursion_mm": 7.784326553344727,
+        "net_drift_mm": 3.839017391204834,
+        "rotation_excursion_deg": 10.174912922614194
+      },
+      "first_position_difference_above_mm_seconds": {
+        "0.001": 0.001,
+        "0.01": 0.002,
+        "0.1": 0.674,
+        "1.0": 1.227,
+        "5.0": 1.867
+      }
+    },
+    {
+      "world": 3199,
+      "object_id": "022_windex_bottle",
+      "scale": 1.2,
+      "initial_object_state_max_abs_error": 0.0,
+      "cpu_last_second": {
+        "position_excursion_mm": 0.0007756248132226185,
+        "net_drift_mm": 0.0007756248132226185,
+        "rotation_excursion_deg": 0.00024649673896447394
+      },
+      "warp_last_second": {
+        "position_excursion_mm": 6.057747840881348,
+        "net_drift_mm": 1.8943730592727661,
+        "rotation_excursion_deg": 7.958354384071508
+      },
+      "first_position_difference_above_mm_seconds": {
+        "0.001": 0.616,
+        "0.01": 0.764,
+        "0.1": 0.854,
+        "1.0": 1.622,
+        "5.0": 1.797
+      }
+    },
+    {
+      "world": 595,
+      "object_id": "004_sugar_box",
+      "scale": 1.0,
+      "initial_object_state_max_abs_error": 0.0,
+      "cpu_last_second": {
+        "position_excursion_mm": 2.025607081854873,
+        "net_drift_mm": 2.025607081854873,
+        "rotation_excursion_deg": 2.944157499378513
+      },
+      "warp_last_second": {
+        "position_excursion_mm": 2.7574334144592285,
+        "net_drift_mm": 2.7574336528778076,
+        "rotation_excursion_deg": 3.9094758809538748
+      },
+      "first_position_difference_above_mm_seconds": {
+        "0.001": 0.243,
+        "0.01": 0.246,
+        "0.1": 0.417,
+        "1.0": 0.76,
+        "5.0": null
+      }
+    },
+    {
+      "world": 3177,
+      "object_id": "073-g_lego_duplo",
+      "scale": 0.8,
+      "initial_object_state_max_abs_error": 0.0,
+      "cpu_last_second": {
+        "position_excursion_mm": 2.9788570229893164e-05,
+        "net_drift_mm": 2.9788570229893164e-05,
+        "rotation_excursion_deg": 1.7075472925031877e-06
+      },
+      "warp_last_second": {
+        "position_excursion_mm": 0.09804833680391312,
+        "net_drift_mm": 0.03926951065659523,
+        "rotation_excursion_deg": 0.04914172966943771
+      },
+      "first_position_difference_above_mm_seconds": {
+        "0.001": 0.001,
+        "0.01": 0.033,
+        "0.1": 0.04,
+        "1.0": null,
+        "5.0": null
+      }
+    }
+  ],
+  "limitations": [
+    "Displacement bins are descriptive and do not modify acceptance",
+    "Frozen CPU forward is cold and does not reproduce Warp contact caches or solver intermediate states",
+    "Different cross-backend settling paths alone do not prove an algorithm error",
+    "Full-robot CPU trials begin from saved complete initial state; no PPO policy or subsequent randomized disturbance"
+  ],
+  "next_targets": [
+    "Reevaluate47 zero-constraint states in Warp with saved full solver/contact state",
+    "Inspect contact frames, active constraints and solver before attributing force discrepancy to GJK",
+    "Compare early matching states in windex world863 near0.6-0.9s; do not infer full-run correctness from same4s-state continuation"
+  ],
+  "artifacts": {
+    "runs/remaining_reset_trace_support_4096_20261024": {
+      "configuration.json": {
+        "bytes": 3703,
+        "sha256": "0084d8d7e38fd716ee0ace3abb1d5458e3b5e992afd6e7872f78ae6a3284665e"
+      },
+      "contact_counts_1ms.npy": {
+        "bytes": 245760128,
+        "sha256": "5b9b77ea22a6e564c42b12be45af1fb5f90b082ae75717e42aa86518f74d1984"
+      },
+      "initial_world_state.npz": {
+        "bytes": 169922,
+        "sha256": "54a9f373e49036754538b026b05d8443fa60a7bd0ef72db90656b2512f1e1778"
+      },
+      "object_generalized_constraint.npy": {
+        "bytes": 491520128,
+        "sha256": "126fe9d5c5a59791e74e8137a0e2d1acdc9603d1038438adb2d3f899463c48e6"
+      },
+      "object_motion_1ms.npy": {
+        "bytes": 1065173120,
+        "sha256": "48802965ced2ad25fa73f664c9d3ddb26ec8dca50ea0f28870628d127a3203a7"
+      },
+      "report.json": {
+        "bytes": 1991927,
+        "sha256": "233fc32262a8c951d0d5fd8b1609084bdd94b49de9c1f9d63c237e5b9e80897a"
+      },
+      "variant_index.npy": {
+        "bytes": 32896,
+        "sha256": "0cec65811d2d943a4a1e85bc5c7123a8e1ffcd59a5499ae74f0e3fffb2be9275"
+      }
+    },
+    "runs/remaining_reset_analysis_support_4096_20261024_v3": {
+      "report.json": {
+        "bytes": 4267747,
+        "sha256": "c8e9ccaa5c1ccf2fd79e2f6ee2b1b0b9ed1d305881c5ed67bf659f29af443f0b"
+      },
+      "world_1676_cpu_comparison.npz": {
+        "bytes": 659280,
+        "sha256": "8bfcf199b9c22315424a224c367bf4106271fbdfc5c5d6df4237ab313569c740"
+      },
+      "world_1758_cpu_comparison.npz": {
+        "bytes": 538020,
+        "sha256": "feb8cbf7689c1462665768c77968792d7b671593b8b3016d75aaa9a51326ac9e"
+      },
+      "world_2018_cpu_comparison.npz": {
+        "bytes": 564480,
+        "sha256": "357f13c8f60f718e397fab73c9756d55957c3e5fdf588f6a6cae2e63e8263a76"
+      },
+      "world_2285_cpu_comparison.npz": {
+        "bytes": 566357,
+        "sha256": "2357ca66603c480955d0c392977f2bb29138662e4c7db82d25c9dfbc07458e64"
+      },
+      "world_2558_cpu_comparison.npz": {
+        "bytes": 541003,
+        "sha256": "1f1885c59c68e295d120d8bdde00506d4057fdcf5ae4fdf70f82935a4fe19063"
+      },
+      "world_266_cpu_comparison.npz": {
+        "bytes": 566097,
+        "sha256": "d5b311784fd544d43fcc0a3c98ce38343ffe136990d0a7d11a62e6b92356ead8"
+      },
+      "world_3177_cpu_comparison.npz": {
+        "bytes": 535257,
+        "sha256": "b72360376d3ee1d8de0f2f0db74e27bc5bff3146f98d95d265a605541f25fa83"
+      },
+      "world_3195_cpu_comparison.npz": {
+        "bytes": 563786,
+        "sha256": "53f6aee599a3b8aa76ae3f10af5f254f12a371ce949dd7e0dd87356b995b5637"
+      },
+      "world_3584_cpu_comparison.npz": {
+        "bytes": 668088,
+        "sha256": "c30334eaa3150ac2e11c54966e7ce1da8d11f2805228aef04ace53636afa7fc7"
+      },
+      "world_595_cpu_comparison.npz": {
+        "bytes": 615345,
+        "sha256": "49cc0aed09af15d8a8f6b8fd69cb79539319f286b95899680f2f952e21f594ab"
+      },
+      "world_746_cpu_comparison.npz": {
+        "bytes": 654414,
+        "sha256": "4647e9793780d832c964e46fd63e1d16298af0b605115d9c79980a16eb0cf141"
+      },
+      "world_863_cpu_comparison.npz": {
+        "bytes": 627501,
+        "sha256": "c8ca4caa6e4ed5439b98632b3aad63285a70c319e9d810dab583367623809fcc"
+      }
+    },
+    "runs/remaining_reset_full_cpu_20261024": {
+      "report.json": {
+        "bytes": 3989,
+        "sha256": "60a5989c393569f1daa2284e6e3b5b1d51f1edfd3708eda7e87b919788b80d12"
+      },
+      "script_at_run.py": {
+        "bytes": 4354,
+        "sha256": "646f4689f945cdcfc152761bf4a27b56402c07b7cec7f0f6577f80d78df98ebb"
+      },
+      "world_3177.npz": {
+        "bytes": 775573,
+        "sha256": "325bfdfa4ef250b5f7b154f6cc891763c16856d5cb456454c1c5bdbf372b20dc"
+      },
+      "world_3199.npz": {
+        "bytes": 877867,
+        "sha256": "9d64c076b04ec6b2dee83fcc1a9664ab3c36e545f730b01056bf3c09f2aa5697"
+      },
+      "world_358.npz": {
+        "bytes": 872165,
+        "sha256": "fd56a701989685046f1391c10da89fa9cbe2b27fa0739b6adb3b9e5b847ce90c"
+      },
+      "world_595.npz": {
+        "bytes": 838489,
+        "sha256": "3fa302e564e3a1001e12c45192bd111cc6d91cc26bd27f98ab4dd0e198f31278"
+      },
+      "world_863.npz": {
+        "bytes": 873194,
+        "sha256": "551e4a291df1318baa1a9d496c43950e436172706b923f66894e947d44be9ae8"
+      }
+    }
+  },
+  "current_source_sha256": {
+    "scripts/diagnose_initial_object_motion.py": "d63686441095e11b5cabcf04f29ca41133ea43b9741f765ef16496bcdd7151fd",
+    "scripts/analyze_reset_support.py": "96fb443cdfa33b9036161614fbebd381693144beb05db8dab8934174ebee7bb5",
+    "scripts/probe_reset_full_cpu.py": "b0b2a1b1d58c67184e5b20384fb131c52030089e71f452a6520bc80ca24914b9",
+    "docs/remaining_reset_support_2026-10-24.md": "3947a684c079ae8e8b7ff78b40ad7c60925eff8c5132ea814ef6d92a2f238109"
+  },
+  "production_source_matches_trace_record": true,
+  "validation": [
+    "8-world recording and2-world CPU smoke completed",
+    "4096-world5000-step recording completed",
+    "12 isolated CPU continuations and full5s reset trials completed",
+    "48 early gap probes and47 zero-constraint probes completed",
+    "5 complete-scene CPU reset trials completed",
+    "Ruff and git diff --check passed; no new full production test-suite run"
+  ]
+}

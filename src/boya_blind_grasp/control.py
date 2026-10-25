@@ -123,13 +123,34 @@ class PalmController:
     Collision-constrained QP and hardware transport remain future work.
     """
 
-    def __init__(self, model, index, home, damping=0.05):
+    def __init__(self, model, index, home, damping=0.05, *, reference="measured"):
+        if reference not in ("measured", "command", "bounded", "command_margin"):
+            raise ValueError("Unknown palm IK reference")
         self.model, self.index = model, index
         self.home = np.asarray(home, dtype=float).copy()
         self.damping = damping
+        self.ik_reference = reference
+        self.planner = mujoco.MjData(model) if reference in ("command", "command_margin") else None
+        self.arm_tracking_limits = None
+        if reference == "bounded":
+            actuators = index.palm_act[:6]
+            kp = model.actuator_gainprm[actuators, 0]
+            if not np.all(model.actuator_forcelimited[actuators]) or np.any(kp <= 0):
+                raise ValueError("Bounded palm IK requires finite UR servo force limits and gains")
+            # Limit the latent position-error effort on UR6 to its existing
+            # actuator force range. Keep wrists and intentional finger errors.
+            self.arm_tracking_limits = model.actuator_forcerange[actuators] / kp[:, None]
         joints = [int(model.dof_jntid[d]) for d in index.palm_dofs]
         self.limits = model.jnt_range[joints].copy()
         self.speed = np.array([1.0] * 6 + [0.5, 0.5])  # rad/s; engineering default.
+        self.command_limits = self.limits.copy()
+        if reference == "command_margin":
+            # Do not ask the weak wrist servos to track targets inside the
+            # already-active numerical stop. This reserves the existing margin
+            # in commands only; physical ranges and stop parameters stay intact.
+            margin = model.jnt_margin[joints[-2:]]
+            self.command_limits[-2:, 0] += margin
+            self.command_limits[-2:, 1] -= margin
 
     def velocity(self, data, target_position, target_rotation, *, command=None, dt=None):
         jacp = np.zeros((3, self.model.nv))
@@ -156,9 +177,33 @@ class PalmController:
                 raise ValueError("Positive dt required for command position limits")
             lower = np.maximum(lower, (self.limits[:, 0] - command) / dt)
             upper = np.minimum(upper, (self.limits[:, 1] - command) / dt)
+            if self.ik_reference == "command_margin":
+                # Recover at the allowed rate if a diagnostic starts outside
+                # the command band but inside the unchanged hardware range.
+                lower = np.clip(
+                    (self.command_limits[:, 0] - command) / dt, -self.speed, self.speed
+                )
+                upper = np.clip(
+                    (self.command_limits[:, 1] - command) / dt, -self.speed, self.speed
+                )
+            if self.arm_tracking_limits is not None:
+                measured = data.qpos[self.index.palm_qpos[:6]]
+                tracking = (measured[:, None] + self.arm_tracking_limits - command[:6, None]) / dt
+                arm_lower, arm_upper = lower[:6].copy(), upper[:6].copy()
+                lower[:6] = np.clip(tracking[:, 0], arm_lower, arm_upper)
+                upper[:6] = np.clip(tracking[:, 1], arm_lower, arm_upper)
         reference = 0.2 * (self.home - data.qpos[self.index.palm_qpos])
         return saturated_dls(jac, np.r_[linear, angular], reference, lower, upper, self.damping)
 
     def command(self, data, previous, position, rotation, dt):
+        if self.planner is not None:
+            # Engineering candidate, not an author-published arm implementation:
+            # evaluate and integrate DLS in one virtual command configuration.
+            # Actual integration state and the hand's contact error are untouched.
+            self.planner.qpos[:] = data.qpos
+            self.planner.qpos[self.index.palm_qpos] = previous
+            mujoco.mj_kinematics(self.model, self.planner)
+            mujoco.mj_comPos(self.model, self.planner)
+            data = self.planner
         velocity = self.velocity(data, position, rotation, command=previous, dt=dt)
         return np.clip(previous + velocity * dt, self.limits[:, 0], self.limits[:, 1])

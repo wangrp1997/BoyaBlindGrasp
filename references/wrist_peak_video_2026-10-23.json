@@ -1,0 +1,130 @@
+{
+  "date": "2026-10-23",
+  "run": "runs/wrist_peak_video_4096_20261023_135223",
+  "capture": {
+    "kind": "new_full_scale_capture_not_original_21p3856_event",
+    "original_run": "runs/palm_command_margin_full_ycb_4096_20261023_131956",
+    "original_peak_rad_s": 21.385616302490234,
+    "original_event_has_video": false,
+    "worlds": 4096,
+    "variants": 237,
+    "search_policy_steps": 64,
+    "recorded_policy_steps": 64,
+    "physics_dt": 0.001,
+    "peak": {
+      "speed_rad_s": 19.747766494750977,
+      "signed_velocity_rad_s": -19.747766494750977,
+      "policy_step_zero_based": 41,
+      "physics_substep_zero_based": 48,
+      "world": 369,
+      "axis": 0,
+      "joint": "FAJ3",
+      "object_id": "072-a_toy_airplane",
+      "scale": 1.2,
+      "variant": 200,
+      "time_s": 3.493001937866211,
+      "phase": "reach",
+      "score": 0.5359096527099609,
+      "engaged": true
+    },
+    "peak_frame_index": 3492,
+    "max_wrist_overrun_deg": 0.0,
+    "motion_sha256": "03f9dfdb4712adba657bae68844ad468b238c3a10c5810de78d93871b5ff4fe2",
+    "script_sha256": "249320217b86a045213dceb99cf99251460cdd5dbe14297a22c436f6151902b5",
+    "render_method": "saved measured qpos; no dynamics resimulation",
+    "policy_status": "unconverged PPO exploration; not a grasp success demo"
+  },
+  "selected_world_diagnostics": {
+    "measured_peak_wrist_trace": {
+      "q_before": -0.04405461251735687,
+      "velocity_before": -19.680410385131836,
+      "command": -0.17491108179092407,
+      "command_velocity": -0.010699033737182617,
+      "q_after": -0.06380237638950348,
+      "velocity_after": -19.747766494750977,
+      "acceleration": -69.11675262451172,
+      "actuator_torque": -1.3085646629333496,
+      "applied_torque": 0.0,
+      "passive_torque": 0.9842069745063782,
+      "bias_torque": -0.0039214580319821835,
+      "constraint_torque": 0.0,
+      "limit_torque": 0.0,
+      "contact_torque": 0.0,
+      "equality_torque": 0.0
+    },
+    "palm_position_m": [
+      0.10510136093109343,
+      0.12394537995882979,
+      0.8038426511284469
+    ],
+    "palm_goal_m": [
+      0.10401666164398193,
+      0.1185910627245903,
+      0.7732144594192505
+    ],
+    "selected_world_fraction_above_3p14": 0.029017857142857144,
+    "selected_world_longest_contiguous_above_3p14_s": 0.035,
+    "selected_world_max_arm_command_error_rad": 0.03525590896606445
+  },
+  "videos": {
+    "videos": [
+      {
+        "path": "normal_speed.mp4",
+        "frames": 162,
+        "fps": 30,
+        "sha256": "ec013a44b23b5b947bf924becb5b9f8d9190487102e4f04db68abd004478946c",
+        "decode_check": "passed"
+      },
+      {
+        "path": "peak_slow.mp4",
+        "frames": 241,
+        "fps": 30,
+        "sha256": "58765a2c32724c29b42e701a9306e70d019d096d9200b52f86736818d34bfb41",
+        "decode_check": "passed"
+      }
+    ],
+    "render_script_sha256": "f8aa38592e064b16c8b80234d958d88d11381222a96e782d549833aaeeea321f",
+    "saved_pose_rendering": true,
+    "physics_resimulated": false
+  },
+  "source_sha256": {
+    "scripts/record_full_ycb_wrist.py": "249320217b86a045213dceb99cf99251460cdd5dbe14297a22c436f6151902b5",
+    "scripts/render_recorded_wrist.py": "f8aa38592e064b16c8b80234d958d88d11381222a96e782d549833aaeeea321f"
+  },
+  "core_matches_launch_hashes": {
+    "control.py": true,
+    "task.py": true,
+    "warp_task.py": true,
+    "learning.py": true
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8609c473b4052ca928e60a182f96bcd7db4d4bae8d9122166f49c69b7b0c3123",
+    "configuration.json": "3a4db1e001cc8f8d787afac5c6981ac2ae6c525cbb56dff24d1f8db8ada413ff",
+    "capture_report.json": "0d474a0d51d6654692b8841a4c634024409704b06458f4ab1b456e03b4126e6a",
+    "video_event.json": "39b4da1865f8dbc87d6641fab88e3e103a1cb6d2fee32f4e63bf4c046cf859a8",
+    "metrics.jsonl": "9b8480cf88b4cfb436c87d7c74628c9006b3dccc551826a8e5d6d92cf702aa59",
+    "peak_world_motion.npz": "03f9dfdb4712adba657bae68844ad468b238c3a10c5810de78d93871b5ff4fe2",
+    "peak_frame.png": "f3ef150c9efbcd8bcf39aa787ae8d4b697a75752e3d4de8eabe5e03b39861e36",
+    "peak_trace.png": "29ff5a6da80b6a2c8da0b9c96d4e15ed684c748c1c56d0411af0b1c4862dca40",
+    "video_trace.csv": "0a812e4add75a497084015cfede251f4d0929499de0b571a5ff11500885429fb",
+    "status.json": "67e8190962f98b44454bcaf8231b191c93aef44711b09831f6354fe91cc3ed9a"
+  },
+  "validation": {
+    "observer_preserves_qpos_atol": 3e-06,
+    "observer_saved_last_frame_matches_environment_exactly": true,
+    "saved_qvel_matches_peak_exactly": true,
+    "both_videos_complete_ffmpeg_decode": "passed",
+    "ruff": "passed",
+    "physics_or_policy_code_changed_for_recording": false,
+    "full_regression_rerun": false,
+    "scope": "diagnostic scripts only; previous core regression remains 115 passed"
+  },
+  "interpretation": {
+    "original_21p3856_event_has_video": false,
+    "new_peak_is_not_original_event_replay": true,
+    "instantaneous_actual_wrist_speed_alone_blocks_training": false,
+    "dynamics_calibrated_to_hardware": false,
+    "original_paper_environment": false,
+    "converged_policy_or_success_demo": false
+  }
+}

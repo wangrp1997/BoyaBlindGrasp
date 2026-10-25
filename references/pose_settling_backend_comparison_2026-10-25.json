@@ -1,0 +1,514 @@
+{
+  "date": "2026-10-25",
+  "authorization": "User requested pose-nearly-unchanged reset acceptance and comparison with local Isaac Sim",
+  "reset_mode": "pose_window_v1",
+  "policy": {
+    "mode": "pose_window_v1",
+    "minimum": 0.2,
+    "maximum": 5.0,
+    "hold": 2.0,
+    "linear_speed": 0,
+    "angular_speed": 0,
+    "position_tolerance": 0.0005,
+    "rotation_tolerance": 0.008726646259971648
+  },
+  "physics_parameters_changed": false,
+  "collision_kernel_default": "legacy",
+  "full_scale_measured_kernel": "support_v1",
+  "original_paper_environment": false,
+  "scope": "Main PaperTaskEnv/WarpTask reset; historical scripts may retain their explicit protocols",
+  "source_config_sha256": "fd7d2c84d27503c8753de504992e4fb99ee4ff7c77f41e62ef7ca0d0db352903",
+  "offline_evaluations": [
+    {
+      "worlds": 4096,
+      "accepted": 2202,
+      "failed": 1894,
+      "historical_speed_condition_accepted": 613,
+      "run": "runs/initial_object_motion_4096_20261023",
+      "source_report_sha256": "3982183c02bf95928220ff358e6386a3890418882160fcd0456a8b051a2ce320",
+      "source_trajectory_sha256": "b27c78e68b48235eb65d64b66863579f074cdd6302b37df35693dff23a844fb5",
+      "source_recorded_acceptance_mode": "stationary_v1",
+      "source_reported_gate_failed": 3483
+    },
+    {
+      "worlds": 4096,
+      "accepted": 3948,
+      "failed": 148,
+      "historical_speed_condition_accepted": 2622,
+      "run": "runs/remaining_reset_trace_support_4096_20261024",
+      "source_report_sha256": "233fc32262a8c951d0d5fd8b1609084bdd94b49de9c1f9d63c237e5b9e80897a",
+      "source_trajectory_sha256": "48802965ced2ad25fa73f664c9d3ddb26ec8dca50ea0f28870628d127a3203a7",
+      "source_recorded_acceptance_mode": "stationary_v1",
+      "source_reported_gate_failed": 1474
+    },
+    {
+      "worlds": 4096,
+      "accepted": 3942,
+      "failed": 154,
+      "historical_speed_condition_accepted": 2629,
+      "run": "runs/pose_gate_support_4096_20261025",
+      "source_report_sha256": "f71af1bc7acf870b431fc64bf925f4dc8f5180729bf0004e80a558fbd2bab8c9",
+      "source_trajectory_sha256": "732518e2fa03f42c7bc9b99051eda50d851630c8d2fb16445fd1fb62f1101381",
+      "source_recorded_acceptance_mode": "pose_window_v1",
+      "source_reported_gate_failed": 154
+    }
+  ],
+  "actual_full_scale": {
+    "accepted": 3942,
+    "failed": 154,
+    "worlds": 4096,
+    "represented_variants": 237,
+    "recorded_steps": 5000,
+    "physics_dt": 0.001,
+    "wall_s": 170.2151148490084,
+    "all_failure_IDs_agree_offline": true,
+    "all_3942_accepted_steps_agree_offline": true,
+    "failed_saved_step_counter": "Pre-fix data retains CPU reference count; failure list is authoritative",
+    "counter_only_fix_after_measurement": [
+      {
+        "path": "src/boya_blind_grasp/warp_task.py",
+        "measured_sha256": "49a0217bb406c7b6a661db122bde3960a4b43ed7f2440d5d886c8b5a1d1cca37",
+        "final_sha256": "4a74d2cd90069bcfec2cffd101deff24b59d502e1f67df136c16026db685c61b"
+      }
+    ],
+    "counter_only_fix_after_measurement_description": "Use remaining instead of newly to update settling_steps: accepted values freeze; failed values report attempted duration. No physics, RNG, acceptance or state restoration change."
+  },
+  "observed_after_acceptance": {
+    "full_one_second_samples": 3802,
+    "position_excursion_above_half_mm": 0,
+    "rotation_excursion_above_half_degree": 3
+  },
+  "matched_backend_comparison": {
+    "settings": {
+      "mode": "pose_window_v1",
+      "minimum": 0.2,
+      "maximum": 5.0,
+      "hold": 2.0,
+      "linear_speed": 0,
+      "angular_speed": 0,
+      "position_tolerance": 0.0005,
+      "rotation_tolerance": 0.008726646259971648
+    },
+    "results": [
+      {
+        "world": 863,
+        "object_id": "022_windex_bottle",
+        "scale": 1.2,
+        "mass_kg": 0.18847374389648433,
+        "backends": {
+          "mujoco_cpu": {
+            "world": 0,
+            "accepted": true,
+            "acceptance_s": 4.62,
+            "future_observed_s": 0.38,
+            "post_accept_position_excursion_mm": 0.00029473748251262496,
+            "post_accept_rotation_excursion_deg": 9.367020798465729e-05,
+            "last_second_position_excursion_mm": 0.0007756248946691985
+          },
+          "mujoco_warp_support_v1": {
+            "world": 0,
+            "accepted": false,
+            "acceptance_s": null,
+            "last_second_position_excursion_mm": 7.828583717346191
+          },
+          "isaac_matched_gpu": {
+            "world": 0,
+            "accepted": false,
+            "acceptance_s": null,
+            "last_second_position_excursion_mm": 4.253827910730494
+          }
+        }
+      },
+      {
+        "world": 358,
+        "object_id": "022_windex_bottle",
+        "scale": 1.2,
+        "mass_kg": 0.11372777709960935,
+        "backends": {
+          "mujoco_cpu": {
+            "world": 0,
+            "accepted": true,
+            "acceptance_s": 4.647,
+            "future_observed_s": 0.353,
+            "post_accept_position_excursion_mm": 0.000273795607795618,
+            "post_accept_rotation_excursion_deg": 8.701469281268064e-05,
+            "last_second_position_excursion_mm": 0.0007756242845034507
+          },
+          "mujoco_warp_support_v1": {
+            "world": 0,
+            "accepted": false,
+            "acceptance_s": null,
+            "last_second_position_excursion_mm": 7.784326553344727
+          },
+          "isaac_matched_gpu": {
+            "world": 0,
+            "accepted": false,
+            "acceptance_s": null,
+            "last_second_position_excursion_mm": 4.645642358565103
+          }
+        }
+      },
+      {
+        "world": 3199,
+        "object_id": "022_windex_bottle",
+        "scale": 1.2,
+        "mass_kg": 0.08360718749999999,
+        "backends": {
+          "mujoco_cpu": {
+            "world": 0,
+            "accepted": true,
+            "acceptance_s": 4.612,
+            "future_observed_s": 0.388,
+            "post_accept_position_excursion_mm": 0.000300942439914066,
+            "post_accept_rotation_excursion_deg": 9.564221178396193e-05,
+            "last_second_position_excursion_mm": 0.0007756248132226185
+          },
+          "mujoco_warp_support_v1": {
+            "world": 0,
+            "accepted": false,
+            "acceptance_s": null,
+            "last_second_position_excursion_mm": 6.057747840881348
+          },
+          "isaac_matched_gpu": {
+            "world": 0,
+            "accepted": true,
+            "acceptance_s": 4.18,
+            "future_observed_s": 0.8200000000000001,
+            "post_accept_position_excursion_mm": 4.5320112483935204e-05,
+            "post_accept_rotation_excursion_deg": 0.0,
+            "last_second_position_excursion_mm": 4.5320112483935204e-05
+          }
+        }
+      },
+      {
+        "world": 595,
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "mass_kg": 0.11328038215637207,
+        "backends": {
+          "mujoco_cpu": {
+            "world": 0,
+            "accepted": false,
+            "acceptance_s": null,
+            "last_second_position_excursion_mm": 2.025607081854873
+          },
+          "mujoco_warp_support_v1": {
+            "world": 0,
+            "accepted": false,
+            "acceptance_s": null,
+            "last_second_position_excursion_mm": 2.7574334144592285
+          },
+          "isaac_matched_gpu": {
+            "world": 0,
+            "accepted": true,
+            "acceptance_s": 2.9290000000000003,
+            "future_observed_s": 1.0,
+            "post_accept_position_excursion_mm": 3.668985441996196e-05,
+            "post_accept_rotation_excursion_deg": 0.0,
+            "last_second_position_excursion_mm": 3.668985441996196e-05
+          }
+        }
+      },
+      {
+        "world": 3177,
+        "object_id": "073-g_lego_duplo",
+        "scale": 0.8,
+        "mass_kg": 0.025721367187500007,
+        "backends": {
+          "mujoco_cpu": {
+            "world": 0,
+            "accepted": true,
+            "acceptance_s": 2.071,
+            "future_observed_s": 1.0,
+            "post_accept_position_excursion_mm": 2.978853308484352e-05,
+            "post_accept_rotation_excursion_deg": 2.4690787235945584e-07,
+            "last_second_position_excursion_mm": 2.9788570229893164e-05
+          },
+          "mujoco_warp_support_v1": {
+            "world": 0,
+            "accepted": true,
+            "acceptance_s": 2.1,
+            "future_observed_s": 1.0,
+            "post_accept_position_excursion_mm": 0.17440564930438995,
+            "post_accept_rotation_excursion_deg": 0.07508335780560571,
+            "last_second_position_excursion_mm": 0.09804833680391312
+          },
+          "isaac_matched_gpu": {
+            "world": 0,
+            "accepted": true,
+            "acceptance_s": 2.05,
+            "future_observed_s": 1.0,
+            "post_accept_position_excursion_mm": 1.4901161193847656e-05,
+            "post_accept_rotation_excursion_deg": 0.0,
+            "last_second_position_excursion_mm": 1.4901161193847656e-05
+          }
+        }
+      }
+    ],
+    "script_sha256": "2581f4f8b5a623638c4a473f0a4bf3e8ca8390aec071c6695e48f7fb550bcdfe",
+    "source_report_sha256": "233fc32262a8c951d0d5fd8b1609084bdd94b49de9c1f9d63c237e5b9e80897a",
+    "cpu_report_sha256": "60a5989c393569f1daa2284e6e3b5b1d51f1edfd3708eda7e87b919788b80d12",
+    "native_report_sha256": "b04a062fe051af4d345e4c40706f56d1609d4a2621af950355abcc4c3fc43451",
+    "native_complete": true,
+    "native_box_control": {
+      "world": "box_control",
+      "object_id": "procedural_box",
+      "scale": 1.0,
+      "trajectory": "worldbox_control.npz",
+      "trajectory_sha256": "fee317ea166ef83261831cc61096c58879d66b15bb197fe0aacc3c4ebfb38109",
+      "pose_window_accepted": true,
+      "pose_window_acceptance_s": 2.0,
+      "robot_contact_samples": 0,
+      "last_second_steps_without_floor_contacts": 0,
+      "last_second_mean_signed_floor_force_z_N": 0.9810000048279762,
+      "last_second_position_excursion_mm": 5.587935447692871e-06,
+      "last_second_rotation_excursion_deg": 0.0,
+      "last_second_maximum_linear_mm_s": 0.13493786954925413,
+      "last_second_maximum_angular_rad_s": 0.001722081258610017,
+      "longest_original_velocity_hold_seconds": 5.0,
+      "meets_original_velocity_window": true,
+      "last_second_all_velocity_samples_quiet": true
+    },
+    "native_geometry_within_20um": false,
+    "native_measurement_wall_s": 69.59467247300199,
+    "artifact_sha256": {
+      "runs/isaac_matched_inputs_20261025/world863.npz": "fc116e2c71c720f3c597c823f007f6bc973ab10c8c58186f653d5633bf0dab5e",
+      "runs/remaining_reset_full_cpu_20261024/world_863.npz": "551e4a291df1318baa1a9d496c43950e436172706b923f66894e947d44be9ae8",
+      "runs/isaac_matched_rest_gpu_v2_20261025/world863.npz": "458dad2e6c952bcf0a723fade17e9571a0306f1b1b1bb7fe01254efc2a186784",
+      "runs/isaac_matched_inputs_20261025/world358.npz": "95b6a0fcd2afac19e3679ef86a3f15f64ba328127a9aa3f9b37371628e715535",
+      "runs/remaining_reset_full_cpu_20261024/world_358.npz": "fd56a701989685046f1391c10da89fa9cbe2b27fa0739b6adb3b9e5b847ce90c",
+      "runs/isaac_matched_rest_gpu_v2_20261025/world358.npz": "8f94bcce9085abf8b66831e244ae3bd6ecee82355edc93b36b24e4b0132f4056",
+      "runs/isaac_matched_inputs_20261025/world3199.npz": "d44cba1dfc9f28c2ff28964e6cdd260ce90ed6bf0763341de07d6f427f877470",
+      "runs/remaining_reset_full_cpu_20261024/world_3199.npz": "9d64c076b04ec6b2dee83fcc1a9664ab3c36e545f730b01056bf3c09f2aa5697",
+      "runs/isaac_matched_rest_gpu_v2_20261025/world3199.npz": "ee76b694efe0087fb42be9610ea31235a0015d760c31b1344e45bdc477f60103",
+      "runs/isaac_matched_inputs_20261025/world595.npz": "f41132014e560756044552f68f77d8bd07cae4990aa834891e2454308a20c816",
+      "runs/remaining_reset_full_cpu_20261024/world_595.npz": "3fa302e564e3a1001e12c45192bd111cc6d91cc26bd27f98ab4dd0e198f31278",
+      "runs/isaac_matched_rest_gpu_v2_20261025/world595.npz": "f95d2d2ce69dfa9d90a95abb8a3218cb3d7bb1654b04b4512b89e680d5de2edc",
+      "runs/isaac_matched_inputs_20261025/world3177.npz": "9ba565272ed73b0262d94cac03b12bc0afbc7fca0fa8a62ccdbf4e55cbf88579",
+      "runs/remaining_reset_full_cpu_20261024/world_3177.npz": "325bfdfa4ef250b5f7b154f6cc891763c16856d5cb456454c1c5bdbf372b20dc",
+      "runs/isaac_matched_rest_gpu_v2_20261025/world3177.npz": "3bffe2c2f501771452c3ae994cbb4a4ca3749ee7c4165a5566761a2015fa0175"
+    },
+    "limitations": [
+      "Five selected failure initial states; not all YCB, no random success rate",
+      "Isaac compound cooked geometry differs by up to about .07 mm",
+      "No grasp execution or policy throughput comparison performed",
+      "Native support-force readback remains anomalous",
+      "Only dimensions, height, mass, inertia, pose, dt, effective gravity and sliding friction matched"
+    ],
+    "native_cooking_audit_summary": {
+      "complete": true,
+      "hulls": 5508,
+      "physics_steps": 0,
+      "max_source_outside_cooked_bound_m": 4.310688507184865e-05,
+      "max_cooked_outside_source_bound_m": 6.99933073548331e-05,
+      "within_20um": false,
+      "max_cooked_vertex_outside_native_plane_m": 8.934170436993043e-08,
+      "max_face_vertex_off_native_plane_m": 1.1007405097064778e-07,
+      "wall_s": 2.433097634027945,
+      "source_sha256": "1298009007bc2de55191b862fe70d59f9938f5a98041710ee5f6bea9f66a4bfc",
+      "limitations": "cooked mesh and authored rigid-owner frames; not independent runtime shape-pose readback or contact-solver validation",
+      "native_geometry_within_20um": false,
+      "full_artifact": "runs/isaac_matched_rest_gpu_v2_20261025/native_audit.json"
+    }
+  },
+  "native_runtime": {
+    "versions": {
+      "isaacsim": "6.1.0.0",
+      "isaaclab": "3.0.0rc1",
+      "torch": "2.11.0+cu130",
+      "numpy": "2.3.1",
+      "warp-lang": "1.16.0"
+    },
+    "physics_profile": {
+      "collision_vertex_limit": 128,
+      "collision_max_extent_m": null,
+      "collision_coordinate_scale": 1000.0,
+      "recenter_collision": true,
+      "replace_imported_hand_colliders": false,
+      "solve_articulation_contact_last": false,
+      "friction_correlation_distance_m": 0.025,
+      "torsional_patch_radius_m": 0.0,
+      "min_torsional_patch_radius_m": 0.0,
+      "hand_rest_offset_m": null,
+      "normalize_squeeze_pressure": false,
+      "robot_max_depenetration_velocity_m_s": 5.0,
+      "hand_damping_mode": "drive"
+    },
+    "measured_accelerations": [
+      9.810205459594727,
+      9.810205459594727,
+      9.81020736694336,
+      9.810205459594727,
+      9.810205459594727,
+      9.810205459594727
+    ],
+    "max_velocity_error": 2.074861526479843e-05,
+    "measurement_wall_s": 69.59467247300199,
+    "total_wall_s": 96.28008205100195,
+    "scene_steps_success": 5100,
+    "failed_first_call_scene_steps": 100,
+    "known_total_scene_steps": 5200,
+    "known_total_object_steps": 31200,
+    "framework_initialization_steps_unknown": true
+  },
+  "initialization_failure": {
+    "error": "\nNot equal to tolerance rtol=0, atol=2e-05\n\nMismatched elements: 12 / 600 (2%)\nMax absolute difference among violations: 2.07486153e-05\nMax relative difference among violations: 2.11504743e-05\n ACTUAL: array([[-0.00981 , -0.00981 , -0.00981 , -0.00981 , -0.00981 , -0.00981 ],\n       [-0.01962 , -0.01962 , -0.01962 , -0.01962 , -0.01962 , -0.01962 ],\n       [-0.02943 , -0.02943 , -0.02943 , -0.02943 , -0.02943 , -0.02943 ],...\n DESIRED: array([[-0.00981, -0.00981, -0.00981, -0.00981, -0.00981, -0.00981],\n       [-0.01962, -0.01962, -0.01962, -0.01962, -0.01962, -0.01962],\n       [-0.02943, -0.02943, -0.02943, -0.02943, -0.02943, -0.02943],...",
+    "type": "AssertionError"
+  },
+  "tests": [
+    {
+      "command": "CUDA_VISIBLE_DEVICES=0 BOYA_TEST_CUDA=1 .venv/bin/python -m pytest -q",
+      "passed": 146,
+      "warnings": 9,
+      "seconds": 113.92,
+      "scope": "Before two additional CPU regression cases"
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES=0 BOYA_TEST_CUDA=1 BOYA_TEST_COLLISION_KERNEL=support_v1 .venv/bin/python -m pytest -q",
+      "passed": 148,
+      "warnings": 8,
+      "seconds": 114.54,
+      "scope": "Before counter-only diagnostic correction"
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES=0 BOYA_TEST_CUDA=1 BOYA_TEST_COLLISION_KERNEL=support_v1 .venv/bin/python -m pytest -q tests/test_reset_settling.py tests/test_diagnostics.py",
+      "passed": 36,
+      "warnings": 3,
+      "seconds": 112.87,
+      "scope": "Final code after counter-only correction; pose/velocity reset and snapshot/trace regressions"
+    }
+  ],
+  "checkpoints": "Cross-mode and changed pose-window parameter checkpoints rejected; historical fixed/stationary replay retained",
+  "recommendation": "Keep MuJoCo CPU grasp baseline and Isaac comparison; no full migration based only on these rest samples",
+  "training_started": false,
+  "native_reference_read_only": true,
+  "official_backend_documentation": "https://isaac-sim.github.io/IsaacLab/v3.0.0/source/concepts/physics_backends.html",
+  "final_production_sha256": {
+    "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+    "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+    "src/boya_blind_grasp/settling.py": "45de9ab0321a624555c1d05c62a1d1f8527e20b324c90c813098178f15eff74e",
+    "src/boya_blind_grasp/warp_task.py": "4a74d2cd90069bcfec2cffd101deff24b59d502e1f67df136c16026db685c61b",
+    "src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+    "src/boya_blind_grasp/warp_backend.py": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e",
+    "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+    "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+    "src/boya_blind_grasp/task.py": "0cafce016c59a63166618c5adf31cc09f19cd5d2c8e39771bba1f0660dfc5bac",
+    "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+    "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+    "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+    "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+    "src/boya_blind_grasp/warp_collision.py": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+    "src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+    "src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+    "src/boya_blind_grasp/learning.py": "16cdaa6316f72d9bab13afb183d52fb673205eec954be4ed733f2107c14fcc83",
+    "src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+    "src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+    "src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+    "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+    "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+    "src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+    "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+    "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+    "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867"
+  },
+  "artifacts_sha256": {
+    "runs/pose_gate_offline_final_4096_20261025/script_at_run.py": "94e7e0fd2dc5e3d7a8274d595a0868c6e007bb250e3300214ce60011bc59e7ca",
+    "runs/pose_gate_offline_final_4096_20261025/report.json": "160b72997e580bb41df25ec5ee9d5066301680c965d0cd4900a2d37797e58404",
+    "runs/pose_backend_comparison_20261025/report.json": "50214ae4beef13aff6202aa2f910b56c8eec181f80a98825381e1ee857a47786",
+    "runs/pose_backend_comparison_20261025/script_at_run.py": "2581f4f8b5a623638c4a473f0a4bf3e8ca8390aec071c6695e48f7fb550bcdfe",
+    "runs/isaac_matched_rest_gpu_v2_20261025/config_at_run.toml": "fd7d2c84d27503c8753de504992e4fb99ee4ff7c77f41e62ef7ca0d0db352903",
+    "runs/isaac_matched_rest_gpu_v2_20261025/ur16e_boya.urdf": "b7e8164ee0bd34a8c18891c1f32df1621103d2ffc95f1ad80948b1ce4f208d87",
+    "runs/isaac_matched_rest_gpu_v2_20261025/report.json": "b04a062fe051af4d345e4c40706f56d1609d4a2621af950355abcc4c3fc43451",
+    "runs/isaac_matched_rest_gpu_v2_20261025/worldbox_control.npz": "fee317ea166ef83261831cc61096c58879d66b15bb197fe0aacc3c4ebfb38109",
+    "runs/isaac_matched_rest_gpu_v2_20261025/world863.npz": "458dad2e6c952bcf0a723fade17e9571a0306f1b1b1bb7fe01254efc2a186784",
+    "runs/isaac_matched_rest_gpu_v2_20261025/native_hulls.npz": "c00750e038b4143e0bdd63a3d8b1493e03a17749cd11134dbe49e350ee169585",
+    "runs/isaac_matched_rest_gpu_v2_20261025/script_at_run.py": "fae7e3b1931be23b6ede01f505f1f9c23e3a27179962a572455d436ba7380fad",
+    "runs/isaac_matched_rest_gpu_v2_20261025/world3199.npz": "ee76b694efe0087fb42be9610ea31235a0015d760c31b1344e45bdc477f60103",
+    "runs/isaac_matched_rest_gpu_v2_20261025/native_audit.json": "868ba391835f23a5fd0d7a9b316d6957e776cdcefc20ebb6989afdc24ed0c0c3",
+    "runs/isaac_matched_rest_gpu_v2_20261025/settling_at_run.py": "45de9ab0321a624555c1d05c62a1d1f8527e20b324c90c813098178f15eff74e",
+    "runs/isaac_matched_rest_gpu_v2_20261025/batch_freefall.npz": "f621c1d057ff645a454afba87c3a7fa52fc68712bb1a5853b9dbb5a296feed17",
+    "runs/isaac_matched_rest_gpu_v2_20261025/world3177.npz": "3bffe2c2f501771452c3ae994cbb4a4ca3749ee7c4165a5566761a2015fa0175",
+    "runs/isaac_matched_rest_gpu_v2_20261025/batch_at_run.py": "cf9909d3e1dd87c91e0ad0316e19cbbf21cefa771e03c630deda1f2ca5a08e48",
+    "runs/isaac_matched_rest_gpu_v2_20261025/world358.npz": "8f94bcce9085abf8b66831e244ae3bd6ecee82355edc93b36b24e4b0132f4056",
+    "runs/isaac_matched_rest_gpu_v2_20261025/world595.npz": "f95d2d2ce69dfa9d90a95abb8a3218cb3d7bb1654b04b4512b89e680d5de2edc",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/config.yaml": "baae45337fc025f8b1109508ff1d79f2f0493b738f0a92cd8248e43277de140e",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/.asset_hash": "715c39eb5c37d052dabc53b6ce92f61e5d06348667cd86d2e517687f7b107a90",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/ur16e_boya.usda": "6026134a05a9b681b963b9921bf1b852d4333b91f6c6bd63299a5490f4c9b081",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/payloads/base.usda": "c919c723dbc9dc82af2329a4d7b4d84b1f32d35c9b7429a7314aca5cd8d301d9",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/payloads/materials.usda": "325688338331cca84de750d98984fca77d767d726c10e3760162193e7569abcf",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/payloads/robot.usda": "eda8f7fedb3af7ec904ab1f1d86ca4d56fc88913e5bc08d4ddd3321c1233c4fa",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/payloads/instances.usda": "92c1b89737d364e327b15243bc27c0e6539e62dbe6daa899f6c8a56ad3ff643a",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/payloads/geometries.usd": "3a1648cdd96bd6d1ad250593921491a55e68caa0df1e82c48e45f361d1d76de5",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/payloads/Physics/mujoco.usda": "9ea576bc7934984a12864ebddb2d6a82194e62dc534b09350eb275b35e8e60e9",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/payloads/Physics/physx.usda": "ae64b9ad5dba389fe3b29173cec804a434a95ea135ffb524ab483011cd278a32",
+    "runs/isaac_matched_rest_gpu_v2_20261025/usd/ur16e_boya/payloads/Physics/physics.usda": "9e86aac358b056d2fbbbf60615def2736522de0f44c8c53446632698e4e1d32c",
+    "runs/isaac_matched_rest_gpu_20261025/config_at_run.toml": "fd7d2c84d27503c8753de504992e4fb99ee4ff7c77f41e62ef7ca0d0db352903",
+    "runs/isaac_matched_rest_gpu_20261025/ur16e_boya.urdf": "b7e8164ee0bd34a8c18891c1f32df1621103d2ffc95f1ad80948b1ce4f208d87",
+    "runs/isaac_matched_rest_gpu_20261025/native_audit.json": "4848440eee238f10d495a69900d00501ce99609e82593d9e891b74e34c3daec7",
+    "runs/isaac_matched_rest_gpu_20261025/report.json": "304dff97c631990c40f1caaa1dd528ccb25c7b28d387137c2df921d0a8e6ecbd",
+    "runs/isaac_matched_rest_gpu_20261025/settling_at_run.py": "45de9ab0321a624555c1d05c62a1d1f8527e20b324c90c813098178f15eff74e",
+    "runs/isaac_matched_rest_gpu_20261025/failure.json": "3a5efc6a15b673f6aeb38b705b7c482dfbad9d16b9528f24f26bf50b4700defa",
+    "runs/isaac_matched_rest_gpu_20261025/native_hulls.npz": "c00750e038b4143e0bdd63a3d8b1493e03a17749cd11134dbe49e350ee169585",
+    "runs/isaac_matched_rest_gpu_20261025/batch_at_run.py": "8d4f61ec988875fd04310078ce3065e87df4519174c41ae087f9d301d69494c0",
+    "runs/isaac_matched_rest_gpu_20261025/script_at_run.py": "fae7e3b1931be23b6ede01f505f1f9c23e3a27179962a572455d436ba7380fad",
+    "runs/isaac_matched_rest_gpu_20261025/usd/config.yaml": "b1fe952d5d2d6ed57666f0437cb8eb8c9f74a16f922901c1224ed760a240ae5c",
+    "runs/isaac_matched_rest_gpu_20261025/usd/.asset_hash": "715c39eb5c37d052dabc53b6ce92f61e5d06348667cd86d2e517687f7b107a90",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/ur16e_boya.usda": "6026134a05a9b681b963b9921bf1b852d4333b91f6c6bd63299a5490f4c9b081",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/payloads/instances.usda": "92c1b89737d364e327b15243bc27c0e6539e62dbe6daa899f6c8a56ad3ff643a",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/payloads/materials.usda": "325688338331cca84de750d98984fca77d767d726c10e3760162193e7569abcf",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/payloads/base.usda": "c929b78f332491bf5361dcf0423d2103778d13ad7d5f902751cb52472977bfd7",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/payloads/robot.usda": "eda8f7fedb3af7ec904ab1f1d86ca4d56fc88913e5bc08d4ddd3321c1233c4fa",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/payloads/geometries.usd": "fc51240b45a12a7fe53732f67db316e9fb158ca2fc8ad562eda0a0fbd965815a",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/payloads/Physics/physics.usda": "9e86aac358b056d2fbbbf60615def2736522de0f44c8c53446632698e4e1d32c",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/payloads/Physics/physx.usda": "ae64b9ad5dba389fe3b29173cec804a434a95ea135ffb524ab483011cd278a32",
+    "runs/isaac_matched_rest_gpu_20261025/usd/ur16e_boya/payloads/Physics/mujoco.usda": "9ea576bc7934984a12864ebddb2d6a82194e62dc534b09350eb275b35e8e60e9",
+    "runs/isaac_matched_inputs_20261025/world3199.npz": "d44cba1dfc9f28c2ff28964e6cdd260ce90ed6bf0763341de07d6f427f877470",
+    "runs/isaac_matched_inputs_20261025/manifest.json": "3fde88ca447d8c37340d32eb1c4e59f2c120b7953e562d8ce78c5709b66d0de1",
+    "runs/isaac_matched_inputs_20261025/world595.npz": "f41132014e560756044552f68f77d8bd07cae4990aa834891e2454308a20c816",
+    "runs/isaac_matched_inputs_20261025/world358.npz": "95b6a0fcd2afac19e3679ef86a3f15f64ba328127a9aa3f9b37371628e715535",
+    "runs/isaac_matched_inputs_20261025/world863.npz": "fc116e2c71c720f3c597c823f007f6bc973ab10c8c58186f653d5633bf0dab5e",
+    "runs/isaac_matched_inputs_20261025/world3177.npz": "9ba565272ed73b0262d94cac03b12bc0afbc7fca0fa8a62ccdbf4e55cbf88579",
+    "runs/pose_gate_cpu_start_20261025/report.json": "c74d9c3147aee5ba1eecb80b432fe572a75770afd665c2d66f94b3674b025e9e",
+    "runs/isaac_matched_rest_gpu_20261025.log": "4b1a3ae62437f9c56d66961d1415d0cb081d98ce6f213be713167fc46419773d",
+    "runs/isaac_matched_rest_gpu_20261025.exit.json": "64908c24c0bfcab6aa05212ed6b67e0f35b5f25e5d1965346061606b36113250",
+    "runs/isaac_matched_rest_gpu_v2_20261025.log": "e3cbaf0d44932d9b9ab2e400461b0979c65231b21473f75159320edb26394d1e",
+    "runs/isaac_matched_rest_gpu_v2_20261025.exit.json": "65e38df0a0c129ff38937b23e66831288b29653d601a5345b6d8c30c04fc7a35",
+    "runs/pose_gate_support_4096_20261025/contact_counts_1ms.npy": "086256e20d9eecc8d2ac09d498dda3f346d13ab9e39a9264b13f875cb9cbae46",
+    "runs/pose_gate_support_4096_20261025/report.json": "f71af1bc7acf870b431fc64bf925f4dc8f5180729bf0004e80a558fbd2bab8c9",
+    "runs/pose_gate_support_4096_20261025/configuration.json": "58cd9f543ac173dc462d8ed91e98f0d60a326cb12ab02233d787fb88224a3f5a",
+    "runs/pose_gate_support_4096_20261025/object_motion_1ms.npy": "732518e2fa03f42c7bc9b99051eda50d851630c8d2fb16445fd1fb62f1101381",
+    "runs/pose_gate_support_4096_20261025/initial_world_state.npz": "92a9df185ef2d624a8304b36af7b9aab48819c5e2acd2b6b5bff403fc2531c5c",
+    "runs/pose_gate_support_4096_20261025/variant_index.npy": "0cec65811d2d943a4a1e85bc5c7123a8e1ffcd59a5499ae74f0e3fffb2be9275",
+    "runs/pose_gate_support_4096_20261025/object_generalized_constraint.npy": "883bcc9a12ec68000b1d1f28530b7b57bfbe2481260324b9102e0164b177484a",
+    "runs/pose_gate_provenance_20261025/scripts/diagnose_initial_object_motion.py": "5b153c583bf53434531b258ffa59cb446a62c3b3040114e4868128fa5c1182b4",
+    "runs/pose_gate_provenance_20261025/configs/reproduction.toml": "fd7d2c84d27503c8753de504992e4fb99ee4ff7c77f41e62ef7ca0d0db352903",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/surfaces.py": "ed1ae2154a45221a8b6485a374cdbb7b20db1ff8287df6f726e54c94e1b24889",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/diagnostics.py": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/tensor_math.py": "d14de886ea11402d57f3f371eed45fc856b7af5a08989a332488003d1174fc52",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/task.py": "0cafce016c59a63166618c5adf31cc09f19cd5d2c8e39771bba1f0660dfc5bac",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/warp_collision.py": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/settling.py": "45de9ab0321a624555c1d05c62a1d1f8527e20b324c90c813098178f15eff74e",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/train.py": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/warp_task.py": "49a0217bb406c7b6a661db122bde3960a4b43ed7f2440d5d886c8b5a1d1cca37",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/visualization.py": "78efc9599c85ca862831492e3724db068f352c57111e3ee3f75b7629d2b75981",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/warp_backend.py": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/robot.py": "93e4f8f2f70267556f585e2f90e88e9869e58b2ed5b0b1e2c0790106b7bf6878",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/device_contacts.py": "f5149ca92f8ddd56d355360b67e42de32778ef0ced36fa6af8090f1a4bc00cd8",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+    "runs/pose_gate_provenance_20261025/src/boya_blind_grasp/learning.py": "16cdaa6316f72d9bab13afb183d52fb673205eec954be4ed733f2107c14fcc83"
+  }
+}
