@@ -1,10 +1,20 @@
 # BoyaBlindGrasp 当前交接
 
-更新：2026-10-25。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `main`，
+更新：2026-10-26。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `main`，
 远端 <https://github.com/wangrp1997/BoyaBlindGrasp>。本文件替代之前累积的交接说明；
 `docs/status.md` 为当前状态摘要，带日期的实验文档和 JSON 为历史证据。
 
 ## 目标与当前结论
+
+**2026-10-26 最新：木块厘米级接触已定位到多点接触生成路径；已有单状态候选，未改默认。**
+实际4096世界首32步保存完整快照，world3143/070-a木块/2.688s再次出现约34.079 mm记录。
+同姿态CPU/Warp均约34.079 mm；诊断关闭MULTICCD后分别为0.140217/0.140186 mm，零积分。
+单物体编译、改mesh惯量编译方式均未消除；重新提取两个原网格且世界顶点误差<8.5e-10m时，
+默认接触也回到约0.14mm。因此应查网格凸面特征及多点流形生成，不能直接认定CAD穿透34mm。
+MULTICCD关闭只作诊断，不写入默认；仍需全部237变体支撑和真实带载验收。
+DexGraspBench多凸块/接触配置、ManiSkill视觉/碰撞分离已按本地固定源码核对，
+本轮网络复核连接被重置并记录。没有修改原数据、生产物理或奖励，也没有新增完整回合。
+见 `docs/contact_generation_reference_2026-10-26.md` 和同名references审计；以下为此前记录。
 
 **2026-10-25 最新：从动积分修复已采用；物理穿透仍未解决，原数据未改。**
 当前恢复配置 `configs/verified_support.toml` 已启用 `integrator="discrete"` 与
