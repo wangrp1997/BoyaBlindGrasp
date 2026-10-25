@@ -12,6 +12,7 @@ from torch import nn
 from .networks import Student, Teacher, decode_action, distillation_loss
 from .robot import FINGER_JOINTS
 from .settling import Settling
+from .surfaces import coverage_contact_mode
 from .task import PaperTaskEnv
 
 
@@ -393,6 +394,11 @@ def save_checkpoint(path, env, kind, model, optimizer, progress, seed, **extra):
 def load_checkpoint(path, env, *, require_same_assets=True):
     # Checkpoints are locally generated training artifacts; never load unknown pickles.
     checkpoint = torch.load(path, map_location=env.device, weights_only=False)
+    if (coverage_contact_mode(checkpoint["configuration"]["task"])
+            != coverage_contact_mode(env.config["task"])
+            or checkpoint["assets"].get("coverage_contact_mode", "hand_midpoint_v1")
+            != env.bank.metadata.get("coverage_contact_mode", "hand_midpoint_v1")):
+        raise ValueError("Checkpoint coverage contact mode differs from current task")
     previous_settling = Settling.from_task(checkpoint["configuration"]["task"])
     current_settling = Settling.from_task(env.config["task"])
     if "pose_window_v1" in (previous_settling.mode, current_settling.mode):

@@ -29,7 +29,7 @@ from .robot import (
 )
 from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
 from .support_poses import load_support_poses, spawn_orientation
-from .surfaces import InnerSurfaces
+from .surfaces import InnerSurfaces, coverage_contact_mode
 
 
 def load_config(path=None):
@@ -44,6 +44,7 @@ def load_config(path=None):
     Settling.from_task(task)
     spawn_clearance(task)
     spawn_orientation(task)
+    coverage_contact_mode(task)
     if not np.isclose(task["physics_dt"] * task["policy_steps"], 0.084):
         raise ValueError("Reproduction must preserve the paper's 84 ms policy period")
     if task["history_frames"] != 5:
@@ -254,12 +255,14 @@ class ObjectBank:
         self.support_quaternions, support_metadata = load_support_poses(
             self.config["task"], self.variants
         )
+        contact_mode = coverage_contact_mode(self.config["task"])
         self.fingerprint = hashlib.sha256(
             (xml + json.dumps(wrist_constraints, sort_keys=True)
              + ("support_v1" if self.config["simulation"].get(
                  "warp_collision_kernel", "legacy"
              ) == "support_v1" else "")
-             + (json.dumps(support_metadata, sort_keys=True) if support_metadata else "")).encode()
+             + (json.dumps(support_metadata, sort_keys=True) if support_metadata else "")
+             + (contact_mode if contact_mode != "hand_midpoint_v1" else "")).encode()
         ).hexdigest()
         self.metadata = {
             "object_dataset": dataset,
@@ -295,6 +298,8 @@ class ObjectBank:
             self.metadata["warp_collision_kernel"] = kernel
         if support_metadata:
             self.metadata.update(support_metadata)
+        if contact_mode != "hand_midpoint_v1":
+            self.metadata["coverage_contact_mode"] = contact_mode
 
 
 class PaperTaskEnv:
@@ -345,6 +350,7 @@ class PaperTaskEnv:
             self.index,
             self.task["surface_tolerance"],
             self.task["surface_normal_cosine"],
+            coverage_contact_mode(self.task),
         )
 
     @property

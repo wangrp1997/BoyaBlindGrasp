@@ -27,6 +27,7 @@ def summarize(capture):
     total_coverage_reward = float(arrays["reward_terms"][..., 0].sum(dtype=np.float64))
     report = {
         "scope": __doc__, "capture": str(capture),
+        "coverage_contact_mode": config["task"].get("coverage_contact_mode", "hand_midpoint_v1"),
         "training_progress": demo["training_progress"],
         "policy_boundaries": int(depth.shape[0]), "worlds": int(depth.shape[1]),
         "world_boundary_samples": int(np.prod(depth.shape[:2])),

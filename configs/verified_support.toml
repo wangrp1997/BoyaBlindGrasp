@@ -5,7 +5,7 @@
 paper = "2609.31323v1"
 scene_role = "paper_based_reconstruction"
 original_paper_environment = false
-unpublished = ["table geometry", "object instance split", "object scales", "randomization ranges", "reward weights", "PPO hyperparameters", "PCA rank", "pregrasp", "score thresholds", "arm home and offsets", "servo parameters", "object nominal masses", "collision decomposition", "action distribution and scaling", "episode horizon rounding", "settling procedure", "evaluation sampling"]
+unpublished = ["table geometry", "object instance split", "object scales", "randomization ranges", "reward weights", "inner-surface contact definition", "PPO hyperparameters", "PCA rank", "pregrasp", "score thresholds", "arm home and offsets", "servo parameters", "object nominal masses", "collision decomposition", "action distribution and scaling", "episode horizon rounding", "settling procedure", "evaluation sampling"]
 
 [task]
 spawn_orientation = "verified_support_pose_v1"
@@ -44,6 +44,7 @@ height_weight = 1.0
 hold_weight = 1.0
 surface_tolerance = 0.002
 surface_normal_cosine = 0.5
+coverage_contact_mode = "dual_surface_witness_v1" # Check both original CAD surfaces.
 
 # Fixed extended/splayed Boya posture for paper III-C, in radians.
 # Chosen from CAD clearance and dynamics; not an original-paper or measured hardware posture.

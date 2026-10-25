@@ -78,17 +78,20 @@ def test_reward_audit_attributes_accepted_depth_and_rejects_table_self_back_cont
             assert depth.numpy()[0, category] == pytest.approx(-distance)
 
 
+@pytest.mark.parametrize("mode", ["hand_midpoint_v1", "dual_surface_witness_v1"])
 def test_boundary_reward_audit_reads_actual_reward_without_changing_task_or_rng(
-    object_bank, tmp_path
+    object_bank, tmp_path, mode
 ):
     import torch
     import warp as wp
 
     from boya_blind_grasp.reward_audit import BoundaryRewardAudit
+    from boya_blind_grasp.task import ObjectBank
     from boya_blind_grasp.warp_task import WarpTask
 
-    object_bank.config["task"].update(episode_seconds=0.1)
-    env = WarpTask(object_bank, worlds=2, evaluation=False)
+    object_bank.config["task"].update(episode_seconds=0.1, coverage_contact_mode=mode)
+    bank = ObjectBank(tmp_path, object_bank.config)
+    env = WarpTask(bank, worlds=2, evaluation=False)
     audit = BoundaryRewardAudit(env)
     action = torch.zeros((2, 17), device=env.device)
     action[:, :16] = torch.tensor(env.reference.open_pose, device=env.device)

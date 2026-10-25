@@ -11,6 +11,13 @@ import mujoco
 import numpy as np
 
 
+def coverage_contact_mode(task):
+    mode = task.get("coverage_contact_mode", "hand_midpoint_v1")
+    if mode not in ("hand_midpoint_v1", "dual_surface_witness_v1"):
+        raise ValueError("Unknown coverage contact mode")
+    return mode
+
+
 @dataclass
 class Surface:
     geom: int
@@ -44,8 +51,11 @@ def nearest_triangle(point, triangles):
 
 
 class InnerSurfaces:
-    def __init__(self, model, neutral_data, index, tolerance=0.002, normal_cosine=0.5):
+    def __init__(self, model, neutral_data, index, tolerance=0.002, normal_cosine=0.5,
+                 contact_mode="hand_midpoint_v1"):
         self.tolerance, self.normal_cosine = tolerance, normal_cosine
+        self.contact_mode = coverage_contact_mode({"coverage_contact_mode": contact_mode})
+        self.object_triangles = {}
         self.surfaces = {}
         palm_rotation = neutral_data.site_xmat[index.palm_site].reshape(3, 3)
         palm_position = neutral_data.site_xpos[index.palm_site]
@@ -86,6 +96,22 @@ class InnerSurfaces:
         distance, cad_normal = nearest_triangle(point, surface.vertices[surface.faces])
         return distance <= self.tolerance and abs(float(cad_normal @ normal)) >= self.normal_cosine
 
+    def object_contains(self, model, data, geom, position, outward_normal):
+        """Use the currently selected original mesh, not its compiled convex hull."""
+        mesh = int(model.geom_dataid[geom])
+        if model.geom_type[geom] != mujoco.mjtGeom.mjGEOM_MESH or mesh < 0:
+            return False
+        if mesh not in self.object_triangles:
+            va, vn = int(model.mesh_vertadr[mesh]), int(model.mesh_vertnum[mesh])
+            fa, fn = int(model.mesh_faceadr[mesh]), int(model.mesh_facenum[mesh])
+            vertices = model.mesh_vert[va:va + vn].astype(float)
+            self.object_triangles[mesh] = vertices[model.mesh_face[fa:fa + fn]]
+        rotation = data.geom_xmat[geom].reshape(3, 3).T
+        point = rotation @ (np.asarray(position) - data.geom_xpos[geom])
+        normal = rotation @ np.asarray(outward_normal)
+        distance, cad_normal = nearest_triangle(point, self.object_triangles[mesh])
+        return distance <= self.tolerance and abs(float(cad_normal @ normal)) >= self.normal_cosine
+
     def contacts(self, model, data, index):
         lookup = {body: i for i, body in enumerate(index.contact_bodies)}
         any_contact = np.zeros(len(lookup), dtype=np.float32)
@@ -98,8 +124,16 @@ class InnerSurfaces:
             for geom, hand, other, sign in ((ga, a, b, 1), (gb, b, a, -1)):
                 if hand in lookup and other not in lookup:
                     any_contact[lookup[hand]] = 1
-                    if other == index.object_body and self.contains(
-                        data, geom, contact.pos, sign * contact.frame[:3]
-                    ):
-                        inner_contact[lookup[hand]] = 1
+                    if other == index.object_body:
+                        normal = sign * contact.frame[:3]
+                        hand_point = contact.pos
+                        if self.contact_mode == "dual_surface_witness_v1":
+                            hand_point = contact.pos - 0.5 * contact.dist * normal
+                            object_point = contact.pos + 0.5 * contact.dist * normal
+                            other_geom = gb if geom == ga else ga
+                            if not self.object_contains(model, data, other_geom,
+                                                        object_point, -normal):
+                                continue
+                        if self.contains(data, geom, hand_point, normal):
+                            inner_contact[lookup[hand]] = 1
         return any_contact, inner_contact

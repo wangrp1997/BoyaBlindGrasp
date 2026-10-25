@@ -6,7 +6,8 @@ Robotic Hands** 的独立实现，机器人采用 **UR16e + Boya V3.2 右手**�
 当前已接入公开对象资产、完整 GPU 任务、recurrent PPO 教师与在线 DAgger 学生。
 2026-10-25 新增 [稳定支撑恢复配置](configs/verified_support.toml)：保留全部79个YCB型号、
 237个尺度变体，CPU237/237及两组GPU各4096/4096复位通过；新种子复位后再自由静置5秒，
-全部仍在0.5 mm/0.5°内。完整CPU/CUDA回归159项通过，保留12条已有Warp转换告警。
+全部仍在0.5 mm/0.5°内。最新已接入[双侧真实表面覆盖检查](docs/dual_surface_coverage_fix_2026-10-25.md)，
+完整CPU/CUDA回归167项通过，保留10条已有Warp转换告警。
 新恢复配置已在GPU0完成4次教师PPO更新、524288交互、4096完整回合，成功0，
 并保存[实际训练demo与设置](docs/training_demo_2026-10-25.md)。下一阶段是取得有效教师；
 尚无收敛的盲抓策略、论文性能复现或真机结果。
@@ -71,7 +72,8 @@ pytest
   [三模式同等比较](docs/retargeting_modes_2026-10-22.md)。
 
 以下任务命令显式选择 `configs/verified_support.toml`，使用碰撞修复、验证支撑姿态和
-连续2秒的位姿验收。该配置用每变体一个稳定倾角加随机yaw，属于重建环境适配，
+连续2秒的位姿验收，并启用双侧真实表面覆盖判定。新旧覆盖模式的checkpoint拒绝混用。
+该配置用每变体一个稳定倾角加随机yaw，属于重建环境适配，
 不代表作者未知的reset分布。`configs/reproduction.toml`仍保留历史mesh_frame/legacy路径。
 GraspXL需要独立建立其支撑姿态清单；YCB清单不能直接用于其泛化评估。
 

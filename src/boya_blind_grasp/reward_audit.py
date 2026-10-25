@@ -1,6 +1,6 @@
 """Read-only audit of original GPU contacts at the actual reward boundary.
 
-The CAD predicate deliberately mirrors device_contacts.contact_links. Every
+The CAD predicate follows the active device contact mode. Every
 capture checks its accepted-link flags against the original reward's flags;
 the diagnostic never supplies flags or rewards to the task or policy.
 """
@@ -8,6 +8,8 @@ the diagnostic never supplies flags or rewards to the task or policy.
 import numpy as np
 import torch
 import warp as wp
+
+from .device_contacts import dual_surface_accepts
 
 CONTACT_CATEGORIES = ("object_table", "hand_table", "hand_object", "hand_self")
 
@@ -84,6 +86,48 @@ def audit_contacts(
                         wp.atomic_add(accepted_count, w, link, 1)
 
 
+@wp.kernel
+def audit_dual_contacts(
+    count: wp.array(dtype=int), world: wp.array(dtype=int), distance: wp.array(dtype=float),
+    geoms: wp.array(dtype=wp.vec2i), position: wp.array(dtype=wp.vec3),
+    frame: wp.array(dtype=wp.mat33), geom_body: wp.array(dtype=int),
+    body_link: wp.array(dtype=int), body_position: wp.array2d(dtype=wp.vec3),
+    body_rotation: wp.array2d(dtype=wp.mat33), mesh_ids: wp.array(dtype=wp.uint64),
+    axes: wp.array(dtype=wp.vec3), object_body: int, tolerance: float, normal_cosine: float,
+    geom_mesh: wp.array2d(dtype=int), geom_position: wp.array2d(dtype=wp.vec3),
+    geom_rotation: wp.array2d(dtype=wp.mat33), object_mesh_ids: wp.array(dtype=wp.uint64),
+    depth: wp.array2d(dtype=float), minimum: wp.array2d(dtype=float),
+    contacts: wp.array2d(dtype=int),
+):
+    contact = wp.tid()
+    if contact >= count[0] or distance[contact] > 0.0:
+        return
+    ga, gb = geoms[contact][0], geoms[contact][1]
+    if ga < 0 or gb < 0:
+        return
+    w = world[contact]
+    for side in range(2):
+        geom = int(geoms[contact][side])
+        other_geom = int(geoms[contact][1 - side])
+        hand = int(geom_body[geom])
+        other = int(geom_body[other_geom])
+        link = int(body_link[hand])
+        mesh = int(geom_mesh[w, other_geom])
+        if link >= 0 and other == object_body and mesh >= 0:
+            sign = float(1 - 2 * side)
+            normal = sign * wp.vec3(frame[contact][0, 0], frame[contact][0, 1],
+                                    frame[contact][0, 2])
+            if dual_surface_accepts(
+                distance[contact], position[contact], normal,
+                body_rotation[w, hand], body_position[w, hand], mesh_ids[geom], axes[geom],
+                geom_rotation[w, other_geom], geom_position[w, other_geom],
+                object_mesh_ids[mesh], tolerance, normal_cosine,
+            ):
+                wp.atomic_max(depth, w, link, -distance[contact])
+                wp.atomic_min(minimum, w, link, -distance[contact])
+                wp.atomic_add(contacts, w, link, 1)
+
+
 class BoundaryRewardAudit:
     def __init__(self, env):
         self.env = env
@@ -112,6 +156,18 @@ class BoundaryRewardAudit:
                     self.depth, self.count, self.accepted_depth, self.accepted_min_depth,
                     self.accepted_count],
         )
+        if original.object_mesh_ids is not None:
+            self.accepted_depth.zero_()
+            self.accepted_count.zero_()
+            self.accepted_min_depth.fill_(float("inf"))
+            wp.launch(
+                audit_dual_contacts, dim=c.dist.shape[0], device=physics.device,
+                inputs=[d.nacon, c.worldid, c.dist, c.geom, c.pos, c.frame, m.geom_bodyid,
+                        original.body_link, d.xpos, d.xmat, original.mesh_ids, original.axes,
+                        env.index.object_body, original.surfaces.tolerance,
+                        original.surfaces.normal_cosine, *original.object_inputs(),
+                        self.accepted_depth, self.accepted_min_depth, self.accepted_count],
+            )
         inner = wp.to_torch(original.inner)
         accepted = wp.to_torch(self.accepted_count) > 0
         if not torch.equal(accepted, inner.bool()):

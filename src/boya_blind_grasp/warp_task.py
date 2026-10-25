@@ -87,7 +87,8 @@ class WarpTask:
         )
         # Use one CUDA stream for Warp kernels and zero-copy Torch tensor views.
         wp.set_stream(wp.stream_from_torch(torch.cuda.current_stream(self.device)))
-        self.contacts = DeviceContacts(self.physics, self.reference.surfaces, self.index)
+        self.contacts = DeviceContacts(self.physics, self.reference.surfaces, self.index,
+                                       object_meshes=[v.mesh_id for v in bank.variants])
         d, m = self.physics.data, self.physics.model
         self.qpos, self.qvel, self.ctrl = (
             wp.to_torch(getattr(d, name)) for name in ("qpos", "qvel", "ctrl")

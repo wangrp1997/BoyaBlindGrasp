@@ -6,6 +6,22 @@
 
 ## 目标与当前结论
 
+**2026-10-25 双侧真实表面覆盖判定已接入生产CPU/Warp，并完成验收。**
+恢复配置 `configs/verified_support.toml`新增 `coverage_contact_mode="dual_surface_witness_v1"`：
+从接触中点恢复双方表面点，同时检查原CAD距离/法向及掌侧方向；沿用2 mm/0.5容差，
+没有新增穿透深度截断。对象网格查询按每世界当前geom_dataid选择，支持全部237变体。
+原GPU完整4096世界快照旧标志逐项复现；杯子world3942覆盖CPU/GPU均1→0，
+同接触全批接受连杆127→103，物理状态/任务RNG和教师any-contact标志未改。
+新模式进入metadata/fingerprint及checkpoint拒载检查；缺字段按hand_midpoint_v1历史重放。
+原reproduction.toml仍保留旧模式。物理/控制参数未改，不能据此称穿透和mimic已修复。
+完整CPU/CUDA support_v1回归167 passed、10条已有告警、142.04 s；Ruff通过。
+GPU0新规则4更新、524288交互、4096完整回合，237变体均有回合，成功0；PID2357959已结束。
+所有逐世界原GPU接触/奖励核对通过；腕角越限0°，腕速峰值22.12311 rad/s、mimic0.388676 rad。
+新轨迹仍有最大13.826 mm的接触得分；>5 mm为70世界/109计奖时点，覆盖占比1.442%。
+不是同动作对照，不能与旧轨迹比例直接比较优劣，后续继续碰撞分解和载荷响应修复。
+见 `docs/dual_surface_coverage_fix_2026-10-25.md`、同名references及
+`runs/dual_surface_ppo_gpu0_20261025_212718/`。没有长预算训练或有效学习抓取结果。
+
 **2026-10-25 修复依据与固定异常状态已补齐，尚未实施生产修复。**
 核对原论文/GraspXL/DexGraspBench/NVIDIA指南；原论文无明确穿透惩罚，代码仍Coming Soon。
 4096世界/3更新/393216交互中，手侧中点改表面点的只读候选未消除原>5 mm有效接触，未采用。

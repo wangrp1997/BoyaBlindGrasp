@@ -135,6 +135,30 @@ def test_checkpoint_rejects_missing_collision_hull_compilation_mode(object_bank,
         load_checkpoint(path, env)
 
 
+@pytest.mark.parametrize("mode", ["hand_midpoint_v1", "dual_surface_witness_v1"])
+def test_checkpoint_rejects_a_different_coverage_rule(object_bank, tmp_path, mode):
+    from boya_blind_grasp.learning import load_checkpoint
+    from boya_blind_grasp.task import ObjectBank
+
+    object_bank.config["task"]["coverage_contact_mode"] = mode
+    bank = ObjectBank(tmp_path, object_bank.config)
+    env = CPUVectorTask(bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    path = tmp_path / "teacher.pt"
+    trainer.save(path)
+    load_checkpoint(path, env)
+    checkpoint = torch.load(path, weights_only=False)
+    if mode == "hand_midpoint_v1":
+        checkpoint["configuration"]["task"].pop("coverage_contact_mode")
+        torch.save(checkpoint, path)
+        load_checkpoint(path, env)  # Missing historical field retains legacy meaning.
+    env.config["task"]["coverage_contact_mode"] = (
+        "dual_surface_witness_v1" if mode == "hand_midpoint_v1" else "hand_midpoint_v1"
+    )
+    with pytest.raises(ValueError, match="coverage contact mode"):
+        load_checkpoint(path, env, require_same_assets=False)
+
+
 def test_checkpoint_rejects_a_different_collision_kernel(object_bank, tmp_path):
     from boya_blind_grasp.learning import load_checkpoint
 
