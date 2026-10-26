@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-26",
+  "decision": "Restore time_limit_only default; retain failure_reset_v1 as opt-in pending measured benefit.",
+  "user_constraint": "Do not add expensive resets without substantive training benefit.",
+  "configuration": "configs/verified_support.toml",
+  "configuration_sha256": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+  "same_bytes_as_legacy_and_original_launch": true,
+  "original_launch_config": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/configs/verified_support.toml",
+  "optional_configuration": "configs/failure_reset_candidate.toml",
+  "optional_configuration_sha256": "336229d65b0cc67810997713d2e958a8343c95e013047b9a8e56d85203d69cc6",
+  "variants": 237,
+  "default_failure_mode": "time_limit_only",
+  "metadata_exactly_equal_to_old_launch": true,
+  "fingerprint": "6888d10527fcb6fbc169a3c41ab200228d1a1f02d9f4d380e347ba3efe1575bb",
+  "extra_early_resets_enabled": false,
+  "ordinary_episode_end_resets_and_settling_retained": true,
+  "physics_rewards_observations_source_unchanged": true,
+  "measured_training_benefit_of_early_resets": null,
+  "last_smoke_reset": {
+    "metrics": "runs/failure_reset_20261026_v1/ppo16/metrics.jsonl",
+    "metrics_sha256": "deee81765314ca12c854db4e6b45c6d4cc0a738b2e2d2ea7b43e66efb772bc05",
+    "reset_calls": 1,
+    "reset_worlds": 16,
+    "reset_wall_seconds": 47.71072803201969,
+    "fallen_episodes": 0,
+    "unreachable_episodes": 0,
+    "cause": "ordinary episode timeout; not a measurement of additional failure-reset cost",
+    "isolated_performance_benchmark": false
+  },
+  "old_baseline": {
+    "status": "runs/warp_teacher_monitored_gpu0_20261026_v1/status.json",
+    "status_sha256": "a02d214554632bfaac0787d81a2daef4a0a84614c36bdcee25392fe498839547",
+    "stage": "finished",
+    "reason": "run_budget_reached",
+    "wall_seconds": 14452.585842205997,
+    "progress": {
+      "iterations": 62,
+      "transitions": 8126464,
+      "episodes": 65536,
+      "successful_episodes": 1
+    },
+    "protocol_changed": false
+  },
+  "validation": {
+    "full_237_metadata_identity": "passed",
+    "legacy_identity_regression": "1 passed, 8 deselected in 0.26s",
+    "ruff": "passed",
+    "diff_check": "passed"
+  },
+  "historical_failure_reset_audit": "references/failure_reset_2026-10-26.json",
+  "historical_audit_preserved": true
+}

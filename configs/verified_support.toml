@@ -1,4 +1,3 @@
-# User-approved failure termination and new-episode assistance.
 # Adopted reconstruction contact profile after the 2026-10-26 CPU/CUDA and 4096-world audit.
 # Original YCB source files and legacy physical body parameters are retained.
 # Rigid-ratio coupling on verified-support reconstruction; original author reset is unpublished.
@@ -11,10 +10,6 @@ original_paper_environment = false
 unpublished = ["table geometry", "object instance split", "object scales", "randomization ranges", "reward weights", "inner-surface contact definition", "PPO hyperparameters", "PCA rank", "pregrasp", "score thresholds", "arm home and offsets", "servo parameters", "object nominal masses", "collision decomposition", "action distribution and scaling", "episode horizon rounding", "settling procedure", "evaluation sampling"]
 
 [task]
-failure_end_mode = "failure_reset_v1"
-failure_persistence_seconds = 0.168 # Two consecutive policy boundaries.
-failure_below_table_clearance = 0.02 # Entire sphere below table, or actual floor contact.
-failure_reach_clearance = 0.02 # Beyond conservative kinematic bound + object radius.
 spawn_orientation = "verified_support_pose_v1"
 support_pose_catalog = "references/ycb_reference_normal_support_poses_2026-10-26.json"
 palm_ik_reference = "command_margin" # UR/Boya adaptation; arm integration unpublished in paper.
