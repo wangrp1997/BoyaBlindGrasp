@@ -13,6 +13,8 @@ import warp as wp
 
 from .arm_reaching import arm_reach_mode
 from .device_contacts import DeviceContacts
+from .episode_failure import FailureEnd, FailureRegion
+from .episode_failure_device import object_floor_contacts
 from .robot import HOME
 from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
 from .task import BODY_FIELDS, GEOM_FIELDS, PaperTaskEnv
@@ -231,6 +233,14 @@ class WarpTask:
             )
         self.history_q[:] = self.qpos[:, self.finger_qpos].unsqueeze(1)
         self.history_error[:] = (self.qpos[:, self.finger_qpos] - self.finger_command).unsqueeze(1)
+        self.failure_settings = FailureEnd.from_task(self.task)
+        if self.failure_settings.enabled:
+            self.failure_region = FailureRegion.from_bank(bank)
+            self.failure_radii = self.tensor(self.failure_region.object_radii)
+            self.failure_elapsed = torch.zeros(worlds, device=self.device)
+            self.failure_pending = torch.zeros(worlds, dtype=torch.long, device=self.device)
+            self.failure_reason = torch.zeros_like(self.failure_pending)
+            self.failure_floor_contact = torch.zeros(worlds, dtype=torch.int32, device=self.device)
 
     def tensor(self, value, dtype=torch.float32):
         return torch.as_tensor(np.array(value, copy=True), dtype=dtype, device=self.device)
@@ -404,6 +414,11 @@ class WarpTask:
         self.phase.masked_fill_(mask, False)
         self.engaged.masked_fill_(mask, False)
         self.success.masked_fill_(mask, False)
+        if self.failure_settings.enabled:
+            self.failure_elapsed.masked_fill_(mask, 0)
+            self.failure_pending.masked_fill_(mask, 0)
+            self.failure_reason.masked_fill_(mask, 0)
+            self.failure_floor_contact.masked_fill_(mask, 0)
         self.palm_command.copy_(
             torch.where(mask[:, None], self.ctrl[:, self.palm_act], self.palm_command)
         )
@@ -527,6 +542,30 @@ class WarpTask:
         self.reach_position.copy_(torch.where(
             valid[:, None], position - self.reach_offset_world, self.reach_position
         ))
+
+    def update_failure_end(self):
+        if not self.failure_settings.enabled:
+            return None
+        self.failure_floor_contact.zero_()
+        data, model = self.physics.data, self.physics.model
+        wp.launch(object_floor_contacts, dim=data.contact.dist.shape[0], inputs=[
+            data.nacon, data.contact.worldid, data.contact.dist, data.contact.geom,
+            model.geom_bodyid,
+            self.reference.model.geom("floor").id, self.index.object_body,
+            wp.from_torch(self.failure_floor_contact),
+        ], device=self.physics.device)
+        found = self.failure_region.classify_torch(
+            self.object_position, self.failure_radii[self.variant_index], self.failure_settings,
+            self.failure_floor_contact != 0)
+        self.failure_elapsed.copy_(torch.where(
+            (found != 0) & (self.failure_pending != 0), self.failure_elapsed + self.policy_dt,
+            torch.where(found != 0, self.policy_dt, 0.)))
+        self.failure_pending.copy_(torch.where(
+            found != 0, torch.where(self.failure_pending != 0, self.failure_pending, found), 0))
+        accepted = (found != 0) & (
+            self.failure_elapsed + 1e-6 >= self.failure_settings.persistence_seconds)
+        self.failure_reason.copy_(torch.where(accepted, self.failure_pending, self.failure_reason))
+        return self.failure_reason != 0
 
     def palm_velocity(self, goal):
         position, rotation = self.site_position, self.site_rotation
@@ -695,6 +734,8 @@ class WarpTask:
         )
         if bool((self.physics_steps >= round(duration / self.task["physics_dt"])).any()):
             raise RuntimeError("Episode ended; reset completed worlds before stepping")
+        if self.failure_settings.enabled and bool(self.failure_reason.any()):
+            raise RuntimeError("Episode failed; reset completed worlds before stepping")
         target = action[:, :16]
         if self.prior:
             projected = (
@@ -773,7 +814,13 @@ class WarpTask:
             "variant": self.variant_index.clone(),
             "wrist_limit_violation_rad": self.wrist_violation.clone(),
         }
-        return observation, reward, torch.zeros_like(truncated), truncated, info
+        terminated = self.update_failure_end()
+        if terminated is None:
+            terminated = torch.zeros_like(truncated)
+        else:
+            info["failure_reason"] = self.failure_reason.clone()
+            truncated &= ~terminated
+        return observation, reward, terminated, truncated, info
 
     def _check_state_and_capacity(self):
         data = self.physics.data

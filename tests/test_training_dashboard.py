@@ -30,7 +30,8 @@ def test_dashboard_handles_partial_jsonl_and_retains_real_zero(tmp_path):
     atomic_json(tmp_path / "status.json", {"stage": "finished", "pid": os.getpid()})
     (tmp_path / "metrics.jsonl").write_text(
         json.dumps(dict(iterations=1, transitions=100, episodes=2, successful_episodes=0,
-                        iteration_seconds=1, rollout_reward_mean=0.))
+                        iteration_seconds=1, rollout_reward_mean=0.,
+                        failed_episodes=2, fallen_episodes=1, unreachable_episodes=1))
         + '\n{"iterations": 2'
     )
     state = Dashboard(tmp_path).collect()
@@ -39,6 +40,8 @@ def test_dashboard_handles_partial_jsonl_and_retains_real_zero(tmp_path):
     assert state["series"][0]["rollout_reward_mean"] == 0.
     assert not state["active"] and not state["can_record"]
     assert state["invalid_metric_rows"] == 0
+    assert state["progress"]["fallen_episodes"] == 1
+    assert state["progress"]["unreachable_episodes"] == 1
 
 
 def test_dashboard_displays_failure_before_learner_exists(tmp_path):

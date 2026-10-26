@@ -1,0 +1,341 @@
+{
+  "date": "2026-10-26",
+  "kind": "lost_object_terminal_failure_then_new_episode_reset",
+  "original_paper_environment": false,
+  "normative_source": "https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/",
+  "source_sha256": {
+    "src/boya_blind_grasp/episode_failure.py": "2ff3439df34aecb1d5612d9115515e7b51d000fd30ba8e02c06fc04bb5447902",
+    "src/boya_blind_grasp/episode_failure_device.py": "980f6decd8009d001f85f8fb604b4b3728cd0c651a01b0348c1e3a2dffed9bc9",
+    "src/boya_blind_grasp/task.py": "a0659dd25ea0b60d19bda02aac28f41ee0bf14e30584676a6ebec6b7d6430963",
+    "src/boya_blind_grasp/warp_task.py": "1cc3ba6fa7fa8438ce90bee244774f010ad84b0ee37ceef3c745210433dc08e9",
+    "src/boya_blind_grasp/learning.py": "b9f5750ac4217f8746928a8c44668731f3e8dae4c9438b536bdfe5dd1596d4e0",
+    "src/boya_blind_grasp/train.py": "57e262eac7b1f20476c083a3c8b7c088eea996f8f7a9b4cc91c7fbafefca6405",
+    "src/boya_blind_grasp/training_dashboard.py": "f3c8f1c5b66b598ca470cda533dcc769859e6558cc58d8bd707f7110ec45d68c",
+    "assets/dashboard/training.html": "62a71832586b81a7aac642b6822be6941c5e360f87d68f16e70d36d2c250923b",
+    "scripts/train_full_ycb.py": "5e3aff62a31e97039198831c5c96c87e4e440d349e5a148b1fb6978f4e0e349f",
+    "scripts/check_failure_reset.py": "bcd929d54ed67f1f454cad4830708e968c75336dca0b649dcaab37b83ffd992e",
+    "scripts/record_failure_reset.py": "8f1e51b04c479f7984bba2898643a7819c268fd298b422a4d3bcb0415c801895",
+    "tests/test_episode_failure.py": "192cf0a090f931d652c2be63f40d1b1aa47b6b7b241b8f3a16cf9502ffd8b95c",
+    "tests/test_training_dashboard.py": "e9f3cdf840026739ab130bc33ba2f71f920bcd689f2274da55457970d5305fc4",
+    "configs/verified_support.toml": "008b2d42d0002bad222017a507517aa0c2482426cf2363d659cee075c0fe8fea",
+    "configs/verified_support_time_limit_legacy.toml": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+    "configs/failure_reset_candidate.toml": "336229d65b0cc67810997713d2e958a8343c95e013047b9a8e56d85203d69cc6"
+  },
+  "adoption": {
+    "old_launch_metadata_exactly_preserved": true,
+    "old_fingerprint": "6888d10527fcb6fbc169a3c41ab200228d1a1f02d9f4d380e347ba3efe1575bb",
+    "new_fingerprint": "05cc0885508d4f323a867552eba0e71a3c8ca2cc72e4c15137cf2e0870cb3916",
+    "nonfailure_configuration_equal": true,
+    "nonfailure_asset_metadata_equal": true,
+    "original_paper_environment": false,
+    "legacy_configuration": "configs/verified_support_time_limit_legacy.toml",
+    "legacy_sha256": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+    "adopted_configuration": "configs/verified_support.toml",
+    "adopted_sha256": "008b2d42d0002bad222017a507517aa0c2482426cf2363d659cee075c0fe8fea",
+    "running_baseline_protocol_changed": false
+  },
+  "semantics": {
+    "default_restore_config": "configs/verified_support.toml",
+    "historical_mode": "time_limit_only",
+    "new_mode": "failure_reset_v1",
+    "student_dimensions": 160,
+    "policy_actions": 17,
+    "fallback_or_assisted_success_counted": false,
+    "terminal_reasons": {
+      "1": "fallen: floor contact or full bounding sphere below table",
+      "2": "beyond conservative contact reach plus object radius"
+    },
+    "persistence": "two consecutive policy boundary detections; first cause retained",
+    "within_bound_guarantees_reachability": false,
+    "reset_spawn_and_settling_unchanged": true,
+    "physics_gains_limits_rewards_unchanged": true,
+    "production_in_episode_object_pose_or_velocity_rewrites": false
+  },
+  "validation": {
+    "full_cpu_cuda": "219 passed, 16 existing Warp conversion warnings in 299.60s",
+    "final_cpu_learning_evaluation_smoke_ui": "30 passed, 1 CUDA skipped in 7.71s",
+    "ruff": "passed",
+    "cpu237": {
+      "accepted": 237,
+      "false_failures": 0,
+      "wall_seconds": 71.42606922099367
+    },
+    "warp4096": {
+      "scope": "Validate optional assistance as terminal failure + ordinary reset.\n\nThe Warp branch deliberately constructs lost-object test fixtures. They are\nvalidation setup, not training trajectories or production-time rescue writes.\nAll object variants remain in the distribution and use the original settling\nacceptance when starting a fresh episode.\n",
+      "backend": "warp",
+      "variants": 237,
+      "contact_reach_outer_bound_m": 1.7591462761190853,
+      "object_radius_max_m": 0.37699321434634975,
+      "configuration_sha256": "336229d65b0cc67810997713d2e958a8343c95e013047b9a8e56d85203d69cc6",
+      "script_sha256": "bcd929d54ed67f1f454cad4830708e968c75336dca0b649dcaab37b83ffd992e",
+      "learned_policy": false,
+      "results": [
+        {
+          "policy_step": 1,
+          "new_failures": 0,
+          "fallen": 0,
+          "unreachable": 0,
+          "healthy_cohort_failures": 0,
+          "unselected_worlds_preserved_exactly": true
+        },
+        {
+          "policy_step": 2,
+          "new_failures": 2731,
+          "fallen": 1366,
+          "unreachable": 1365,
+          "healthy_cohort_failures": 0,
+          "unselected_worlds_preserved_exactly": true
+        }
+      ],
+      "worlds": 4096,
+      "accepted_initial_worlds": 4096,
+      "fallen_worlds": 1366,
+      "unreachable_worlds": 1365,
+      "healthy_worlds": 1365,
+      "all_variants_retained": true,
+      "continued_after_resets": true,
+      "wall_seconds": 1577.398541683011
+    },
+    "ppo16": {
+      "progress": {
+        "iterations": 4,
+        "transitions": 2048,
+        "episodes": 16,
+        "successful_episodes": 0,
+        "failed_episodes": 16,
+        "fallen_episodes": 0,
+        "unreachable_episodes": 0
+      },
+      "stage": "finished",
+      "last_reset_wall_seconds": 47.71072803201969,
+      "learned_performance_claim": false
+    },
+    "browser": {
+      "new_run_rule_visible": true,
+      "failure_counts_visible": true,
+      "reset_cost_visible": true,
+      "baseline_original_rule_visible": true,
+      "page_errors": []
+    }
+  },
+  "physical_reset_demo": {
+    "scope": "Record a physical push, failure termination and an explicitly labelled reset.\n\nThis is an open-hand reset diagnostic, not a learned policy. One documented\nvelocity impulse pushes the object; no object states are written again until\nthe episode has terminated and the ordinary reset starts a new episode.\n",
+    "failure": "fallen",
+    "events": [
+      {
+        "time": 0.588,
+        "episode": 1,
+        "reason": "fallen",
+        "success": false
+      }
+    ],
+    "new_episode": 2,
+    "settled_before_new_episode": true,
+    "reset_wall_seconds": 0.19484616900444962,
+    "impulse_delta_v_m_s": [
+      0.0,
+      2.8,
+      0.0
+    ],
+    "learned_policy": false,
+    "assisted_success_count": 0,
+    "script_sha256": "e2ed3956421ec4bdc74b185d1d4cd78ca10e96d8061b416ea620122f2269df81",
+    "video_sha256": "e1bd955b613d5926cc9280880d8e8e285b5d036fe57d9137d7b48e20efb5f118",
+    "video_bytes": 47460
+  },
+  "frozen_teacher_diagnostic": {
+    "source_run": "runs/warp_teacher_monitored_gpu0_20261026_v1",
+    "training_progress": {
+      "iterations": 56,
+      "transitions": 7340032,
+      "episodes": 57344,
+      "successful_episodes": 1
+    },
+    "episodes": [
+      {
+        "episode": 0,
+        "world": 0,
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 1,
+        "world": 1,
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 2,
+        "world": 2,
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 3,
+        "world": 3,
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 4,
+        "world": 4,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 5,
+        "world": 5,
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 6,
+        "world": 6,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 7,
+        "world": 7,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 8,
+        "world": 8,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 9,
+        "world": 9,
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 10,
+        "world": 10,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      },
+      {
+        "episode": 11,
+        "world": 11,
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "success": false,
+        "attempts": 0,
+        "seconds_to_success_or_timeout": 30.0
+      }
+    ],
+    "success_rate": 0.0,
+    "objects": [
+      "004_sugar_box",
+      "013_apple",
+      "025_mug"
+    ],
+    "scale": 1.0,
+    "nominal_repeated_conditions": true,
+    "arm_lift_transitions": 0,
+    "claims": "small independent deterministic-action diagnostic; not full-distribution benchmark or score bug proof"
+  },
+  "known_limits": [
+    "Current legacy baseline is not hot-switched to a new task protocol.",
+    "New reset mode has no long-budget learned result; PPO16 is only an implementation smoke run.",
+    "In-table retreat/reacquisition is still a CPU prototype without learned closed-loop Warp acceptance.",
+    "The conservative outer reach bound does not certify inner-workspace IK/collision feasibility.",
+    "Exact author reset/splits/scales/hyperparameters remain unpublished.",
+    "Reset settling cost is significant; shared-GPU elapsed times are not isolated throughput measurements."
+  ],
+  "artifact_sha256": {
+    "runs/failure_reset_20261026_v1/browser_failure_ui_check.json": "cb4f1e183a8bb4a40abc884943b7dd860fa437e66b89d97ae036be71c7576fcd",
+    "runs/failure_reset_20261026_v1/cpu237/assets.json": "c7f738de228845f6a1342ec79a2b56d9c777b5930157d96f44b1f1540920423c",
+    "runs/failure_reset_20261026_v1/cpu237/configuration.json": "15b1d0dcb2ec620552c7445dee5aaef18129daa0767b55ce9aaeb3b222301eca",
+    "runs/failure_reset_20261026_v1/cpu237/report.json": "ad986741a134787cdb3ebe94425229f0a0dfe35ae1b1603d5682a8adf2d83cc3",
+    "runs/failure_reset_20261026_v1/cpu237/source_at_run/scripts/check_failure_reset.py": "dd3ffd4a3d85887b7a53a71551de8a9c9b6341cde6721f38670d16b2f5d314f9",
+    "runs/failure_reset_20261026_v1/cpu237/source_at_run/src/boya_blind_grasp/episode_failure.py": "2ff3439df34aecb1d5612d9115515e7b51d000fd30ba8e02c06fc04bb5447902",
+    "runs/failure_reset_20261026_v1/cpu237/source_at_run/src/boya_blind_grasp/episode_failure_device.py": "980f6decd8009d001f85f8fb604b4b3728cd0c651a01b0348c1e3a2dffed9bc9",
+    "runs/failure_reset_20261026_v1/cpu237/source_at_run/src/boya_blind_grasp/learning.py": "b9f5750ac4217f8746928a8c44668731f3e8dae4c9438b536bdfe5dd1596d4e0",
+    "runs/failure_reset_20261026_v1/cpu237/source_at_run/src/boya_blind_grasp/task.py": "a0659dd25ea0b60d19bda02aac28f41ee0bf14e30584676a6ebec6b7d6430963",
+    "runs/failure_reset_20261026_v1/cpu237/source_at_run/src/boya_blind_grasp/warp_task.py": "1cc3ba6fa7fa8438ce90bee244774f010ad84b0ee37ceef3c745210433dc08e9",
+    "runs/failure_reset_20261026_v1/cpu237.log": "e3c48a8cdc652e1aa11cdebf6f0207419e035d8b8bb15aab4c5345ead567150f",
+    "runs/failure_reset_20261026_v1/cpu_targeted.log": "81c5ccc26b6094ac5780bd297152c9b43847aaf6eff8d96c09b4a53868e5fd4a",
+    "runs/failure_reset_20261026_v1/cpu_targeted_v2.log": "b2a19cca0e597b8ef4b2a0edd45542b7a760b4f20f0f654a5ce45036deadd920",
+    "runs/failure_reset_20261026_v1/cuda_targeted.log": "2350e0aa82da1aa444f819fb2e731bfa0bb000e4c4b205a4d8df107b923a26e0",
+    "runs/failure_reset_20261026_v1/cuda_targeted_v2.log": "f9373db5a9fb44454e9580f797a4e0c13957277aeaf5e45902037bbbf1e7aa0f",
+    "runs/failure_reset_20261026_v1/default_adoption.json": "27be2f5a2813daf34fc0525faf7fe9af0de7b5e6d867c5b626d07ec85b488caa",
+    "runs/failure_reset_20261026_v1/final_cpu_checks.log": "81c17f49d82be8669f0ebbe6cb1fa011c03089eca76aabda6e17c060d51d330c",
+    "runs/failure_reset_20261026_v1/final_cpu_checks_v2.log": "b188053c548c9be8be963c03272c85414475a7ddac305710936ad8a33bc84879",
+    "runs/failure_reset_20261026_v1/final_evaluation_tests.log": "a9333f7f803f64919adb717287c970bb72dab70071482f1cd234856c6b4d2c75",
+    "runs/failure_reset_20261026_v1/final_evaluation_tests_v2.log": "c04588a52508559d232bb34636c416777d21202247d7ccaf1b494b9456115e2a",
+    "runs/failure_reset_20261026_v1/frozen_policy_evaluation/checkpoint_progress.json": "6fcc2ac6edc941bef2f22f37a73b285d21c721740ddffd2ec72a04309c4a93d0",
+    "runs/failure_reset_20261026_v1/frozen_policy_evaluation/evaluate.log": "6bac60b9d90eb44f6f44d89a3780782e2ed53c5969f01dfa19a8d219e9d61b42",
+    "runs/failure_reset_20261026_v1/frozen_policy_evaluation/frozen_teacher.pt": "a9b9c4357e0557c2d7b9948a6e62609b307cde3e0950262b3a52035e5461a1a2",
+    "runs/failure_reset_20261026_v1/frozen_policy_evaluation/original_configuration.toml": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+    "runs/failure_reset_20261026_v1/frozen_policy_evaluation/result/assets.json": "478b6c6e6ce74e13aaab811b1c4a359555e9e8b0382425f7b58db689743a8b96",
+    "runs/failure_reset_20261026_v1/frozen_policy_evaluation/result/configuration.json": "be88cd0e65711d6c8cc14f6679db34ee968a1be2ceda5dc8416d7f3abd05d37f",
+    "runs/failure_reset_20261026_v1/frozen_policy_evaluation/result/evaluation.json": "8ed2c6fa17bdb4e8ac1ee50d6c5ce64912e4c302384bc78ce26a5a34f657101a",
+    "runs/failure_reset_20261026_v1/full_cuda_tests.log": "2aa4b9f09346c6e4acaf75af6d03da5ef3c2d80e227aa30406ea33cb0eac2cc0",
+    "runs/failure_reset_20261026_v1/natural_demo/model.mjb": "7bc5c75c3e99c5ed6cdb1f8e0ebc164b56661f8aeed27566f741d5136b86612e",
+    "runs/failure_reset_20261026_v1/natural_demo/preview.jpg": "8aa83da3dba7c5c51b5fa89777868f6102fb7b5c0cec5b002cd20c84d28b307e",
+    "runs/failure_reset_20261026_v1/natural_demo/report.json": "162a1ee2c4a6af2c97316757f95ac2846011a919dcb856b39195756cf54060b2",
+    "runs/failure_reset_20261026_v1/natural_demo/reset_demo.mp4": "e1bd955b613d5926cc9280880d8e8e285b5d036fe57d9137d7b48e20efb5f118",
+    "runs/failure_reset_20261026_v1/natural_demo/source_at_run/configs/failure_reset_candidate.toml": "336229d65b0cc67810997713d2e958a8343c95e013047b9a8e56d85203d69cc6",
+    "runs/failure_reset_20261026_v1/natural_demo/source_at_run/scripts/record_failure_reset.py": "e2ed3956421ec4bdc74b185d1d4cd78ca10e96d8061b416ea620122f2269df81",
+    "runs/failure_reset_20261026_v1/natural_demo/source_at_run/src/boya_blind_grasp/episode_failure.py": "2ff3439df34aecb1d5612d9115515e7b51d000fd30ba8e02c06fc04bb5447902",
+    "runs/failure_reset_20261026_v1/natural_demo/source_at_run/src/boya_blind_grasp/task.py": "a0659dd25ea0b60d19bda02aac28f41ee0bf14e30584676a6ebec6b7d6430963",
+    "runs/failure_reset_20261026_v1/natural_demo/trajectory.npz": "6d8b1c72fb55b79f368bcd1a7054275b66e6c256b2c952031ed385b9889d9563",
+    "runs/failure_reset_20261026_v1/natural_demo.log": "1210dc6424fe24b576d081bb8bf3920e14a83668a6dbe868a8ebb8a4cb681bf1",
+    "runs/failure_reset_20261026_v1/ppo16/assets.json": "c7f738de228845f6a1342ec79a2b56d9c777b5930157d96f44b1f1540920423c",
+    "runs/failure_reset_20261026_v1/ppo16/configuration.json": "bcf4a507bfe0bbb206987162bfa0f03fad07db0c9f7edacb560445b8f83b03a6",
+    "runs/failure_reset_20261026_v1/ppo16/latest.pt": "ad48d3dd6e078350639910e3566b24fa5625f8d3d47e100b48de79ddb452a3b7",
+    "runs/failure_reset_20261026_v1/ppo16/metrics.jsonl": "deee81765314ca12c854db4e6b45c6d4cc0a738b2e2d2ea7b43e66efb772bc05",
+    "runs/failure_reset_20261026_v1/ppo16/per_variant_training_outcomes.json": "dcdf7edb98d432c586a8dcd036a25891a25cf95e7ea100abbd000cd64bea45d2",
+    "runs/failure_reset_20261026_v1/ppo16/protocol.json": "22136082ef6bfa4bacaa067687e777ac7a4b1bf74d744a04f054a189d2beb6ec",
+    "runs/failure_reset_20261026_v1/ppo16/status.json": "1b742f9cd36211329963e806171b68cc42f9fc6513a7f981e52f0ebfadaeb6da",
+    "runs/failure_reset_20261026_v1/ppo16.log": "3df30c09b644990f001578adf9ce0dda279612846c519c9851ed972c7e85d347",
+    "runs/failure_reset_20261026_v1/warp4096/assets.json": "c7f738de228845f6a1342ec79a2b56d9c777b5930157d96f44b1f1540920423c",
+    "runs/failure_reset_20261026_v1/warp4096/configuration.json": "15b1d0dcb2ec620552c7445dee5aaef18129daa0767b55ce9aaeb3b222301eca",
+    "runs/failure_reset_20261026_v1/warp4096/report.json": "093f14632af5d5df218a68d76c2241b23b826bf1a3c227fc41dc4c2e126c1afd",
+    "runs/failure_reset_20261026_v1/warp4096/source_at_run/scripts/check_failure_reset.py": "bcd929d54ed67f1f454cad4830708e968c75336dca0b649dcaab37b83ffd992e",
+    "runs/failure_reset_20261026_v1/warp4096/source_at_run/src/boya_blind_grasp/episode_failure.py": "2ff3439df34aecb1d5612d9115515e7b51d000fd30ba8e02c06fc04bb5447902",
+    "runs/failure_reset_20261026_v1/warp4096/source_at_run/src/boya_blind_grasp/episode_failure_device.py": "980f6decd8009d001f85f8fb604b4b3728cd0c651a01b0348c1e3a2dffed9bc9",
+    "runs/failure_reset_20261026_v1/warp4096/source_at_run/src/boya_blind_grasp/learning.py": "b9f5750ac4217f8746928a8c44668731f3e8dae4c9438b536bdfe5dd1596d4e0",
+    "runs/failure_reset_20261026_v1/warp4096/source_at_run/src/boya_blind_grasp/task.py": "a0659dd25ea0b60d19bda02aac28f41ee0bf14e30584676a6ebec6b7d6430963",
+    "runs/failure_reset_20261026_v1/warp4096/source_at_run/src/boya_blind_grasp/warp_task.py": "1cc3ba6fa7fa8438ce90bee244774f010ad84b0ee37ceef3c745210433dc08e9",
+    "runs/failure_reset_20261026_v1/warp4096.log": "52bfda3c251ecf865387ba74321001a5b56fcaad58982198662c29e01623f4c1"
+  }
+}

@@ -122,6 +122,10 @@ function render(){
   $('facts').innerHTML=facts.map(([k,v])=>`<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
   const armMode=c.task?.arm_reach_mode||'initial_estimate';
   $('facts').innerHTML+=`<div><span>臂的物体位置估计</span><strong>${armMode==='tracked_estimate_v1'?'实时追踪对照（偏离论文训练）':'固定初始估计（论文训练机制）'}</strong></div>`;
+  const failureMode=c.task?.failure_end_mode||'time_limit_only';
+  $('facts').innerHTML+=`<div><span>回合复位规则</span><strong>${failureMode==='failure_reset_v1'?'掉落 / 确认不可达结束后复位（独立适配）':'原时限复位'}</strong></div>`;
+  if(failureMode==='failure_reset_v1')$('facts').innerHTML+=`<div><span>失败原因累计</span><strong>掉落 ${num(p.fallen_episodes||0)} · 不可达 ${num(p.unreachable_episodes||0)}</strong></div>`;
+  if(typeof latest.reset_wall_seconds==='number')$('facts').innerHTML+=`<div><span>最近更新的复位开销</span><strong>${num(latest.reset_wall_seconds,1)} s · ${num(latest.reset_calls)} 批 / ${num(latest.reset_worlds)} 世界</strong></div>`;
   $('raw').textContent=JSON.stringify({protocol:pr,configuration:c,status:s.status,monitor:mon},null,2);
   $('footer').textContent=`${s.run_path} · 每次更新保存 latest.pt，每 25 次更新保留一个节点 · 原始日志：metrics.jsonl · 独立评估${s.evaluation?'已有记录':'尚无记录'}`;
   updateCharts();updateClips();updateObjects();

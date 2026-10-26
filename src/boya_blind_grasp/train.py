@@ -92,6 +92,12 @@ def evaluate(env, checkpoint_path, episodes, output):
                         "seconds_to_success_or_timeout": min(float(times[world]), 30.0),
                     }
                 )
+                if "failure_reason" in info:
+                    reason = int(info["failure_reason"][world])
+                    records[-1]["end_reason"] = ("success" if info["success"][world]
+                                                   else {0: "time_limit", 1: "fallen",
+                                                         2: "unreachable"}[reason])
+                    records[-1]["episode_seconds"] = min(float(times[world]), 30.)
             if len(records) >= episodes:
                 break
             ah *= (~completed)[None, :, None]
@@ -140,7 +146,8 @@ def task_smoke(env, seconds, output):
     action[:, :16] = torch.tensor(fingers, device=env.device)
     for step in range(int(np.ceil(seconds / 0.084))):
         action[:, -1] = 0.8 if 3 <= step * 0.084 < 6 else 0
-        obs, reward, _, done, info = env.step(action)
+        obs, reward, terminated, truncated, info = env.step(action)
+        done = terminated | truncated
         if not all(bool(torch.isfinite(value).all()) for value in (*obs.values(), reward)):
             raise FloatingPointError("Non-finite task diagnostic")
         if "coverage" in info:

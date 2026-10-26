@@ -12,6 +12,7 @@ from torch import nn
 from .arm_reaching import arm_reach_mode
 from .collision_proxies import proxy_mode
 from .contact_model import normal_contact_profile
+from .episode_failure import FailureEnd
 from .mesh_normals import polygon_normal_mode
 from .networks import Student, Teacher, decode_action, distillation_loss
 from .robot import FINGER_JOINTS, integrator_mode, mimic_constraint_mode
@@ -53,6 +54,8 @@ class CPUVectorTask:
             "success": torch.tensor([item[4]["success"] for item in results]),
             "attempts": torch.tensor([item[4]["attempts"] for item in results]),
         }
+        if self.envs[0].failure_settings.enabled:
+            info["failure_reason"] = torch.tensor([item[4]["failure_reason"] for item in results])
         return self.observations(), reward, terminated, truncated, info
 
 
@@ -85,6 +88,19 @@ class Progress:
     transitions: int = 0
     episodes: int = 0
     successful_episodes: int = 0
+    failed_episodes: int = 0
+    fallen_episodes: int = 0
+    unreachable_episodes: int = 0
+
+    def record_episodes(self, done, info):
+        self.episodes += int(done.sum())
+        self.successful_episodes += int((done & info["success"]).sum())
+        self.failed_episodes += int((done & ~info["success"]).sum())
+        if "failure_reason" in info:
+            # End-reason counts include a later drop after an already achieved
+            # success; success itself retains the task's original latched meaning.
+            self.fallen_episodes += int((done & (info["failure_reason"] == 1)).sum())
+            self.unreachable_episodes += int((done & (info["failure_reason"] == 2)).sum())
 
 
 class TeacherPPO:
@@ -168,8 +184,7 @@ class TeacherPPO:
             ):
                 records[key].append(item.clone())
             self.progress.transitions += self.env.worlds
-            self.progress.episodes += int(done.sum())
-            self.progress.successful_episodes += int((done & info["success"]).sum())
+            self.progress.record_episodes(done, info)
             keep = (~done)[None, :, None]
             self.actor_hidden, self.critic_hidden = ah * keep, ch * keep
             self.starts = done
@@ -323,8 +338,7 @@ class OnlineDAgger:
                 ch * (~done)[None, :, None],
             )
             self.progress.transitions += self.env.worlds
-            self.progress.episodes += int(done.sum())
-            self.progress.successful_episodes += int((done & info["success"]).sum())
+            self.progress.record_episodes(done, info)
             self.observation = self.env.reset(done) if bool(done.any()) else following
 
     def update(self):
@@ -398,6 +412,10 @@ def save_checkpoint(path, env, kind, model, optimizer, progress, seed, **extra):
 def load_checkpoint(path, env, *, require_same_assets=True):
     # Checkpoints are locally generated training artifacts; never load unknown pickles.
     checkpoint = torch.load(path, map_location=env.device, weights_only=False)
+    if (FailureEnd.from_task(checkpoint["configuration"]["task"]).metadata()
+            != FailureEnd.from_task(env.config["task"]).metadata()
+            or checkpoint["assets"].get("failure_end") != env.bank.metadata.get("failure_end")):
+        raise ValueError("Checkpoint episode failure termination differs from current task")
     if (arm_reach_mode(checkpoint["configuration"]["task"])
             != arm_reach_mode(env.config["task"])
             or checkpoint["assets"].get("arm_reach_mode", "initial_estimate")

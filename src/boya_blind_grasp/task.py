@@ -21,6 +21,7 @@ from .collision_proxies import CollisionProxies, proxy_mode
 from .contact_model import configure_normal_contacts, normal_contact_profile
 from .control import GraspFSM, PalmController, Phase, VelocityTarget, velocity_reference_correction
 from .datasets import sha256
+from .episode_failure import REASONS, FailureEnd, FailureRegion
 from .mesh_normals import configure_polygon_normals, polygon_normal_mode
 from .observations import JointHistory, PosturePrior
 from .robot import (
@@ -53,6 +54,7 @@ def load_config(path=None):
     spawn_clearance(task)
     spawn_orientation(task)
     arm_reach_mode(task)
+    FailureEnd.from_task(task)
     coverage_contact_mode(task)
     mimic_constraint_mode(config["simulation"])
     integrator_mode(config["simulation"])
@@ -290,6 +292,7 @@ class ObjectBank:
         )
         contact_mode = coverage_contact_mode(self.config["task"])
         reach_metadata = arm_reach_metadata(self.config["task"])
+        failure_metadata = FailureEnd.from_task(self.config["task"]).metadata()
         self.fingerprint = hashlib.sha256(
             (xml + json.dumps(wrist_constraints, sort_keys=True)
              + ("support_v1" if self.config["simulation"].get(
@@ -303,7 +306,8 @@ class ObjectBank:
              + (("reference_rigid_v1" if contact_report["mode"] == "reference_rigid_v1"
                  else json.dumps(contact_report, sort_keys=True)) if contact_report else "")
              + (integrator if integrator != "implicitfast" else "")
-             + (json.dumps(reach_metadata, sort_keys=True) if reach_metadata else "")).encode()
+             + (json.dumps(reach_metadata, sort_keys=True) if reach_metadata else "")
+             + (json.dumps(failure_metadata, sort_keys=True) if failure_metadata else "")).encode()
         ).hexdigest()
         self.metadata = {
             "object_dataset": dataset,
@@ -341,6 +345,8 @@ class ObjectBank:
             self.metadata.update(support_metadata)
         if reach_metadata:
             self.metadata.update(reach_metadata)
+        if failure_metadata:
+            self.metadata.update(failure_metadata)
         if contact_mode != "hand_midpoint_v1":
             self.metadata["coverage_contact_mode"] = contact_mode
         if integrator != "implicitfast":
@@ -369,6 +375,9 @@ class PaperTaskEnv:
         self.model.opt.timestep = self.task["physics_dt"]
         self.data = mujoco.MjData(self.model)
         self.index = RobotIndex(self.model)
+        self.failure_settings = FailureEnd.from_task(self.task)
+        if self.failure_settings.enabled:
+            self.failure_region = FailureRegion.from_bank(bank)
         self.link_weights = bank.link_weights.copy()
         self.robot_act = np.r_[self.index.palm_act, self.index.finger_act]
         self.robot_qpos = np.r_[self.index.palm_qpos, self.index.finger_qpos]
@@ -531,6 +540,9 @@ class PaperTaskEnv:
         self.elapsed = self.hold_time = 0.0
         self.physics_steps = self.hold_steps = 0
         self.success = self.engaged = False
+        if self.failure_settings.enabled:
+            self.failure_elapsed = 0.
+            self.failure_pending = self.failure_reason = 0
         self.attempts = 0
         self.fsm = GraspFSM(self.task["gamma_low"], self.task["gamma_high"])
         self.palm_command = self.data.ctrl[self.index.palm_act].copy()
@@ -589,6 +601,25 @@ class PaperTaskEnv:
             ].astype(np.float32),
         }
 
+    def update_failure_end(self):
+        if not self.failure_settings.enabled:
+            return False
+        floor = self.model.geom("floor").id
+        on_floor = any(c.dist <= 0 and (
+            (int(c.geom1) == floor and self.model.geom_bodyid[c.geom2] == self.index.object_body)
+            or (int(c.geom2) == floor and self.model.geom_bodyid[c.geom1] == self.index.object_body)
+        ) for c in self.data.contact)
+        found = int(self.failure_region.classify_numpy(
+            self.data.xpos[self.index.object_body],
+            self.failure_region.object_radii[self.variant_index], self.failure_settings, on_floor))
+        self.failure_elapsed = (self.failure_elapsed + self.policy_dt
+                                if found and self.failure_pending
+                                else self.policy_dt if found else 0.)
+        self.failure_pending = (self.failure_pending or found) if found else 0
+        if found and self.failure_elapsed + 1e-6 >= self.failure_settings.persistence_seconds:
+            self.failure_reason = self.failure_pending
+        return self.failure_reason != 0
+
     def step(self, action, *, observer=None):
         if not self.reset_ready:
             raise ResetNotSettledError("Reset has not produced an accepted initial state")
@@ -600,6 +631,8 @@ class PaperTaskEnv:
         )
         if self.elapsed >= duration:
             raise RuntimeError("Episode ended; reset before stepping")
+        if self.failure_settings.enabled and self.failure_reason:
+            raise RuntimeError("Episode failed; reset before stepping")
         reward_dt = min(self.policy_dt, duration - self.elapsed)
         target = self.prior.project(action[:16]) if self.prior else action[:16]
         target = np.clip(target, self.index.finger_limits[:, 0], self.index.finger_limits[:, 1])
@@ -690,4 +723,9 @@ class PaperTaskEnv:
             "wrist_limit_violation_rad": wrist_violation,
             **self.config["provenance"],
         }
-        return self.observations(), reward, False, self.elapsed >= duration, info
+        terminated = self.update_failure_end()
+        if self.failure_settings.enabled:
+            info["failure_reason"] = self.failure_reason
+            info["failure_reason_name"] = REASONS[self.failure_reason]
+        return (self.observations(), reward, terminated,
+                self.elapsed >= duration and not terminated, info)

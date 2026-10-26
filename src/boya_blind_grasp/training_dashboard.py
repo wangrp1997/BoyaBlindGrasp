@@ -105,7 +105,8 @@ class Dashboard:
         points = curve_points(rows)
         latest = rows[-1] if rows else {}
         progress = {key: latest.get(key, 0) for key in (
-            "iterations", "transitions", "episodes", "successful_episodes"
+            "iterations", "transitions", "episodes", "successful_episodes",
+            "failed_episodes", "fallen_episodes", "unreachable_episodes",
         )}
         status_progress = status.get("progress") or {}
         if status_progress.get("iterations", -1) >= progress["iterations"]:

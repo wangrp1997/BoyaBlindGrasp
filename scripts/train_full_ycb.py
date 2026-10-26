@@ -144,6 +144,7 @@ def main():
             "palm_ik_reference": palm_reference,
             "arm_reach_mode": config["task"].get("arm_reach_mode", "initial_estimate"),
             "arm_tracking_is_paper_training": False,
+            "failure_end": bank.metadata.get("failure_end"),
             "per_substep_wrist_trace": args.trace_wrist,
             "video_monitoring": {
                 "enabled": args.monitor_video, "seconds": args.video_seconds,
@@ -199,8 +200,11 @@ def main():
         diagnostics = []
         contact_diagnostics = []
         substep_diagnostics = []
+        reset_diagnostics = []
         variant_episodes = torch.zeros(len(bank.variants), dtype=torch.long, device=env.device)
         variant_successes = torch.zeros_like(variant_episodes)
+        variant_fallen = torch.zeros_like(variant_episodes)
+        variant_unreachable = torch.zeros_like(variant_episodes)
 
         def monitored_step(action):
             nonlocal step_count, last_action, before_step
@@ -223,6 +227,11 @@ def main():
                     env.variant_index[done & info["success"]], minlength=len(bank.variants)
                 )
             )
+            if "failure_reason" in info:
+                for counter, reason in ((variant_fallen, 1), (variant_unreachable, 2)):
+                    counter.add_(torch.bincount(
+                        env.variant_index[done & (info["failure_reason"] == reason)],
+                        minlength=len(bank.variants)))
             mimic = torch.stack([(env.qpos[:, c] - env.qpos[:, p]).abs().max() for c, p in pairs])
             diagnostic = (
                 torch.stack(
@@ -265,7 +274,13 @@ def main():
 
         def monitored_reset(*reset_args, **reset_kwargs):
             set_status("settling_reset", progress=asdict(trainer.progress))
+            reset_started = time.monotonic()
             result = original_reset(*reset_args, **reset_kwargs)
+            mask = reset_args[0] if reset_args else reset_kwargs.get("mask")
+            reset_diagnostics.append({
+                "seconds": time.monotonic() - reset_started,
+                "worlds": int(mask.sum()) if mask is not None else env.worlds,
+            })
             set_status("collecting", progress=asdict(trainer.progress))
             return result
 
@@ -275,6 +290,7 @@ def main():
                 diagnostics.clear()
                 contact_diagnostics.clear()
                 substep_diagnostics.clear()
+                reset_diagnostics.clear()
                 iteration_started = time.monotonic()
                 rollout = trainer.collect()
                 set_status("updating_PPO", iteration=iteration + 1)
@@ -293,6 +309,9 @@ def main():
                         zip(diagnostic_names, sampled.max(0).tolist())
                     ),
                     "memory": memory(env.device),
+                    "reset_calls": len(reset_diagnostics),
+                    "reset_worlds": sum(row["worlds"] for row in reset_diagnostics),
+                    "reset_wall_seconds": sum(row["seconds"] for row in reset_diagnostics),
                 }
                 if substep_diagnostics:
                     record["substep_diagnostics_max"] = {
@@ -317,11 +336,15 @@ def main():
                             "scale": v.scale,
                             "episodes": int(episodes),
                             "successful_episodes": int(successes),
+                            "fallen_episodes": int(fallen),
+                            "unreachable_episodes": int(unreachable),
                         }
-                        for v, episodes, successes in zip(
+                        for v, episodes, successes, fallen, unreachable in zip(
                             bank.variants,
                             variant_episodes.cpu().tolist(),
                             variant_successes.cpu().tolist(),
+                            variant_fallen.cpu().tolist(),
+                            variant_unreachable.cpu().tolist(),
                             strict=True,
                         )
                     ],
