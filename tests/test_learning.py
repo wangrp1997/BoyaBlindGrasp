@@ -1,3 +1,5 @@
+import copy
+
 import numpy as np
 import pytest
 
@@ -169,6 +171,24 @@ def test_checkpoint_rejects_a_different_normal_contact_profile(object_bank, tmp_
     load_checkpoint(path, env)
     env.config["simulation"]["normal_contact_profile"] = "reference_rigid_v1"
     with pytest.raises(ValueError, match="normal contact profile"):
+        load_checkpoint(path, env, require_same_assets=False)
+
+
+def test_resolved_contact_checkpoint_rejects_a_different_timestep(object_bank, tmp_path):
+    from boya_blind_grasp.learning import load_checkpoint
+    from boya_blind_grasp.task import ObjectBank
+
+    config = copy.deepcopy(object_bank.config)
+    config["simulation"].update(
+        integrator="discrete", normal_contact_profile="discrete_resolved_v1")
+    bank = ObjectBank(tmp_path, config)
+    env = CPUVectorTask(bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    path = tmp_path / "resolved.pt"
+    trainer.save(path)
+    load_checkpoint(path, env)
+    env.config["task"].update(physics_dt=0.0005, policy_steps=168)
+    with pytest.raises(ValueError, match="contact timestep"):
         load_checkpoint(path, env, require_same_assets=False)
 
 

@@ -1,4 +1,6 @@
-# Verified stable-support reconstruction profile; original author reset is unpublished.
+# Adopted reconstruction contact profile after the 2026-10-26 CPU/CUDA and 4096-world audit.
+# Original YCB source files and legacy physical body parameters are retained.
+# Rigid-ratio coupling on verified-support reconstruction; original author reset is unpublished.
 # Retains all YCB models/scales; replaces random initial roll/pitch with observed table poses.
 # Known paper choices are fixed below. All unpublished choices are identified.
 [provenance]
@@ -9,10 +11,10 @@ unpublished = ["table geometry", "object instance split", "object scales", "rand
 
 [task]
 spawn_orientation = "verified_support_pose_v1"
-support_pose_catalog = "references/ycb_support_poses_2026-10-25.json"
+support_pose_catalog = "references/ycb_reference_normal_support_poses_2026-10-26.json"
 palm_ik_reference = "command_margin" # UR/Boya adaptation; arm integration unpublished in paper.
-physics_dt = 0.001 # Boya mimic adaptation; paper: 0.004
-policy_steps = 84 # Preserve paper's 84 ms policy period.
+physics_dt = 0.0005 # Impact-resolution candidate; paper: 0.004
+policy_steps = 168 # Preserve paper's 84 ms policy period.
 episode_seconds = 10.0
 evaluation_seconds = 30.0
 history_frames = 5
@@ -91,13 +93,17 @@ lfmiddle = 1.0
 lfdistal = 1.0
 
 [simulation]
-integrator = "discrete" # Coupled constraints and implicit integration; physical dt unchanged.
-mimic_constraint_mode = "rigid_ratio_v1" # Preserve the URDF 1:1 relation under load.
+normal_contact_profile = "discrete_resolved_v1" # MuJoCo discrete resolved spring: tau=dt, damping ratio=1.
+mesh_polygon_normal_mode = "newell_v1" # MuJoCo #3691 / proposed PR #3692; multiccd retained.
+integrator = "discrete"
+mimic_constraint_mode = "rigid_ratio_v1" # Candidate numerical 1:1 coupling; not hardware calibration.
 warp_collision_kernel = "support_v1"
 contacts_per_world = 128
-constraints_per_world = 512
+constraints_per_world = 2048 # Multiple convex pieces create more simultaneous constraints.
 
 [objects]
+collision_representation = "coacd_v1"
+collision_proxy_manifest = "downloads/collision_proxies/source_hull_or_coacd_v1/manifest.json"
 collision_mesh_compilation = "all_convex_hulls_v1" # Compile every runtime-selectable collider.
 # Empty list means all available objects in the audited YCB Google 16k manifest.
 ids = []

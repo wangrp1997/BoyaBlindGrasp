@@ -444,6 +444,10 @@ def load_checkpoint(path, env, *, require_same_assets=True):
             or checkpoint["assets"].get("normal_contact_profile", "geom_defaults")
             != env.bank.metadata.get("normal_contact_profile", "geom_defaults")):
         raise ValueError("Checkpoint normal contact profile differs from current task")
+    if (normal_contact_profile(env.config["simulation"]) == "discrete_resolved_v1"
+            and checkpoint["configuration"]["task"]["physics_dt"]
+            != env.config["task"]["physics_dt"]):
+        raise ValueError("Checkpoint resolved normal contact timestep differs from current task")
     if (polygon_normal_mode(checkpoint["configuration"]["simulation"])
             != polygon_normal_mode(env.config["simulation"])
             or checkpoint["assets"].get("mesh_polygon_normal_mode", "compiled")

@@ -56,12 +56,39 @@ def test_normal_profile_is_versioned_and_preserves_other_physical_parameters(obj
         normal_contact_profile({"normal_contact_profile": "unknown"})
 
 
+def test_resolved_contact_requires_discrete_and_uses_the_actual_timestep(object_bank, tmp_path):
+    model, _ = loaded_block()
+    simulation = {"normal_contact_profile": "discrete_resolved_v1"}
+    model.opt.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+    with pytest.raises(ValueError, match="requires the discrete"):
+        configure_normal_contacts(model, simulation)
+    model.opt.integrator = mujoco.mjtIntegrator.mjINT_DISCRETE
+    model.opt.timestep = 0.0005
+    report = configure_normal_contacts(model, simulation)
+    np.testing.assert_array_equal(model.geom_solref[:, 0], 0.0005)
+    assert report["normal_solref"] == [0.0005, 1.0]
+    config = copy.deepcopy(object_bank.config)
+    config["simulation"].update(simulation, integrator="discrete")
+    resolved = ObjectBank(tmp_path, config)
+    config["simulation"]["normal_contact_profile"] = "reference_rigid_v1"
+    reference = ObjectBank(tmp_path, config)
+    assert resolved.fingerprint != reference.fingerprint
+    assert resolved.metadata["normal_contact_profile"] == "discrete_resolved_v1"
+    for key in ("body_mass", "body_inertia", "dof_armature", "dof_damping", "jnt_range",
+                "eq_solref", "eq_solimp", "actuator_gainprm", "actuator_biasprm",
+                "actuator_forcerange", "geom_friction", "geom_condim", "geom_solimp"):
+        np.testing.assert_array_equal(getattr(resolved.model, key), getattr(reference.model, key))
+
+
 @pytest.mark.skipif(os.environ.get("BOYA_TEST_CUDA") != "1", reason="Requires CUDA")
-def test_reference_profile_cpu_warp_carry_the_same_constant_load():
+@pytest.mark.parametrize("mode", ["reference_rigid_v1", "discrete_resolved_v1"])
+@pytest.mark.parametrize("dt", [0.001, 0.0005])
+def test_reference_profile_cpu_warp_carry_the_same_constant_load(mode, dt):
     from boya_blind_grasp.warp_backend import WarpPhysics
 
     model, data = loaded_block()
-    configure_normal_contacts(model, {"normal_contact_profile": "reference_rigid_v1"})
+    model.opt.timestep = dt
+    configure_normal_contacts(model, {"normal_contact_profile": mode})
     mujoco.mj_forward(model, data)
     physics = WarpPhysics(model, data, worlds=2,
                           collision_kernel=os.environ.get("BOYA_TEST_COLLISION_KERNEL", "legacy"))

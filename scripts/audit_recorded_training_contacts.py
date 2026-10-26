@@ -51,11 +51,13 @@ def main():
              for child, parent in MIMIC_JOINTS]
     categories = ["object_table", "hand_table", "hand_object", "hand_self"]
     report = {"scope": __doc__, "source_capture": str(args.capture),
-              "contact_stride_ms": args.contact_stride, "results": [],
+              "contact_stride_ms": args.contact_stride * config["task"]["physics_dt"] * 1000,
+              "results": [],
               "reward_rule_source": (
                   "device_contacts.contact_links: inner coverage requires object body"),
               "reward_limitations": [
-                  "Original per-world GPU coverage/reward was not retained in this capture.",
+                  "This geometry audit does not reconstruct GPU coverage/reward; see any "
+                  "separately saved reward_contact_boundaries.npz for that evidence.",
                   "CPU contacts below are geometry checks, not exact original GPU reward replay.",
                   "No penetration-depth cutoff is applied by the current coverage rule; "
                   "CAD and normal filters apply.",

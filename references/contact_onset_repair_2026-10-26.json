@@ -1,0 +1,2870 @@
+{
+  "date": "2026-10-26",
+  "scope": "Contact onset, fixed-input CPU/Warp CAD checks, and adopted 0.5 ms reconstruction after complete 4096-world acceptance.",
+  "adopted": true,
+  "sources": [
+    {
+      "url": "https://mujoco.readthedocs.io/en/stable/computation/index.html#integrators",
+      "use": "discrete refsafe resolved normal spring; not an original-paper or measured hardware setting"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "runs/contact_onset_gpu0_20261026_v1/protocol.json",
+      "sha256": "9e8c7fce6d68ba9eac74986f420172bb0fc8b4a78ae28e48d9529529cd11eaf5",
+      "report": {
+        "scope": "Record the first teacher rollout and measured rigid-contact onset at 1 ms.\n\nNo PPO update, action edits or physics changes. Records pre-integration state,\nthe controls/external forces actually used, resulting state, and GPU contact\ndepths at that pre-integration state. This is a new rollout, not a replay of a\nhistorical peak. Selected worlds retain their randomized physical model fields.\n",
+        "data_root": "/mnt/public/datasets/BoyaBlindGrasp",
+        "seed": 0,
+        "objects": [
+          "027_skillet",
+          "005_tomato_soup_can"
+        ],
+        "worlds": 4096,
+        "selected_worlds": [
+          14,
+          75,
+          92,
+          97,
+          167,
+          232,
+          264,
+          341,
+          342,
+          385,
+          391,
+          451,
+          551,
+          557,
+          615,
+          648,
+          692,
+          757,
+          819,
+          853,
+          860,
+          895,
+          916,
+          926,
+          986,
+          992,
+          998,
+          1101,
+          1153,
+          1190,
+          1212,
+          1265,
+          1276,
+          1310,
+          1339,
+          1432,
+          1481,
+          1503,
+          1616,
+          1644,
+          1654,
+          1682,
+          1735,
+          1756,
+          1818,
+          1855,
+          1856,
+          1874,
+          1918,
+          2004,
+          2021,
+          2079,
+          2098,
+          2113,
+          2175,
+          2188,
+          2206,
+          2309,
+          2339,
+          2430,
+          2493,
+          2496,
+          2523,
+          2590,
+          2713,
+          2747,
+          2785,
+          2967,
+          3044,
+          3067,
+          3248,
+          3251,
+          3262,
+          3267,
+          3290,
+          3311,
+          3345,
+          3369,
+          3609,
+          3615,
+          3635,
+          3677,
+          3758,
+          3764,
+          3868,
+          3883,
+          3905,
+          3945,
+          3992,
+          4011,
+          4018,
+          4058,
+          4070,
+          4088
+        ],
+        "variants": [
+          71,
+          69,
+          10,
+          69,
+          9,
+          69,
+          69,
+          71,
+          11,
+          9,
+          10,
+          11,
+          11,
+          70,
+          69,
+          11,
+          69,
+          69,
+          70,
+          71,
+          9,
+          9,
+          70,
+          71,
+          10,
+          71,
+          69,
+          10,
+          11,
+          10,
+          71,
+          10,
+          71,
+          10,
+          11,
+          69,
+          71,
+          11,
+          9,
+          71,
+          10,
+          9,
+          9,
+          70,
+          10,
+          71,
+          71,
+          11,
+          9,
+          11,
+          10,
+          69,
+          71,
+          70,
+          9,
+          10,
+          70,
+          70,
+          70,
+          9,
+          70,
+          11,
+          71,
+          71,
+          71,
+          69,
+          9,
+          11,
+          10,
+          70,
+          69,
+          9,
+          71,
+          10,
+          69,
+          9,
+          71,
+          11,
+          10,
+          70,
+          69,
+          69,
+          11,
+          71,
+          70,
+          71,
+          70,
+          10,
+          11,
+          70,
+          11,
+          10,
+          11,
+          69
+        ],
+        "physics_dt": 0.001,
+        "source_sha256": "52bcebe63b71ea2f4783649cbe78d6994cef291775a183be64e7b48137fcc934",
+        "PPO_updates": 0
+      }
+    },
+    {
+      "path": "runs/residual_onset_gpu0_20261026_v1/protocol.json",
+      "sha256": "ecc72ebd498a7a56af8dfbd37d33036c4a7a390fbcdc7deb8f147986fa30b4d6",
+      "report": {
+        "scope": "Record the first teacher rollout and measured rigid-contact onset at 1 ms.\n\nNo PPO update, action edits or physics changes. Records pre-integration state,\nthe controls/external forces actually used, resulting state, and GPU contact\ndepths at that pre-integration state. This is a new rollout, not a replay of a\nhistorical peak. Selected worlds retain their randomized physical model fields.\n",
+        "data_root": "/mnt/public/datasets/BoyaBlindGrasp",
+        "seed": 0,
+        "objects": [
+          "027_skillet",
+          "005_tomato_soup_can"
+        ],
+        "worlds": 4096,
+        "selected_worlds": [
+          757,
+          110,
+          3002
+        ],
+        "variants": [
+          69,
+          74,
+          130
+        ],
+        "physics_dt": 0.001,
+        "source_sha256": "e304a88b1c96f8f0f7eb1c96c45a43b76cb7c689faf4925574d0749bf11a5232",
+        "PPO_updates_between_rollouts": 2
+      }
+    },
+    {
+      "path": "runs/contact_window_recorded615_20261026_v1.json",
+      "sha256": "bd26156042ebcba581d77deea357f4a192dbdda0e4bd0d08003e41b5a70ed7b5",
+      "report": {
+        "scope": "Measure a fixed closed hand CAD/object pair throughout a saved CPU replay.\n\nBoth source surfaces are sampled at the stated spacing at every saved 1 ms\nstate. Axis-aligned bounding boxes only cull points certainly outside the other\nmesh. Reports surface intrusion, not global minimum translation distance.\n",
+        "capture": "runs/contact_onset_cpu_world615_20261026_v2/recorded_peak",
+        "trajectory": "runs/contact_onset_cpu_world615_20261026_v2/recorded.npz",
+        "trajectory_sha256": "235b743b01e6db7ec0fb9c4021e5630a1ea1219c014d70cbb76164e1467caa2b",
+        "source_sha256": "3e6c21b35ba52a67d7d59b1f7950f2778a9f63a7a865f351760d1e75ad76d1dd",
+        "hand_geom": "boya_collision_11",
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "frames": 315,
+        "dt_s": 0.001,
+        "spacing_mm": 0.5,
+        "hand_surface_in_object_max_mm": 1.9803396426141262,
+        "object_surface_in_hand_max_mm": 2.1921424195170403,
+        "sign_disagreement_distance_max_mm": 0.0,
+        "conditional_surface_cover_upper_mm": 2.6921424195170403,
+        "rows_columns": [
+          "hand_in_object_mm",
+          "object_in_hand_mm",
+          "sign_ambiguity_mm",
+          "hand_queries",
+          "object_queries"
+        ]
+      }
+    },
+    {
+      "path": "runs/contact_window_resolved615_20261026_v1.json",
+      "sha256": "9e4e283838e300e6433c50b8cc908689b62e729345dd5dac1fdd2da9d463388e",
+      "report": {
+        "scope": "Measure a fixed closed hand CAD/object pair throughout a saved CPU replay.\n\nBoth source surfaces are sampled at the stated spacing at every saved 1 ms\nstate. Axis-aligned bounding boxes only cull points certainly outside the other\nmesh. Reports surface intrusion, not global minimum translation distance.\n",
+        "capture": "runs/contact_onset_cpu_world615_20261026_v2/resolved_normal_peak",
+        "trajectory": "runs/contact_onset_cpu_world615_20261026_v2/resolved_normal.npz",
+        "trajectory_sha256": "d865ee4d876b71280a52300b525e872299085ec75f53be8306af5806fc8b13d7",
+        "source_sha256": "3e6c21b35ba52a67d7d59b1f7950f2778a9f63a7a865f351760d1e75ad76d1dd",
+        "hand_geom": "boya_collision_11",
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "frames": 315,
+        "dt_s": 0.001,
+        "spacing_mm": 0.5,
+        "hand_surface_in_object_max_mm": 0.1179935788968578,
+        "object_surface_in_hand_max_mm": 0.13231707271188498,
+        "sign_disagreement_distance_max_mm": 0.0,
+        "conditional_surface_cover_upper_mm": 0.632317072711885,
+        "rows_columns": [
+          "hand_in_object_mm",
+          "object_in_hand_mm",
+          "sign_ambiguity_mm",
+          "hand_queries",
+          "object_queries"
+        ]
+      }
+    },
+    {
+      "path": "runs/contact_window_Warp_recorded615_20261026_v1.json",
+      "sha256": "f29cc6043791462508b5cc8c43e7da557f027506f252da28ec804f1be3ca50ef",
+      "report": {
+        "scope": "Measure a fixed closed hand CAD/object pair throughout a saved CPU replay.\n\nBoth source surfaces are sampled at the stated spacing at every saved 1 ms\nstate. Axis-aligned bounding boxes only cull points certainly outside the other\nmesh. Reports surface intrusion, not global minimum translation distance.\n",
+        "capture": "runs/contact_onset_warp_world615_20261026_v1/recorded_peak",
+        "trajectory": "runs/contact_onset_warp_world615_20261026_v1/recorded.npz",
+        "trajectory_sha256": "9fd435c205ab3f6d8f7b021f3dce17d073b18903fb370ea18def2a680a467440",
+        "source_sha256": "3e6c21b35ba52a67d7d59b1f7950f2778a9f63a7a865f351760d1e75ad76d1dd",
+        "hand_geom": "boya_collision_11",
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "frames": 315,
+        "dt_s": 0.001,
+        "spacing_mm": 0.5,
+        "hand_surface_in_object_max_mm": 1.4150068163871765,
+        "object_surface_in_hand_max_mm": 1.5129910316318274,
+        "sign_disagreement_distance_max_mm": 0.0,
+        "conditional_surface_cover_upper_mm": 2.0129910316318274,
+        "rows_columns": [
+          "hand_in_object_mm",
+          "object_in_hand_mm",
+          "sign_ambiguity_mm",
+          "hand_queries",
+          "object_queries"
+        ]
+      }
+    },
+    {
+      "path": "runs/contact_window_Warp_resolved615_20261026_v1.json",
+      "sha256": "158d5a7d06c98424917a2e483a37196be9388e9b084b99c509dc3b4a7f26009a",
+      "report": {
+        "scope": "Measure a fixed closed hand CAD/object pair throughout a saved CPU replay.\n\nBoth source surfaces are sampled at the stated spacing at every saved 1 ms\nstate. Axis-aligned bounding boxes only cull points certainly outside the other\nmesh. Reports surface intrusion, not global minimum translation distance.\n",
+        "capture": "runs/contact_onset_warp_world615_20261026_v1/resolved_normal_peak",
+        "trajectory": "runs/contact_onset_warp_world615_20261026_v1/resolved_normal.npz",
+        "trajectory_sha256": "ec60246fe36069c35bff333c1d838c0ebff359a534775483d92a2144a1c01842",
+        "source_sha256": "3e6c21b35ba52a67d7d59b1f7950f2778a9f63a7a865f351760d1e75ad76d1dd",
+        "hand_geom": "boya_collision_11",
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "frames": 315,
+        "dt_s": 0.001,
+        "spacing_mm": 0.5,
+        "hand_surface_in_object_max_mm": 0.12646112008951604,
+        "object_surface_in_hand_max_mm": 0.15456447727046907,
+        "sign_disagreement_distance_max_mm": 0.0,
+        "conditional_surface_cover_upper_mm": 0.6545644772704691,
+        "rows_columns": [
+          "hand_in_object_mm",
+          "object_in_hand_mm",
+          "sign_ambiguity_mm",
+          "hand_queries",
+          "object_queries"
+        ]
+      }
+    },
+    {
+      "path": "runs/contact_window_halfstep615_20261026_v1.json",
+      "sha256": "b87e0527e8b02ca3a25c1ca19e95057d531dbf91ea88dd3e7db9f7b810456cce",
+      "report": {
+        "scope": "Measure a fixed closed hand CAD/object pair throughout a saved CPU replay.\n\nBoth source surfaces are sampled at the stated spacing at every saved 1 ms\nstate. Axis-aligned bounding boxes only cull points certainly outside the other\nmesh. Reports surface intrusion, not global minimum translation distance.\n",
+        "capture": "runs/contact_onset_halfstep_world615_20261026_v1/resolved_normal_peak",
+        "trajectory": "runs/contact_onset_halfstep_world615_20261026_v1/resolved_normal.npz",
+        "trajectory_sha256": "acf8ab7a1f3fe49d2779636d80fb8c0ee53481e606abc8ecd4d1286269ddf745",
+        "source_sha256": "6b6d5320f9bb1bdea621f33977ce2db59028e9f829ecdf1b75e071ffddfbb34a",
+        "hand_geom": "boya_collision_11",
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "frames": 630,
+        "dt_s": 0.0005,
+        "spacing_mm": 0.5,
+        "hand_surface_in_object_max_mm": 0.0,
+        "object_surface_in_hand_max_mm": 0.0,
+        "sign_disagreement_distance_max_mm": 0.0,
+        "conditional_surface_cover_upper_mm": 0.5,
+        "rows_columns": [
+          "hand_in_object_mm",
+          "object_in_hand_mm",
+          "sign_ambiguity_mm",
+          "hand_queries",
+          "object_queries"
+        ]
+      }
+    },
+    {
+      "path": "runs/contact_onset_cpu_world615_20261026_v2/report.json",
+      "sha256": "8de408e3bc21699efc7f67d4e090cd84ee47ba3a81056da7236c30f67189d328",
+      "report": {
+        "scope": "Replay measured 1 ms controls/loads from contact_onset captures on native CPU.\n\nIncludes read-only same-state CPU contact analysis and explicitly labelled\ndiagnostic actuator interventions. These interventions are not training fixes.\nExternal velocity kicks are reapplied from consecutive measured GPU states;\nthe CPU integration state is otherwise never overwritten during a replay.\n",
+        "source_sha256": "9d06bbc8c3d0435f65c1ab7e8dd657c75d53df4c142122bdb673bee0290bad6a",
+        "world": 615,
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "first_above_1mm_substep": 2573,
+        "replay_start_substep": 2373,
+        "recorded_substeps": 2688,
+        "results": {
+          "same_state": {
+            "hand_object_depth_max_mm": 3.9536466043244447,
+            "duration_above_2mm_s": 0.017,
+            "contact_normal_force_max_N": 27.549449825779774,
+            "qpos_difference_max": 0.0,
+            "finger_speed_max_rad_s": 21.912492752075195,
+            "CPU_GPU_depth_difference_max_mm": 0.001148495134267834,
+            "peak_substep": 2646
+          },
+          "recorded": {
+            "hand_object_depth_max_mm": 3.9973481620828943,
+            "duration_above_2mm_s": 0.017,
+            "contact_normal_force_max_N": 28.053477045864796,
+            "qpos_difference_max": 0.0013383680413922017,
+            "finger_speed_max_rad_s": 21.94969035846873
+          },
+          "hold_finger_commands": {
+            "hand_object_depth_max_mm": 0.0,
+            "duration_above_2mm_s": 0.0,
+            "contact_normal_force_max_N": 0.0,
+            "qpos_difference_max": 0.4376836068152803,
+            "finger_speed_max_rad_s": 1.5393565161191738
+          },
+          "no_finger_drive": {
+            "hand_object_depth_max_mm": 0.0,
+            "duration_above_2mm_s": 0.0,
+            "contact_normal_force_max_N": 0.0,
+            "qpos_difference_max": 0.4466597522953567,
+            "finger_speed_max_rad_s": 1.5389503240585327
+          },
+          "resolved_normal": {
+            "hand_object_depth_max_mm": 1.6165952469946634,
+            "duration_above_2mm_s": 0.0,
+            "contact_normal_force_max_N": 39.37280829000179,
+            "qpos_difference_max": 0.04072542719598471,
+            "finger_speed_max_rad_s": 20.33488040659074
+          }
+        }
+      }
+    },
+    {
+      "path": "runs/contact_onset_warp_world615_20261026_v1/report.json",
+      "sha256": "d805fb904dfe9bb22f66a0458c13f8a4361fda531f955b6308fdb429b13ac206",
+      "report": {
+        "scope": "Replay measured 1 ms controls/loads from contact_onset captures on native CPU.\n\nIncludes read-only same-state CPU contact analysis and explicitly labelled\ndiagnostic actuator interventions. These interventions are not training fixes.\nExternal velocity kicks are reapplied from consecutive measured GPU states;\nthe CPU integration state is otherwise never overwritten during a replay.\n",
+        "source_sha256": "e13d405fd21e28f228be00c814e766a1338acec2a5f747664f64029cf95b40be",
+        "world": 615,
+        "backend": "warp",
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "first_above_1mm_substep": 2573,
+        "replay_start_substep": 2373,
+        "recorded_substeps": 2688,
+        "results": {
+          "recorded": {
+            "hand_object_depth_max_mm": 2.84204102101091,
+            "duration_above_2mm_s": 0.011,
+            "contact_normal_force_max_N": 27.98456570753157,
+            "qpos_difference_max": 0.031490474939346313,
+            "finger_speed_max_rad_s": 20.943313598632812,
+            "GPU_contact_depth_max_mm": 2.8421072959899902,
+            "GPU_native_depth_difference_max_mm": 0.0002838896021298831
+          },
+          "resolved_normal": {
+            "hand_object_depth_max_mm": 1.7338916541350855,
+            "duration_above_2mm_s": 0.0,
+            "contact_normal_force_max_N": 39.60786948291923,
+            "qpos_difference_max": 0.06646844744682312,
+            "finger_speed_max_rad_s": 21.068212509155273,
+            "GPU_contact_depth_max_mm": 1.73379647731781,
+            "GPU_native_depth_difference_max_mm": 0.000291732199031669
+          }
+        }
+      }
+    },
+    {
+      "path": "runs/contact_onset_halfstep_world615_20261026_v1/report.json",
+      "sha256": "732012b7730325efe0914c73e8ec68da539b62a99e657d4cd9733fd28e35cba0",
+      "report": {
+        "scope": "Replay measured 1 ms controls/loads from contact_onset captures on native CPU.\n\nIncludes read-only same-state CPU contact analysis and explicitly labelled\ndiagnostic actuator interventions. These interventions are not training fixes.\nExternal velocity kicks are reapplied from consecutive measured GPU states;\nthe CPU integration state is otherwise never overwritten during a replay.\n",
+        "source_sha256": "a217e170df5e2e89a27cbed5fa41733b9beda4124376fa1ba6e3f2eefa70aecc",
+        "world": 615,
+        "backend": "cpu",
+        "physics_dt_s": 0.0005,
+        "step_divisor": 2,
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "first_above_1mm_substep": 5146,
+        "replay_start_substep": 4746,
+        "recorded_substeps": 5376,
+        "results": {
+          "resolved_normal": {
+            "hand_object_depth_max_mm": 0.5624580575626784,
+            "duration_above_2mm_s": 0.0,
+            "contact_normal_force_max_N": 41.017578822730215,
+            "qpos_difference_max": 0.07045461914685058,
+            "finger_speed_max_rad_s": 21.792542703367015
+          }
+        }
+      }
+    },
+    {
+      "path": "runs/discrete_resolved_remaining_CAD_757_20261026.json",
+      "sha256": "f86bd9ad52f014f5be70c9ad07c6415cef4da1993d33f76f06ca290be3c718e2",
+      "report": {
+        "scope": "Sample both closed original CAD surfaces inside each other at a captured pose.\n\nReports surface penetration, not convex contact depth or a global translation\ndistance. A sampling cover bound is conditional on correct signed queries; GPU\nfloating-point and sign approximation errors are not rigorously enclosed.\n",
+        "event": {
+          "policy_boundary": 36,
+          "world": 757,
+          "snapshot_world": 0,
+          "object": {
+            "id": "027_skillet",
+            "scale": 0.8,
+            "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+          },
+          "elapsed_s": 3.108001470565796,
+          "category": "accepted_hand_object",
+          "trigger_depth_mm": 3.0332303140312433,
+          "GPU_hand_object_depth_max_mm": 3.0332303047180176,
+          "original_reward_terms": [
+            0.08400000631809235,
+            0.00024235369346570224,
+            0.0
+          ],
+          "scope": "one-world geometry/load state; not full task/RNG/PPO replay"
+        },
+        "hand_geom": "boya_collision_11",
+        "convex_contact_depth_mm": 3.0332303140312433,
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "hand_surface_in_object": {
+          "samples": 284471,
+          "spacing_mm": 0.5,
+          "sampled_max_depth_mm": 1.7703874036669731,
+          "conditional_cover_upper_mm": 2.270387403666973,
+          "sign_disagreements": 0,
+          "sign_disagreement_max_distance_mm": 0.0,
+          "contact_midpoint_signed_distance_mm": -0.3018394345417619
+        },
+        "object_surface_in_hand": {
+          "samples": 2042068,
+          "spacing_mm": 0.5,
+          "sampled_max_depth_mm": 1.959124580025673,
+          "conditional_cover_upper_mm": 2.459124580025673,
+          "sign_disagreements": 0,
+          "sign_disagreement_max_distance_mm": 0.0,
+          "contact_midpoint_signed_distance_mm": -1.5081557212397456
+        },
+        "source_sha256": "478a0a0ccbef29afa4da748a8ac8d2da215aa0fc8d01d5545eb6ad1475b71a8c"
+      }
+    },
+    {
+      "path": "runs/discrete_resolved_remaining_CAD_110_20261026.json",
+      "sha256": "e2c94b5046a317a13e61299243d5c0945ce9e3fd9b76906ff3c6f8c115fff651",
+      "report": {
+        "scope": "Sample both closed original CAD surfaces inside each other at a captured pose.\n\nReports surface penetration, not convex contact depth or a global translation\ndistance. A sampling cover bound is conditional on correct signed queries; GPU\nfloating-point and sign approximation errors are not rigorously enclosed.\n",
+        "event": {
+          "policy_boundary": 52,
+          "world": 110,
+          "snapshot_world": 0,
+          "object": {
+            "id": "028_skillet_lid",
+            "scale": 1.2,
+            "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+          },
+          "elapsed_s": 4.452003002166748,
+          "category": "accepted_event",
+          "trigger_depth_mm": 2.2142536472529173,
+          "GPU_hand_object_depth_max_mm": 2.2142536640167236,
+          "original_reward_terms": [
+            0.08400000631809235,
+            0.0,
+            0.0
+          ],
+          "scope": "one-world geometry/load state; not full task/RNG/PPO replay"
+        },
+        "hand_geom": "boya_collision_15",
+        "convex_contact_depth_mm": 2.2142536472529173,
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "hand_surface_in_object": {
+          "samples": 283745,
+          "spacing_mm": 0.5,
+          "sampled_max_depth_mm": 2.0203357562422752,
+          "conditional_cover_upper_mm": 2.5203357562422752,
+          "sign_disagreements": 0,
+          "sign_disagreement_max_distance_mm": 0.0,
+          "contact_midpoint_signed_distance_mm": -0.9562287013977766
+        },
+        "object_surface_in_hand": {
+          "samples": 986757,
+          "spacing_mm": 0.5,
+          "sampled_max_depth_mm": 2.211898798123002,
+          "conditional_cover_upper_mm": 2.711898798123002,
+          "sign_disagreements": 0,
+          "sign_disagreement_max_distance_mm": 0.0,
+          "contact_midpoint_signed_distance_mm": -1.1054897913709283
+        },
+        "source_sha256": "478a0a0ccbef29afa4da748a8ac8d2da215aa0fc8d01d5545eb6ad1475b71a8c"
+      }
+    },
+    {
+      "path": "runs/discrete_resolved_remaining_CAD_3002_20261026.json",
+      "sha256": "9521809106feaa3a802c4d0e3cb4cf776f9755955179f0fa23c9429aaad45ec0",
+      "report": {
+        "scope": "Sample both closed original CAD surfaces inside each other at a captured pose.\n\nReports surface penetration, not convex contact depth or a global translation\ndistance. A sampling cover bound is conditional on correct signed queries; GPU\nfloating-point and sign approximation errors are not rigorously enclosed.\n",
+        "event": {
+          "policy_boundary": 69,
+          "world": 3002,
+          "snapshot_world": 0,
+          "object": {
+            "id": "054_softball",
+            "scale": 1.0,
+            "source_sha256": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a"
+          },
+          "elapsed_s": 5.8800048828125,
+          "category": "accepted_event",
+          "trigger_depth_mm": 2.0884983241558075,
+          "GPU_hand_object_depth_max_mm": 2.08849835395813,
+          "original_reward_terms": [
+            0.08400000631809235,
+            0.0,
+            0.0
+          ],
+          "scope": "one-world geometry/load state; not full task/RNG/PPO replay"
+        },
+        "hand_geom": "boya_collision_15",
+        "convex_contact_depth_mm": 2.0884983241558075,
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "hand_surface_in_object": {
+          "samples": 283763,
+          "spacing_mm": 0.5,
+          "sampled_max_depth_mm": 1.9253914942964911,
+          "conditional_cover_upper_mm": 2.425391494296491,
+          "sign_disagreements": 0,
+          "sign_disagreement_max_distance_mm": 0.0,
+          "contact_midpoint_signed_distance_mm": -0.8937297388911247
+        },
+        "object_surface_in_hand": {
+          "samples": 405378,
+          "spacing_mm": 0.5,
+          "sampled_max_depth_mm": 1.9296127138659358,
+          "conditional_cover_upper_mm": 2.429612713865936,
+          "sign_disagreements": 0,
+          "sign_disagreement_max_distance_mm": 0.0,
+          "contact_midpoint_signed_distance_mm": -1.0225330479443073
+        },
+        "source_sha256": "478a0a0ccbef29afa4da748a8ac8d2da215aa0fc8d01d5545eb6ad1475b71a8c"
+      }
+    },
+    {
+      "path": "runs/discrete_resolved_ppo_gpu0_20261026_v1/contact_summary.json",
+      "sha256": "75bd9e4ff59c07894c0249288ddd5c02a7eb65eaa2f9e0f0dc39ded1e89e7892",
+      "report": {
+        "scope": "Summarize actual GPU reward-boundary contacts; depth bins are descriptive.",
+        "capture": "runs/discrete_resolved_ppo_gpu0_20261026_v1",
+        "coverage_contact_mode": "dual_surface_witness_v1",
+        "training_progress": {
+          "iterations": 4,
+          "transitions": 524288,
+          "episodes": 4096,
+          "successful_episodes": 0
+        },
+        "policy_boundaries": 128,
+        "worlds": 4096,
+        "world_boundary_samples": 524288,
+        "accepted_flags_match_original": true,
+        "reward_sum_error_max": 5.960464477539063e-08,
+        "reward_terms_sum": {
+          "coverage": 1494.7561237551272,
+          "height": 32.312664799796345,
+          "hold": 0.08400000631809235
+        },
+        "positive_coverage_samples": 13140,
+        "accepted_hand_object_depth_max_mm": 3.3961737155914307,
+        "categories": {
+          "object_table": {
+            "max_depth_mm": 1.336991786956787,
+            "contact_samples": 510702,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 11,
+                "worlds": 11,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 3,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_table": {
+            "max_depth_mm": 0.7951855659484863,
+            "contact_samples": 16854,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_object": {
+            "max_depth_mm": 3.6245274543762207,
+            "contact_samples": 115199,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 180,
+                "worlds": 155,
+                "positive_coverage_samples": 95,
+                "positive_height_samples": 147,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 13,
+                "worlds": 12,
+                "positive_coverage_samples": 6,
+                "positive_height_samples": 12,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_self": {
+            "max_depth_mm": 5.411506652832031,
+            "contact_samples": 190727,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 1066,
+                "worlds": 895,
+                "positive_coverage_samples": 18,
+                "positive_height_samples": 465,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 76,
+                "worlds": 75,
+                "positive_coverage_samples": 1,
+                "positive_height_samples": 35,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 1,
+                "worlds": 1,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 1,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          }
+        },
+        "accepted_depth_bins": {
+          "1": {
+            "accepted_links_with_any_deep_contact": 72,
+            "accepted_links_with_only_deep_contacts": 41,
+            "world_boundary_samples_with_any_deep_accepted_contact": 69,
+            "worlds_with_any_deep_accepted_contact": 61,
+            "coverage_reward_from_links_with_only_deep_contacts": 3.444000259041786,
+            "fraction_of_total_coverage_reward": 0.002304054958737862
+          },
+          "2": {
+            "accepted_links_with_any_deep_contact": 3,
+            "accepted_links_with_only_deep_contacts": 1,
+            "world_boundary_samples_with_any_deep_accepted_contact": 3,
+            "worlds_with_any_deep_accepted_contact": 3,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.08400000631809235,
+            "fraction_of_total_coverage_reward": 5.619646240824054e-05
+          },
+          "5": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          },
+          "10": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          }
+        },
+        "deepest_accepted_events": [
+          {
+            "policy_boundary": 37,
+            "world": 757,
+            "elapsed_s": 3.1920015811920166,
+            "variant": 69,
+            "object": {
+              "id": "027_skillet",
+              "scale": 0.8,
+              "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 3.3961737155914307,
+            "accepted_min_depth_mm": 3.3312196731567383,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.06255507469177246,
+              0.0,
+              3.3961737155914307,
+              0.0
+            ],
+            "reward": 0.08484132587909698,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0008413210744038224,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 65,
+            "world": 232,
+            "elapsed_s": 5.544004440307617,
+            "variant": 69,
+            "object": {
+              "id": "027_skillet",
+              "scale": 0.8,
+              "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+            },
+            "link_index": 11,
+            "accepted_max_depth_mm": 2.274792432785034,
+            "accepted_min_depth_mm": 1.8545703887939453,
+            "accepted_contact_count_on_link": 5,
+            "depths_mm": [
+              0.8835196495056152,
+              0.0,
+              2.274792432785034,
+              0.0
+            ],
+            "reward": 0.16801728308200836,
+            "reward_terms": [
+              0.1680000126361847,
+              1.7253400073968805e-05,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 69,
+            "world": 488,
+            "elapsed_s": 5.8800048828125,
+            "variant": 31,
+            "object": {
+              "id": "012_strawberry",
+              "scale": 1.0,
+              "source_sha256": "41e1dc4d6d8b5608f3da0b3828c7d1ecee4a18f3a99f01e2ba577791ba63121a"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 2.043769598007202,
+            "accepted_min_depth_mm": 0.02008778043091297,
+            "accepted_contact_count_on_link": 11,
+            "depths_mm": [
+              0.07271766662597656,
+              0.0,
+              2.043769598007202,
+              0.036306776106357574
+            ],
+            "reward": 0.08411307632923126,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00011307335807941854,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 51,
+            "world": 1395,
+            "elapsed_s": 4.368002891540527,
+            "variant": 137,
+            "object": {
+              "id": "056_tennis_ball",
+              "scale": 1.2,
+              "source_sha256": "30a79e3d5ed50a682285f1b386213cea018786af7bf533ff4d0d02f9114dd030"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 1.7824076414108276,
+            "accepted_min_depth_mm": 1.7724006175994873,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.06940960884094238,
+              0.0,
+              1.7824076414108276,
+              0.0
+            ],
+            "reward": 0.08401235193014145,
+            "reward_terms": [
+              0.08400000631809235,
+              1.2346745279501192e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 98,
+            "world": 774,
+            "elapsed_s": 8.316006660461426,
+            "variant": 234,
+            "object": {
+              "id": "077_rubiks_cube",
+              "scale": 0.8,
+              "source_sha256": "5693a6ce2ac3b6374d12ee709e575a638b26ba40355ac22a18a51d2e7aa4bf84"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 1.7670766115188599,
+            "accepted_min_depth_mm": 1.0798529386520386,
+            "accepted_contact_count_on_link": 9,
+            "depths_mm": [
+              0.386655330657959,
+              0.0,
+              1.7670766115188599,
+              0.03729870170354843
+            ],
+            "reward": 0.16852900385856628,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0005290074623189867,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 80,
+            "world": 562,
+            "elapsed_s": 6.804006099700928,
+            "variant": 37,
+            "object": {
+              "id": "014_lemon",
+              "scale": 1.0,
+              "source_sha256": "3c70b40ef12a5fad1da5701b8c49df3ffbf964b5a2f23ae4bd8008dcc3b6a1b1"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 1.7119529247283936,
+            "accepted_min_depth_mm": 1.6923173666000366,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.15652179718017578,
+              0.0,
+              1.7119529247283936,
+              0.3682957887649536
+            ],
+            "reward": 0.0840453952550888,
+            "reward_terms": [
+              0.08400000631809235,
+              4.539156361715868e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 79,
+            "world": 2178,
+            "elapsed_s": 6.720005989074707,
+            "variant": 224,
+            "object": {
+              "id": "073-d_lego_duplo",
+              "scale": 1.2,
+              "source_sha256": "74ead688f1c4ecaae755a10dde5b031aba54127d90a4b1f0a6979cff6e74c7dd"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 1.6901408433914185,
+            "accepted_min_depth_mm": 1.5909398794174194,
+            "accepted_contact_count_on_link": 13,
+            "depths_mm": [
+              0.06949901580810547,
+              0.0,
+              1.6901408433914185,
+              0.04004160314798355
+            ],
+            "reward": 0.08445039391517639,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0004503958625718951,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 30,
+            "world": 287,
+            "elapsed_s": 2.6040008068084717,
+            "variant": 4,
+            "object": {
+              "id": "003_cracker_box",
+              "scale": 1.0,
+              "source_sha256": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 1.6643950939178467,
+            "accepted_min_depth_mm": 1.6507372856140137,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.09763240814208984,
+              0.0,
+              1.6643950939178467,
+              0.0
+            ],
+            "reward": 0.16817553341388702,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0001755180419422686,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 110,
+            "world": 2133,
+            "elapsed_s": 9.324002265930176,
+            "variant": 138,
+            "object": {
+              "id": "057_racquetball",
+              "scale": 0.8,
+              "source_sha256": "dc2bab52aceb7b58b165aeffded7728656aace072036a0ed13391468883ea5f4"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 1.6635366678237915,
+            "accepted_min_depth_mm": 1.656924843788147,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.061571598052978516,
+              0.0,
+              1.6635366678237915,
+              0.0
+            ],
+            "reward": 0.08401016145944595,
+            "reward_terms": [
+              0.08400000631809235,
+              1.0153771654586308e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 115,
+            "world": 3057,
+            "elapsed_s": 9.744000434875488,
+            "variant": 181,
+            "object": {
+              "id": "065-h_cups",
+              "scale": 1.0,
+              "source_sha256": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 1.6544129848480225,
+            "accepted_min_depth_mm": 0.08853025734424591,
+            "accepted_contact_count_on_link": 7,
+            "depths_mm": [
+              0.0,
+              0.0,
+              1.6544129848480225,
+              0.13679459691047668
+            ],
+            "reward": 0.2523196041584015,
+            "reward_terms": [
+              0.25200003385543823,
+              0.00031957842293195426,
+              0.0
+            ],
+            "coverage": 3.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 51,
+            "world": 1541,
+            "elapsed_s": 4.368002891540527,
+            "variant": 99,
+            "object": {
+              "id": "038_padlock",
+              "scale": 0.8,
+              "source_sha256": "d437f9b49214da97db2b192bdf249ff3d73a5e00a57a2cfc3923fb2b708b38bc"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 1.5529910326004028,
+            "accepted_min_depth_mm": 0.7970297336578369,
+            "accepted_contact_count_on_link": 5,
+            "depths_mm": [
+              0.024199483916163445,
+              0.0,
+              1.5529910326004028,
+              0.0
+            ],
+            "reward": 0.08438587188720703,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00038585832226090133,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 80,
+            "world": 1459,
+            "elapsed_s": 6.804006099700928,
+            "variant": 41,
+            "object": {
+              "id": "015_peach",
+              "scale": 1.2,
+              "source_sha256": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 1.499160647392273,
+            "accepted_min_depth_mm": 1.489854335784912,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.07280707359313965,
+              0.0,
+              1.499160647392273,
+              0.2530669867992401
+            ],
+            "reward": 0.16848839819431305,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0004883873625658453,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          }
+        ],
+        "limitations": [
+          "Contacts are original GPU post-forward contacts at the exact reward boundary; not substep maxima or solved constraint forces.",
+          "Depth is penetration of collision geometry, not necessarily original CAD surfaces.",
+          "A link scores once regardless of the number or depth of accepted contacts.",
+          "Only-deep counts describe removing such contacts at the same fixed pose; no reward or physics rule was changed.",
+          "Co-occurrence with table/self contact is not direct attribution to that contact.",
+          "Four PPO updates cannot establish learned exploitation or convergence."
+        ],
+        "source_sha256": "2e3e30cd3debfcf334338f07921343dc0a0a722c31d00c3c83193febb10dcc3f",
+        "summary_script_sha256": "bd67f0645251066bc2dec6abcec319147150b83da3df8d75c755caf942dc6d8a"
+      }
+    },
+    {
+      "path": "runs/discrete_resolved_contacts_gpu0_20261026_v2/contact_summary.json",
+      "sha256": "ccc07997bb08fc7c3466cb78250bc34934a6eeae77593afbaa27ab56e3002cbd",
+      "report": {
+        "scope": "Summarize actual GPU reward-boundary contacts; depth bins are descriptive.",
+        "capture": "runs/discrete_resolved_contacts_gpu0_20261026_v2",
+        "coverage_contact_mode": "dual_surface_witness_v1",
+        "training_progress": {
+          "iterations": 3,
+          "transitions": 393216,
+          "episodes": 0,
+          "successful_episodes": 0
+        },
+        "policy_boundaries": 96,
+        "worlds": 4096,
+        "world_boundary_samples": 393216,
+        "accepted_flags_match_original": true,
+        "reward_sum_error_max": 2.9802322387695312e-08,
+        "reward_terms_sum": {
+          "coverage": 1100.1480899453163,
+          "height": 22.904770152795816,
+          "hold": 0.0
+        },
+        "positive_coverage_samples": 9977,
+        "accepted_hand_object_depth_max_mm": 3.0332303047180176,
+        "categories": {
+          "object_table": {
+            "max_depth_mm": 1.2871325016021729,
+            "contact_samples": 384073,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 5,
+                "worlds": 5,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 3,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_table": {
+            "max_depth_mm": 0.6536543369293213,
+            "contact_samples": 9180,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_object": {
+            "max_depth_mm": 3.0332303047180176,
+            "contact_samples": 85281,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 138,
+                "worlds": 126,
+                "positive_coverage_samples": 64,
+                "positive_height_samples": 102,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 7,
+                "worlds": 6,
+                "positive_coverage_samples": 3,
+                "positive_height_samples": 5,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_self": {
+            "max_depth_mm": 5.232662200927734,
+            "contact_samples": 143106,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 805,
+                "worlds": 715,
+                "positive_coverage_samples": 11,
+                "positive_height_samples": 351,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 58,
+                "worlds": 57,
+                "positive_coverage_samples": 1,
+                "positive_height_samples": 27,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 1,
+                "worlds": 1,
+                "positive_coverage_samples": 1,
+                "positive_height_samples": 1,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          }
+        },
+        "accepted_depth_bins": {
+          "1": {
+            "accepted_links_with_any_deep_contact": 44,
+            "accepted_links_with_only_deep_contacts": 29,
+            "world_boundary_samples_with_any_deep_accepted_contact": 42,
+            "worlds_with_any_deep_accepted_contact": 42,
+            "coverage_reward_from_links_with_only_deep_contacts": 2.436000183224678,
+            "fraction_of_total_coverage_reward": 0.0022142475231182387
+          },
+          "2": {
+            "accepted_links_with_any_deep_contact": 3,
+            "accepted_links_with_only_deep_contacts": 3,
+            "world_boundary_samples_with_any_deep_accepted_contact": 3,
+            "worlds_with_any_deep_accepted_contact": 3,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.25200001895427704,
+            "fraction_of_total_coverage_reward": 0.0002290600885984385
+          },
+          "5": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          },
+          "10": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          }
+        },
+        "deepest_accepted_events": [
+          {
+            "policy_boundary": 36,
+            "world": 757,
+            "elapsed_s": 3.108001470565796,
+            "variant": 69,
+            "object": {
+              "id": "027_skillet",
+              "scale": 0.8,
+              "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 3.0332303047180176,
+            "accepted_min_depth_mm": 3.019951105117798,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.006794929038733244,
+              0.0,
+              3.0332303047180176,
+              0.0
+            ],
+            "reward": 0.08424235135316849,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00024235369346570224,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 52,
+            "world": 110,
+            "elapsed_s": 4.452003002166748,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 2.2142536640167236,
+            "accepted_min_depth_mm": 2.043602705001831,
+            "accepted_contact_count_on_link": 2,
+            "depths_mm": [
+              0.782817542552948,
+              0.0,
+              2.2142536640167236,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 69,
+            "world": 3002,
+            "elapsed_s": 5.8800048828125,
+            "variant": 130,
+            "object": {
+              "id": "054_softball",
+              "scale": 1.0,
+              "source_sha256": "53202bf47b68af01356e0795e32c8bd85d44e7853e55786f6b050c32c7e6c98a"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 2.08849835395813,
+            "accepted_min_depth_mm": 2.0659408569335938,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.0699460506439209,
+              0.0,
+              2.08849835395813,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 59,
+            "world": 3613,
+            "elapsed_s": 5.040003776550293,
+            "variant": 126,
+            "object": {
+              "id": "053_mini_soccer_ball",
+              "scale": 0.8,
+              "source_sha256": "fad7fd1bb4fbc700a6b3a72854b488b7560d5155c8fb5954f6d06e4e49c64bf8"
+            },
+            "link_index": 20,
+            "accepted_max_depth_mm": 1.9044935703277588,
+            "accepted_min_depth_mm": 1.9044935703277588,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.05835294723510742,
+              0.0,
+              1.9044935703277588,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 75,
+            "world": 1621,
+            "elapsed_s": 6.384005546569824,
+            "variant": 167,
+            "object": {
+              "id": "065-c_cups",
+              "scale": 1.2,
+              "source_sha256": "3e8b8bd37b45c99302372f44900e1a30dff3bcf52e081d9a9f5b57b1b5fdb1ab"
+            },
+            "link_index": 15,
+            "accepted_max_depth_mm": 1.8911646604537964,
+            "accepted_min_depth_mm": 0.8941470980644226,
+            "accepted_contact_count_on_link": 7,
+            "depths_mm": [
+              0.0,
+              0.0,
+              1.8911646604537964,
+              0.017511075362563133
+            ],
+            "reward": 0.176115021109581,
+            "reward_terms": [
+              0.1680000126361847,
+              0.008115011267364025,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 69,
+            "world": 291,
+            "elapsed_s": 5.8800048828125,
+            "variant": 73,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.0,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 1.8115593194961548,
+            "accepted_min_depth_mm": 1.7755085229873657,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.0,
+              0.0,
+              1.8115593194961548,
+              0.0
+            ],
+            "reward": 0.16840045154094696,
+            "reward_terms": [
+              0.1680000126361847,
+              0.00040044309571385384,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 45,
+            "world": 1818,
+            "elapsed_s": 3.8640024662017822,
+            "variant": 10,
+            "object": {
+              "id": "005_tomato_soup_can",
+              "scale": 1.0,
+              "source_sha256": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 1.795939564704895,
+            "accepted_min_depth_mm": 1.30851149559021,
+            "accepted_contact_count_on_link": 7,
+            "depths_mm": [
+              0.0,
+              0.0,
+              1.795939564704895,
+              0.0
+            ],
+            "reward": 0.1680000126361847,
+            "reward_terms": [
+              0.1680000126361847,
+              0.0,
+              0.0
+            ],
+            "coverage": 2.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 72,
+            "world": 3562,
+            "elapsed_s": 6.132005214691162,
+            "variant": 182,
+            "object": {
+              "id": "065-h_cups",
+              "scale": 1.2,
+              "source_sha256": "33bcffa33d0565771dbc0e3c3517ad48c47b4b72dffd96049de789d9d2043165"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 1.7774701118469238,
+            "accepted_min_depth_mm": 1.6087512969970703,
+            "accepted_contact_count_on_link": 6,
+            "depths_mm": [
+              0.0,
+              0.0,
+              1.7774701118469238,
+              0.029671743512153625
+            ],
+            "reward": 0.09479551017284393,
+            "reward_terms": [
+              0.08400000631809235,
+              0.01079550664871931,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 34,
+            "world": 3052,
+            "elapsed_s": 2.9400012493133545,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 1.7505900859832764,
+            "accepted_min_depth_mm": 1.7421605587005615,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.05748867988586426,
+              0.0,
+              1.7505900859832764,
+              0.03587339073419571
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 31,
+            "world": 264,
+            "elapsed_s": 2.6880009174346924,
+            "variant": 69,
+            "object": {
+              "id": "027_skillet",
+              "scale": 0.8,
+              "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 1.6305348873138428,
+            "accepted_min_depth_mm": 1.6305348873138428,
+            "accepted_contact_count_on_link": 1,
+            "depths_mm": [
+              0.18015502393245697,
+              0.0,
+              1.6305348873138428,
+              0.4094478487968445
+            ],
+            "reward": 0.08401092886924744,
+            "reward_terms": [
+              0.08400000631809235,
+              1.0924816706392448e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 43,
+            "world": 1376,
+            "elapsed_s": 3.696002244949341,
+            "variant": 73,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.0,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 1.6266601085662842,
+            "accepted_min_depth_mm": 1.5988390445709229,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.06371736526489258,
+              0.0,
+              1.6266601085662842,
+              0.03433060273528099
+            ],
+            "reward": 0.3360000252723694,
+            "reward_terms": [
+              0.3360000252723694,
+              0.0,
+              0.0
+            ],
+            "coverage": 4.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 37,
+            "world": 2010,
+            "elapsed_s": 3.1920015811920166,
+            "variant": 160,
+            "object": {
+              "id": "065-a_cups",
+              "scale": 1.0,
+              "source_sha256": "64ac96911c5686a308b30f1fc5b7671aeea5529de9bc08f99ffc1ca43d7174a1"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 1.5239479541778564,
+            "accepted_min_depth_mm": 0.2505101263523102,
+            "accepted_contact_count_on_link": 7,
+            "depths_mm": [
+              0.0,
+              0.0,
+              1.800270915031433,
+              0.0
+            ],
+            "reward": 0.08437047153711319,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0003704674600157887,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          }
+        ],
+        "limitations": [
+          "Contacts are original GPU post-forward contacts at the exact reward boundary; not substep maxima or solved constraint forces.",
+          "Depth is penetration of collision geometry, not necessarily original CAD surfaces.",
+          "A link scores once regardless of the number or depth of accepted contacts.",
+          "Only-deep counts describe removing such contacts at the same fixed pose; no reward or physics rule was changed.",
+          "Co-occurrence with table/self contact is not direct attribution to that contact.",
+          "Four PPO updates cannot establish learned exploitation or convergence."
+        ],
+        "source_sha256": "4690df67ccfb9a3883c02d2b43a24b60dd78d0801e34bda2ceae6a0f9d939def",
+        "summary_script_sha256": "bd67f0645251066bc2dec6abcec319147150b83da3df8d75c755caf942dc6d8a"
+      }
+    },
+    {
+      "path": "runs/discrete_halfstep_ppo_gpu0_20261026_v1/contact_summary.json",
+      "sha256": "20d366fbbcbb8cbe2a4ccfa5dce8f3f0e5f8e1e0bae3f5561a3a166906cb6f5c",
+      "report": {
+        "scope": "Summarize actual GPU reward-boundary contacts; depth bins are descriptive.",
+        "capture": "runs/discrete_halfstep_ppo_gpu0_20261026_v1",
+        "coverage_contact_mode": "dual_surface_witness_v1",
+        "training_progress": {
+          "iterations": 4,
+          "transitions": 524288,
+          "episodes": 4096,
+          "successful_episodes": 0
+        },
+        "policy_boundaries": 128,
+        "worlds": 4096,
+        "world_boundary_samples": 524288,
+        "accepted_flags_match_original": true,
+        "reward_sum_error_max": 5.960464477539063e-08,
+        "reward_terms_sum": {
+          "coverage": 1441.2081187786534,
+          "height": 34.456540832194655,
+          "hold": 0.0
+        },
+        "positive_coverage_samples": 12829,
+        "accepted_hand_object_depth_max_mm": 0.8168261051177979,
+        "categories": {
+          "object_table": {
+            "max_depth_mm": 0.7641018033027649,
+            "contact_samples": 507023,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_table": {
+            "max_depth_mm": 0.6123483180999756,
+            "contact_samples": 17274,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_object": {
+            "max_depth_mm": 0.8502979874610901,
+            "contact_samples": 110752,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          },
+          "hand_self": {
+            "max_depth_mm": 1.7892048358917236,
+            "contact_samples": 192479,
+            "depth_bins_mm": {
+              "1": {
+                "samples": 18,
+                "worlds": 18,
+                "positive_coverage_samples": 2,
+                "positive_height_samples": 7,
+                "positive_hold_samples": 0
+              },
+              "2": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "5": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              },
+              "10": {
+                "samples": 0,
+                "worlds": 0,
+                "positive_coverage_samples": 0,
+                "positive_height_samples": 0,
+                "positive_hold_samples": 0
+              }
+            }
+          }
+        },
+        "accepted_depth_bins": {
+          "1": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          },
+          "2": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          },
+          "5": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          },
+          "10": {
+            "accepted_links_with_any_deep_contact": 0,
+            "accepted_links_with_only_deep_contacts": 0,
+            "world_boundary_samples_with_any_deep_accepted_contact": 0,
+            "worlds_with_any_deep_accepted_contact": 0,
+            "coverage_reward_from_links_with_only_deep_contacts": 0.0,
+            "fraction_of_total_coverage_reward": 0.0
+          }
+        },
+        "deepest_accepted_events": [
+          {
+            "policy_boundary": 45,
+            "world": 510,
+            "elapsed_s": 3.8640024662017822,
+            "variant": 47,
+            "object": {
+              "id": "017_orange",
+              "scale": 1.2,
+              "source_sha256": "631c3e94d662d75ff9ae40ed309e4ea8b1ccdb055a3d74ad86849ab22ffc505f"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 0.8168261051177979,
+            "accepted_min_depth_mm": 0.8104975819587708,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.04315376281738281,
+              0.0,
+              0.8168261051177979,
+              0.0
+            ],
+            "reward": 0.08408460021018982,
+            "reward_terms": [
+              0.08400000631809235,
+              8.459473610855639e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 95,
+            "world": 2725,
+            "elapsed_s": 8.064007759094238,
+            "variant": 175,
+            "object": {
+              "id": "065-f_cups",
+              "scale": 1.0,
+              "source_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024"
+            },
+            "link_index": 20,
+            "accepted_max_depth_mm": 0.6684446334838867,
+            "accepted_min_depth_mm": 0.664307713508606,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.04869699478149414,
+              0.0,
+              0.6684446334838867,
+              0.0
+            ],
+            "reward": 0.08491196483373642,
+            "reward_terms": [
+              0.08400000631809235,
+              0.000911956827621907,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 33,
+            "world": 3052,
+            "elapsed_s": 2.856001138687134,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 8,
+            "accepted_max_depth_mm": 0.5404868125915527,
+            "accepted_min_depth_mm": 0.5393434166908264,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.032395124435424805,
+              0.0,
+              0.5404868125915527,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 99,
+            "world": 2725,
+            "elapsed_s": 8.400006294250488,
+            "variant": 175,
+            "object": {
+              "id": "065-f_cups",
+              "scale": 1.0,
+              "source_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024"
+            },
+            "link_index": 20,
+            "accepted_max_depth_mm": 0.535457968711853,
+            "accepted_min_depth_mm": 0.4801260828971863,
+            "accepted_contact_count_on_link": 7,
+            "depths_mm": [
+              0.032961368560791016,
+              0.0,
+              0.535457968711853,
+              0.024295097216963768
+            ],
+            "reward": 0.08485722541809082,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0008572276565246284,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 96,
+            "world": 1789,
+            "elapsed_s": 8.1480073928833,
+            "variant": 176,
+            "object": {
+              "id": "065-f_cups",
+              "scale": 1.2,
+              "source_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 0.5189088582992554,
+            "accepted_min_depth_mm": 0.11847983300685883,
+            "accepted_contact_count_on_link": 7,
+            "depths_mm": [
+              0.0400543250143528,
+              0.0,
+              0.5189088582992554,
+              0.1709572821855545
+            ],
+            "reward": 0.25206732749938965,
+            "reward_terms": [
+              0.25200003385543823,
+              6.731630128342658e-05,
+              0.0
+            ],
+            "coverage": 3.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 59,
+            "world": 3230,
+            "elapsed_s": 5.040003776550293,
+            "variant": 158,
+            "object": {
+              "id": "063-b_marbles",
+              "scale": 1.2,
+              "source_sha256": "49ce1e087dbd0fc854af6a4f20112d6b8bfa3043ea63162acb8a8ec4469bf1db"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 0.47944262623786926,
+            "accepted_min_depth_mm": 0.4779380261898041,
+            "accepted_contact_count_on_link": 3,
+            "depths_mm": [
+              0.04309415817260742,
+              0.0,
+              0.47944262623786926,
+              0.0
+            ],
+            "reward": 0.08401602506637573,
+            "reward_terms": [
+              0.08400000631809235,
+              1.6021729607018642e-05,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 55,
+            "world": 949,
+            "elapsed_s": 4.70400333404541,
+            "variant": 40,
+            "object": {
+              "id": "015_peach",
+              "scale": 1.0,
+              "source_sha256": "03d80a048febe93fa6b749ccb2e2ed71d2f2a553e5b815a2e49681b4c0217ece"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 0.47378450632095337,
+            "accepted_min_depth_mm": 0.3247377872467041,
+            "accepted_contact_count_on_link": 5,
+            "depths_mm": [
+              0.04914402961730957,
+              0.0,
+              0.47378450632095337,
+              0.0
+            ],
+            "reward": 0.0841112956404686,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00011129594349768013,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 86,
+            "world": 2362,
+            "elapsed_s": 7.308006763458252,
+            "variant": 74,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.2,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 0.45202070474624634,
+            "accepted_min_depth_mm": 0.4137231707572937,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.14406441152095795,
+              0.0,
+              0.45202070474624634,
+              0.0
+            ],
+            "reward": 0.08400000631809235,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 49,
+            "world": 2186,
+            "elapsed_s": 4.200002670288086,
+            "variant": 185,
+            "object": {
+              "id": "065-i_cups",
+              "scale": 1.2,
+              "source_sha256": "a5565b57ca19dc67b93206fbcfaafa632dfbd0e4da85d783ce27f4d44865ea8d"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 0.45059657096862793,
+            "accepted_min_depth_mm": 0.3584079444408417,
+            "accepted_contact_count_on_link": 5,
+            "depths_mm": [
+              0.014483927749097347,
+              0.0,
+              0.45059657096862793,
+              0.014798793941736221
+            ],
+            "reward": 0.08503905683755875,
+            "reward_terms": [
+              0.08400000631809235,
+              0.00103904923889786,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 42,
+            "world": 1376,
+            "elapsed_s": 3.61200213432312,
+            "variant": 73,
+            "object": {
+              "id": "028_skillet_lid",
+              "scale": 1.0,
+              "source_sha256": "7b5630601fad2970ad3a60b459731d8d19febdb2c3fd06b24c529c44e1c53a48"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 0.440551221370697,
+            "accepted_min_depth_mm": 0.4293626546859741,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.05036592483520508,
+              0.0,
+              0.440551221370697,
+              0.02534342184662819
+            ],
+            "reward": 0.25200003385543823,
+            "reward_terms": [
+              0.25200003385543823,
+              0.0,
+              0.0
+            ],
+            "coverage": 3.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 91,
+            "world": 3669,
+            "elapsed_s": 7.7280073165893555,
+            "variant": 174,
+            "object": {
+              "id": "065-f_cups",
+              "scale": 0.8,
+              "source_sha256": "3e09848a35fc2722a2e72d8dd6ea6ad69d82b175f423b5886e3b9f65c266c024"
+            },
+            "link_index": 16,
+            "accepted_max_depth_mm": 0.43627968430519104,
+            "accepted_min_depth_mm": 0.37490251660346985,
+            "accepted_contact_count_on_link": 7,
+            "depths_mm": [
+              0.04953145980834961,
+              0.0,
+              0.43627968430519104,
+              0.225762277841568
+            ],
+            "reward": 0.08470045775175095,
+            "reward_terms": [
+              0.08400000631809235,
+              0.0007004449726082385,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          },
+          {
+            "policy_boundary": 47,
+            "world": 202,
+            "elapsed_s": 4.0320024490356445,
+            "variant": 142,
+            "object": {
+              "id": "058_golf_ball",
+              "scale": 1.0,
+              "source_sha256": "a0f98ee3b72cc790cbee3cda8f6d6ea0d9ab76d109e3e49d081490751ffcde71"
+            },
+            "link_index": 12,
+            "accepted_max_depth_mm": 0.4324570596218109,
+            "accepted_min_depth_mm": 0.4288825988769531,
+            "accepted_contact_count_on_link": 4,
+            "depths_mm": [
+              0.039070844650268555,
+              0.0,
+              0.4324570596218109,
+              0.0
+            ],
+            "reward": 0.0840054303407669,
+            "reward_terms": [
+              0.08400000631809235,
+              5.432367743196664e-06,
+              0.0
+            ],
+            "coverage": 1.0,
+            "success": false
+          }
+        ],
+        "limitations": [
+          "Contacts are original GPU post-forward contacts at the exact reward boundary; not substep maxima or solved constraint forces.",
+          "Depth is penetration of collision geometry, not necessarily original CAD surfaces.",
+          "A link scores once regardless of the number or depth of accepted contacts.",
+          "Only-deep counts describe removing such contacts at the same fixed pose; no reward or physics rule was changed.",
+          "Co-occurrence with table/self contact is not direct attribution to that contact.",
+          "Four PPO updates cannot establish learned exploitation or convergence."
+        ],
+        "source_sha256": "b5b55e3357e758751baf2ecd7c8739063565ecfece2a3694e3711885f4ccf681",
+        "summary_script_sha256": "bd67f0645251066bc2dec6abcec319147150b83da3df8d75c755caf942dc6d8a"
+      }
+    },
+    {
+      "path": "runs/discrete_halfstep_selected_substeps_20261026_v1/report.json",
+      "sha256": "7e53b2cf8b4337e35f78c1b862551fc33354311ea1f3e9092eacc6cf83b5c317",
+      "report": {
+        "scope": "Measure persistent coupling errors and contact geometry in recorded training.\n\nNo physics is stepped. CPU contacts are recomputed at measured Warp poses and\nmust not be described as the original GPU contacts, support forces or rewards.\nThresholds below are descriptive bins, not new training acceptance criteria.\n",
+        "source_capture": "runs/discrete_halfstep_ppo_gpu0_20261026_v1",
+        "contact_stride_ms": 0.5,
+        "results": [
+          {
+            "world": 557,
+            "object_id": "027_skillet",
+            "scale": 1.0,
+            "variant": 70,
+            "mimic_error_max_rad": 0.0005218386650085449,
+            "mimic_error_max_deg": 0.029899151995778084,
+            "mimic_descriptive_bins_rad": {
+              "0.01": {
+                "total_s": 0.0,
+                "longest_continuous_s": 0.0,
+                "fraction": 0.0
+              },
+              "0.05": {
+                "total_s": 0.0,
+                "longest_continuous_s": 0.0,
+                "fraction": 0.0
+              },
+              "0.1": {
+                "total_s": 0.0,
+                "longest_continuous_s": 0.0,
+                "fraction": 0.0
+              }
+            },
+            "finger_speed_descriptive_bins_rad_s": {
+              "5.0": {
+                "total_s": 0.116,
+                "longest_continuous_s": 0.029,
+                "fraction": 0.011604641856742696
+              },
+              "10.0": {
+                "total_s": 0.043500000000000004,
+                "longest_continuous_s": 0.017,
+                "fraction": 0.004351740696278511
+              },
+              "20.0": {
+                "total_s": 0.0095,
+                "longest_continuous_s": 0.0025,
+                "fraction": 0.0009503801520608243
+              }
+            },
+            "CPU_geometry_contacts": {
+              "object_table": {
+                "sampled_contact_seconds": 8.53,
+                "maximum_depth_mm": 0.5313210341185703,
+                "maximum_depth_time_s": 4.3805028915405275,
+                "maximum_depth_geom_pair": [
+                  "table",
+                  "object_piece_2"
+                ],
+                "depth_over_1mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_2mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_5mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                }
+              },
+              "hand_table": {
+                "sampled_contact_seconds": 0.0,
+                "maximum_depth_mm": 0.0,
+                "maximum_depth_time_s": null,
+                "maximum_depth_geom_pair": null,
+                "depth_over_1mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_2mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_5mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                }
+              },
+              "hand_object": {
+                "sampled_contact_seconds": 1.7045000000000001,
+                "maximum_depth_mm": 1.3082959355645176,
+                "maximum_depth_time_s": 2.6860008068084715,
+                "maximum_depth_geom_pair": [
+                  "boya_collision_11",
+                  "object_piece_3"
+                ],
+                "depth_over_1mm": {
+                  "total_s": 0.0055,
+                  "longest_continuous_s": 0.001,
+                  "fraction": 0.0005502200880352141
+                },
+                "depth_over_2mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_5mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                }
+              },
+              "hand_self": {
+                "sampled_contact_seconds": 4.7860000000000005,
+                "maximum_depth_mm": 0.8182950839650501,
+                "maximum_depth_time_s": 5.994504993438721,
+                "maximum_depth_geom_pair": [
+                  "boya_collision_7",
+                  "boya_collision_15"
+                ],
+                "depth_over_1mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_2mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_5mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                }
+              }
+            }
+          },
+          {
+            "world": 92,
+            "object_id": "005_tomato_soup_can",
+            "scale": 1.0,
+            "variant": 10,
+            "mimic_error_max_rad": 0.0005875825881958008,
+            "mimic_error_max_deg": 0.03366599977016449,
+            "mimic_descriptive_bins_rad": {
+              "0.01": {
+                "total_s": 0.0,
+                "longest_continuous_s": 0.0,
+                "fraction": 0.0
+              },
+              "0.05": {
+                "total_s": 0.0,
+                "longest_continuous_s": 0.0,
+                "fraction": 0.0
+              },
+              "0.1": {
+                "total_s": 0.0,
+                "longest_continuous_s": 0.0,
+                "fraction": 0.0
+              }
+            },
+            "finger_speed_descriptive_bins_rad_s": {
+              "5.0": {
+                "total_s": 0.20350000000000001,
+                "longest_continuous_s": 0.015,
+                "fraction": 0.02035814325730292
+              },
+              "10.0": {
+                "total_s": 0.0475,
+                "longest_continuous_s": 0.008,
+                "fraction": 0.004751900760304122
+              },
+              "20.0": {
+                "total_s": 0.009000000000000001,
+                "longest_continuous_s": 0.0035,
+                "fraction": 0.000900360144057623
+              }
+            },
+            "CPU_geometry_contacts": {
+              "object_table": {
+                "sampled_contact_seconds": 2.2015000000000002,
+                "maximum_depth_mm": 0.24289355101736465,
+                "maximum_depth_time_s": 7.311506763458252,
+                "maximum_depth_geom_pair": [
+                  "table",
+                  "object_piece_21"
+                ],
+                "depth_over_1mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_2mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_5mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                }
+              },
+              "hand_table": {
+                "sampled_contact_seconds": 0.0,
+                "maximum_depth_mm": 0.0,
+                "maximum_depth_time_s": null,
+                "maximum_depth_geom_pair": null,
+                "depth_over_1mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_2mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_5mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                }
+              },
+              "hand_object": {
+                "sampled_contact_seconds": 3.1545,
+                "maximum_depth_mm": 0.7474828798936959,
+                "maximum_depth_time_s": 4.72700333404541,
+                "maximum_depth_geom_pair": [
+                  "boya_collision_15",
+                  "object_piece_41"
+                ],
+                "depth_over_1mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_2mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_5mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                }
+              },
+              "hand_self": {
+                "sampled_contact_seconds": 3.9090000000000003,
+                "maximum_depth_mm": 0.807106944431894,
+                "maximum_depth_time_s": 3.9540025768280027,
+                "maximum_depth_geom_pair": [
+                  "boya_collision_7",
+                  "boya_collision_11"
+                ],
+                "depth_over_1mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_2mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                },
+                "depth_over_5mm": {
+                  "total_s": 0.0,
+                  "longest_continuous_s": 0.0,
+                  "fraction": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "reward_rule_source": "device_contacts.contact_links: inner coverage requires object body",
+        "reward_limitations": [
+          "This geometry audit does not reconstruct GPU coverage/reward; see any separately saved reward_contact_boundaries.npz for that evidence.",
+          "CPU contacts below are geometry checks, not exact original GPU reward replay.",
+          "No penetration-depth cutoff is applied by the current coverage rule; CAD and normal filters apply."
+        ],
+        "script_sha256": "f5bbb7fe365cf50f1fc3e43ba8e66b462d3f46094e13e0247fd0b2d3bfd58204",
+        "wall_seconds": 4.011636661016382
+      }
+    },
+    {
+      "path": "runs/discrete_halfstep_557_CAD_window_20261026_v1/CAD_report.json",
+      "sha256": "860bcd166e77a6e3cde8e15b92b83a636405e74f7291ccf5ea3192f500e43e30",
+      "report": {
+        "scope": "Measure a fixed closed hand CAD/object pair throughout a saved CPU replay.\n\nBoth source surfaces are sampled at the stated spacing at every saved 1 ms\nstate. Axis-aligned bounding boxes only cull points certainly outside the other\nmesh. Reports surface intrusion, not global minimum translation distance.\n",
+        "capture": "runs/discrete_halfstep_557_CAD_window_20261026_v1",
+        "trajectory": "runs/discrete_halfstep_557_CAD_window_20261026_v1/window.npz",
+        "trajectory_sha256": "fc8122bacb938fb77ee44bcf421b886a85abc1986a389ee02a7ef4b4aa0833cd",
+        "source_sha256": "6b6d5320f9bb1bdea621f33977ce2db59028e9f829ecdf1b75e071ffddfbb34a",
+        "hand_geom": "boya_collision_11",
+        "object": {
+          "id": "027_skillet",
+          "scale": 1.0,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "topology": {
+          "hand": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          },
+          "object": {
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "unbalanced_oriented_edges": 0
+          }
+        },
+        "frames": 641,
+        "dt_s": 0.0005,
+        "spacing_mm": 0.5,
+        "hand_surface_in_object_max_mm": 0.0,
+        "object_surface_in_hand_max_mm": 0.0,
+        "sign_disagreement_distance_max_mm": 0.0,
+        "conditional_surface_cover_upper_mm": 0.5,
+        "rows_columns": [
+          "hand_in_object_mm",
+          "object_in_hand_mm",
+          "sign_ambiguity_mm",
+          "hand_queries",
+          "object_queries"
+        ]
+      }
+    },
+    {
+      "path": "runs/contact_onset_halfstep_world615_20261026_v1/report.json",
+      "sha256": "732012b7730325efe0914c73e8ec68da539b62a99e657d4cd9733fd28e35cba0",
+      "report": {
+        "scope": "Replay measured 1 ms controls/loads from contact_onset captures on native CPU.\n\nIncludes read-only same-state CPU contact analysis and explicitly labelled\ndiagnostic actuator interventions. These interventions are not training fixes.\nExternal velocity kicks are reapplied from consecutive measured GPU states;\nthe CPU integration state is otherwise never overwritten during a replay.\n",
+        "source_sha256": "a217e170df5e2e89a27cbed5fa41733b9beda4124376fa1ba6e3f2eefa70aecc",
+        "world": 615,
+        "backend": "cpu",
+        "physics_dt_s": 0.0005,
+        "step_divisor": 2,
+        "object": {
+          "id": "027_skillet",
+          "scale": 0.8,
+          "source_sha256": "8ffb06a33188f816286ffc2bfcd3dcd7f1887b7d0628e90e0f2775763e6744d0"
+        },
+        "first_above_1mm_substep": 5146,
+        "replay_start_substep": 4746,
+        "recorded_substeps": 5376,
+        "results": {
+          "resolved_normal": {
+            "hand_object_depth_max_mm": 0.5624580575626784,
+            "duration_above_2mm_s": 0.0,
+            "contact_normal_force_max_N": 41.017578822730215,
+            "qpos_difference_max": 0.07045461914685058,
+            "finger_speed_max_rad_s": 21.792542703367015
+          }
+        }
+      }
+    },
+    {
+      "path": "runs/discrete_resolved_CPU_reset_20261026_v1/report.json",
+      "sha256": "26f01eb8b376ee7a8b7438c97d952486a2b41477e77243aa83fe56322c296856",
+      "report": {
+        "passed": 237,
+        "failed": 0,
+        "wall_seconds": 22.766684177011484
+      }
+    },
+    {
+      "path": "runs/discrete_halfstep_CPU_reset_20261026_v1/report.json",
+      "sha256": "c0b260578bff0bb864379c8cefde8a28567c687021b1cd73b644cde9266bab40",
+      "report": {
+        "passed": 237,
+        "failed": 0,
+        "wall_seconds": 46.87764145099209
+      }
+    },
+    {
+      "path": "runs/contact_onset_validation_20261026/boya_resolved_all_tests.log",
+      "sha256": "78a777c6e0f99bffb2190bf01a5cccea35479fd8e333e7279c8f4f063d2045be"
+    },
+    {
+      "path": "runs/contact_onset_validation_20261026/boya_halfstep_all_tests.log",
+      "sha256": "74e3a627928ac812d4d1b850dcb67a9e267dcd48e5fdaca008c9189fd44093ca"
+    },
+    {
+      "path": "runs/contact_onset_validation_20261026/boya_halfstep_target_tests.log",
+      "sha256": "8d955abf8e71e81759f32e57d81b124c508cf8b5894fd26dc65d9245a2d7f7a0"
+    }
+  ],
+  "adopted_config": "configs/verified_support.toml",
+  "historical_config": "configs/verified_support_discrete_1ms_legacy.toml",
+  "limitations": [
+    "Full-batch contact maxima are original GPU reward boundaries, not global substep bounds.",
+    "Selected-world geometry is recomputed CPU geometry, not original GPU solved forces.",
+    "Surface cover bounds are conditional sampled-surface bounds, not global MTD or floating-point certificates.",
+    "Independent PPO trajectories differ; causal evidence comes from fixed-control continuations.",
+    "No learned grasp successes or measured hardware calibration."
+  ],
+  "source_sha256": {
+    "src/boya_blind_grasp/contact_model.py": "e3a952ff41c4038891ced570be9b46b03c2578d877767c0112cac0d380c9c728",
+    "src/boya_blind_grasp/task.py": "b8a45a664a536f502b0d03e2d0e13056e4e1e875dbe8a501de36bb6be9e00f1d",
+    "src/boya_blind_grasp/learning.py": "98f93588824b2023c7bcc45dc53b0a6f45bcbabf6df88e973dacb1ea9fcfb594",
+    "scripts/capture_contact_onset.py": "3ecc606ddbb2714b5281ed65987ac8d7aea2a56b02f02d3a85c788a46bcd6df3",
+    "scripts/replay_contact_onset.py": "9fd35df12a9f2574c273e444f03a47faf62312ec891ac8cb8967ff59d14b0e71",
+    "scripts/audit_contact_window.py": "6b6d5320f9bb1bdea621f33977ce2db59028e9f829ecdf1b75e071ffddfbb34a",
+    "scripts/audit_recorded_training_contacts.py": "f5bbb7fe365cf50f1fc3e43ba8e66b462d3f46094e13e0247fd0b2d3bfd58204",
+    "configs/verified_support.toml": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+    "configs/verified_support_discrete_1ms_legacy.toml": "25cc2e68d734be60b566336ca9d562e0093af819c41dc0cae6ce82d22ffde420",
+    "configs/discrete_resolved_candidate.toml": "ec3dab1851e221a67c0e94ffd1dac59506bcbd8230d0d4fb2b2d5151e852e112",
+    "configs/discrete_resolved_halfstep_candidate.toml": "3669e55b2e2161634eb0be4ea861b3e08de243245b7a51f0b3a590e95f42c640",
+    "docs/contact_onset_2026-10-26.png": "338fd4f0aed9a0117201536e9a8cc2ebf1084fea91e95ce1e9e715191dd44d8a"
+  },
+  "installed_discrete_contact_source": {
+    "path": ".venv/lib/python3.12/site-packages/mujoco_warp/_src/constraint.py",
+    "version": "3.16.0",
+    "sha256": "92e08742228af0929feefd97d4da031454050af8c3cc4ece2df375c7cae5dad6",
+    "read_only": true
+  },
+  "legacy_configuration_byte_identical_to_base_HEAD": true,
+  "adopted_configuration_matches_tested_parameters": true
+}
