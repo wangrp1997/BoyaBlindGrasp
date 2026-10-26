@@ -1,0 +1,146 @@
+# Experimental whole-outline mesh-normal repair; not the verified training profile.
+# Original YCB source files and legacy physical body parameters are retained.
+# Candidate rigid-ratio coupling on verified-support reconstruction; original author reset is unpublished.
+# Retains all YCB models/scales; replaces random initial roll/pitch with observed table poses.
+# Known paper choices are fixed below. All unpublished choices are identified.
+[provenance]
+paper = "2609.31323v1"
+scene_role = "paper_based_reconstruction"
+original_paper_environment = false
+unpublished = ["table geometry", "object instance split", "object scales", "randomization ranges", "reward weights", "inner-surface contact definition", "PPO hyperparameters", "PCA rank", "pregrasp", "score thresholds", "arm home and offsets", "servo parameters", "object nominal masses", "collision decomposition", "action distribution and scaling", "episode horizon rounding", "settling procedure", "evaluation sampling"]
+
+[task]
+spawn_orientation = "verified_support_pose_v1"
+support_pose_catalog = "references/ycb_convex_support_poses_2026-10-25.json"
+palm_ik_reference = "command_margin" # UR/Boya adaptation; arm integration unpublished in paper.
+physics_dt = 0.001 # Boya mimic adaptation; paper: 0.004
+policy_steps = 84 # Preserve paper's 84 ms policy period.
+episode_seconds = 10.0
+evaluation_seconds = 30.0
+history_frames = 5
+goal_tolerance = 0.10
+hold_seconds = 2.0
+gamma_low = 0.35 # Unpublished engineering choice.
+gamma_high = 0.65
+engage_distance = 0.27 # Boya: measured first contact ~0.24 m; 0.03 m lead, value unpublished.
+finger_speed = 1.5
+slowdown_distance = 0.15
+lift_height = 0.20
+height_cap = 0.20
+settle_seconds = 0.20
+settle_mode = "pose_window_v1" # User-requested pose acceptance; author procedure unpublished.
+settle_max_seconds = 5.0
+settle_pose_window_seconds = 2.0 # Every substep remains close to the fixed window start.
+settle_position_tolerance = 0.0005 # m; 0.5 mm maximum excursion throughout the window.
+settle_rotation_tolerance = 0.008726646259971648 # rad; 0.5 degrees, invariant to q/-q.
+settle_hold_seconds = 0.20
+settle_linear_speed = 0.002 # m/s; used only by the historical stationary_v1 mode.
+settle_angular_speed = 0.02 # rad/s; pose_window_v1 does not gate measured velocities.
+spawn_clearance = 0.0 # Initialize the lowest surface directly on the tabletop.
+# Fixed Boya CAD adaptation; unpublished paper offset. Keep the open hand above the table.
+object_in_palm = [0.0, 0.065, 0.13]
+spawn_xy = [0.25, 0.15] # User-requested clearance from the robot base.
+spawn_halfwidth = [0.03, 0.03]
+coverage_weight = 1.0 # Paper does not supply task or per-link weights.
+height_weight = 1.0
+hold_weight = 1.0
+surface_tolerance = 0.002
+surface_normal_cosine = 0.5
+coverage_contact_mode = "dual_surface_witness_v1" # Check both original CAD surfaces.
+
+# Fixed extended/splayed Boya posture for paper III-C, in radians.
+# Chosen from CAD clearance and dynamics; not an original-paper or measured hardware posture.
+[pregrasp]
+THJ4 = -0.75
+THJ3 = 0.75
+THJ2 = 0.0
+THJ1 = 0.0
+FFJ4 = 0.0
+FFJ3 = 0.0
+FFJ2 = 0.0
+MFJ4 = 0.0
+MFJ3 = 0.0
+MFJ2 = 0.0
+RFJ4 = 0.0
+RFJ3 = 0.0
+RFJ2 = 0.0
+LFJ4 = 0.0
+LFJ3 = 0.0
+LFJ2 = 0.0
+
+[coverage_weights]
+# Boya link weights are unpublished; these explicit unit weights are a baseline.
+palm = 1.0
+thbase = 1.0
+thproximal = 1.0
+thmiddle = 1.0
+thdistal = 1.0
+ffbase = 1.0
+ffproximal = 1.0
+ffmiddle = 1.0
+ffdistal = 1.0
+mfbase = 1.0
+mfproximal = 1.0
+mfmiddle = 1.0
+mfdistal = 1.0
+rfbase = 1.0
+rfproximal = 1.0
+rfmiddle = 1.0
+rfdistal = 1.0
+lfbase = 1.0
+lfproximal = 1.0
+lfmiddle = 1.0
+lfdistal = 1.0
+
+[simulation]
+mesh_polygon_normal_mode = "newell_v1" # MuJoCo #3691 / proposed PR #3692; multiccd retained.
+integrator = "discrete"
+mimic_constraint_mode = "rigid_ratio_v1" # Candidate numerical 1:1 coupling; not hardware calibration.
+warp_collision_kernel = "support_v1"
+contacts_per_world = 128
+constraints_per_world = 2048 # Multiple convex pieces create more simultaneous constraints.
+
+[objects]
+collision_representation = "coacd_v1"
+collision_proxy_manifest = "downloads/collision_proxies/source_hull_or_coacd_v1/manifest.json"
+collision_mesh_compilation = "all_convex_hulls_v1" # Compile every runtime-selectable collider.
+# Empty list means all available objects in the audited YCB Google 16k manifest.
+ids = []
+scales = [0.8, 1.0, 1.2] # Values unpublished; explicit reconstruction choice.
+nominal_mass = 0.08 # kg; unknown original masses, never presented as measured YCB mass.
+
+[randomization]
+mass_multiplier = [0.5, 1.5]
+gain_multiplier = [0.8, 1.2]
+speed_multiplier = [0.8, 1.2]
+palm_offset_halfwidth = [0.01, 0.01, 0.01]
+roll_pitch_halfwidth = 0.0 # Stable-support mode uses catalog tilt and random world yaw.
+object_yaw_halfwidth = 3.141592653589793
+disturbance_probability = 0.02 # Per policy step, ranges unpublished.
+disturbance_velocity = 0.1
+
+[ppo]
+worlds = 4096
+rollout_steps = 32
+sequence_length = 8
+epochs = 4
+minibatch_worlds = 64
+learning_rate = 0.0003
+gamma = 0.99
+gae_lambda = 0.95
+clip = 0.2
+value_coefficient = 0.5
+entropy_coefficient = 0.001
+max_grad_norm = 1.0
+initial_log_std = -0.5
+
+[dagger]
+learning_rate = 0.0003
+buffer_capacity = 262144
+batch_size = 1024
+updates_per_rollout = 16
+rollout_steps = 32
+
+[prior]
+beta = 0.5
+path = "" # Requires real Boya-retargeted postures; absent means an explicit no-PCA ablation.

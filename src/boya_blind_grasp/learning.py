@@ -10,6 +10,7 @@ import torch
 from torch import nn
 
 from .collision_proxies import proxy_mode
+from .mesh_normals import polygon_normal_mode
 from .networks import Student, Teacher, decode_action, distillation_loss
 from .robot import FINGER_JOINTS, integrator_mode, mimic_constraint_mode
 from .settling import Settling
@@ -437,6 +438,11 @@ def load_checkpoint(path, env, *, require_same_assets=True):
             and checkpoint["assets"].get("support_pose_catalog_sha256")
             != env.bank.metadata.get("support_pose_catalog_sha256")):
         raise ValueError("Checkpoint support pose catalog differs from current task")
+    if (polygon_normal_mode(checkpoint["configuration"]["simulation"])
+            != polygon_normal_mode(env.config["simulation"])
+            or checkpoint["assets"].get("mesh_polygon_normal_mode", "compiled")
+            != env.bank.metadata.get("mesh_polygon_normal_mode", "compiled")):
+        raise ValueError("Checkpoint mesh polygon normal mode differs from current task")
     if checkpoint["assets"].get("warp_collision_kernel", "legacy") != (
         env.bank.metadata.get("warp_collision_kernel", "legacy")
     ):
