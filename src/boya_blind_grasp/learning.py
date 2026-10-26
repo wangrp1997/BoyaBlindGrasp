@@ -10,6 +10,7 @@ import torch
 from torch import nn
 
 from .collision_proxies import proxy_mode
+from .contact_model import normal_contact_profile
 from .mesh_normals import polygon_normal_mode
 from .networks import Student, Teacher, decode_action, distillation_loss
 from .robot import FINGER_JOINTS, integrator_mode, mimic_constraint_mode
@@ -438,6 +439,11 @@ def load_checkpoint(path, env, *, require_same_assets=True):
             and checkpoint["assets"].get("support_pose_catalog_sha256")
             != env.bank.metadata.get("support_pose_catalog_sha256")):
         raise ValueError("Checkpoint support pose catalog differs from current task")
+    if (normal_contact_profile(checkpoint["configuration"]["simulation"])
+            != normal_contact_profile(env.config["simulation"])
+            or checkpoint["assets"].get("normal_contact_profile", "geom_defaults")
+            != env.bank.metadata.get("normal_contact_profile", "geom_defaults")):
+        raise ValueError("Checkpoint normal contact profile differs from current task")
     if (polygon_normal_mode(checkpoint["configuration"]["simulation"])
             != polygon_normal_mode(env.config["simulation"])
             or checkpoint["assets"].get("mesh_polygon_normal_mode", "compiled")

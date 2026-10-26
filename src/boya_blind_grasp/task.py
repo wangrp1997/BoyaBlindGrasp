@@ -17,6 +17,7 @@ import mujoco
 import numpy as np
 
 from .collision_proxies import CollisionProxies, proxy_mode
+from .contact_model import configure_normal_contacts, normal_contact_profile
 from .control import GraspFSM, PalmController, Phase, VelocityTarget, velocity_reference_correction
 from .datasets import sha256
 from .mesh_normals import configure_polygon_normals, polygon_normal_mode
@@ -54,6 +55,7 @@ def load_config(path=None):
     mimic_constraint_mode(config["simulation"])
     integrator_mode(config["simulation"])
     polygon_normal_mode(config["simulation"])
+    normal_contact_profile(config["simulation"])
     proxy_mode(config["objects"])
     if not np.isclose(task["physics_dt"] * task["policy_steps"], 0.084):
         raise ValueError("Reproduction must preserve the paper's 84 ms policy period")
@@ -253,6 +255,7 @@ class ObjectBank:
         xml = ET.tostring(robot, encoding="unicode")
         self.model = mujoco.MjModel.from_xml_string(xml)
         normal_report = configure_polygon_normals(self.model, self.config["simulation"])
+        contact_report = configure_normal_contacts(self.model, self.config["simulation"])
         self.model.opt.timestep = self.config["task"]["physics_dt"]
         integrator = configure_integrator(self.model, self.config["simulation"])
         wrist_constraints = configure_wrist_constraints(self.model)
@@ -292,6 +295,7 @@ class ObjectBank:
              + (json.dumps(mimic_constraints, sort_keys=True) if mimic_constraints else "")
              + ((self.proxies.digest + "convex_union_lowest_v1") if self.proxies else "")
              + ("newell_v1" if normal_report else "")
+             + ("reference_rigid_v1" if contact_report else "")
              + (integrator if integrator != "implicitfast" else "")).encode()
         ).hexdigest()
         self.metadata = {
@@ -337,6 +341,9 @@ class ObjectBank:
         if normal_report:
             self.metadata["mesh_polygon_normal_mode"] = "newell_v1"
             self.metadata["mesh_polygon_normal_audit"] = normal_report
+        if contact_report:
+            self.metadata["normal_contact_profile"] = "reference_rigid_v1"
+            self.metadata["normal_contact_audit"] = contact_report
         if self.proxies:
             self.metadata["collision_representation"] = "coacd_v1"
             self.metadata["collision_spawn"] = "convex_union_lowest_v1"

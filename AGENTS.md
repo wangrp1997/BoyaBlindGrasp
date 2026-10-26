@@ -6,6 +6,23 @@
 
 ## 目标与当前结论
 
+**2026-10-26 最新：剩余真实穿透已留存；有接触柔度候选改善，但仍未整体修复。**
+新增compact接触状态留存和原CAD/载荷检查。锅原CAD与FF末节均闭合，同触点在两者内部；
+九孔板原顶点低于桌面8.611mm。三角绕序修正、关闭MULTICCD、官方diagexact均未统一消除，
+这些诊断分支未写入训练；Warp不支持diagexact，IPC不是本刚体任务的免穿透开关。
+独立 `configs/reference_normal_candidate.toml` 使用 `normal_contact_profile="reference_rigid_v1"`：
+DexGraspBench手部正常接触solref5ms/solimp[:3]=[0.5,0.99,0.0001]应用于活动刚体碰撞体，
+这是明确重建适配，未声称硬件标定。1ms步长、摩擦、PD/惯量/力矩/限位/MULTICCD等不变。
+旧支撑目录233/237通过；新目录用真实动力学重新准备，独立CPU237/237通过原5s/2s窗口。
+GPU1全部237变体/4096世界/4更新/524288交互/4096回合及末次复位通过，成功0。
+本候选物桌边界峰值3.242mm、手物/被接受6.088mm；>5mm得分13世界16时点→本次2世界2时点，
+两条PPO不同轨迹，不能当同动作因果比较。腕角越限0°、mimic0.000968rad、腕速18.100rad/s。
+锅1.0/world557/boundary31的原CAD密集采样仍有3.629/4.208mm双向表面穿入，**未替换默认或启长预算**。
+第二条汤罐1.2/world2004/boundary118=5.083mm，仅有事件数组，本轮未保留其完整状态；
+观察器已补齐全部深得分事件的留存逻辑，但新逻辑尚未整批复跑。优先实际载荷/相对速度/碰撞近似。
+新模式有指纹及checkpoint拒载，缺字段geom_defaults；CPU147 passed、43 skipped，新CPU/CUDA专项3 passed，Ruff通过。
+详见 `docs/remaining_contact_load_2026-10-26.md` 及同名审计；全部诊断/候选进程已结束。
+
 **2026-10-26 最新：已实装凸面法向修复；局部厘米级异常已消除，整批穿透仍未验收。**
 MuJoCo #3691 / proposed PR #3692：前三轮廓点近共线，木块一面法向错约89.0366°。
 新增 `simulation.mesh_polygon_normal_mode="newell_v1"`，模型上传前完整非三角轮廓重算法向，

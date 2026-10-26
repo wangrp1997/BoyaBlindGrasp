@@ -159,6 +159,19 @@ def test_checkpoint_rejects_a_different_coverage_rule(object_bank, tmp_path, mod
         load_checkpoint(path, env, require_same_assets=False)
 
 
+def test_checkpoint_rejects_a_different_normal_contact_profile(object_bank, tmp_path):
+    from boya_blind_grasp.learning import load_checkpoint
+
+    env = CPUVectorTask(object_bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    path = tmp_path / "teacher.pt"
+    trainer.save(path)
+    load_checkpoint(path, env)
+    env.config["simulation"]["normal_contact_profile"] = "reference_rigid_v1"
+    with pytest.raises(ValueError, match="normal contact profile"):
+        load_checkpoint(path, env, require_same_assets=False)
+
+
 def test_checkpoint_rejects_a_different_mesh_polygon_normal_mode(object_bank, tmp_path):
     from boya_blind_grasp.learning import load_checkpoint
 

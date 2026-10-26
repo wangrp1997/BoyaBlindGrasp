@@ -34,7 +34,8 @@ def main():
         )
     )
     reference = PaperTaskEnv(bank, evaluation=True)
-    model, data, world = reference.model, reference.data, event["world"]
+    model, data = reference.model, reference.data
+    world = event.get("snapshot_world", event["world"])
     path = args.capture / "surface_peak_snapshot.npz"
     with np.load(path) as saved:
         for key in saved.files:
