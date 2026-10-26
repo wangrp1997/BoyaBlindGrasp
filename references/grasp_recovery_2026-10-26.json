@@ -1,0 +1,958 @@
+{
+  "date": "2026-10-26",
+  "kind": "independent_cpu_grasp_feasibility_and_retreat_diagnostic",
+  "original_paper_environment": false,
+  "learned_policy_results": false,
+  "priority_change": "large plate retained in full training and difficult evaluation; first validate envelope/local grasps",
+  "paper_source": {
+    "url": "https://arxiv.org/html/2609.31323v1#S4.SS1",
+    "claim": "full YCB several scales; no stated envelope-only training filter"
+  },
+  "configuration_sha256": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+  "unchanged_training_core": {
+    "src/boya_blind_grasp/task.py": "04a4dcb00c2742ff948588167bbe40a071662e6727eb911514a8a59d2c39a79e",
+    "src/boya_blind_grasp/warp_task.py": "064d5caef65cb156078e9dd812a7cc9dc30aafc05c1dee3d25f70d964979b209",
+    "src/boya_blind_grasp/learning.py": "7e81bf5dc4d786e35b0da1ad9f38c5fbe2e339520724bfc90b1e48cd43df3c02"
+  },
+  "scope": {
+    "grasp": "same initial MjData and same fitted scripted finger targets, compare fixed/fitted palm poses; PCA explicitly off in this diagnostic",
+    "success": ">=0.1m lift, hand contact, no table contact, within0.1m of initial+0.15m vertical goal for>=2s; not paper HOME goal",
+    "reacquisition": "same full state, same one-shot delta-v=(0,1.1,0)m/s; identical open-finger command with production PCA; not grasp success",
+    "body_state_writes": "scratch planning and one documented diagnostic impulse only; none in grasp execution",
+    "robot_force_or_pose_faking": false,
+    "production_warp_recovery_activated": false,
+    "training_object_distribution_changed": false
+  },
+  "approach_results": {
+    "scope": "Same-state CPU comparison of fixed versus fitted arm poses.\n\nBoth branches receive the same object-specific scripted finger targets. The\nonly between-branch control change is the palm pose. This is a privileged\nphysical feasibility diagnostic, NOT the learned teacher or blind student.\nObjects move only through ordinary simulation contact/gravity after reset.\n",
+    "script_sha256": "53ebd7c0144f9b6c06b228488eb0c03e47e43283cde4f4f22aed28dcc06eb398",
+    "results": [
+      {
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "geometric_candidate": false,
+        "selected_yaw_degrees": 60.0,
+        "same_preexecution_state": true,
+        "same_finger_program_both_branches": true,
+        "wall_seconds": 31.571053808991564,
+        "branches": {
+          "fixed": {
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 125.14489441123555,
+            "longest_valid_hold_seconds": 1.1615,
+            "maximum_wrist_overrun_deg": 0.0,
+            "maximum_wrist_speed_rad_s": 2.0060795145589654,
+            "maximum_mimic_error_rad": 0.00020470288183838115,
+            "maximum_hand_object_proxy_overlap_mm": 0.44476255360625877,
+            "final_horizontal_displacement_mm": 937.7205026174047,
+            "stages": [
+              {
+                "stage": "approach_above",
+                "time": 4.0,
+                "palm_error_mm": 14.315547068560084,
+                "rotation_error_deg": 0.055573660969936316,
+                "object_displacement_mm": 0.029217012298220785
+              },
+              {
+                "stage": "align_above",
+                "time": 5.0,
+                "palm_error_mm": 1.1789843930473163,
+                "rotation_error_deg": 0.015004954608265137,
+                "object_displacement_mm": 0.03652217790163435
+              },
+              {
+                "stage": "descend",
+                "time": 7.0,
+                "palm_error_mm": 19.985940074953334,
+                "rotation_error_deg": 1.0251481273411984,
+                "object_displacement_mm": 2.1418718041398823
+              },
+              {
+                "stage": "align_grasp",
+                "time": 8.0,
+                "palm_error_mm": 16.605475107027956,
+                "rotation_error_deg": 1.529361961440701,
+                "object_displacement_mm": 7.790621896895658
+              },
+              {
+                "stage": "close",
+                "time": 10.0,
+                "palm_error_mm": 3.9787003530595895,
+                "rotation_error_deg": 0.5926670475809074,
+                "object_displacement_mm": 28.318963595251347
+              },
+              {
+                "stage": "squeeze",
+                "time": 10.6,
+                "palm_error_mm": 4.93514064755136,
+                "rotation_error_deg": 0.2475002897106305,
+                "object_displacement_mm": 26.898139851747292
+              },
+              {
+                "stage": "lift",
+                "time": 13.6,
+                "palm_error_mm": 8.727338819340606,
+                "rotation_error_deg": 0.5243632893189208,
+                "object_displacement_mm": 127.50151328695463
+              },
+              {
+                "stage": "hold",
+                "time": 16.1,
+                "palm_error_mm": 0.3157177150394961,
+                "rotation_error_deg": 0.008155533033776655,
+                "object_displacement_mm": 937.7359274188324
+              }
+            ],
+            "learned_policy": false,
+            "object_forces_or_pose_writes_after_reset": false
+          },
+          "fitted": {
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 68.54935497673354,
+            "longest_valid_hold_seconds": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "maximum_wrist_speed_rad_s": 1.741113747358346,
+            "maximum_mimic_error_rad": 0.00012171766552593333,
+            "maximum_hand_object_proxy_overlap_mm": 0.4134484417513766,
+            "final_horizontal_displacement_mm": 768.0033684865982,
+            "stages": [
+              {
+                "stage": "approach_above",
+                "time": 4.0,
+                "palm_error_mm": 13.54094363679979,
+                "rotation_error_deg": 0.04421308645677261,
+                "object_displacement_mm": 0.029217012380609947
+              },
+              {
+                "stage": "align_above",
+                "time": 5.0,
+                "palm_error_mm": 1.409652633824491,
+                "rotation_error_deg": 0.029995821365308956,
+                "object_displacement_mm": 0.036522177980923866
+              },
+              {
+                "stage": "descend",
+                "time": 7.0,
+                "palm_error_mm": 11.467454432653163,
+                "rotation_error_deg": 0.04381770896390718,
+                "object_displacement_mm": 0.05113250781819582
+              },
+              {
+                "stage": "align_grasp",
+                "time": 8.0,
+                "palm_error_mm": 2.7240904633524687,
+                "rotation_error_deg": 1.5706937446833702,
+                "object_displacement_mm": 0.058437671890379836
+              },
+              {
+                "stage": "close",
+                "time": 10.0,
+                "palm_error_mm": 1.2979814965917467,
+                "rotation_error_deg": 0.23699596352344096,
+                "object_displacement_mm": 41.304225695207364
+              },
+              {
+                "stage": "squeeze",
+                "time": 10.6,
+                "palm_error_mm": 1.3019081717629637,
+                "rotation_error_deg": 0.3236731051553596,
+                "object_displacement_mm": 44.99779587442147
+              },
+              {
+                "stage": "lift",
+                "time": 13.6,
+                "palm_error_mm": 8.405266503614925,
+                "rotation_error_deg": 0.04093114349107462,
+                "object_displacement_mm": 847.0623451758479
+              },
+              {
+                "stage": "hold",
+                "time": 16.1,
+                "palm_error_mm": 0.9644340808857285,
+                "rotation_error_deg": 0.029219918759889302,
+                "object_displacement_mm": 972.3065335145385
+              }
+            ],
+            "learned_policy": false,
+            "object_forces_or_pose_writes_after_reset": false
+          }
+        }
+      },
+      {
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "geometric_candidate": true,
+        "selected_yaw_degrees": 0.0,
+        "same_preexecution_state": true,
+        "same_finger_program_both_branches": true,
+        "wall_seconds": 30.240468530973885,
+        "branches": {
+          "fixed": {
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 142.947186664654,
+            "longest_valid_hold_seconds": 3.2405,
+            "maximum_wrist_overrun_deg": 0.0,
+            "maximum_wrist_speed_rad_s": 0.34321953890974183,
+            "maximum_mimic_error_rad": 0.0005863900068248107,
+            "maximum_hand_object_proxy_overlap_mm": 0.15479790339736313,
+            "final_horizontal_displacement_mm": 25.76304890214468,
+            "stages": [
+              {
+                "stage": "approach_above",
+                "time": 4.0,
+                "palm_error_mm": 13.96128997132439,
+                "rotation_error_deg": 0.05250347472294675,
+                "object_displacement_mm": 0.017334382083499585
+              },
+              {
+                "stage": "align_above",
+                "time": 5.0,
+                "palm_error_mm": 1.132516092200356,
+                "rotation_error_deg": 0.013562018208507555,
+                "object_displacement_mm": 0.02166851935187495
+              },
+              {
+                "stage": "descend",
+                "time": 7.0,
+                "palm_error_mm": 12.314080276726946,
+                "rotation_error_deg": 0.06691473764769558,
+                "object_displacement_mm": 0.03033679388605686
+              },
+              {
+                "stage": "align_grasp",
+                "time": 8.0,
+                "palm_error_mm": 6.465938771426192,
+                "rotation_error_deg": 0.5261050464794624,
+                "object_displacement_mm": 0.03467093114886608
+              },
+              {
+                "stage": "close",
+                "time": 10.0,
+                "palm_error_mm": 8.532403143062647,
+                "rotation_error_deg": 1.1964322343946079,
+                "object_displacement_mm": 19.76280215954662
+              },
+              {
+                "stage": "squeeze",
+                "time": 10.6,
+                "palm_error_mm": 10.228671291209697,
+                "rotation_error_deg": 2.2987194652634186,
+                "object_displacement_mm": 22.007343146429438
+              },
+              {
+                "stage": "lift",
+                "time": 13.6,
+                "palm_error_mm": 8.487833192790616,
+                "rotation_error_deg": 0.5430516273764929,
+                "object_displacement_mm": 136.63698489527187
+              },
+              {
+                "stage": "hold",
+                "time": 16.1,
+                "palm_error_mm": 0.4906203259818292,
+                "rotation_error_deg": 0.5911586716163043,
+                "object_displacement_mm": 143.75110411231285
+              }
+            ],
+            "learned_policy": false,
+            "object_forces_or_pose_writes_after_reset": false
+          },
+          "fitted": {
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 127.52737102268775,
+            "longest_valid_hold_seconds": 3.0535,
+            "maximum_wrist_overrun_deg": 0.0,
+            "maximum_wrist_speed_rad_s": 1.5511195933118533,
+            "maximum_mimic_error_rad": 0.00016065185059344067,
+            "maximum_hand_object_proxy_overlap_mm": 0.4232615422235725,
+            "final_horizontal_displacement_mm": 15.227447971083851,
+            "stages": [
+              {
+                "stage": "approach_above",
+                "time": 4.0,
+                "palm_error_mm": 12.70720898818436,
+                "rotation_error_deg": 0.04353052046914175,
+                "object_displacement_mm": 0.01733438208091616
+              },
+              {
+                "stage": "align_above",
+                "time": 5.0,
+                "palm_error_mm": 0.9941366421506068,
+                "rotation_error_deg": 0.009592586570853443,
+                "object_displacement_mm": 0.021668519356464973
+              },
+              {
+                "stage": "descend",
+                "time": 7.0,
+                "palm_error_mm": 12.179180669850005,
+                "rotation_error_deg": 0.06273599512187517,
+                "object_displacement_mm": 0.030336793950928243
+              },
+              {
+                "stage": "align_grasp",
+                "time": 8.0,
+                "palm_error_mm": 1.250940972207615,
+                "rotation_error_deg": 0.021424097375804762,
+                "object_displacement_mm": 0.03467093124642091
+              },
+              {
+                "stage": "close",
+                "time": 10.0,
+                "palm_error_mm": 2.0953743591616223,
+                "rotation_error_deg": 0.2959776966744095,
+                "object_displacement_mm": 17.463328399676545
+              },
+              {
+                "stage": "squeeze",
+                "time": 10.6,
+                "palm_error_mm": 5.474508788712954,
+                "rotation_error_deg": 0.7730932652549146,
+                "object_displacement_mm": 19.175673247989202
+              },
+              {
+                "stage": "lift",
+                "time": 13.6,
+                "palm_error_mm": 8.877074620964146,
+                "rotation_error_deg": 0.7713894932423015,
+                "object_displacement_mm": 122.86229463568425
+              },
+              {
+                "stage": "hold",
+                "time": 16.1,
+                "palm_error_mm": 0.5979290542466129,
+                "rotation_error_deg": 0.8001395603462367,
+                "object_displacement_mm": 125.6375449972307
+              }
+            ],
+            "learned_policy": false,
+            "object_forces_or_pose_writes_after_reset": false
+          }
+        }
+      },
+      {
+        "object_id": "065-g_cups",
+        "scale": 0.8,
+        "geometric_candidate": false,
+        "selected_yaw_degrees": -60.0,
+        "same_preexecution_state": true,
+        "same_finger_program_both_branches": true,
+        "wall_seconds": 35.064724800002296,
+        "branches": {
+          "fixed": {
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.08494512553192113,
+            "longest_valid_hold_seconds": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "maximum_wrist_speed_rad_s": 0.321372927734686,
+            "maximum_mimic_error_rad": 7.1817033489463e-05,
+            "maximum_hand_object_proxy_overlap_mm": 0.05450017191760787,
+            "final_horizontal_displacement_mm": 65.07731736718992,
+            "stages": [
+              {
+                "stage": "approach_above",
+                "time": 4.0,
+                "palm_error_mm": 14.409740550324658,
+                "rotation_error_deg": 0.05633219647979902,
+                "object_displacement_mm": 0.004879485197350591
+              },
+              {
+                "stage": "align_above",
+                "time": 5.0,
+                "palm_error_mm": 1.1913861450103793,
+                "rotation_error_deg": 0.015385891774459415,
+                "object_displacement_mm": 0.006099509024632976
+              },
+              {
+                "stage": "descend",
+                "time": 7.0,
+                "palm_error_mm": 20.207089721062122,
+                "rotation_error_deg": 0.9152034219056894,
+                "object_displacement_mm": 0.00853955662201053
+              },
+              {
+                "stage": "align_grasp",
+                "time": 8.0,
+                "palm_error_mm": 15.467223105780496,
+                "rotation_error_deg": 1.3567241770741907,
+                "object_displacement_mm": 0.009759580409764245
+              },
+              {
+                "stage": "close",
+                "time": 10.0,
+                "palm_error_mm": 2.567419212382178,
+                "rotation_error_deg": 0.039972971072642575,
+                "object_displacement_mm": 53.150273983175374
+              },
+              {
+                "stage": "squeeze",
+                "time": 10.6,
+                "palm_error_mm": 1.8060513092745076,
+                "rotation_error_deg": 0.04326512658650271,
+                "object_displacement_mm": 64.734996599513
+              },
+              {
+                "stage": "lift",
+                "time": 13.6,
+                "palm_error_mm": 8.320478522187413,
+                "rotation_error_deg": 0.018229425124371583,
+                "object_displacement_mm": 65.0770059200039
+              },
+              {
+                "stage": "hold",
+                "time": 16.1,
+                "palm_error_mm": 0.31766260576581223,
+                "rotation_error_deg": 0.008380344356033501,
+                "object_displacement_mm": 65.07731736718992
+              }
+            ],
+            "learned_policy": false,
+            "object_forces_or_pose_writes_after_reset": false
+          },
+          "fitted": {
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.12491377906875822,
+            "longest_valid_hold_seconds": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "maximum_wrist_speed_rad_s": 1.841063650641471,
+            "maximum_mimic_error_rad": 7.181869133343621e-05,
+            "maximum_hand_object_proxy_overlap_mm": 0.05459745897886531,
+            "final_horizontal_displacement_mm": 64.08914760188426,
+            "stages": [
+              {
+                "stage": "approach_above",
+                "time": 4.0,
+                "palm_error_mm": 36.31774637675026,
+                "rotation_error_deg": 0.11050539309862523,
+                "object_displacement_mm": 0.004879485193761887
+              },
+              {
+                "stage": "align_above",
+                "time": 5.0,
+                "palm_error_mm": 2.6126254151275443,
+                "rotation_error_deg": 0.03258212638969949,
+                "object_displacement_mm": 0.006099508993952721
+              },
+              {
+                "stage": "descend",
+                "time": 7.0,
+                "palm_error_mm": 15.086560280768955,
+                "rotation_error_deg": 4.500731264812108,
+                "object_displacement_mm": 0.00853955659912727
+              },
+              {
+                "stage": "align_grasp",
+                "time": 8.0,
+                "palm_error_mm": 6.3383458445214735,
+                "rotation_error_deg": 8.143721912792365,
+                "object_displacement_mm": 0.009759580404038275
+              },
+              {
+                "stage": "close",
+                "time": 10.0,
+                "palm_error_mm": 1.3661992685661877,
+                "rotation_error_deg": 0.20030435297485968,
+                "object_displacement_mm": 52.56323294187884
+              },
+              {
+                "stage": "squeeze",
+                "time": 10.6,
+                "palm_error_mm": 1.3093849005403844,
+                "rotation_error_deg": 0.06838776538989538,
+                "object_displacement_mm": 63.866244475032694
+              },
+              {
+                "stage": "lift",
+                "time": 13.6,
+                "palm_error_mm": 8.335147244585015,
+                "rotation_error_deg": 0.035501500648570015,
+                "object_displacement_mm": 64.09148950526655
+              },
+              {
+                "stage": "hold",
+                "time": 16.1,
+                "palm_error_mm": 0.8580809338845006,
+                "rotation_error_deg": 0.02819825501801356,
+                "object_displacement_mm": 64.08914760188426
+              }
+            ],
+            "learned_policy": false,
+            "object_forces_or_pose_writes_after_reset": false
+          }
+        }
+      },
+      {
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "geometric_candidate": true,
+        "selected_yaw_degrees": 60.0,
+        "same_preexecution_state": true,
+        "same_finger_program_both_branches": true,
+        "wall_seconds": 32.77280608000001,
+        "branches": {
+          "fixed": {
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 128.4595412446442,
+            "longest_valid_hold_seconds": 3.0515,
+            "maximum_wrist_overrun_deg": 0.0,
+            "maximum_wrist_speed_rad_s": 1.1604686677345843,
+            "maximum_mimic_error_rad": 0.0006344424871999044,
+            "maximum_hand_object_proxy_overlap_mm": 0.8174459378833797,
+            "final_horizontal_displacement_mm": 40.48048857616466,
+            "stages": [
+              {
+                "stage": "approach_above",
+                "time": 4.0,
+                "palm_error_mm": 14.181109236657324,
+                "rotation_error_deg": 0.05427487489218003,
+                "object_displacement_mm": 0.015986594421273256
+              },
+              {
+                "stage": "align_above",
+                "time": 5.0,
+                "palm_error_mm": 1.1612522491878918,
+                "rotation_error_deg": 0.014453285394063483,
+                "object_displacement_mm": 0.019983742636481686
+              },
+              {
+                "stage": "descend",
+                "time": 7.0,
+                "palm_error_mm": 13.600156530196736,
+                "rotation_error_deg": 0.7153146643247257,
+                "object_displacement_mm": 0.2603159688985684
+              },
+              {
+                "stage": "align_grasp",
+                "time": 8.0,
+                "palm_error_mm": 9.84987039930868,
+                "rotation_error_deg": 1.0737046254758893,
+                "object_displacement_mm": 0.8877030721707094
+              },
+              {
+                "stage": "close",
+                "time": 10.0,
+                "palm_error_mm": 21.057764305186936,
+                "rotation_error_deg": 2.702310974650232,
+                "object_displacement_mm": 26.818574840252857
+              },
+              {
+                "stage": "squeeze",
+                "time": 10.6,
+                "palm_error_mm": 21.363298157662594,
+                "rotation_error_deg": 2.304203772646757,
+                "object_displacement_mm": 34.06085226366863
+              },
+              {
+                "stage": "lift",
+                "time": 13.6,
+                "palm_error_mm": 7.8879553012039265,
+                "rotation_error_deg": 0.4955878410141072,
+                "object_displacement_mm": 127.68248704409815
+              },
+              {
+                "stage": "hold",
+                "time": 16.1,
+                "palm_error_mm": 0.4625461792110944,
+                "rotation_error_deg": 0.5242333095799964,
+                "object_displacement_mm": 134.6636884995815
+              }
+            ],
+            "learned_policy": false,
+            "object_forces_or_pose_writes_after_reset": false
+          },
+          "fitted": {
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 134.6992269011844,
+            "longest_valid_hold_seconds": 3.097,
+            "maximum_wrist_overrun_deg": 0.0,
+            "maximum_wrist_speed_rad_s": 2.8892865702640065,
+            "maximum_mimic_error_rad": 0.00013899558639662857,
+            "maximum_hand_object_proxy_overlap_mm": 0.28956502551778013,
+            "final_horizontal_displacement_mm": 16.952105664556992,
+            "stages": [
+              {
+                "stage": "approach_above",
+                "time": 4.0,
+                "palm_error_mm": 13.112762396816224,
+                "rotation_error_deg": 0.042849788180493606,
+                "object_displacement_mm": 0.01598659443106185
+              },
+              {
+                "stage": "align_above",
+                "time": 5.0,
+                "palm_error_mm": 1.4013383921515967,
+                "rotation_error_deg": 0.03014089650754561,
+                "object_displacement_mm": 0.01998374264404449
+              },
+              {
+                "stage": "descend",
+                "time": 7.0,
+                "palm_error_mm": 11.40293645626087,
+                "rotation_error_deg": 0.04360580160382878,
+                "object_displacement_mm": 0.0279780390273983
+              },
+              {
+                "stage": "align_grasp",
+                "time": 8.0,
+                "palm_error_mm": 1.2942658865336296,
+                "rotation_error_deg": 0.029852353398993937,
+                "object_displacement_mm": 0.03197518716782938
+              },
+              {
+                "stage": "close",
+                "time": 10.0,
+                "palm_error_mm": 1.938196542392288,
+                "rotation_error_deg": 1.9183989954235496,
+                "object_displacement_mm": 22.016767516445633
+              },
+              {
+                "stage": "squeeze",
+                "time": 10.6,
+                "palm_error_mm": 2.971253784415564,
+                "rotation_error_deg": 3.620612055850355,
+                "object_displacement_mm": 23.182283486281722
+              },
+              {
+                "stage": "lift",
+                "time": 13.6,
+                "palm_error_mm": 8.864460716518627,
+                "rotation_error_deg": 0.5991050854315492,
+                "object_displacement_mm": 127.56730947699421
+              },
+              {
+                "stage": "hold",
+                "time": 16.1,
+                "palm_error_mm": 1.1011113572804287,
+                "rotation_error_deg": 0.6215410802924586,
+                "object_displacement_mm": 135.7615263251622
+              }
+            ],
+            "learned_policy": false,
+            "object_forces_or_pose_writes_after_reset": false
+          }
+        }
+      }
+    ]
+  },
+  "retreat_results": {
+    "scope": "Compare fixed, continuously tracked and retreat-first arm targets on CPU.\n\nSame full physical/task state and one common diagnostic velocity impulse.\nAll branches receive identical constant open-finger commands with the existing\nPCA blend. This isolates reacquisition, not grasp success or learned behavior.\nThe retreat candidate is not enabled in the running Warp training task.\n",
+    "same_preimpulse_state": true,
+    "impulse_delta_v_m_s": [
+      0.0,
+      1.1,
+      0.0
+    ],
+    "script_sha256": "97f6d495b6f0a6cb98d3602d841afba8cfbc39f71bed1ae3498b353551f2ca3f",
+    "results": [
+      {
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "branches": {
+          "fixed": {
+            "mode": "fixed",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 553.3503556008616,
+            "final_current_target_error_mm": 553.3943992126806,
+            "maximum_hand_object_proxy_overlap_mm": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 0,
+            "final_stage": "fixed",
+            "events": [],
+            "all_substep_robot_object_contacts": {},
+            "first_center_outside_table_s": null,
+            "learned_policy": false,
+            "grasp_success_test": false
+          },
+          "tracked": {
+            "mode": "tracked",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 555.5828558424407,
+            "final_current_target_error_mm": 1.8558854816875587,
+            "maximum_hand_object_proxy_overlap_mm": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 0,
+            "final_stage": "tracked",
+            "events": [],
+            "all_substep_robot_object_contacts": {},
+            "first_center_outside_table_s": null,
+            "learned_policy": false,
+            "grasp_success_test": false
+          },
+          "retreat": {
+            "mode": "retreat",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 1011.8987065622573,
+            "final_current_target_error_mm": 996.3836332183034,
+            "maximum_hand_object_proxy_overlap_mm": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 1,
+            "final_stage": "blocked",
+            "events": [
+              "retreat before updating lateral target",
+              "align above reacquired object",
+              "object outside supported workspace"
+            ],
+            "all_substep_robot_object_contacts": {},
+            "first_center_outside_table_s": 3.9530000000000003,
+            "learned_policy": false,
+            "grasp_success_test": false
+          }
+        }
+      },
+      {
+        "object_id": "065-g_cups",
+        "scale": 0.8,
+        "branches": {
+          "fixed": {
+            "mode": "fixed",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 122.74324809640727,
+            "final_current_target_error_mm": 122.89801139288039,
+            "maximum_hand_object_proxy_overlap_mm": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 0,
+            "final_stage": "fixed",
+            "events": [],
+            "all_substep_robot_object_contacts": {},
+            "first_center_outside_table_s": null,
+            "learned_policy": false,
+            "grasp_success_test": false
+          },
+          "tracked": {
+            "mode": "tracked",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 190.79998856304474,
+            "final_current_target_error_mm": 0.9247133629052849,
+            "maximum_hand_object_proxy_overlap_mm": 0.09606707962489135,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 0,
+            "final_stage": "tracked",
+            "events": [],
+            "all_substep_robot_object_contacts": {
+              "thdistal": {
+                "contacts": 3687,
+                "first_s": 0.778,
+                "minimum_distance_mm": -0.09606707962489135
+              },
+              "thmiddle": {
+                "contacts": 3272,
+                "first_s": 1.0195,
+                "minimum_distance_mm": -0.04221028712666293
+              }
+            },
+            "first_center_outside_table_s": null,
+            "learned_policy": false,
+            "grasp_success_test": false
+          },
+          "retreat": {
+            "mode": "retreat",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 122.74324800974324,
+            "final_current_target_error_mm": 0.8942084409804176,
+            "maximum_hand_object_proxy_overlap_mm": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 1,
+            "final_stage": "reach",
+            "events": [
+              "retreat before updating lateral target",
+              "align above reacquired object",
+              "reapproach from clearance"
+            ],
+            "all_substep_robot_object_contacts": {},
+            "first_center_outside_table_s": null,
+            "learned_policy": false,
+            "grasp_success_test": false
+          }
+        }
+      },
+      {
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "branches": {
+          "fixed": {
+            "mode": "fixed",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 124.9260502370547,
+            "final_current_target_error_mm": 125.08946541586333,
+            "maximum_hand_object_proxy_overlap_mm": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 0,
+            "final_stage": "fixed",
+            "events": [],
+            "all_substep_robot_object_contacts": {},
+            "first_center_outside_table_s": null,
+            "learned_policy": false,
+            "grasp_success_test": false
+          },
+          "tracked": {
+            "mode": "tracked",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 217.97416257289584,
+            "final_current_target_error_mm": 0.6054180555648185,
+            "maximum_hand_object_proxy_overlap_mm": 0.10077393024757471,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 0,
+            "final_stage": "tracked",
+            "events": [],
+            "all_substep_robot_object_contacts": {
+              "thdistal": {
+                "contacts": 3915,
+                "first_s": 0.445,
+                "minimum_distance_mm": -0.10077393024757471
+              }
+            },
+            "first_center_outside_table_s": null,
+            "learned_policy": false,
+            "grasp_success_test": false
+          },
+          "retreat": {
+            "mode": "retreat",
+            "failure": null,
+            "completed_seconds": 8.4,
+            "final_horizontal_displacement_mm": 124.92605118349385,
+            "final_current_target_error_mm": 0.8783307092284177,
+            "maximum_hand_object_proxy_overlap_mm": 0.0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "retries": 1,
+            "final_stage": "reach",
+            "events": [
+              "retreat before updating lateral target",
+              "align above reacquired object",
+              "reapproach from clearance"
+            ],
+            "all_substep_robot_object_contacts": {},
+            "first_center_outside_table_s": null,
+            "learned_policy": false,
+            "grasp_success_test": false
+          }
+        }
+      }
+    ]
+  },
+  "source_sha256": {
+    "src/boya_blind_grasp/grasp_planning.py": "c7a6b5e2f956eea2a06fe95f21510a69ac4fc74222ba9c001b3a09b6d858443d",
+    "src/boya_blind_grasp/grasp_recovery.py": "e03be168b2cbefc1728dbf1cefd35e25b33fe78afe129ec036bed49ad63e7aa8",
+    "scripts/plan_cpu_baseline_grasp.py": "c5fc7c1bbc065e915cc97d49c790c8bb41aa37c1ecb7d80c5605b2189874f526",
+    "scripts/compare_grasp_approaches.py": "53ebd7c0144f9b6c06b228488eb0c03e47e43283cde4f4f22aed28dcc06eb398",
+    "scripts/compare_retreat_reacquisition.py": "97f6d495b6f0a6cb98d3602d841afba8cfbc39f71bed1ae3498b353551f2ca3f",
+    "scripts/render_grasp_comparison.py": "a497b183237b2ed5b1c7c796841c8f942cb7d1aa20c55b3e4fb45eab9aea42f9",
+    "tests/test_grasp_recovery.py": "301672c265516d0c55fb1892df4b88140e3bba38f5e3ff6320bbb6b5eba95b6d",
+    "configs/verified_support.toml": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+    "docs/grasp_recovery_2026-10-26.png": "674bcfe063f47d4a03bf4d07a419e7520d5faafab7e46a3ac4148fc193ec1330"
+  },
+  "artifact_sha256": {
+    "runs/grasp_recovery_20261026_v1/approaches_v2/report.json": "6c443997c08063869a4535afc874d11cd9d8329714a3a6a044e56c2ea3baaded",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/configuration.json": "0d7a34cb9afb5e756f74b64e838e87451c5777191ad0c4907895362c67b7f6a1",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/plans.json": "707a9c03a87bcad65bc3476c83f6dcf3161a154e5e77570f30229d066a58f58a",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/plans.json": "7af6281c766260f0d8312d9451ae8bf986b304fbf18d719f133a833fab1dcc15",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/plans.json": "c1cc9cd389b5f91660ad3e8c966856855fb074c41a5eb443100d615228366bac",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/plans.json": "209072af094b30ac01b20f85a2faad0fe5ea2aeb342fa10ad82d5d3c7108a2f8",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/fitted/maximum_overlap_qpos.npy": "8b44f34c721a9cccaff29c5701572ee11dfe10b7b94a3320a80fc911404f37da",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/fitted/report.json": "8526c16220bec979a6a329d5587576ac86b3258c026b62ab23ab17ca7af3196e",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/fitted/model.mjb": "58717bd2fd0e4bb49e0ec8a463db9baa75bfe9811042e88bb62c3fdcc6e591a2",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/fitted/trajectory.npz": "36f7ed2ba3cf97b878a4bbc6d8d89ce7e1b9b8ab4408ec5adf40df55e56ceb5f",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/fixed/model.mjb": "58717bd2fd0e4bb49e0ec8a463db9baa75bfe9811042e88bb62c3fdcc6e591a2",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/fixed/report.json": "12f5f96551490adf07ce9ce7cf52c1b8b06f5f9086512e7480aa7792a10e370c",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/fixed/maximum_overlap_qpos.npy": "970039b292f48fe4994d87406b82e4131ce848ef2e7b7b75819658ea8fe6c699",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/065-g_cups_0.8/fixed/trajectory.npz": "807c5cd0ffe2583a89e32877df36373812225639ed5041658484ecc9b8f22c06",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/source_at_run/scripts/compare_arm_reacquisition.py": "7742b97c35b8f86401d38352fe0e698143327091e024599d537764c3633b4c46",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/source_at_run/scripts/compare_grasp_approaches.py": "53ebd7c0144f9b6c06b228488eb0c03e47e43283cde4f4f22aed28dcc06eb398",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/source_at_run/src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/source_at_run/src/boya_blind_grasp/grasp_planning.py": "c7a6b5e2f956eea2a06fe95f21510a69ac4fc74222ba9c001b3a09b6d858443d",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/source_at_run/src/boya_blind_grasp/task.py": "04a4dcb00c2742ff948588167bbe40a071662e6727eb911514a8a59d2c39a79e",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/fitted/trajectory.npz": "f855d894326905c51e7320e15126f6734674d4d1784c843816db1ff57137cac0",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/fitted/maximum_overlap_qpos.npy": "efaf48aa3ecc22e97e8cdcfb5f148ba5e9acf2afab400944202878783c5b3be9",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/fitted/model.mjb": "06b5583025f7d7566fb4e55bec8250cecdc356dd77b3374f69a2d8631037b4cc",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/fitted/report.json": "0891a978db99f82bbd2e497888cb3649a65700fea5db2dbfdc504d0faa2043b3",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/fixed/model.mjb": "06b5583025f7d7566fb4e55bec8250cecdc356dd77b3374f69a2d8631037b4cc",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/fixed/report.json": "2e15a25302545ac745586b52af159ab027825a5d9c920ec650f8017a0c4c925d",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/fixed/trajectory.npz": "2e8dc0ad57b41f66d4f6ee417a079e961fd4f673b6967064c3b3152df87e8388",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/004_sugar_box_1/fixed/maximum_overlap_qpos.npy": "c311d65a9806cf9c19f8e89876e6c96b747295f102332b59c45908f272223c96",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/fitted/maximum_overlap_qpos.npy": "0cb73b033c28bddd1f91bd3552a01644c3a6795b763c5bf7711b1dbe4a2a7e12",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/fitted/report.json": "355b147af92a99363163f6f0f498f1b93326862569d41f09da0985b4a7221ce2",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/fitted/trajectory.npz": "b182ce81d8ef3f6f0cb8714c32bf3915d3efff9cef865609ab9dcf18b9f0dcfd",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/fitted/model.mjb": "ce12af00c974be2f93808dc0cb74e07108b8a21a81bfb15ac6fbf7fbf20c8314",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/fixed/report.json": "f451ef5963654cc40054e14501d484706c0b83b8a6da78840fca07f87311f897",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/fixed/trajectory.npz": "4936cd9c3d0063aeeee95074d26fa9666efed9bf478d3f695c5bd0ba87626493",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/fixed/model.mjb": "ce12af00c974be2f93808dc0cb74e07108b8a21a81bfb15ac6fbf7fbf20c8314",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/025_mug_1/fixed/maximum_overlap_qpos.npy": "e69829efb2bf4532214f9a8e8e439fac4887e6472dd096289e35c2c15c9c8f72",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/fitted/report.json": "3c5e691bf5e621132af51c7e84111e443a393ef5804fe7c6b87c99fb1d3c9c1e",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/fitted/trajectory.npz": "b07c12a3fae9ed1ae576bd683aa52b618f9afad7fec61d0d55819934c0ea7d57",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/fitted/maximum_overlap_qpos.npy": "86f3ff52b36d8bff5545c516bfbdeda2109c05f44fcec4a80a33ffcb8d55be4e",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/fitted/model.mjb": "a78d76c1d4e2eb09e4c22e0c1e0ed638e704bf2b5b6e6217bab555ca9f3c353a",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/fixed/model.mjb": "a78d76c1d4e2eb09e4c22e0c1e0ed638e704bf2b5b6e6217bab555ca9f3c353a",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/fixed/report.json": "eb3bf7a58941a02bd271020e3d44419feeee042e62eb115b3157370d45cbd1a0",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/fixed/maximum_overlap_qpos.npy": "e9d8b02165702533c532d7c4c0bef0ab9ba654386e6309faefeed034e484e184",
+    "runs/grasp_recovery_20261026_v1/approaches_v2/013_apple_1/fixed/trajectory.npz": "9661dbabf0936dff7df3b8fe44f2609adfd0db076f825cd6c48c9a00c61cc294",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/configuration.json": "93749eb6df6a2fea25ac0407c82c62fedb13ed0437f608d283f2e99b9a42ba80",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/report.json": "b3324bf633cb6749a4c496f825c3b88d0c48f1e482afdb86d7e4242bc48c2b20",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/retreat/model.mjb": "d7584420a5c42584a2e3314594d2f197ec98376647d3f3e10229d90d73e5619a",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/retreat/trajectory.npz": "4a1cf8d42b2cbc4ef12f8c1aeb3c72d2f4e22a09b47f0142ee73d7b18b0cf4f6",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/retreat/report.json": "2b3dc5af066558e5c7762af6ff487e5ef1efbe336d031d2f3ade2e8d8d351052",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/tracked/trajectory.npz": "e914971564ce17db3901a6226d54a5ac2575af97aac350d7005e3f7529c6d7b6",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/tracked/model.mjb": "d7584420a5c42584a2e3314594d2f197ec98376647d3f3e10229d90d73e5619a",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/tracked/report.json": "4c8791512a7817dab40529f81426e9d0313c1f3876595688a6b04b27c2fb57cc",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/fixed/report.json": "df76aefff558f65b00d1ec23c8e046fea3aaf07d8ba7c6f9c04b643174fe664a",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/fixed/model.mjb": "d7584420a5c42584a2e3314594d2f197ec98376647d3f3e10229d90d73e5619a",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/025_mug_1/fixed/trajectory.npz": "5bc86bba9883bb736c6267b87c2b2b6409cec69abd41e78bb150e9cc34811121",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/retreat/trajectory.npz": "867711aaf1ef511ede0c5eecd9ec4c98db8196054b5bec177dac39c105b8ed20",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/retreat/model.mjb": "e49fbaaef04fda8678fb55ed4a910d94b1fbddede1ce1f2afb9219d86a74ae1e",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/retreat/report.json": "b49bca218b524f17ef9a217450141c218e9f0ca65c70964cfeedb65a0b0e5162",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/tracked/model.mjb": "e49fbaaef04fda8678fb55ed4a910d94b1fbddede1ce1f2afb9219d86a74ae1e",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/tracked/trajectory.npz": "afa0cb7627a3c1548fa0dc9b4e8fb550fb24211e2f20b355c2a836090b06008a",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/tracked/report.json": "e1e17869cf131f4f8c5b2fa4e3299146288d0df0b95e902eea064e6d900dd1f5",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/fixed/trajectory.npz": "46ced07461fb303657d30994ada1adf72c4042c137dc6a7e9391af1d65ae5d54",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/fixed/report.json": "9dc52a1bb2a4280d39dc8d856466e76676bee21c98266fcbc9414b1e798c2b3c",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/065-g_cups_0.8/fixed/model.mjb": "e49fbaaef04fda8678fb55ed4a910d94b1fbddede1ce1f2afb9219d86a74ae1e",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/retreat/report.json": "e8b4a95e8de4226bddd8598e2d1a7c3a68ad0a44000d8f1719dfffbc59fb1574",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/retreat/trajectory.npz": "563015acd88dc0d676cf19c4a83bf34f149929af3c5fa38727ccb9a082eeab5f",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/retreat/model.mjb": "c0ece875bc8b5277458e494905175ac140ea990c3f1f833ef13dbe7a70b18e19",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/tracked/report.json": "c3a7e8a3da4d99b9e1f96c5ec367d16c5562ae9a2d6f8cec81b481b2c6331bbe",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/tracked/trajectory.npz": "c1ab9e7d1318def3ace46371d816c16e8505eb179cd53cd7d97eaae76c818678",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/tracked/model.mjb": "c0ece875bc8b5277458e494905175ac140ea990c3f1f833ef13dbe7a70b18e19",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/fixed/trajectory.npz": "9926e78db5eae70492d58c4048ff2d204943cd0fdd1ef0162d15a50af8f8e898",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/fixed/model.mjb": "c0ece875bc8b5277458e494905175ac140ea990c3f1f833ef13dbe7a70b18e19",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/013_apple_1/fixed/report.json": "0cf48fe1efe2070b84a0aaf78d4e73b54a18ce04052091abb0aeb1f8b4449db5",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/source_at_run/scripts/compare_retreat_reacquisition.py": "97f6d495b6f0a6cb98d3602d841afba8cfbc39f71bed1ae3498b353551f2ca3f",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/source_at_run/scripts/compare_arm_reacquisition.py": "7742b97c35b8f86401d38352fe0e698143327091e024599d537764c3633b4c46",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/source_at_run/src/boya_blind_grasp/grasp_recovery.py": "e03be168b2cbefc1728dbf1cefd35e25b33fe78afe129ec036bed49ad63e7aa8",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/source_at_run/src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "runs/grasp_recovery_20261026_v1/retreat_v2/source_at_run/src/boya_blind_grasp/task.py": "04a4dcb00c2742ff948588167bbe40a071662e6727eb911514a8a59d2c39a79e",
+    "runs/grasp_recovery_20261026_v1/sugar_demo.mp4": "df721e7e9e9792504b8cf57261cfe8cf6f17bc241374eba862aea4d82e586e58",
+    "runs/grasp_recovery_20261026_v1/sugar_demo.json": "bb8919f76ccdf421149204836c99cc96e57948c3b856775e04fe942234996fb5",
+    "runs/grasp_recovery_20261026_v1/mug_demo.mp4": "bb7d372f0d79f304099adbe58412d2a470094b8b39853001d542024fce180ad3",
+    "runs/grasp_recovery_20261026_v1/mug_demo.json": "c01e65488c8628feafeffe64770c2dfb95d9de5f1dceb7340acc50b82aa30ffe",
+    "runs/grasp_recovery_20261026_v1/retreat_demo.mp4": "13ad6ad5cb78c2d34c6ccf5552af458da516a6506a11a3c26debaca64eb8c3f6",
+    "runs/grasp_recovery_20261026_v1/retreat_demo.json": "062bed380e022281989cc76c0c6b5e9b247bde7bbd9d3c5b84057c4775fbcb8d",
+    "runs/grasp_recovery_20261026_v1/full_cpu_tests.log": "5239476a2a8ad2873a11c7dca5aa5dea2266ea9e2ee6ed9afbe90e6da51fb8e4",
+    "runs/grasp_recovery_20261026_v1/final_targeted_tests.log": "e3a106e5a6891a4e61d8f141ff730dcd75a0b6b623da3252aa4083b4953f3281"
+  },
+  "validation": {
+    "all_cpu": "163 passed, 49 skipped in 27.09s",
+    "final_targeted": "6 passed in 1.21s",
+    "ruff": "passed",
+    "new_warp_controller_validation": false
+  },
+  "limitations": [
+    "Only two of four grasp objects succeed, in both arm branches; no success-count improvement.",
+    "Apple and inverted cup geometry proposals failed feasibility despite optimizer termination.",
+    "Apple retreat branch exits table at3.953s without any robot/object contact; cause of branch difference not established.",
+    "No full arm collision planner, force closure, learned closed-loop recovery or Warp recovery integration.",
+    "All CAD source geometry, physics, gains, joint limits and production observations remain as before."
+  ]
+}
