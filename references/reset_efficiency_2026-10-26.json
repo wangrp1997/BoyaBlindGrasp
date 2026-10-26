@@ -1,0 +1,332 @@
+{
+  "date": "2026-10-26",
+  "kind": "retain_confirmed_failure_termination_optimize_strict_reset_launch_scheduling",
+  "original_paper_environment": false,
+  "decision": {
+    "configuration": "configs/verified_support.toml",
+    "mode": "failure_reset_v1",
+    "configuration_identical_to_previously_audited_failure_mode": true,
+    "fingerprint": "05cc0885508d4f323a867552eba0e71a3c8ca2cc72e4c15137cf2e0870cb3916",
+    "old_time_limit_configuration_retained": true,
+    "checkpoint_cross_mode_guard_unchanged": true,
+    "prior_temporary_default_decision": "references/failure_reset_default_decision_2026-10-26.json",
+    "supersedes_previous_default_decision": true,
+    "new_long_budget_training_started": false
+  },
+  "implementation": {
+    "cuda_block_steps": 10,
+    "physical_acceptance_check_interval_substeps": 1,
+    "completion_check_interval_substeps": 10,
+    "minimum_pose_window_seconds": 2.0,
+    "position_tolerance_m": 0.0005,
+    "rotation_tolerance_degrees": 0.5,
+    "maximum_wait_seconds": 5.0,
+    "complete_data_and_acceptance_state_restored_after_capture": true,
+    "accepted_state_saved_at_first_passing_substep": true,
+    "diagnostic_python_hooks_keep_eager_execution": true,
+    "capture_cache_holds_weak_environment_reference": true,
+    "ordinary_partial_reset_isolation_unchanged": true,
+    "physics_rewards_observations_randomization_assets_unchanged": true,
+    "compact_physics_batch_for_partial_resets_implemented": false,
+    "asynchronous_collection_implemented": false
+  },
+  "validation": {
+    "cpu_suite": "171 passed, 53 CUDA skipped in 38.10s",
+    "full_cpu_cuda_first_run": "223 passed, 1 failed, 19 existing Warp warnings in 377.01s",
+    "first_full_failure": {
+      "test": "tests/test_reset_graph.py::test_captured_reset_matches_eager_and_preserves_other_episode[pose_window_v1]",
+      "field": "qvel",
+      "different_elements": 1,
+      "elements": 136,
+      "max_absolute_difference": 3.111986416115542e-06,
+      "original_comparison_tolerance": 2e-06,
+      "final_velocity_comparison_tolerance": 2e-05,
+      "final_tolerance_matches_existing_reset_diagnostic": true,
+      "pose_or_physical_acceptance_thresholds_changed": false,
+      "original_failure_log_retained": true
+    },
+    "final_cuda_reset_failure_graph_subset": "37 passed, 1 existing Warp warning in 142.59s",
+    "ruff": "passed",
+    "diff_check": "passed",
+    "failure4096": {
+      "scope": "Validate optional assistance as terminal failure + ordinary reset.\n\nThe Warp branch deliberately constructs lost-object test fixtures. They are\nvalidation setup, not training trajectories or production-time rescue writes.\nAll object variants remain in the distribution and use the original settling\nacceptance when starting a fresh episode.\n",
+      "backend": "warp",
+      "variants": 237,
+      "contact_reach_outer_bound_m": 1.7591462761190853,
+      "object_radius_max_m": 0.37699321434634975,
+      "configuration_sha256": "008b2d42d0002bad222017a507517aa0c2482426cf2363d659cee075c0fe8fea",
+      "script_sha256": "bcd929d54ed67f1f454cad4830708e968c75336dca0b649dcaab37b83ffd992e",
+      "learned_policy": false,
+      "results": [
+        {
+          "policy_step": 1,
+          "new_failures": 0,
+          "fallen": 0,
+          "unreachable": 0,
+          "healthy_cohort_failures": 0,
+          "unselected_worlds_preserved_exactly": true
+        },
+        {
+          "policy_step": 2,
+          "new_failures": 2731,
+          "fallen": 1366,
+          "unreachable": 1365,
+          "healthy_cohort_failures": 0,
+          "unselected_worlds_preserved_exactly": true
+        }
+      ],
+      "worlds": 4096,
+      "accepted_initial_worlds": 4096,
+      "fallen_worlds": 1366,
+      "unreachable_worlds": 1365,
+      "healthy_worlds": 1365,
+      "all_variants_retained": true,
+      "continued_after_resets": true,
+      "wall_seconds": 153.0909639019519
+    },
+    "ppo16": {
+      "stage": "finished",
+      "progress": {
+        "iterations": 4,
+        "transitions": 2048,
+        "episodes": 16,
+        "successful_episodes": 0,
+        "failed_episodes": 16,
+        "fallen_episodes": 0,
+        "unreachable_episodes": 0
+      },
+      "wall_seconds": 201.45771099603735,
+      "first_reset_profile": {
+        "implementation": "cuda_graph_v1",
+        "capture_wall_seconds": 0.20559640595456585,
+        "settling_wall_seconds": 12.37168333196314,
+        "substeps_submitted": 4000,
+        "completion_check_interval": 10,
+        "acceptance_check_interval": 1
+      },
+      "last_metrics": {
+        "iterations": 4,
+        "transitions": 2048,
+        "episodes": 16,
+        "successful_episodes": 0,
+        "failed_episodes": 16,
+        "fallen_episodes": 0,
+        "unreachable_episodes": 0,
+        "policy_loss": -0.008568381890654564,
+        "value_loss": 0.0004504784010350704,
+        "entropy": 15.620370864868164,
+        "gradient_norm": 0.4913930296897888,
+        "approx_kl": 0.002904494758695364,
+        "wall_seconds": 201.43869103799807,
+        "iteration_seconds": 48.43833871401148,
+        "rollout_reward_mean": 0.0007779882871545851,
+        "boundary_diagnostics_mean": {
+          "reward_mean": 0.000777988295912288,
+          "coverage_mean": 0.0078125,
+          "height_mean_m": 0.0014756090240553021,
+          "hold_fraction": 0.0,
+          "wrist_overrun_max_deg": 0.0,
+          "boundary_wrist_speed_max_rad_s": 0.5851026880554855,
+          "boundary_mimic_error_max_rad": 0.0005474730551255913,
+          "boundary_constraints_max_per_world": 51.5
+        },
+        "boundary_diagnostics_max": {
+          "reward_mean": 0.01089489832520485,
+          "coverage_mean": 0.125,
+          "height_mean_m": 0.006078578531742096,
+          "hold_fraction": 0.0,
+          "wrist_overrun_max_deg": 0.0,
+          "boundary_wrist_speed_max_rad_s": 1.9986212253570557,
+          "boundary_mimic_error_max_rad": 0.0009125471115112305,
+          "boundary_constraints_max_per_world": 98.0
+        },
+        "memory": {
+          "free_gib": 65.414306640625,
+          "total_gib": 94.97064208984375,
+          "torch_allocated_gib": 0.14739704132080078,
+          "torch_reserved_gib": 0.18359375,
+          "torch_peak_allocated_gib": 0.16902542114257812
+        },
+        "reset_calls": 1,
+        "reset_worlds": 16,
+        "reset_wall_seconds": 13.700057429028675,
+        "reset_capture_wall_seconds": 0.0,
+        "reset_implementations": [
+          "cuda_graph_v1"
+        ]
+      },
+      "learning_improvement_claim": false
+    }
+  },
+  "timing": {
+    "scope": "One randomized full4096 paired reset on shared GPU0; not isolated whole-training throughput.",
+    "eager": {
+      "kind": "full",
+      "repeat": 0,
+      "implementation": "eager",
+      "worlds_reset": 4096,
+      "wall_seconds": 598.8207489789929,
+      "accepted": 4096,
+      "selected_min_steps": 4000,
+      "selected_max_steps": 7528,
+      "other_worlds_preserved_exactly": true,
+      "profile": {
+        "implementation": "eager",
+        "capture_wall_seconds": 0.0
+      }
+    },
+    "graph_cold": {
+      "kind": "full",
+      "repeat": 0,
+      "implementation": "graph",
+      "worlds_reset": 4096,
+      "wall_seconds": 46.45864781099954,
+      "accepted": 4096,
+      "selected_min_steps": 4000,
+      "selected_max_steps": 7475,
+      "other_worlds_preserved_exactly": true,
+      "profile": {
+        "implementation": "cuda_graph_v1",
+        "capture_wall_seconds": 0.9586337030050345,
+        "settling_wall_seconds": 45.30977399999392,
+        "substeps_submitted": 7480,
+        "completion_check_interval": 10,
+        "acceptance_check_interval": 1
+      }
+    },
+    "single_pair_reset_speed_ratio": 12.889327976463756,
+    "both_accepted_worlds": 4096,
+    "strict_acceptance_step_identity_passed": false,
+    "worlds_with_different_acceptance_steps": 22,
+    "maximum_acceptance_step_delta": 1291,
+    "first_pair_original_assertion_failure_retained": true,
+    "requested_additional_eager_repeats_and_partial_comparisons_not_run_after_assertion": true,
+    "repeat237_timing_summary": {
+      "full": {
+        "eager": 94.75732504250482,
+        "graph": 25.008533787971828,
+        "warm_speedup": 3.78899962092458
+      }
+    }
+  },
+  "repeat_variability": {
+    "scope": "Repeat variability; does not prove bitwise equality or unique source of 4096-world differences.",
+    "comparisons": [
+      {
+        "left": "0_eager",
+        "right": "1_eager",
+        "different_acceptance_worlds": 1,
+        "max_acceptance_step_delta": 222,
+        "max_object_position_delta_mm": 0.020756611600518227,
+        "max_object_rotation_delta_deg": 0.04767861710274064,
+        "max_object_velocity_component_delta": 0.051689352840185165
+      },
+      {
+        "left": "0_graph",
+        "right": "1_graph",
+        "different_acceptance_worlds": 1,
+        "max_acceptance_step_delta": 984,
+        "max_object_position_delta_mm": 0.33904820680618286,
+        "max_object_rotation_delta_deg": 0.8792625621220119,
+        "max_object_velocity_component_delta": 0.010414586402475834
+      },
+      {
+        "left": "0_eager",
+        "right": "0_graph",
+        "different_acceptance_worlds": 1,
+        "max_acceptance_step_delta": 1391,
+        "max_object_position_delta_mm": 0.3644409477710724,
+        "max_object_rotation_delta_deg": 0.9414629544622064,
+        "max_object_velocity_component_delta": 0.01248837448656559
+      },
+      {
+        "left": "1_eager",
+        "right": "1_graph",
+        "different_acceptance_worlds": 1,
+        "max_acceptance_step_delta": 185,
+        "max_object_position_delta_mm": 0.004957676865160465,
+        "max_object_rotation_delta_deg": 0.015373537283501288,
+        "max_object_velocity_component_delta": 0.045119501650333405
+      }
+    ],
+    "different_worlds": [
+      {
+        "left": "0_eager",
+        "right": "1_eager",
+        "world": 138,
+        "object_id": "057_racquetball",
+        "scale": 0.8,
+        "steps_left": 5997,
+        "steps_right": 6219
+      },
+      {
+        "left": "0_graph",
+        "right": "1_graph",
+        "world": 138,
+        "object_id": "057_racquetball",
+        "scale": 0.8,
+        "steps_left": 7388,
+        "steps_right": 6404
+      },
+      {
+        "left": "0_eager",
+        "right": "0_graph",
+        "world": 138,
+        "object_id": "057_racquetball",
+        "scale": 0.8,
+        "steps_left": 5997,
+        "steps_right": 7388
+      },
+      {
+        "left": "1_eager",
+        "right": "1_graph",
+        "world": 138,
+        "object_id": "057_racquetball",
+        "scale": 0.8,
+        "steps_left": 6219,
+        "steps_right": 6404
+      }
+    ]
+  },
+  "limitations": [
+    "Equal physical acceptance rules and acceptance of all worlds do not imply bitwise-identical GPU trajectories.",
+    "Repeat237 reveals variability in both eager and graph runs but does not uniquely explain all 4096 differences.",
+    "A partial reset still runs the whole physics batch and pauses synchronous policy collection.",
+    "No same-wall-clock learning improvement has been measured.",
+    "Fall/reach validation fixtures are injected diagnostics, not learned autonomous successes.",
+    "Small PPO smoke had zero natural fallen/unreachable terminations and zero successes."
+  ],
+  "source_sha256": {
+    "src/boya_blind_grasp/reset_graph.py": "47588d7a1b31fbba3240b21b0026c20e0d5ef74018a01f1352fa7e18e8b93416",
+    "src/boya_blind_grasp/warp_task.py": "2488258a2866970ce6aec840255cb808013364263a013b2c1083a1a6da6a734d",
+    "scripts/train_full_ycb.py": "395e8758e83424734b4f6d830628ea54ae24535781f28e4ff61f5ca0c1fb8683",
+    "scripts/benchmark_reset_graph.py": "b0a869e892a39407a57d6d3b9d37b5e2ceb446864497653513d4faa063255a8f",
+    "tests/test_reset_graph.py": "102ab91dd40b32cf4955e67e2eb83d9c70aebd025495244275eed676c5ee1346",
+    "configs/verified_support.toml": "008b2d42d0002bad222017a507517aa0c2482426cf2363d659cee075c0fe8fea",
+    "configs/verified_support_time_limit_legacy.toml": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+    "docs/reset_efficiency_2026-10-26.md": "77f1b5d6afb3aeb95c2d37c3ff216ad797cf42d5abdc658c04ae797c59c9ded4"
+  },
+  "artifact_sha256": {
+    "runs/reset_graph_20261026_v1/cpu_tests.log": "711aa63608c7e27f55502f256e17726ce4df8167be84ee9fe820796aecfc0ba3",
+    "runs/reset_graph_20261026_v1/full_cuda_tests.log": "3062e528c2feb917f3f8b3476c3bc63b2e9ee02c0e42b2759ff60699b395bd9d",
+    "runs/reset_graph_20261026_v1/final_targeted_tests.log": "9fae90335ecdfca97fdbbb25b17b13f564030072dca771923913eb1df1ed858a",
+    "runs/reset_graph_20261026_v1/warp4096.log": "5c0646ddec6eae860ed267bff89d7ec42c06f70ebd24ee8b9b4c47ae09b98cb1",
+    "runs/reset_graph_20261026_v1/warp4096/report.json": "1811a5b8e1010c442e37df65ba7652746067f8e63b5f83ccebf5d5866cb85e6e",
+    "runs/reset_graph_20261026_v1/variance237.log": "d43784ed0b805ffe4c1215dbb13fe26dc4f0b49d94fcf4d2f03d921cd2271ad5",
+    "runs/reset_graph_20261026_v1/variance237/report.json": "25c6c13666860a26d28cc5141c4b853a6ca59e70728e6331db93450fd0ba204f",
+    "runs/reset_graph_20261026_v1/repeat_variability.json": "ab8569ba45858026ffa5018599c70203cd3b5d1dea655ab795acd202e080ffd8",
+    "runs/reset_graph_20261026_v1/failure4096.log": "b77ea129febba46a41ec5b4666acd2a71dc5d7e5d078e3d9fb4208d777d5eaab",
+    "runs/reset_graph_20261026_v1/failure4096/report.json": "e268f70276b6d4faaf250ade7d43cad2d053bdd60e7847b9d39fd3926ae711f7",
+    "runs/reset_graph_20261026_v1/ppo16.log": "7c82fd716b9c67a6ab8adde8945185eccd696906640ea482521e6744388f876d",
+    "runs/reset_graph_20261026_v1/variance237/full_0_eager.npz": "02c4cee0cde4148342aabc56f8bc2c3bf9d7326939bb46a0d7cc44d3a4a61a0c",
+    "runs/reset_graph_20261026_v1/variance237/full_0_graph.npz": "292dc00419b1895638120842263f58c622a8400b58091bfb5aa1989087838075",
+    "runs/reset_graph_20261026_v1/variance237/full_1_eager.npz": "91609cfcc1a3711c3cb5f4668681aacf35c22e46b28eb3f1b33c6ece2d1d7de9",
+    "runs/reset_graph_20261026_v1/variance237/full_1_graph.npz": "b66ca780c54863433a702b26cb7c193d5623476faab5f1abdfd3bfca9c32c352",
+    "runs/reset_graph_20261026_v1/ppo16/configuration.json": "e5289cd5fcc8a3f9c69938d56598147dff119f24891746178d9b290d488fa3ce",
+    "runs/reset_graph_20261026_v1/ppo16/assets.json": "c7f738de228845f6a1342ec79a2b56d9c777b5930157d96f44b1f1540920423c",
+    "runs/reset_graph_20261026_v1/ppo16/protocol.json": "6c60961bcea37a22bb16f7a9ccbc5036519b506b59709f45081eb06cdf328c7f",
+    "runs/reset_graph_20261026_v1/ppo16/status.json": "68c32d8b5a87e7f1e310face5829c647165ed0ed891abf82f2e673824d6d91e6",
+    "runs/reset_graph_20261026_v1/ppo16/metrics.jsonl": "2bbaa7d6ca09c5f922f3c9dfd49b4bb2e8b528bce5a233d3ae1e4d98091c4cbb",
+    "runs/reset_graph_20261026_v1/ppo16/initial_reset_profile.json": "d38697ea58a60507a6767cdc970cf7036a106f2d4f980a544c31bde8bfa06c1e"
+  }
+}

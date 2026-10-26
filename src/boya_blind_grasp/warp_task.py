@@ -58,7 +58,8 @@ class _PalmPlanner:
 
 class WarpTask:
     def __init__(
-        self, bank, worlds=8, *, device="cuda:0", seed=0, evaluation=False, capture_physics=True
+        self, bank, worlds=8, *, device="cuda:0", seed=0, evaluation=False, capture_physics=True,
+        capture_reset=None,
     ):
         if worlds < 1:
             raise ValueError("Positive number of worlds required")
@@ -194,6 +195,9 @@ class WarpTask:
         self.active_target = self.finger_command.clone()
         self.active_goal = self.tensor(self.reference.reach_position).expand(worlds, 3).clone()
         self.capture_physics, self.physics_graph = capture_physics, None
+        self.capture_reset = capture_physics if capture_reset is None else bool(capture_reset)
+        self._reset_graph = self._reset_graph_key = None
+        self.last_reset_profile = None
         self.wrist_trace = None
         self.phase = torch.zeros(worlds, dtype=torch.bool, device=self.device)
         self.engaged = torch.zeros_like(self.phase)
@@ -272,6 +276,7 @@ class WarpTask:
             raise ValueError("Reset mask must have one entry per world")
         if not bool(mask.any()):
             return self.observations()
+        self.last_reset_profile = None
         if self.reset_ready is not None:
             self.reset_ready.masked_fill_(mask, False)
         randomized = randomize and not self.evaluation
@@ -468,6 +473,19 @@ class WarpTask:
         worlds advance under ordinary dynamics until continuously stationary.
         No qpos/qvel clipping, welding, resampling or object exclusion occurs.
         """
+        # Python diagnostic hooks may contain host operations which cannot
+        # be captured. Keep their historical eager, per-substep execution.
+        if (self.capture_reset
+                and getattr(self.physics.step, "__func__", None) is WarpPhysics.step):
+            from .reset_graph import ResetGraph
+
+            # Settings and diagnostic step hooks may change between resets.
+            key = (settings, table, table_top, self.task["physics_dt"], self.physics.step)
+            if self._reset_graph_key != key:
+                self._reset_graph = ResetGraph(self, settings, table, table_top, accepted_state)
+                self._reset_graph_key = key
+            return self._reset_graph.run(mask, accepted_state)
+        self.last_reset_profile = {"implementation": "eager", "capture_wall_seconds": 0.0}
         dt = self.task["physics_dt"]
         minimum = round(settings.minimum / dt)
         maximum = round(settings.maximum / dt)

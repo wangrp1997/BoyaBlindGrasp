@@ -166,6 +166,8 @@ def main():
         env = WarpTask(bank, worlds=args.worlds, device=args.device, seed=args.seed)
         set_status("initializing_teacher_and_reset", memory=memory(env.device))
         trainer = TeacherPPO(env, seed=args.seed)
+        write_json(args.output / "initial_reset_profile.json",
+                   env.last_reset_profile or {"implementation": "fixed"})
         if args.monitor_video:
             from boya_blind_grasp.training_capture import ContactMonitor, TrainingRecorder
 
@@ -280,6 +282,7 @@ def main():
             reset_diagnostics.append({
                 "seconds": time.monotonic() - reset_started,
                 "worlds": int(mask.sum()) if mask is not None else env.worlds,
+                "profile": env.last_reset_profile or {},
             })
             set_status("collecting", progress=asdict(trainer.progress))
             return result
@@ -312,6 +315,12 @@ def main():
                     "reset_calls": len(reset_diagnostics),
                     "reset_worlds": sum(row["worlds"] for row in reset_diagnostics),
                     "reset_wall_seconds": sum(row["seconds"] for row in reset_diagnostics),
+                    "reset_capture_wall_seconds": sum(
+                        row["profile"].get("capture_wall_seconds", 0.)
+                        for row in reset_diagnostics),
+                    "reset_implementations": sorted({
+                        row["profile"].get("implementation", "fixed")
+                        for row in reset_diagnostics}),
                 }
                 if substep_diagnostics:
                     record["substep_diagnostics_max"] = {
