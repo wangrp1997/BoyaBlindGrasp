@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boya · 盲抓取训练</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--card:#131e2d;--line:#29384c;--text:#e5eefb;--muted:#96a9c1;--blue:#83b4ff;--green:#59d6b0;--amber:#efbd74}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1440px;margin:auto;padding:28px 30px 48px}header,.row,.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.eyebrow{font-size:11px;color:var(--blue);letter-spacing:2px;font-weight:700}h1{font-size:28px;letter-spacing:-.6px;margin:3px 0}h2{font-size:17px;margin:0;font-weight:600}p{margin:5px 0}.muted,.small{color:var(--muted)}.small{font-size:12px}.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}button,select,input{font:inherit;color:var(--text);background:#1b2b41;border:1px solid #3b506b;border-radius:8px;padding:8px 12px}button{cursor:pointer}button:hover{border-color:var(--blue)}button:disabled{opacity:.45;cursor:default}.primary{background:#97c0ff;color:#101d32;border-color:#97c0ff;font-weight:650}.badge{border:1px solid var(--line);padding:6px 11px;border-radius:30px;font-size:12px;color:var(--green);white-space:nowrap}.badge::before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px}.error{color:#ffa4a4}.banner{border:1px solid #78503b;background:#38291d;padding:11px 15px;border-radius:10px;margin:16px 0;color:#f2c48a}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 16px}.panel{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:13px;min-width:0}.number{font-size:31px;line-height:1.3;letter-spacing:-.7px;margin:9px 0 7px;font-weight:650}.number small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}.bar{height:5px;background:#27364b;overflow:hidden;border-radius:4px;margin:12px 0 8px}.bar span{display:block;height:100%;background:var(--blue)}.section-head{margin:27px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chart-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.chart-title select{font-size:12px;padding:4px 8px}.plot{position:relative;margin-top:8px}.plot canvas{width:100%;height:220px;display:block}.tooltip{position:absolute;display:none;background:#07101ff2;border:1px solid #4c6583;border-radius:7px;padding:8px 12px;pointer-events:none;font-size:12px;white-space:pre;z-index:2}.empty{padding:28px 12px;text-align:center;color:var(--muted)}.clips{display:grid;grid-template-columns:1fr 1fr;gap:14px}.clip{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.clip-body{padding:13px 16px}.clip video{display:block;width:100%;max-height:430px;background:#0b111b;aspect-ratio:960/844}.clip-placeholder{height:180px;display:grid;place-items:center;background:#101a29;color:var(--muted)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.link-row{display:flex;justify-content:space-between;gap:12px;margin-top:7px}.clip-error{padding:15px;color:#ffaaaa;overflow-wrap:anywhere}.table-scroll{max-height:320px;overflow:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 12px}th{color:var(--muted);font-weight:500;background:var(--card);position:sticky;top:0}th:first-child,td:first-child{text-align:left}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}.facts strong{font-weight:500;color:var(--text);display:block}.facts span{font-size:12px;color:var(--muted)}details{margin-top:16px}summary{cursor:pointer;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,monospace;color:#b6c8de}footer{font-size:12px;color:var(--muted);margin-top:25px;overflow-wrap:anywhere}[hidden]{display:none!important}label{font-size:12px;color:var(--muted)}.scroll-note{margin-top:12px;padding-left:12px;border-left:2px solid #425b7c}.toast{position:fixed;bottom:22px;right:22px;max-width:430px;background:#213750;border:1px solid #5e7c9e;padding:13px 18px;border-radius:9px;z-index:5}
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.grid,.clips{grid-template-columns:1fr}}@media(max-width:600px){main{padding:20px 14px}.panel{padding:14px}h1{font-size:24px}.number{font-size:25px}.cards{gap:9px}.facts{grid-template-columns:1fr}.plot canvas{height:200px}.controls{gap:6px}button,select{padding:7px 9px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">BOYA / BLIND GRASP REFLEX</div><h1>盲抓取 · 训练进度</h1><div class="small" id="subtitle">读取训练记录…</div></div><div class="controls"><span class="badge" id="connection">正在连接</span><button id="refresh">刷新</button><button id="download">导出曲线 CSV</button></div></header>
+<div id="banner" class="banner" hidden></div>
+<div class="cards">
+<section class="panel"><div class="small">累计环境交互</div><div class="number" id="actions">—</div><div class="bar"><span id="budget-bar" style="width:0"></span></div><div class="small" id="budget">工程预算，非论文公布更新数</div></section>
+<section class="panel"><div class="small">已完成 PPO 更新</div><div class="number" id="updates">—</div><div class="small" id="stage">等待训练状态</div><div class="small" id="elapsed">—</div></section>
+<section class="panel"><div class="small">训练回合累计成功率</div><div class="number" id="success">—</div><div class="small" id="episodes">尚无完整回合</div><div class="small">训练采样；独立 30 s 评估另报</div></section>
+<section class="panel"><div class="small" id="gpu-title">GPU / 并行规模</div><div class="number" id="worlds">—</div><div class="small" id="memory">—</div><div class="small" id="speed">—</div></section>
+</div>
+<div class="section-head"><div><h2>训练曲线</h2><div class="small">每次更新写入 · 页面每 5 秒刷新 · 鼠标移到曲线上查看原始值</div></div><div class="controls"><label>横轴 <select id="xaxis"><option value="transitions">环境交互</option><option value="iterations">PPO 更新</option><option value="wall_seconds">运行时间</option></select></label><label>显示 <select id="smooth"><option value="1">原始值</option><option value="5">5 点均值</option><option value="15">15 点均值</option></select></label></div></div>
+<div class="grid">
+<section class="panel"><h2>平均单步奖励</h2><div class="small">所有并行环境与采样步的均值；不等于整回合回报</div><div class="plot" data-chart="reward"><canvas></canvas><div class="tooltip"></div></div></section>
+<section class="panel"><h2>训练回合成功率</h2><div class="small">按本次更新完成的回合计数；无完整回合时留空</div><div class="plot" data-chart="success"><canvas></canvas><div class="tooltip"></div></div></section>
+<section class="panel"><div class="chart-title"><h2>抓取过程</h2><select id="task-metric"><option value="height_mean_m">平均计奖抬升 / mm</option><option value="coverage_mean">平均有效覆盖权重</option><option value="hold_fraction">目标范围内占比 / %</option></select></div><div class="small">整批训练轨迹，保留失败和未接触的环境</div><div class="plot" data-chart="task"><canvas></canvas><div class="tooltip"></div></div></section>
+<section class="panel"><div class="chart-title"><h2>PPO 学习指标</h2><select id="loss-metric"><option value="value_loss">Value loss</option><option value="policy_loss">Policy loss</option><option value="approx_kl">Approx. KL</option><option value="entropy">策略熵</option><option value="gradient_norm">梯度范数</option></select></div><div class="small">用于检查学习变化；损失下降本身不代表学会抓取</div><div class="plot" data-chart="loss"><canvas></canvas><div class="tooltip"></div></div></section>
+<section class="panel"><div class="chart-title"><h2>物理状态</h2><select id="physics-metric"><option value="hand_object">手 / 物重叠 / mm</option><option value="object_table">物 / 桌重叠 / mm</option><option value="hand_table">手 / 桌重叠 / mm</option><option value="hand_self">手部自接触 / mm</option><option value="boundary_mimic_error_max_rad">Mimic 误差 / rad</option><option value="wrist_overrun_max_deg">腕角越限 / °</option><option value="boundary_wrist_speed_max_rad_s">实际腕速 / rad/s</option></select></div><div class="small">计奖边界峰值；重叠来自碰撞代理，不是原 CAD 全程穿透证明</div><div class="plot" data-chart="physics"><canvas></canvas><div class="tooltip"></div></div></section>
+<section class="panel"><h2>采样与更新速度</h2><div class="small">环境交互 / 秒；包含本次更新中的 PPO 与落稳复位耗时</div><div class="plot" data-chart="speed"><canvas></canvas><div class="tooltip"></div></div></section>
+</div>
+<div class="section-head"><div><h2>训练实录</h2><div class="small" id="video-note">从真实训练抽样，异步生成短片</div></div><button id="record" class="primary" disabled>录制一段</button></div>
+<div class="small" id="record-status"></div><div class="clips" id="clips"><div class="panel empty">尚无视频。启用监控的训练开始后会自动录制首段。</div></div>
+<div class="section-head"><div><h2>各物体的训练回合</h2><div class="small">累计计数；数据来自相同一条训练记录</div></div><input id="filter" aria-label="筛选物体" placeholder="筛选物体名称…"></div>
+<section class="panel"><div class="table-scroll"><table><thead><tr><th>物体</th><th>尺度</th><th>完整回合</th><th>成功回合</th><th>训练成功率</th></tr></thead><tbody id="objects"></tbody></table></div></section>
+<div class="section-head"><h2>本次训练设置</h2></div><section class="panel"><div id="facts" class="facts"></div><div class="scroll-note small">按论文重建任务和学习框架，使用 UR16e＋Boya。物理步长、稳定支撑姿态与碰撞适配见配置；作者原始环境与完整超参尚未公开。</div><details><summary>查看预算、配置及状态原始记录</summary><pre id="raw"></pre></details></section>
+<footer id="footer">等待服务器数据</footer><div id="toast" class="toast" hidden></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), plots=[...document.querySelectorAll('.plot')];
+let state=null, fetching=false, clipSignature='';
+const stages={building_full_object_bank:'构建全部对象',allocating_4096_world_physics:'分配并行物理环境',initializing_teacher_and_reset:'初始化教师 / 对象落稳',starting_full_scale_rollout:'开始采样',collecting:'训练采样中',settling_reset:'回合复位 / 等待物体落稳',updating_PPO:'更新 PPO',checkpoint_saved:'检查点已保存',finished:'预算结束 / 已停止',failed:'训练失败'};
+const num=(v,d=0)=>v===null||v===undefined||!Number.isFinite(v)?'—':Number(v).toLocaleString('zh-CN',{maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const duration=s=>s>=3600?`${num(s/3600,2)} 小时`:`${num(s/60,1)} 分钟`;
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,6500)}
+function value(point,kind){
+  if(kind==='reward')return point.rollout_reward_mean;
+  if(kind==='success')return point.success_rate===null?null:100*point.success_rate;
+  if(kind==='task'){const key=$('task-metric').value,v=point.boundary_diagnostics_mean[key];return v==null?null:v*(key==='height_mean_m'?1000:key==='hold_fraction'?100:1)}
+  if(kind==='loss')return point[$('loss-metric').value];
+  if(kind==='physics'){const key=$('physics-metric').value;return key in point.contact_depth_max_mm?point.contact_depth_max_mm[key]:point.boundary_diagnostics_max[key]??null}
+  return point.transitions_per_second;
+}
+function axisValue(p){return p[$('xaxis').value]}
+function xLabel(v){return $('xaxis').value==='transitions'?`${num(v/1e6,2)}M`:$('xaxis').value==='wall_seconds'?`${num(v/3600,2)}h`:num(v)}
+function yLabel(v){if(v===0)return'0';return Math.abs(v)<.001||Math.abs(v)>=1e5?v.toExponential(1):num(v,Math.abs(v)<1?4:2)}
+function draw(plot){
+  const canvas=plot.querySelector('canvas'),ctx=canvas.getContext('2d'),w=plot.clientWidth,h=220,dpr=window.devicePixelRatio||1;
+  canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+  const rows=state?.series||[],kind=plot.dataset.chart,n=Number($('smooth').value),raw=rows.map(p=>value(p,kind));
+  const points=rows.map((p,i)=>{const valid=raw.slice(Math.max(0,i-n+1),i+1).filter(v=>v!==null&&v!==undefined&&Number.isFinite(v));return {x:axisValue(p),y:raw[i]==null?null:valid.reduce((a,b)=>a+b,0)/valid.length,raw:raw[i],row:p}});
+  const valid=points.filter(p=>Number.isFinite(p.y)&&Number.isFinite(p.x));
+  if(!valid.length){ctx.fillStyle='#96a9c1';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText(kind==='success'?'等待完整回合统计写入曲线':'尚无该指标数据',w/2,h/2);plot.chart=null;return}
+  const left=62,right=17,top=18,bottom=34,pw=w-left-right,ph=h-top-bottom;
+  let xmin=Math.min(...points.map(p=>p.x)),xmax=Math.max(...points.map(p=>p.x)),ymin=Math.min(...valid.map(p=>p.y)),ymax=Math.max(...valid.map(p=>p.y));
+  if(xmin===xmax){xmin=0;xmax=Math.max(1,xmax)}
+  if(ymin===ymax){const delta=Math.max(Math.abs(ymin)*.1,.001);ymin-=delta;ymax+=delta}else{const pad=(ymax-ymin)*.12;ymin-=pad;ymax+=pad}
+  if(kind==='success'){ymin=0;ymax=Math.max(5,ymax)}
+  const x=v=>left+(v-xmin)/(xmax-xmin)*pw,y=v=>top+(ymax-v)/(ymax-ymin)*ph;
+  ctx.font='11px system-ui';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const yy=top+ph*i/4;ctx.strokeStyle='#29384c';ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(w-right,yy);ctx.stroke();ctx.fillStyle='#96a9c1';ctx.textAlign='right';ctx.fillText(yLabel(ymax-(ymax-ymin)*i/4),left-9,yy+4)}
+  for(let i=0;i<=3;i++){ctx.textAlign=i===0?'left':i===3?'right':'center';ctx.fillText(xLabel(xmin+(xmax-xmin)*i/3),left+pw*i/3,h-8)}
+  ctx.strokeStyle=kind==='success'?'#59d6b0':kind==='physics'?'#efbd74':'#83b4ff';ctx.lineWidth=2;ctx.beginPath();let started=false;
+  for(const p of points){if(!Number.isFinite(p.y)){started=false;continue}if(started)ctx.lineTo(x(p.x),y(p.y));else ctx.moveTo(x(p.x),y(p.y));started=true}ctx.stroke();
+  if(valid.length<80){ctx.fillStyle=ctx.strokeStyle;for(const p of valid){ctx.beginPath();ctx.arc(x(p.x),y(p.y),2.3,0,2*Math.PI);ctx.fill()}}
+  plot.chart={points:valid,x,y,left,pw,xmin,xmax};
+}
+function updateCharts(){plots.forEach(draw)}
+plots.forEach(plot=>{plot.addEventListener('mousemove',event=>{if(!plot.chart)return;const rect=plot.getBoundingClientRect(),at=event.clientX-rect.left,c=plot.chart;let nearest=c.points[0];for(const p of c.points)if(Math.abs(c.x(p.x)-at)<Math.abs(c.x(nearest.x)-at))nearest=p;const tip=plot.querySelector('.tooltip');tip.textContent=`更新 ${num(nearest.row.iterations)} · ${num(nearest.row.transitions)} 交互\n原始值 ${num(nearest.raw,6)}${Number($('smooth').value)>1?'\n显示均值 '+num(nearest.y,6):''}`;tip.style.display='block';tip.style.left=Math.min(Math.max(0,at-90),rect.width-200)+'px';tip.style.top='14px'});plot.addEventListener('mouseleave',()=>plot.querySelector('.tooltip').style.display='none')});
+function updateClips(){
+  const clips=state.clips||[],signature=JSON.stringify(clips.map(c=>[c.id,c.status,c.video_url,c.captured_duration_s,c.error]));
+  if(signature===clipSignature)return;clipSignature=signature;
+  const root=$('clips');if(!clips.length){root.innerHTML='<div class="panel empty">尚无视频。训练首段采集与渲染完成后显示在这里。</div>';return}
+  const keep=new Set(clips.map(c=>'clip-'+c.id));for(const node of [...root.children])if(!keep.has(node.id))node.remove();
+  for(const c of [...clips].reverse()){
+    const id='clip-'+c.id;let node=$(id);const statusKey=c.status+(c.video_url||'');
+    if(!node){node=document.createElement('article');node.id=id;node.className='clip';root.prepend(node)}
+    if(node.dataset.status!==statusKey){
+      const status={recording:'正在采集真实训练',captured:'等待渲染',rendering:'正在生成视频',ready:'视频已保存',error:'视频生成失败'}[c.status]||c.status;
+      const body=c.video_url?`<video controls preload="none" poster="${esc(c.poster_url||'')}" playsinline src="${esc(c.video_url)}"></video>`:`<div class="clip-placeholder">${esc(status)}</div>`;
+      node.innerHTML=body+`<div class="clip-body"><div class="row"><strong>${c.reason==='manual'?'手动录制':'定期抽样'} · 更新 ${num(c.start_progress?.iterations)}</strong><span class="small">${esc(status)}</span></div><div class="small">${esc(new Date(c.created_unix_s*1000).toLocaleString())} · <span class="capture-time"></span></div><div class="link-row small"><span>${c.source==='actual_training'?'真实训练动作':'历史实录'}${c.partial?' · 末段不足预定时长':''}</span>${c.video_url?`<a href="${esc(c.video_url)}" download="boya_u${c.start_progress?.iterations}_${esc(c.id)}.mp4">下载 MP4 · ${num(c.bytes/1024/1024,1)} MB</a>`:''}</div>${c.error?`<div class="clip-error">${esc(c.error)}</div>`:''}</div>`;node.dataset.status=statusKey;
+    }
+    node.querySelector('.capture-time').textContent=`${num(c.captured_duration_s,2)} 秒仿真 / ${c.worlds?.length||0} 个视角`;
+  }
+}
+function updateObjects(){
+  const query=$('filter').value.toLowerCase(),rows=(state?.outcomes||[]).filter(r=>r.object_id.toLowerCase().includes(query));
+  $('objects').innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.object_id)}</td><td>${num(r.scale,1)}</td><td>${num(r.episodes)}</td><td>${num(r.successful_episodes)}</td><td>${r.episodes?num(100*r.successful_episodes/r.episodes,1)+'%':'—'}</td></tr>`).join(''):'<tr><td colspan="5">尚无完整回合记录</td></tr>';
+}
+function render(){
+  const s=state,p=s.progress,pr=s.protocol,c=s.configuration,latest=s.latest,stage=s.status.stage;
+  $('subtitle').textContent=s.run;
+  $('connection').textContent=s.active?'训练进程在线':stage==='finished'?'本次训练已结束':stage==='failed'?'训练失败':s.process_alive?'进程在线':'训练未运行';
+  $('connection').classList.toggle('error',stage==='failed'||(!s.process_alive&&!['finished',undefined].includes(stage)));
+  $('actions').textContent=num(p.transitions);$('updates').innerHTML=num(p.iterations)+` <small>/ ${num(pr.iterations_cap)}</small>`;
+  const cap=(pr.iterations_cap||0)*(c.ppo?.rollout_steps||32)*(pr.worlds||0);
+  $('budget-bar').style.width=Math.min(100,cap?100*p.transitions/cap:0)+'%';
+  $('budget').textContent=`更新上限 ${num(cap/1e6,1)}M 交互 / ${num(pr.wall_hours_cap,1)}h，先到为止`;
+  $('stage').textContent=stages[stage]||stage||'等待训练启动';
+  const reportedWall=s.status.wall_seconds??latest.wall_seconds,wall=reportedWall===undefined?undefined:reportedWall+(s.active?(s.heartbeat_age_seconds||0):0);$('elapsed').textContent=wall!==undefined?`已运行 ${duration(wall)} · 状态 ${num(s.heartbeat_age_seconds)} 秒前更新`:'尚未开始计时';
+  $('success').textContent=p.episodes?num(100*p.successful_episodes/p.episodes,2)+'%':'—';
+  $('episodes').textContent=p.episodes?`${num(p.successful_episodes)} / ${num(p.episodes)} 个完整回合成功`:'尚无完整回合';
+  $('gpu-title').textContent=`物理 GPU ${pr.cuda_visible_devices??'—'} / 并行规模`;
+  $('worlds').innerHTML=num(pr.worlds||s.status.worlds)+` <small>worlds</small>`;
+  const memory=s.status.memory||latest.memory;$('memory').textContent=memory?`设备空闲显存 ${num(memory.free_gib,1)} / ${num(memory.total_gib,1)} GiB`:'初始化后显示显存';
+  const last=s.series.at(-1);$('speed').textContent=last?.transitions_per_second?`最近更新 ${num(last.transitions_per_second)} 交互 / 秒`:'等待首次更新';
+  const errors=[s.failure?.error,s.invalid_metric_rows?`${s.invalid_metric_rows} 行指标格式错误`:null,!s.process_alive&&stage&&!['finished','failed'].includes(stage)?'训练进程已退出，最后状态未正常结束。':null,s.active&&s.monitor.worker_pid&&!s.renderer_alive?'视频渲染进程已退出，训练仍在运行。':null].filter(Boolean);
+  $('banner').hidden=!errors.length;$('banner').textContent=errors.join('；');
+  const mon=s.monitor,videoPlanned=pr.video_monitoring?.enabled;$('video-note').textContent=mon.enabled?`每 ${mon.every_updates} 次更新约 ${mon.seconds} 秒 · 固定 ${mon.selected_worlds.length} 个世界 · 保留最近 ${mon.keep} 段 · 原速播放`:videoPlanned?'录像已配置，等待初始化 / 落稳完成后开始':'此训练未启用自动录像';
+  $('record').disabled=!s.can_record;
+  $('record-status').textContent=!mon.enabled&&videoPlanned?'训练初始化完成后可手动请求录制。':s.pending_requests?'录制请求已排队，训练到下一个策略步后开始。':s.clips.some(c=>c.status==='recording')?'正在采集；网络更新与落稳等待可能使实际等待超过视频时长。':s.clips.some(c=>['captured','rendering'].includes(c.status))?'实测状态已保存，后台正在渲染。':'点击后录制接下来的真实训练；需要训练继续推进，不会立即生成历史视频。';
+  const facts=[['任务与对象',`${num(pr.object_ids?.length)} 型号 / ${num(pr.object_variants)} 尺度变体`],['时序',`${num(pr.physics_dt*1000,2)} ms 物理 / ${num(pr.policy_dt*1000,1)} ms 策略`],['训练 / 独立评估',`${c.task?.episode_seconds??'—'} s / ${c.task?.evaluation_seconds??'—'} s`],['教师',`recurrent PPO · actor / critic 各 GRU 256`],['先验',`Position PCA rank 6 · β=${pr.beta??'—'}`],['成功条件',`目标 ${num((c.task?.goal_tolerance||0)*100)} cm 内保持 ${c.task?.hold_seconds??'—'} s`]];
+  $('facts').innerHTML=facts.map(([k,v])=>`<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
+  $('raw').textContent=JSON.stringify({protocol:pr,configuration:c,status:s.status,monitor:mon},null,2);
+  $('footer').textContent=`${s.run_path} · 每次更新保存 latest.pt，每 25 次更新保留一个节点 · 原始日志：metrics.jsonl · 独立评估${s.evaluation?'已有记录':'尚无记录'}`;
+  updateCharts();updateClips();updateObjects();
+}
+async function refresh(){if(fetching)return;fetching=true;try{const response=await fetch('/api/status',{cache:'no-store'});if(!response.ok)throw Error(response.status);state=await response.json();render()}catch(error){$('connection').textContent='连接中断';$('connection').classList.add('error');$('banner').hidden=false;$('banner').textContent='读取失败，保留上一份数据：'+error.message}finally{fetching=false}}
+$('record').onclick=async()=>{const button=$('record');button.disabled=true;try{const response=await fetch('/api/record',{method:'POST',headers:{'X-Boya-Request':'record-video'}});const result=await response.json();if(!response.ok)throw Error(result.error||response.status);toast('录制请求已排队，将保存接下来的训练片段。');await refresh()}catch(error){toast(error.message);button.disabled=!state?.can_record}};
+$('refresh').onclick=refresh;
+for(const id of ['xaxis','smooth','task-metric','loss-metric','physics-metric'])$(id).onchange=updateCharts;
+$('filter').oninput=updateObjects;
+$('download').onclick=()=>{if(!state?.series.length){toast('尚无曲线可导出');return}const keys=['iterations','transitions','wall_seconds','rollout_reward_mean','success_rate','completed_episodes','policy_loss','value_loss','entropy','approx_kl','transitions_per_second'];const csv=[keys.join(','),...state.series.map(p=>keys.map(k=>p[k]??'').join(','))].join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=state.run+'_metrics.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+window.addEventListener('resize',updateCharts);refresh();setInterval(refresh,5000);
+</script>
+</body></html>

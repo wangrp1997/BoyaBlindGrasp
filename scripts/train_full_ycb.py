@@ -63,9 +63,19 @@ def main():
         help="Override the palm reference in the reproduction config",
     )
     parser.add_argument("--trace-wrist", action="store_true")
+    parser.add_argument("--monitor-video", action="store_true",
+                        help="Capture small periodic/on-demand actual training clips")
+    parser.add_argument("--video-every-updates", type=int, default=25)
+    parser.add_argument("--video-seconds", type=float, default=10.)
+    parser.add_argument("--video-keep", type=int, default=8)
     args = parser.parse_args()
     if args.worlds < 1 or args.iterations < 1 or args.max_hours <= 0:
         parser.error("Positive world count, iterations and time budget required")
+    if args.monitor_video and args.trace_wrist:
+        parser.error("Video monitoring and the full force trace use different graph observers")
+    if not (1 <= args.video_keep <= 32 and 0 < args.video_seconds <= 15
+            and args.video_every_updates >= 1):
+        parser.error("Video: 1-32 retained clips, 0-15 seconds, positive update interval")
     args.output.mkdir(parents=True, exist_ok=True)
     # launcher.json/stdout.log may already have been created by the detached launcher.
     if any((args.output / name).exists() for name in ("protocol.json", "metrics.jsonl")):
@@ -77,6 +87,7 @@ def main():
     last_action = None
     before_step = None
     wrist_trace = None
+    recorder = contact_monitor = None
     step_count = 0
     status = {"pid": os.getpid(), "stage": "initializing", "worlds": args.worlds}
 
@@ -132,6 +143,15 @@ def main():
             "capture_before_each_policy_step": args.capture_failure_snapshot,
             "palm_ik_reference": palm_reference,
             "per_substep_wrist_trace": args.trace_wrist,
+            "video_monitoring": {
+                "enabled": args.monitor_video, "seconds": args.video_seconds,
+                "every_updates": args.video_every_updates, "keep": args.video_keep,
+                "source": "actual training states; separate rendering without dynamics",
+                "contact_metric_scope": "collision-proxy depth at reward boundaries",
+                "dashboard_html_sha256": sha256(
+                    repository_root() / "assets/dashboard/training.html"
+                ),
+            },
             "script_sha256": sha256(Path(__file__)),
             "source_sha256": {
                 str(path.relative_to(repository_root())): sha256(path)
@@ -143,6 +163,14 @@ def main():
         env = WarpTask(bank, worlds=args.worlds, device=args.device, seed=args.seed)
         set_status("initializing_teacher_and_reset", memory=memory(env.device))
         trainer = TeacherPPO(env, seed=args.seed)
+        if args.monitor_video:
+            from boya_blind_grasp.training_capture import ContactMonitor, TrainingRecorder
+
+            recorder = TrainingRecorder(
+                env, args.output, seconds=args.video_seconds,
+                every_updates=args.video_every_updates, keep=args.video_keep,
+            )
+            contact_monitor = ContactMonitor(env)
         if args.trace_wrist:
             set_status("capturing_wrist_diagnostics")
             wrist_trace = enable_wrist_trace(env)
@@ -167,6 +195,7 @@ def main():
         )
         original_step = env.step
         diagnostics = []
+        contact_diagnostics = []
         substep_diagnostics = []
         variant_episodes = torch.zeros(len(bank.variants), dtype=torch.long, device=env.device)
         variant_successes = torch.zeros_like(variant_episodes)
@@ -176,7 +205,12 @@ def main():
             if args.capture_failure_snapshot:
                 before_step = TaskSnapshot.capture(env)
             last_action = action.detach().clone()
+            if recorder is not None:
+                recorder.before_step(trainer.progress)
             result = original_step(action)
+            if recorder is not None:
+                recorder.after_step(trainer.progress)
+                contact_diagnostics.append(contact_monitor.sample())
             _, reward, terminated, truncated, info = result
             done = terminated | truncated
             variant_episodes.add_(
@@ -225,9 +259,19 @@ def main():
             return result
 
         env.step = monitored_step
+        original_reset = env.reset
+
+        def monitored_reset(*reset_args, **reset_kwargs):
+            set_status("settling_reset", progress=asdict(trainer.progress))
+            result = original_reset(*reset_args, **reset_kwargs)
+            set_status("collecting", progress=asdict(trainer.progress))
+            return result
+
+        env.reset = monitored_reset
         with (args.output / "metrics.jsonl").open("w") as log:
             for iteration in range(args.iterations):
                 diagnostics.clear()
+                contact_diagnostics.clear()
                 substep_diagnostics.clear()
                 iteration_started = time.monotonic()
                 rollout = trainer.collect()
@@ -252,6 +296,11 @@ def main():
                     record["substep_diagnostics_max"] = {
                         key: max(row[key] for row in substep_diagnostics)
                         for key in substep_diagnostics[0]
+                    }
+                if contact_diagnostics:
+                    record["contact_depth_max_mm"] = {
+                        key: max(row[key] for row in contact_diagnostics)
+                        for key in contact_diagnostics[0]
                     }
                 log.write(json.dumps(record) + "\n")
                 log.flush()
@@ -338,6 +387,9 @@ def main():
         write_json(args.output / "failure.json", failure)
         set_status("failed", error=str(error), progress=failure["progress"])
         raise
+    finally:
+        if recorder is not None and trainer is not None:
+            recorder.close(trainer.progress)
 
 
 if __name__ == "__main__":

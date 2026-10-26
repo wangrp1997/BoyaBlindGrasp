@@ -1,0 +1,325 @@
+{
+  "date": "2026-10-26",
+  "kind": "actual_Warp_training_dashboard_and_bounded_video",
+  "original_paper_environment": false,
+  "reference_project_read_only": true,
+  "reference_files": {
+    "/home/wangrenpeng/tendon-spin/scripts/serve_boya_training_dashboard.py": "b2bc15cc7d4d34e426237b9a8c88e987d6c83ede1fc4793d992503c9cd5636da",
+    "/home/wangrenpeng/tendon-spin/assets/dashboard/boya_training.html": "6ad13bc29eb1abc296cfb6851b0b72b05c8b958afd381fbe543f18bc57191412"
+  },
+  "run": "runs/warp_teacher_monitored_gpu0_20261026_v1",
+  "launcher": {
+    "pid": 3959809,
+    "started_unix_s": 1793005061.2860646,
+    "command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "/home/wangrenpeng/BoyaBlindGrasp/scripts/train_full_ycb.py",
+      "--config",
+      "/home/wangrenpeng/BoyaBlindGrasp/configs/verified_support.toml",
+      "--data-root",
+      "/mnt/public/datasets/BoyaBlindGrasp",
+      "--prior",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+      "--worlds",
+      "4096",
+      "--iterations",
+      "2000",
+      "--max-hours",
+      "4",
+      "--seed",
+      "0",
+      "--monitor-video",
+      "--video-every-updates",
+      "25",
+      "--video-seconds",
+      "10",
+      "--video-keep",
+      "8",
+      "--output",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_monitored_gpu0_20261026_v1"
+    ],
+    "physical_gpu": 0,
+    "gpu_query_before": "0, GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86, 1, 0\n1, GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a, 38012, 98\n",
+    "git_head_at_launch": "ae2ef5ae1aad84ed90cfd2c588597bc09e5beaf7",
+    "working_tree_changes_at_launch": true,
+    "source_copy": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run",
+    "budgets": {
+      "worlds": 4096,
+      "iterations": 2000,
+      "max_wall_hours": 4,
+      "provenance": "engineering budget; original paper update budget unpublished"
+    }
+  },
+  "status_at_audit": {
+    "pid": 3959809,
+    "stage": "settling_reset",
+    "worlds": 4096,
+    "wall_seconds": 755.5281012320193,
+    "variants": 237,
+    "memory": {
+      "free_gib": 75.38775634765625,
+      "total_gib": 94.97064208984375,
+      "torch_allocated_gib": 0.40511083602905273,
+      "torch_reserved_gib": 1.255859375,
+      "torch_peak_allocated_gib": 1.2719159126281738
+    },
+    "policy_steps": 120,
+    "iteration": 4,
+    "latest_boundary_diagnostics": {
+      "reward_mean": 0.0002232199185527861,
+      "coverage_mean": 0.05419921875,
+      "height_mean_m": 0.001605761470273137,
+      "hold_fraction": 0.0,
+      "wrist_overrun_max_deg": 0.0,
+      "boundary_wrist_speed_max_rad_s": 3.6308541297912598,
+      "boundary_mimic_error_max_rad": 0.0008844137191772461,
+      "boundary_constraints_max_per_world": 128.0
+    },
+    "progress": {
+      "iterations": 3,
+      "transitions": 491520,
+      "episodes": 4096,
+      "successful_episodes": 0
+    },
+    "last_iteration_seconds": 63.177328302001115
+  },
+  "actual_elapsed_seconds_at_audit": 1220.5225656032562,
+  "current_configuration_equals_accepted_full_batch_configuration": true,
+  "original_physics_reward_PPO_and_snapshot_code_equals_prior_commit": {
+    "src/boya_blind_grasp/task.py": true,
+    "src/boya_blind_grasp/warp_task.py": true,
+    "src/boya_blind_grasp/learning.py": true,
+    "src/boya_blind_grasp/diagnostics.py": true,
+    "src/boya_blind_grasp/contact_model.py": true,
+    "configs/verified_support.toml": true
+  },
+  "source_sha256": {
+    "scripts/train_full_ycb.py": "5eb855676fe77a98d26cd9a7dd7535f9900e55262445ff69f6809279593c0ec4",
+    "configs/verified_support.toml": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+    "assets/dashboard/training.html": "f32dd9c41f4e4509553836334e32bfe4081c32077ccfc7d5e7e530ecf5803212",
+    "src/boya_blind_grasp/training_capture.py": "9d8b0e015108a85e06ea3fd789229b3d832baa7cc0cc4544d8f550bd873abfaa",
+    "src/boya_blind_grasp/training_dashboard.py": "19588e6c3e86c4c16fafd2fbbc5db69c6366eaea0ca1901c61a9714be5335287",
+    "src/boya_blind_grasp/training_video.py": "ee1d1d4cdb0b0d9bab256631065fb9b4fd3036abfa9c215a96f212ed6aed59c2",
+    "tests/test_training_dashboard.py": "8cca6ee3edadb7396750fecf2a504e2a8786433fcd6153138a751e92c0b68833",
+    "tests/test_training_capture.py": "786edc76136162a8f62dd6c2a1127e4758ad154d7b17f2625fa834ed962062cb"
+  },
+  "video": {
+    "source": "actual_training",
+    "resimulates_dynamics": false,
+    "period_updates": 25,
+    "seconds": 10,
+    "worlds_at_most": 4,
+    "fps": 24,
+    "retained_completed_clips": 8,
+    "manual": "records upcoming real training; one queued request, capture temporarily disables button",
+    "reset_handling": "save per-frame variant and episode time; hard cut, no interpolation"
+  },
+  "metrics": {
+    "success_rate": "completed successful episodes / completed episodes in each update; null if no episodes",
+    "overall_rate": "cumulative training rate, not independent evaluation",
+    "contact_depth": "collision proxies at reward boundaries, not all substeps or original CAD"
+  },
+  "validation": {
+    "full_support_v1": {
+      "passed": 200,
+      "failed": 1,
+      "warnings": 17,
+      "seconds": 228.39,
+      "failed_test": "test_complete_snapshot_restores_randomized_dynamics_and_observations[bounded]",
+      "qvel_max_difference": 3.170967102050781e-05,
+      "unchanged_qvel_absolute_tolerance": 2e-05
+    },
+    "final_targeted": {
+      "passed": 11,
+      "warnings": 1,
+      "seconds": 41.04,
+      "scope": "four snapshot modes, manual capture/reset identity, legacy/resolved GPU observer, GPU depth against original audit, HTTP and early failure",
+      "log": "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_final_targeted.log"
+    },
+    "historical_attempts": "Full legacy run had measured snapshot precision failure; intermediate test draft mixed process-global kernels; all logs retained, no old tolerance relaxed",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "browser_history_preview": {
+      "errors": [],
+      "video": {
+        "duration": 10,
+        "width": 960,
+        "height": 480
+      },
+      "mobileOverflow": false,
+      "charts": 6,
+      "download": "training_dashboard_preview_20261026_v1_metrics.csv"
+    },
+    "browser_active_startup": {
+      "run": "warp_teacher_monitored_gpu0_20261026_v1",
+      "active": true,
+      "stage": "initializing_teacher_and_reset",
+      "worlds": 4096,
+      "variants": 237,
+      "errors": [],
+      "mobileOverflow": false,
+      "videoLabel": "录像已配置，等待初始化 / 落稳完成后开始"
+    },
+    "ffmpeg_complete_decode": "passed for the 10s historical preview",
+    "final_new_features": {
+      "passed": 7,
+      "warnings": 0,
+      "seconds": 18.11,
+      "scope": "final optional-dependency import arrangement; both CUDA modes plus contact audit and HTTP checks",
+      "log": "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_new_features_final.log"
+    },
+    "browser_active_training": {
+      "run": "warp_teacher_monitored_gpu0_20261026_v1",
+      "active": true,
+      "stage": "collecting",
+      "progress": {
+        "iterations": 3,
+        "transitions": 393216,
+        "episodes": 0,
+        "successful_episodes": 0
+      },
+      "seriesPoints": 3,
+      "clips": [
+        {
+          "id": "1793005593884217957_periodic_u000000",
+          "status": "recording",
+          "duration": 9.66
+        }
+      ],
+      "errors": []
+    },
+    "browser_live_training_video": {
+      "errors": [],
+      "playback": {
+        "duration": 10.083333,
+        "width": 960,
+        "height": 844,
+        "currentTime": 1.7565,
+        "retained": true,
+        "paused": false,
+        "error": null
+      },
+      "download": "boya_u0_1793005593884217957_periodic_u000000.mp4",
+      "manualRequestStatus": 202,
+      "manualRequest": {
+        "id": "69bf8d81b01b4644bf80181113b6c789",
+        "requested_unix_s": 1793005961.9141002,
+        "reason": "manual"
+      },
+      "pendingRequests": 1,
+      "canRecord": false,
+      "run": "warp_teacher_monitored_gpu0_20261026_v1",
+      "progress": {
+        "iterations": 3,
+        "transitions": 491520,
+        "episodes": 4096,
+        "successful_episodes": 0
+      }
+    },
+    "ffmpeg_complete_decode_live_training": "passed"
+  },
+  "independent_ui_revision": {
+    "updated_unix_s": 1793006134.1868503,
+    "launch_html_sha256": "821fa308a01b3cac38ea6e8d0c66f7845dedb907693a1232e5541f9f26ffea24",
+    "current_html_sha256": "f32dd9c41f4e4509553836334e32bfe4081c32077ccfc7d5e7e530ecf5803212",
+    "previous_revision": "monitor/ui_revision_01.json",
+    "scope": "UI-only clarification: initialization, pending episode statistics, clipped reward height and live elapsed time",
+    "training_code_unchanged": true
+  },
+  "artifact_sha256": {
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/launcher.json": "82d0f6e4f1707f385b7bff89ae6e8b5f79e7c541eae9351ef70cf290853c9eaa",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/protocol.json": "8265b6628175d5799c0d5e5a05dc549f42176efeba3cde33a4220089c873a1ad",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/configuration.json": "93749eb6df6a2fea25ac0407c82c62fedb13ed0437f608d283f2e99b9a42ba80",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/browser_startup_check.json": "160e1928e11943bafe69e758594c6ba84f950e4a5f1c4e309fb3a45d6dfbc745",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/ui_revision.json": "d65f0bd8eb37347eac84abd56d0b93c9e56e2534bc5d33c9ddd47b877dc197fa",
+    "runs/training_dashboard_preview_20261026_v1/browser_check.json": "f2ada9b89da1511917607c15c8960a167976e4e9549d4e4a8b02aa486e2b1154",
+    "runs/training_dashboard_preview_20261026_v1/monitor/clips/history_20261026/clip.json": "ddb8d3b32bf1b067bc82c68d9fb96653af0e942b32b738290aa2cd4a94fa4807",
+    "runs/training_dashboard_preview_20261026_v1/monitor/clips/history_20261026/video.mp4": "a53ae82fde1a7cbf01b4d068993a9896b8caf0b68a804d15aad7537d7420ca4e",
+    "runs/training_dashboard_preview_20261026_v1/dashboard_desktop.png": "1e6f23616a7f79000f5404fafd2fcb359b489e9b9d6f78271dfa331d3e22b41c",
+    "runs/training_dashboard_preview_20261026_v1/dashboard_mobile.png": "ef062cfa29bc19ac9fbff1014cdc6f50bf497f59643125e0428b9806d9ef535b",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_all_tests.log": "c5311dd0cb874b3a08a103f9162fe04323a478397c0bfb10457dc0df81d0bdde",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_cuda_recheck.log": "02745b96e77b5df21c95b9eb6ee8709c0bf223de6cf91b6ed4bf0e06733f0465",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_final_tests.log": "cc29afa3db4240abbbeb009a41afef0bf37238be6bf86b4554600eae126d0cab",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_support_final_tests.log": "1f827fc11e8b3fca8aca101806eeef4fe1681acb0b14e15a0bb14cf0f8938e92",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_final_targeted.log": "ea3d25db6f040f76b53f06de0fa69d937363deaf28316884af0683132affe45f",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/browser_training_check.json": "933f7dae9d0b18dbfb34c922007d486c4cdb87696cdd95fdb1080bddadd7d1a6",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/browser_live_video_check.json": "3b40a50c3a256feeb526feff7dc4562c0ee6d9a31d0b8ac30e1850cf8de50727",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/first_training_demo.mp4": "6c30cbfa523cccc2ed108cfa13e50d9d421faa0cf7f553bcd7b1b493015ddcef",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/first_training_video_card.png": "60af1aaa751404ef4871e86bbda7416b1e2761f1beb6b8df1ce4ef874aa4f3aa",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_new_features_final.log": "56cea2471fbcf8cbfbd86f822e703a8e58d2a356837420948a9f3b92d25b619f",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/ui_revision_01.json": "4c07a6f3d967c2f35cd92e5661d047dfc235be4ad039398b7b3ea32975079b70",
+    "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793005593884217957_periodic_u000000/clip.json": "986a47b22105fa34f0b7539758acc664d5e56fc798e664425632855665a45c18"
+  },
+  "limitations": [
+    "not a converged grasp policy or independent evaluation",
+    "known paper constants preserved with explicit reconstruction adaptations; unpublished settings remain unknown",
+    "full suite has intermittent historical GPU replay precision failure; final targeted checks passed",
+    "video is display-rate measured pose sampling, not a per-substep penetration audit"
+  ],
+  "first_live_training_clip": {
+    "id": "1793005593884217957_periodic_u000000",
+    "status": "ready",
+    "reason": "periodic",
+    "requested_unix_s": 1793005593.8842244,
+    "created_unix_s": 1793005593.8842251,
+    "start_progress": {
+      "iterations": 0,
+      "transitions": 0,
+      "episodes": 0,
+      "successful_episodes": 0
+    },
+    "worlds": [
+      28,
+      276,
+      552,
+      139
+    ],
+    "fps": 24,
+    "requested_duration_s": 10.0,
+    "captured_duration_s": 10.08,
+    "source": "actual_training",
+    "dynamics_resimulated": false,
+    "end_progress": {
+      "iterations": 3,
+      "transitions": 487424,
+      "episodes": 0,
+      "successful_episodes": 0
+    },
+    "partial": false,
+    "frames": 361,
+    "physics_dt": 0.0005,
+    "policy_dt": 0.084,
+    "renderer_pid": 3974796,
+    "rendered_unix_s": 1793005825.0638242,
+    "frames_rendered": 242,
+    "video_duration_s": 10.083333333333334,
+    "bytes": 436992,
+    "video_sha256": "6c30cbfa523cccc2ed108cfa13e50d9d421faa0cf7f553bcd7b1b493015ddcef",
+    "rendering": "saved_pose_no_dynamics",
+    "reset_cuts": 0,
+    "full_manifest_path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793005593884217957_periodic_u000000/clip.json"
+  },
+  "first_live_selected_objects": [
+    {
+      "world": 28,
+      "object_id": "004_sugar_box",
+      "scale": 1.0
+    },
+    {
+      "world": 276,
+      "object_id": "013_apple",
+      "scale": 1.0
+    },
+    {
+      "world": 552,
+      "object_id": "025_mug",
+      "scale": 1.0
+    },
+    {
+      "world": 139,
+      "object_id": "072-b_toy_airplane",
+      "scale": 1.0
+    }
+  ]
+}
