@@ -142,6 +142,8 @@ def main():
             ),
             "capture_before_each_policy_step": args.capture_failure_snapshot,
             "palm_ik_reference": palm_reference,
+            "arm_reach_mode": config["task"].get("arm_reach_mode", "initial_estimate"),
+            "arm_tracking_is_paper_training": False,
             "per_substep_wrist_trace": args.trace_wrist,
             "video_monitoring": {
                 "enabled": args.monitor_video, "seconds": args.video_seconds,

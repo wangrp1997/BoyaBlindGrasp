@@ -11,6 +11,7 @@ import numpy as np
 import torch
 import warp as wp
 
+from .arm_reaching import arm_reach_mode
 from .device_contacts import DeviceContacts
 from .robot import HOME
 from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
@@ -211,6 +212,8 @@ class WarpTask:
         self.reach_position = self.tensor(self.reference.reach_position).expand(worlds, 3).clone()
         self.lift_position = self.tensor(self.reference.lift_position).expand(worlds, 3).clone()
         self.object_estimate = self.object_position.clone()
+        if arm_reach_mode(self.task) == "tracked_estimate_v1":
+            self.reach_offset_world = self.object_estimate - self.reach_position
         self.goal = self.tensor(self.reference.goal).expand(worlds, 3).clone()
         self.rest_height = torch.full((worlds,), self.reference.rest_height, device=self.device)
         # Legacy configs keep their historical field layout for saved replay.
@@ -420,6 +423,11 @@ class WarpTask:
                 self.randomization["palm_offset_halfwidth"]
             )
         reach = self.object_estimate - (self.home_rotation @ offset.unsqueeze(-1)).squeeze(-1)
+        if arm_reach_mode(self.task) == "tracked_estimate_v1":
+            self.reach_offset_world.copy_(torch.where(
+                mask[:, None], (self.home_rotation @ offset.unsqueeze(-1)).squeeze(-1),
+                self.reach_offset_world,
+            ))
         lift = self.site_position + self.tensor([0, 0, self.task["lift_height"]])
         goal = lift + (
             self.home_rotation
@@ -503,6 +511,22 @@ class WarpTask:
                 f"{len(details)} objects did not settle within {settings.maximum:g}s; "
                 f"first failures: {details[:8]}", failures=details,
             )
+
+    def refresh_reach_estimate(self):
+        if arm_reach_mode(self.task) == "initial_estimate":
+            return
+        table = self.reference.model.geom("table").id
+        center = self.tensor(self.reference.model.geom_pos[table, :2])
+        halfwidth = self.tensor(self.reference.model.geom_size[table, :2])
+        top = (self.reference.model.geom_pos[table, 2]
+               + self.reference.model.geom_size[table, 2])
+        position = self.object_position
+        valid = (torch.isfinite(position).all(-1) & (position[:, 2] >= top)
+                 & ((position[:, :2] - center).abs() <= halfwidth).all(-1))
+        self.object_estimate.copy_(torch.where(valid[:, None], position, self.object_estimate))
+        self.reach_position.copy_(torch.where(
+            valid[:, None], position - self.reach_offset_world, self.reach_position
+        ))
 
     def palm_velocity(self, goal):
         position, rotation = self.site_position, self.site_rotation
@@ -679,6 +703,7 @@ class WarpTask:
             target = (1 - self.prior.beta) * target + self.prior.beta * projected
         target = torch.clamp(target, self.finger_limits[:, 0], self.finger_limits[:, 1])
         previous = self.phase.clone()
+        self.refresh_reach_estimate()
         self.phase.copy_(
             torch.where(
                 self.engaged & (action[:, -1] > self.task["gamma_high"]),

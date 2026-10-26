@@ -9,6 +9,7 @@ import numpy as np
 import torch
 from torch import nn
 
+from .arm_reaching import arm_reach_mode
 from .collision_proxies import proxy_mode
 from .contact_model import normal_contact_profile
 from .mesh_normals import polygon_normal_mode
@@ -397,6 +398,11 @@ def save_checkpoint(path, env, kind, model, optimizer, progress, seed, **extra):
 def load_checkpoint(path, env, *, require_same_assets=True):
     # Checkpoints are locally generated training artifacts; never load unknown pickles.
     checkpoint = torch.load(path, map_location=env.device, weights_only=False)
+    if (arm_reach_mode(checkpoint["configuration"]["task"])
+            != arm_reach_mode(env.config["task"])
+            or checkpoint["assets"].get("arm_reach_mode", "initial_estimate")
+            != env.bank.metadata.get("arm_reach_mode", "initial_estimate")):
+        raise ValueError("Checkpoint arm reach estimate mode differs from current task")
     if (coverage_contact_mode(checkpoint["configuration"]["task"])
             != coverage_contact_mode(env.config["task"])
             or checkpoint["assets"].get("coverage_contact_mode", "hand_midpoint_v1")

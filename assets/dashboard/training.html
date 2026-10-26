@@ -120,6 +120,8 @@ function render(){
   $('record-status').textContent=!mon.enabled&&videoPlanned?'训练初始化完成后可手动请求录制。':s.pending_requests?'录制请求已排队，训练到下一个策略步后开始。':s.clips.some(c=>c.status==='recording')?'正在采集；网络更新与落稳等待可能使实际等待超过视频时长。':s.clips.some(c=>['captured','rendering'].includes(c.status))?'实测状态已保存，后台正在渲染。':'点击后录制接下来的真实训练；需要训练继续推进，不会立即生成历史视频。';
   const facts=[['任务与对象',`${num(pr.object_ids?.length)} 型号 / ${num(pr.object_variants)} 尺度变体`],['时序',`${num(pr.physics_dt*1000,2)} ms 物理 / ${num(pr.policy_dt*1000,1)} ms 策略`],['训练 / 独立评估',`${c.task?.episode_seconds??'—'} s / ${c.task?.evaluation_seconds??'—'} s`],['教师',`recurrent PPO · actor / critic 各 GRU 256`],['先验',`Position PCA rank 6 · β=${pr.beta??'—'}`],['成功条件',`目标 ${num((c.task?.goal_tolerance||0)*100)} cm 内保持 ${c.task?.hold_seconds??'—'} s`]];
   $('facts').innerHTML=facts.map(([k,v])=>`<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
+  const armMode=c.task?.arm_reach_mode||'initial_estimate';
+  $('facts').innerHTML+=`<div><span>臂的物体位置估计</span><strong>${armMode==='tracked_estimate_v1'?'实时追踪对照（偏离论文训练）':'固定初始估计（论文训练机制）'}</strong></div>`;
   $('raw').textContent=JSON.stringify({protocol:pr,configuration:c,status:s.status,monitor:mon},null,2);
   $('footer').textContent=`${s.run_path} · 每次更新保存 latest.pt，每 25 次更新保留一个节点 · 原始日志：metrics.jsonl · 独立评估${s.evaluation?'已有记录':'尚无记录'}`;
   updateCharts();updateClips();updateObjects();

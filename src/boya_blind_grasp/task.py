@@ -16,6 +16,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from .arm_reaching import arm_reach_metadata, arm_reach_mode
 from .collision_proxies import CollisionProxies, proxy_mode
 from .contact_model import configure_normal_contacts, normal_contact_profile
 from .control import GraspFSM, PalmController, Phase, VelocityTarget, velocity_reference_correction
@@ -51,6 +52,7 @@ def load_config(path=None):
     Settling.from_task(task)
     spawn_clearance(task)
     spawn_orientation(task)
+    arm_reach_mode(task)
     coverage_contact_mode(task)
     mimic_constraint_mode(config["simulation"])
     integrator_mode(config["simulation"])
@@ -287,6 +289,7 @@ class ObjectBank:
             self.config["task"], self.variants, self.proxies.digest if self.proxies else None
         )
         contact_mode = coverage_contact_mode(self.config["task"])
+        reach_metadata = arm_reach_metadata(self.config["task"])
         self.fingerprint = hashlib.sha256(
             (xml + json.dumps(wrist_constraints, sort_keys=True)
              + ("support_v1" if self.config["simulation"].get(
@@ -299,7 +302,8 @@ class ObjectBank:
              + ("newell_v1" if normal_report else "")
              + (("reference_rigid_v1" if contact_report["mode"] == "reference_rigid_v1"
                  else json.dumps(contact_report, sort_keys=True)) if contact_report else "")
-             + (integrator if integrator != "implicitfast" else "")).encode()
+             + (integrator if integrator != "implicitfast" else "")
+             + (json.dumps(reach_metadata, sort_keys=True) if reach_metadata else "")).encode()
         ).hexdigest()
         self.metadata = {
             "object_dataset": dataset,
@@ -335,6 +339,8 @@ class ObjectBank:
             self.metadata["warp_collision_kernel"] = kernel
         if support_metadata:
             self.metadata.update(support_metadata)
+        if reach_metadata:
+            self.metadata.update(reach_metadata)
         if contact_mode != "hand_midpoint_v1":
             self.metadata["coverage_contact_mode"] = contact_mode
         if integrator != "implicitfast":
@@ -541,12 +547,28 @@ class PaperTaskEnv:
         if randomized:
             offset += self.rng.uniform(-1, 1, 3) * self.randomization["palm_offset_halfwidth"]
         self.reach_position = self.object_estimate - self.reach_rotation @ offset
+        if arm_reach_mode(self.task) == "tracked_estimate_v1":
+            self.reach_offset_world = self.reach_rotation @ offset
         # III-C specifies a fixed lift pose above HOME, independent of sampled spawn.
         self.lift_position = self.home_palm + [0, 0, self.task["lift_height"]]
         self.goal = self.lift_position + self.reach_rotation @ self.task["object_in_palm"]
         self.rest_height = float(self.object_estimate[2])
         self.reset_ready = True
         return self.observations() if hasattr(self, "surfaces") else None
+
+    def refresh_reach_estimate(self):
+        """Update only the optional arm's estimate/target; never edit physical state."""
+        if arm_reach_mode(self.task) == "initial_estimate":
+            return
+        position = self.data.xpos[self.index.object_body]
+        table = self.model.geom("table").id
+        top = self.model.geom_pos[table, 2] + self.model.geom_size[table, 2]
+        valid = (np.isfinite(position).all() and position[2] >= top
+                 and (np.abs(position[:2] - self.model.geom_pos[table, :2])
+                      <= self.model.geom_size[table, :2]).all())
+        if valid:
+            self.object_estimate[:] = position
+            self.reach_position[:] = position - self.reach_offset_world
 
     def observations(self):
         contact, _ = self.surfaces.contacts(self.model, self.data, self.index)
@@ -582,6 +604,7 @@ class PaperTaskEnv:
         target = self.prior.project(action[:16]) if self.prior else action[:16]
         target = np.clip(target, self.index.finger_limits[:, 0], self.index.finger_limits[:, 1])
         previous = self.fsm.phase
+        self.refresh_reach_estimate()
         phase = self.fsm.update(float(action[-1])) if self.engaged else Phase.REACH
         self.attempts += int(previous != Phase.LIFT and phase == Phase.LIFT)
         goal = self.lift_position if phase == Phase.LIFT else self.reach_position
