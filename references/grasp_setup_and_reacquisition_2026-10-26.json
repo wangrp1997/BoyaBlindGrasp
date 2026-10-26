@@ -1,0 +1,443 @@
+{
+  "date": "2026-10-26",
+  "kind": "grasp_setup_audit_and_independent_arm_reacquisition",
+  "original_paper_environment": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2609.31323v1#S3.SS3",
+      "supports": "fixed two-phase arm, fixed palm offset and pregrasp"
+    },
+    {
+      "url": "https://arxiv.org/html/2609.31323v1#S4.SS1",
+      "supports": "static object estimate during training; full YCB several scales; Table II 78 is evaluation count"
+    },
+    {
+      "url": "https://blindgraspreflex.github.io/",
+      "checked": "Code (Coming Soon)"
+    }
+  ],
+  "dataset_alignment": {
+    "local_ycb_types": 79,
+    "scales": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "variants": 237,
+    "exact_author_list_and_scales_verified": false,
+    "paper_reported_ycb_78_is_evaluation_count": true,
+    "graspxl_3028_same_sampling_as_author_verified": false
+  },
+  "running_baseline": {
+    "run": "runs/warp_teacher_monitored_gpu0_20261026_v1",
+    "pid": 3959809,
+    "arm_reach_mode": "initial_estimate",
+    "restarted_or_switched_to_candidate": false,
+    "loaded_source_preserved": "source_at_run/"
+  },
+  "candidate": {
+    "configuration": "configs/tracked_reach_candidate.toml",
+    "mode": "tracked_estimate_v1",
+    "arm_input": "simulated current object center as perfect external perception surrogate",
+    "student_input_unchanged": true,
+    "student_dimensions": 160,
+    "updates": "84 ms policy boundaries; only finite object centers within/above table",
+    "does_not_provide": "full workspace/collision planner, real vision or grasp feasibility",
+    "checkpoint_cross_mode_rejected": true,
+    "default_metadata_fingerprint_rule": "missing and explicit initial_estimate retain original identity; tracked mode adds identity"
+  },
+  "geometry": {
+    "report": "runs/grasp_setup_audit_20261026_v1/report.json",
+    "report_sha256": "5798f1a186fa1f9a1139c884bd4d7a02db1e22085d1a1032060447c38db05b41",
+    "variants": 237,
+    "palm_table_intersections": 0,
+    "open_hand_table_intersections": 0,
+    "open_hand_CAD_extents_mm": [
+      227.10727811328238,
+      126.42870491632065,
+      85.91667650573132
+    ],
+    "focus_rows": [
+      {
+        "object_id": "024_bowl",
+        "scale": 1.0,
+        "source_sha256": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35",
+        "support_quaternion": [
+          -0.004278691754262378,
+          0.9375691553915171,
+          0.34776408208957504,
+          -0.0024320492809014388
+        ],
+        "annotated_source_up_world_z": -0.9999515558663347,
+        "container_inverted_by_source_axis": true,
+        "original_CAD_world_extents_mm": [
+          161.52277856038916,
+          161.46331457438203,
+          54.67044871633675
+        ],
+        "nominal_object_position": [
+          0.25,
+          0.15,
+          0.627170091736342
+        ],
+        "nominal_palm_target": [
+          0.11915432130605941,
+          0.15010352244610067,
+          0.6904504018669447
+        ],
+        "open_hand_table_clearance_mm": 28.68895485918843,
+        "palm_table_clearance_mm": 57.87929972180894,
+        "per_link_table_clearance_mm": {
+          "palm": 57.87929972180894,
+          "thbase": 50.74079975681656,
+          "thproximal": 40.451502498833,
+          "thmiddle": 33.943551719898714,
+          "thdistal": 28.68895485918843,
+          "ffbase": 82.21071057210506,
+          "ffproximal": 80.92040223199848,
+          "ffmiddle": 82.22795186114374,
+          "ffdistal": 83.23498957536924,
+          "mfbase": 82.31594885280535,
+          "mfproximal": 81.02563988471378,
+          "mfmiddle": 82.33318952943569,
+          "mfdistal": 83.34022801091878,
+          "rfbase": 82.21022785070042,
+          "rfproximal": 80.91991928228803,
+          "rfmiddle": 82.22746922069746,
+          "rfdistal": 83.23450689198953,
+          "lfbase": 82.10450699103511,
+          "lfproximal": 80.81419860849914,
+          "lfmiddle": 82.12174795984528,
+          "lfdistal": 83.12878615160413
+        },
+        "open_distal_xy_extents_mm": [
+          121.47746981833949,
+          118.97394293621538
+        ]
+      },
+      {
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "source_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+        "support_quaternion": [
+          0.9942051319757261,
+          -0.0007686502818718365,
+          -0.001186417506528249,
+          -0.10749026534237147
+        ],
+        "annotated_source_up_world_z": 0.9999960031804888,
+        "container_inverted_by_source_axis": false,
+        "original_CAD_world_extents_mm": [
+          115.05912483536513,
+          92.8464425127827,
+          81.26449652374757
+        ],
+        "nominal_object_position": [
+          0.25,
+          0.15,
+          0.6382444248781989
+        ],
+        "nominal_palm_target": [
+          0.11915432130605941,
+          0.15010352244610067,
+          0.7015247350088016
+        ],
+        "open_hand_table_clearance_mm": 39.76328800104534,
+        "palm_table_clearance_mm": 68.95363286366585,
+        "per_link_table_clearance_mm": {
+          "palm": 68.95363286366585,
+          "thbase": 61.81513289867346,
+          "thproximal": 51.52583564068991,
+          "thmiddle": 45.01788486175562,
+          "thdistal": 39.76328800104534,
+          "ffbase": 93.28504371396195,
+          "ffproximal": 91.99473537385539,
+          "ffmiddle": 93.30228500300063,
+          "ffdistal": 94.30932271722614,
+          "mfbase": 93.39028199466226,
+          "mfproximal": 92.0999730265707,
+          "mfmiddle": 93.4075226712926,
+          "mfdistal": 94.41456115277569,
+          "rfbase": 93.28456099255733,
+          "rfproximal": 91.99425242414495,
+          "rfmiddle": 93.30180236255437,
+          "rfdistal": 94.30884003384644,
+          "lfbase": 93.17884013289202,
+          "lfproximal": 91.88853175035605,
+          "lfmiddle": 93.19608110170219,
+          "lfdistal": 94.20311929346103
+        },
+        "open_distal_xy_extents_mm": [
+          121.47746981833949,
+          118.97394293621538
+        ]
+      },
+      {
+        "object_id": "029_plate",
+        "scale": 1.2,
+        "source_sha256": "8b296a2dc7587b590d0dea3fee3ed5fe37b7cacb9d00344bfbbe470bda3337b3",
+        "support_quaternion": [
+          0.001962361639251337,
+          0.8428630356982802,
+          -0.538124322536765,
+          0.0005154460438836253
+        ],
+        "annotated_source_up_world_z": -0.9999917669043453,
+        "container_inverted_by_source_axis": true,
+        "original_CAD_world_extents_mm": [
+          311.99199481625163,
+          312.3586922285326,
+          31.960478795779235
+        ],
+        "nominal_object_position": [
+          0.25,
+          0.15,
+          0.6165898325411744
+        ],
+        "nominal_palm_target": [
+          0.11915432130605941,
+          0.15010352244610067,
+          0.6798701426717771
+        ],
+        "open_hand_table_clearance_mm": 18.108695664020846,
+        "palm_table_clearance_mm": 47.299040526641356,
+        "per_link_table_clearance_mm": {
+          "palm": 47.299040526641356,
+          "thbase": 40.16054056164897,
+          "thproximal": 29.871243303665416,
+          "thmiddle": 23.36329252473113,
+          "thdistal": 18.108695664020846,
+          "ffbase": 71.63045137693746,
+          "ffproximal": 70.3401430368309,
+          "ffmiddle": 71.64769266597615,
+          "ffdistal": 72.65473038020164,
+          "mfbase": 71.73568965763776,
+          "mfproximal": 70.4453806895462,
+          "mfmiddle": 71.7529303342681,
+          "mfdistal": 72.7599688157512,
+          "rfbase": 71.62996865553283,
+          "rfproximal": 70.33966008712045,
+          "rfmiddle": 71.64721002552987,
+          "rfdistal": 72.65424769682194,
+          "lfbase": 71.52424779586752,
+          "lfproximal": 70.23393941333156,
+          "lfmiddle": 71.5414887646777,
+          "lfdistal": 72.54852695643655
+        },
+        "open_distal_xy_extents_mm": [
+          121.47746981833949,
+          118.97394293621538
+        ]
+      },
+      {
+        "object_id": "065-g_cups",
+        "scale": 0.8,
+        "source_sha256": "f67fadd5768490010cfc84304ff5a4b9582fc571502448b0444c6b889b8af5a5",
+        "support_quaternion": [
+          0.0014064531044033232,
+          -0.19429372405672313,
+          0.9809422894073557,
+          -0.0004421923682142435
+        ],
+        "annotated_source_up_world_z": -0.9999956527111491,
+        "container_inverted_by_source_axis": true,
+        "original_CAD_world_extents_mm": [
+          69.36705022031725,
+          69.6032170042026,
+          59.073677638045275
+        ],
+        "nominal_object_position": [
+          0.25,
+          0.15,
+          0.6300751581716477
+        ],
+        "nominal_palm_target": [
+          0.11915432130605941,
+          0.15010352244610067,
+          0.6933554683022505
+        ],
+        "open_hand_table_clearance_mm": 31.59402129449418,
+        "palm_table_clearance_mm": 60.78436615711469,
+        "per_link_table_clearance_mm": {
+          "palm": 60.78436615711469,
+          "thbase": 53.645866192122305,
+          "thproximal": 43.35656893413875,
+          "thmiddle": 36.84861815520446,
+          "thdistal": 31.59402129449418,
+          "ffbase": 85.1157770074108,
+          "ffproximal": 83.82546866730422,
+          "ffmiddle": 85.13301829644948,
+          "ffdistal": 86.14005601067498,
+          "mfbase": 85.2210152881111,
+          "mfproximal": 83.93070632001954,
+          "mfmiddle": 85.23825596474144,
+          "mfdistal": 86.24529444622453,
+          "rfbase": 85.11529428600618,
+          "rfproximal": 83.82498571759378,
+          "rfmiddle": 85.1325356560032,
+          "rfdistal": 86.13957332729527,
+          "lfbase": 85.00957342634085,
+          "lfproximal": 83.7192650438049,
+          "lfmiddle": 85.02681439515104,
+          "lfdistal": 86.03385258690987
+        },
+        "open_distal_xy_extents_mm": [
+          121.47746981833949,
+          118.97394293621538
+        ]
+      }
+    ],
+    "limitations": [
+      "Nominal yaw/offset only; production random yaw changes relative access.",
+      "No arm IK, force closure or dynamics: not a grasp-feasibility certificate.",
+      "Large whole-object extent does not rule out a local edge or handle grasp.",
+      "Finger motion cannot resolve palm-table overlap at a fixed palm pose.",
+      "Source +Z semantic labels are manual, not published author reset data."
+    ]
+  },
+  "actual_push_comparison": {
+    "scope": "Same-state CPU continuations after one documented physical velocity impulse.\n\nConstant open-finger/low-score commands isolate arm reacquisition. This is not\na learned policy, a grasp-success test, or a change to the running PPO job.\n",
+    "results": [
+      {
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "mode": "initial_estimate",
+        "completed_seconds": 5.04,
+        "failure": null,
+        "final_actual_reach_error_mm": 552.714024549085,
+        "object_displacement_mm": 552.6801034083895,
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "mode": "tracked_estimate_v1",
+        "completed_seconds": 5.04,
+        "failure": null,
+        "final_actual_reach_error_mm": 9.092601755881775,
+        "object_displacement_mm": 555.6388758601065,
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "object_id": "065-g_cups",
+        "scale": 0.8,
+        "mode": "initial_estimate",
+        "completed_seconds": 5.04,
+        "failure": null,
+        "final_actual_reach_error_mm": 122.90199235034432,
+        "object_displacement_mm": 122.74721515222532,
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "object_id": "065-g_cups",
+        "scale": 0.8,
+        "mode": "tracked_estimate_v1",
+        "completed_seconds": 5.04,
+        "failure": null,
+        "final_actual_reach_error_mm": 0.9261147946276027,
+        "object_displacement_mm": 190.7857764647134,
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "object_id": "029_plate",
+        "scale": 1.2,
+        "mode": "initial_estimate",
+        "completed_seconds": 5.04,
+        "failure": null,
+        "final_actual_reach_error_mm": 120.67885883037394,
+        "object_displacement_mm": 121.43507441529773,
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "object_id": "029_plate",
+        "scale": 1.2,
+        "mode": "tracked_estimate_v1",
+        "completed_seconds": 5.04,
+        "failure": null,
+        "final_actual_reach_error_mm": 7.866984968954634,
+        "object_displacement_mm": 125.55346998798564,
+        "wrist_overrun_max_deg": 0.0
+      }
+    ],
+    "impulse_delta_v": [
+      0.0,
+      1.1,
+      0.0
+    ],
+    "initial_common_seconds": 2.52,
+    "continuation_seconds": 5.04,
+    "same_preimpulse_qpos_qvel_verified": true,
+    "actuation": "constant open-finger target / score zero; production PCA retained",
+    "physics": {
+      "normal_contact_profile": "discrete_resolved_v1",
+      "mesh_polygon_normal_mode": "newell_v1",
+      "integrator": "discrete",
+      "mimic_constraint_mode": "rigid_ratio_v1",
+      "warp_collision_kernel": "support_v1",
+      "contacts_per_world": 128,
+      "constraints_per_world": 2048
+    },
+    "physics_dt": 0.0005,
+    "configuration_path": "configs/verified_support.toml",
+    "script_sha256": "7742b97c35b8f86401d38352fe0e698143327091e024599d537764c3633b4c46",
+    "claim": "arm target reacquisition only, not learned grasp or force-closure success"
+  },
+  "comparison_directory": "runs/arm_reacquisition_cpu_20261026_v1",
+  "artifact_sha256": {
+    "runs/arm_reacquisition_cpu_20261026_v1/013_apple_1_initial_estimate.npz": "394c1595371cad0d686ecd550bfb6b6e8765288f0335f6b30c32da42537c0d40",
+    "runs/arm_reacquisition_cpu_20261026_v1/013_apple_1_tracked_estimate_v1.npz": "a4c88493db89021cf55901847b05e3bdd148916d48d2a5eda024f35e228a0ce9",
+    "runs/arm_reacquisition_cpu_20261026_v1/029_plate_1.2_initial_estimate.npz": "d272fa09fff0614b67d59192cf64ec7717ebf500be1ca7a7b6a0d0693bff6c72",
+    "runs/arm_reacquisition_cpu_20261026_v1/029_plate_1.2_tracked_estimate_v1.npz": "56fe2c8feee0362842ac5fe8317bc0905b52e0e0fb7483bcbaac4a0261c53703",
+    "runs/arm_reacquisition_cpu_20261026_v1/065-g_cups_0.8_initial_estimate.npz": "8880114d44873198f405b69c5e2c2a0dcb4cac6eca4d2357d921b08ad2b783ef",
+    "runs/arm_reacquisition_cpu_20261026_v1/065-g_cups_0.8_tracked_estimate_v1.npz": "7fb3bbaa29171073bdfe0d325b2e04ccdfe38fe9fc6f180f10e335a807a0141a",
+    "runs/arm_reacquisition_cpu_20261026_v1/configuration.json": "93749eb6df6a2fea25ac0407c82c62fedb13ed0437f608d283f2e99b9a42ba80",
+    "runs/arm_reacquisition_cpu_20261026_v1/report.json": "4545d7d28e498bc26751dd01bb8b189047de15d80ba7a9dd8645868e39fe62b4",
+    "runs/arm_reacquisition_cpu_20261026_v1/source_at_run/scripts/compare_arm_reacquisition.py": "7742b97c35b8f86401d38352fe0e698143327091e024599d537764c3633b4c46",
+    "runs/arm_reacquisition_cpu_20261026_v1/source_at_run/src/boya_blind_grasp/arm_reaching.py": "65cd5c0f75f5ecd3262a7bc5538e97c207be061371297bcf118ee92a098bb000",
+    "runs/arm_reacquisition_cpu_20261026_v1/source_at_run/src/boya_blind_grasp/learning.py": "7e81bf5dc4d786e35b0da1ad9f38c5fbe2e339520724bfc90b1e48cd43df3c02",
+    "runs/arm_reacquisition_cpu_20261026_v1/source_at_run/src/boya_blind_grasp/task.py": "04a4dcb00c2742ff948588167bbe40a071662e6727eb911514a8a59d2c39a79e",
+    "runs/arm_reacquisition_cpu_20261026_v1/source_at_run/src/boya_blind_grasp/warp_task.py": "064d5caef65cb156078e9dd812a7cc9dc30aafc05c1dee3d25f70d964979b209",
+    "runs/arm_reacquisition_cpu_20261026_v1/validation/all_cpu.log": "abaa745874282de8f80603bdff307b957fdda72b473643fd31a2f049f210e0d0",
+    "runs/arm_reacquisition_cpu_20261026_v1/validation/default_four_modes_cuda.log": "5846b39bf52ff570e69d043c33935d39bcd6f5ebf953ceb0ce7bc29a143b0014",
+    "runs/arm_reacquisition_cpu_20261026_v1/validation/tracked_cuda.log": "5ae26070f846990f86571ef5ad9b19e37abd9920f114e91c40a532cd4b17263a"
+  },
+  "source_sha256": {
+    "src/boya_blind_grasp/arm_reaching.py": "65cd5c0f75f5ecd3262a7bc5538e97c207be061371297bcf118ee92a098bb000",
+    "src/boya_blind_grasp/task.py": "04a4dcb00c2742ff948588167bbe40a071662e6727eb911514a8a59d2c39a79e",
+    "src/boya_blind_grasp/warp_task.py": "064d5caef65cb156078e9dd812a7cc9dc30aafc05c1dee3d25f70d964979b209",
+    "src/boya_blind_grasp/learning.py": "7e81bf5dc4d786e35b0da1ad9f38c5fbe2e339520724bfc90b1e48cd43df3c02",
+    "scripts/audit_grasp_setup.py": "80847bc701933ecd04bbe2ce33456de25d57d54adcbcc7e437a330dcd5f6e61b",
+    "scripts/compare_arm_reacquisition.py": "7742b97c35b8f86401d38352fe0e698143327091e024599d537764c3633b4c46",
+    "scripts/train_full_ycb.py": "430ab511b5695248bf1a6de3a66b38c00b5cb652f1b08bfe0e1836af5f7653e7",
+    "tests/test_arm_reaching.py": "2d7cb89526919d811a5d3c7d9975fd7ee45e44241d1f573b0a67c189a89605ba",
+    "configs/tracked_reach_candidate.toml": "3b232b80573806489c7cc5448fcd568a132cf8b2b82cd1c1f7286c6d7c5cd886",
+    "configs/verified_support.toml": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9",
+    "assets/dashboard/training.html": "6a742887317ae98057886af55251af8404fa292429cafc48bcfb83d1f846b190",
+    "docs/arm_reacquisition_2026-10-26.png": "3691258b4aec9353755532f8f908bb61e1d0b5f75b5012065b09e5f676c3f3a8"
+  },
+  "validation": {
+    "cpu_all": "158 passed, 49 skipped in 30.63s",
+    "tracked_support_v1_discrete_cuda": "5 passed in 24.94s; includes actual graph step at 0.5ms",
+    "unchanged_default_four_modes_cpu_gpu": "4 passed in 20.77s",
+    "ruff": "passed",
+    "existing_tolerances_changed": false
+  },
+  "limitations": [
+    "Not a learned grasp result or success-rate comparison.",
+    "Cup tracked branch was pushed about 68 mm farther; low arm target error alone is insufficient.",
+    "Nominal geometric checks do not certify local edge grasps, random yaw, actual closed-finger trajectories or arm IK.",
+    "No automatic object exclusion, inversion correction, source geometry modification or training protocol switch."
+  ],
+  "default_identity_verification": {
+    "verified_unix_s": 1793010208.4434447,
+    "exact_launch_configuration": true,
+    "full_237_variant_metadata_equal": true,
+    "fingerprint": "6888d10527fcb6fbc169a3c41ab200228d1a1f02d9f4d380e347ba3efe1575bb",
+    "code_commit": "dee7357",
+    "configuration_sha256": "93749eb6df6a2fea25ac0407c82c62fedb13ed0437f608d283f2e99b9a42ba80",
+    "assets_sha256": "ce99a9ee4903c57ccd86ad0360942f3505e66512163656e3e4b378727ad574b8",
+    "arm_reach_mode": "initial_estimate",
+    "candidate_activated_in_training": false,
+    "artifact": "runs/warp_teacher_monitored_gpu0_20261026_v1/default_identity_after_arm_candidate.json"
+  }
+}
