@@ -108,7 +108,7 @@ class TeacherPPO:
     def __init__(self, env, *, allow_no_prior=False, seed=0):
         if FingerDrive.from_config(env.config).enabled:
             raise ValueError(
-                "Experimental finger motor failed dynamics acceptance; diagnostic only"
+                "Experimental finger drive has no training acceptance; diagnostic only"
             )
         if env.prior is None and not allow_no_prior:
             raise ValueError(

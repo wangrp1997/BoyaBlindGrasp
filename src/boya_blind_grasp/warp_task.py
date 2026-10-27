@@ -197,6 +197,15 @@ class WarpTask:
         if self.finger_drive.enabled:
             self.finger_command[:] = self.open_pose
         self.finger_velocity = torch.zeros_like(self.finger_command)
+        self.finger_motor = None
+        if self.finger_drive.limited_velocity:
+            from .finger_drive_device import LimitedFingerMotor
+
+            self.finger_motor = LimitedFingerMotor(self)
+        elif self.finger_drive.implicit_velocity:
+            from .finger_drive_device import ImplicitFingerMotor
+
+            self.finger_motor = ImplicitFingerMotor(self)
         self.active_target = self.finger_command.clone()
         self.active_goal = self.tensor(self.reference.reach_position).expand(worlds, 3).clone()
         self.capture_physics, self.physics_graph = capture_physics, None
@@ -719,7 +728,7 @@ class WarpTask:
             )
             self.ctrl[:, self.palm_act] = self.palm_command
             servo_count = 8 if self.finger_drive.enabled else 24
-            if self.finger_drive.enabled:
+            if self.finger_drive.voltage_motor:
                 drive = self.finger_drive
                 voltage = (drive.position_gain * self.gain_multiplier[:, None]
                            * (self.finger_command - self.qpos[:, self.finger_qpos])
@@ -727,6 +736,8 @@ class WarpTask:
                 self.ctrl[:, self.finger_act] = voltage.clamp(
                     -drive.voltage_fraction, drive.voltage_fraction
                 )
+            elif self.finger_motor is not None:
+                self.finger_motor.apply(self)
             else:
                 self.ctrl[:, self.finger_act] = self.finger_command
             servo_act = self.robot_act[:servo_count]

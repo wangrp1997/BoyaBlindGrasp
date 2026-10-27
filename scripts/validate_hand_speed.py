@@ -15,7 +15,7 @@ import torch
 import warp as wp
 
 from boya_blind_grasp.datasets import sha256
-from boya_blind_grasp.robot import FINGER_JOINTS, repository_root
+from boya_blind_grasp.robot import FINGER_JOINTS, MIMIC_JOINTS, repository_root
 from boya_blind_grasp.task import ObjectBank, load_config
 from boya_blind_grasp.warp_task import WarpTask
 
@@ -27,19 +27,26 @@ class HandTrace:
         shape = (env.task["policy_steps"], env.worlds)
         self.fields = {
             "command_velocity": torch.empty((*shape, 16), device=env.device),
+            "qpos": torch.empty((*shape, env.qpos.shape[-1]), device=env.device),
             **{
                 name: torch.empty((*shape, env.qvel.shape[-1]), device=env.device)
                 for name in ("qvel", "qfrc_actuator", "qfrc_constraint", "qfrc_passive",
                              "qfrc_applied")
             },
         }
+        if env.finger_motor is not None:
+            self.fields["drive_velocity"] = torch.empty((*shape, 16), device=env.device)
+            self.fields["velocity_before"] = torch.empty((*shape, 16), device=env.device)
 
     def begin(self, env, velocity):
         self.fields["command_velocity"][self.index].copy_(env.finger_velocity)
+        if "drive_velocity" in self.fields:
+            self.fields["drive_velocity"][self.index].copy_(env.finger_motor.velocity_request)
+            self.fields["velocity_before"][self.index].copy_(env.qvel[:, self.dofs])
 
     def end(self, env, substep):
         for name, target in self.fields.items():
-            if name != "command_velocity":
+            if name not in ("command_velocity", "drive_velocity", "velocity_before"):
                 target[substep].copy_(wp.to_torch(getattr(env.physics.data, name)))
         self.index = (substep + 1) % env.task["policy_steps"]
 
@@ -81,6 +88,7 @@ def main():
         "src/boya_blind_grasp/control.py",
         "src/boya_blind_grasp/task.py",
         "src/boya_blind_grasp/finger_drive.py",
+        "src/boya_blind_grasp/finger_drive_device.py",
     )]
     source_paths.append(args.config.resolve())
     for path in source_paths:
@@ -95,6 +103,15 @@ def main():
     world_max = torch.zeros(args.worlds, device=env.device)
     count_over = samples = resets = 0
     command_peak = peak_speed = wrist_overrun = 0.0
+    drive_peak = torque_peak = mimic_peak = 0.0
+    contact_world_steps = longest_over = 0
+    positive_overspeed_power = 0
+    finger_overrun = 0.0
+    carried_over = torch.zeros((args.worlds, 16), dtype=torch.long, device=env.device)
+    time_index = torch.arange(env.task["policy_steps"], device=env.device)[:, None, None]
+    mimic_qpos = [(int(env.reference.model.joint(child).qposadr[0]),
+                   int(env.reference.model.joint(parent).qposadr[0]))
+                  for child, parent in MIMIC_JOINTS]
     peak = None
     steps = int(np.ceil(args.seconds / env.policy_dt))
     for step in range(steps):
@@ -108,6 +125,28 @@ def main():
         action[:, :16] = target
         _, _, terminated, truncated, _ = env.step(action)
         speeds = trace.fields["qvel"][:, :, trace.dofs].abs()
+        above = speeds > 3.14
+        previous_zero = torch.cummax(torch.where(above, -1, time_index), dim=0).values
+        lengths = time_index - previous_zero + torch.where(previous_zero < 0, carried_over, 0)
+        longest_over = max(longest_over, int(lengths.max()))
+        carried_over.copy_(lengths[-1])
+        if "drive_velocity" in trace.fields:
+            drive_peak = max(drive_peak, float(trace.fields["drive_velocity"].abs().max()))
+            before = trace.fields["velocity_before"]
+            power = before * trace.fields["qfrc_actuator"][:, :, trace.dofs]
+            positive_overspeed_power += int(((before.abs() > 3.14) & (power > 1e-5)).sum())
+        limits = env.finger_limits
+        finger_q = trace.fields["qpos"][:, :, env.finger_qpos]
+        overrun = torch.maximum(limits[:, 0] - finger_q, finger_q - limits[:, 1]).clamp_min(0)
+        finger_overrun = max(finger_overrun, float(torch.rad2deg(overrun.max())))
+        torque_peak = max(torque_peak, float(
+            trace.fields["qfrc_actuator"][:, :, trace.dofs].abs().max()
+        ))
+        for child, parent in mimic_qpos:
+            mimic_peak = max(mimic_peak, float(
+                (trace.fields["qpos"][..., child] - trace.fields["qpos"][..., parent]).abs().max()
+            ))
+        contact_world_steps += int(wp.to_torch(env.contacts.inner).any(dim=-1).sum())
         command_peak = max(command_peak, float(trace.fields["command_velocity"].abs().max()))
         assert bool(
             (
@@ -153,6 +192,7 @@ def main():
                 **{key: a[:, world].cpu().numpy() for key, a in trace.fields.items()},
             )
         done = terminated | truncated
+        carried_over.masked_fill_(done[:, None], 0)
         resets += int(done.sum())
         if bool(done.any()) and step + 1 < steps:
             env.reset(done, variant=variants, randomize=True)
@@ -169,6 +209,15 @@ def main():
         "external_object_disturbances": False,
         "score": 0,
         "command_speed_max_rad_s": command_peak,
+        "drive_velocity_request_max_rad_s": drive_peak if env.finger_motor is not None else None,
+        "drive_torque_max_abs_nm": torque_peak,
+        "positive_motor_power_samples_when_already_over_3p14": (
+            positive_overspeed_power if env.finger_motor is not None else None
+        ),
+        "finger_angle_overrun_max_substep_deg": finger_overrun,
+        "mimic_error_max_substep_rad": mimic_peak,
+        "inner_contact_world_policy_boundaries": contact_world_steps,
+        "longest_continuous_over_3p14_seconds": longest_over * env.task["physics_dt"],
         "actual_peak": peak,
         "joint_substep_samples": samples,
         "joint_substep_samples_over_3p14": count_over,

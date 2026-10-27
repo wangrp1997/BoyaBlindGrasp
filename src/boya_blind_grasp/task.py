@@ -702,11 +702,38 @@ class PaperTaskEnv:
                 target if self.engaged else self.open_pose, self.task["physics_dt"]
             )
             self.data.ctrl[self.index.palm_act] = self.palm_command
-            if self.finger_drive.enabled:
+            if self.finger_drive.voltage_motor:
                 self.data.ctrl[self.index.finger_act] = self.finger_drive.voltage(
                     command, self.data.qpos[self.index.finger_qpos],
                     self.finger_target.velocity, self.gain_multiplier,
                 )
+            elif self.finger_drive.limited_velocity:
+                drive = self.finger_drive
+                request = drive.velocity_request(
+                    command, self.data.qpos[self.index.finger_qpos],
+                    self.finger_target.velocity, self.task["finger_speed"] * self.speed_multiplier,
+                )
+                ctrl, bias = drive.limited_velocity_control(
+                    request, self.data.qvel[self.index.finger_dofs], self.gain_multiplier
+                )
+                if drive.mode == "limited_velocity_v2":
+                    ctrl = request
+                    self.model.actuator_gainprm[self.index.finger_act, 0] = -bias
+                self.data.ctrl[self.index.finger_act] = ctrl
+                self.model.actuator_biasprm[self.index.finger_act, 2] = bias
+            elif self.finger_drive.implicit_velocity:
+                drive = self.finger_drive
+                mass = np.zeros((self.model.nv, self.model.nv))
+                mujoco.mj_fullM(self.model, self.data, mass)
+                ctrl, velocity_bias = drive.velocity_control(
+                    mass[:self.index.object_dof, :self.index.object_dof],
+                    self.index.finger_dofs, self.data.qpos[self.index.finger_qpos],
+                    self.data.qvel[self.index.finger_dofs], command, self.finger_target.velocity,
+                    self.task["finger_speed"] * self.speed_multiplier, self.gain_multiplier,
+                    self.task["physics_dt"],
+                )
+                self.model.actuator_biasprm[self.index.finger_act, 2] = velocity_bias
+                self.data.ctrl[self.index.finger_act] = ctrl
             else:
                 self.data.ctrl[self.index.finger_act] = command
             servo_count = 8 if self.finger_drive.enabled else 24
