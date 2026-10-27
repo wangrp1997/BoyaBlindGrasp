@@ -1,15 +1,20 @@
 # 当前阶段与下一步
 
 <!-- FORMAL_FINGER_TRAINING_20261027 -->
-**2026-10-27 最新：保持判定CPU/CUDA正例通过，准备放行已验收驱动的正式教师训练。**
-新增受控恒力支撑下的2秒保持、中断重计时、正奖励与成功锁存检查，4项通过；不属于抓取结果。
-关键回归103 passed；完整CPU/CUDA回归291 passed、23已有告警、397.90s，Ruff与pip check通过。
-正式候选`configs/finger_limited_velocity_v2_formal.toml`与已验收候选只差准入标签，物理/奖励不改。
-仅放行固定limited_velocity_v2参数；其他驱动、改参和无标签长预算仍拒绝，4更新pilot保护保留。
-用户授权检查后启动正式训练；计划GPU0/4096世界/全79型号237变体，Position rank6 beta0.5，
-普通初始化，无持续手势约束或CanonDex初始化，教师4小时或2000更新，不自动启动学生。
-完整回归已通过，当前准备先push再启动；随后核对实际首更新与网页。
-见`docs/formal_finger_training_2026-10-27.md`及同名references JSON。
+**2026-10-27 最新：正式手指速度驱动教师已启动并通过前5更新运行核查，仍在后台采样。**
+保持判定CPU/CUDA正例、中断重计时和奖励检查通过；完整CPU/CUDA291 passed、23已有告警、397.90s。
+正式配置`configs/finger_limited_velocity_v2_formal.toml`与已验收候选只差准入标签；物理/奖励不改。
+仅放行固定limited_velocity_v2参数；其他驱动/改参/无标签长预算仍拒绝，4更新pilot保护保留。
+启动前ae91d9c已push。北京时间22:19:57启动，训练PID2545289、网页PID2545291/8766，
+目录`runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/`；GPU0、4096世界/全79型号237变体，
+Position rank6 beta0.5、普通初始化，无持续手势约束或CanonDex初始化，教师4小时或2000更新。
+预计2026-10-28约02:20预算结束，不自动启动学生，不保证该时限收敛。
+前5更新/655360交互/4097回合/成功0，掉落56、不可达0；完整回合覆盖79/237。
+损失/梯度有限，逐物理步腕越限0°，防追推错误状态/锁定目标变化0；latest已实际保存。
+51份运行文件与源码快照核对一致；初始严格落稳4096全通过、37.75s、样本复用0。
+10.083s真实实录已完成解码/HTTP/哈希核验，网页曲线5点、损坏行0，仍支持后续周期和手动录像。
+受控保持正例不是抓取演示；当前尚无收敛策略，不把运行验收当作学习成功。
+见`docs/formal_finger_training_2026-10-27.md`及同名references JSON，当前运行目录为准。
 <!-- END_FORMAL_FINGER_TRAINING_20261027 -->
 
 

@@ -95,7 +95,7 @@
     "video_keep": 8,
     "original_paper_environment": false
   },
-  "run_status": "accepted_waiting_for_push_and_launch",
+  "run_status": "running_startup_acceptance_passed",
   "gpu_selection_before_launch": {
     "selected_physical_gpu": 0,
     "snapshot": [
@@ -113,5 +113,130 @@
       }
     ],
     "reason": "Lower observed compute load with sufficient memory; shared jobs preserved"
+  },
+  "launch": {
+    "pid": 2545289,
+    "started_utc": "2026-10-27T14:19:57.193774+00:00",
+    "started_local": "2026-10-27T22:19:57.193774+08:00",
+    "estimated_budget_end_local": "2026-10-28T02:19:57.193774+08:00",
+    "command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "/home/wangrenpeng/BoyaBlindGrasp/scripts/train_full_ycb.py",
+      "--config",
+      "/home/wangrenpeng/BoyaBlindGrasp/configs/finger_limited_velocity_v2_formal.toml",
+      "--data-root",
+      "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+      "--prior",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+      "--output",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1",
+      "--worlds",
+      "4096",
+      "--iterations",
+      "2000",
+      "--max-hours",
+      "4",
+      "--prepared-reset-worlds",
+      "4096",
+      "--monitor-video",
+      "--video-every-updates",
+      "10",
+      "--video-seconds",
+      "10",
+      "--video-keep",
+      "8"
+    ],
+    "git_commit": "ae91d9ca0fa831bc631462d539cf6aba61f1ddc5",
+    "physical_gpu": 0,
+    "kind": "formal_simulation_teacher_training",
+    "formal_training": true,
+    "acceptance_profile": "load_release_hold_v1",
+    "hours_cap": 4,
+    "iterations_cap": 2000,
+    "note": "Run admission, not a hardware or convergence claim"
+  },
+  "initial_reset_profile": {
+    "implementation": "prepared_reset_v1",
+    "selected_worlds": 4096,
+    "buffer_worlds": 4096,
+    "buffer_samples_consumed": 4096,
+    "buffer_remaining": 0,
+    "refills": 1,
+    "refill_profiles": [
+      {
+        "seed": 7361108121267848589,
+        "implementation": "cuda_graph_v1",
+        "capture_wall_seconds": 0.988619559968356,
+        "settling_wall_seconds": 35.32969317701645,
+        "substeps_submitted": 7350,
+        "completion_check_interval": 10,
+        "acceptance_check_interval": 1
+      }
+    ],
+    "capture_wall_seconds": 0.988619559968356,
+    "reset_wall_seconds": 37.749281722994056,
+    "acceptance_check_interval": 1,
+    "samples_reused": 0
+  },
+  "checked_local": "2026-10-27T22:23:13.175249+08:00",
+  "startup_acceptance": {
+    "checked_local": "2026-10-27T22:31:25.668702+08:00",
+    "training_alive": true,
+    "dashboard_http_ok": true,
+    "first_five_updates_passed": true,
+    "progress": {
+      "iterations": 5,
+      "transitions": 655360,
+      "episodes": 4097,
+      "successful_episodes": 0,
+      "fallen_episodes": 56,
+      "unreachable_episodes": 0
+    },
+    "latest_optimizer": {
+      "policy_loss": -0.0008598115528002381,
+      "value_loss": 0.2513604760169983,
+      "gradient_norm": 0.9240812063217163,
+      "approx_kl": 0.003542525926604867
+    },
+    "completed_episode_coverage": {
+      "models": 79,
+      "variants": 237
+    },
+    "all_metrics_finite": true,
+    "all_boundary_diagnostic_peaks": {
+      "wrist_overrun_max_deg": 0.0,
+      "boundary_wrist_speed_max_rad_s": 14.02869987487793,
+      "boundary_finger_speed_max_rad_s": 2.7755014896392822,
+      "boundary_finger_overrun_max_deg": 6.50853967666626,
+      "boundary_mimic_error_max_rad": 0.0007086992263793945,
+      "recovery_bad_engage_count": 0.0,
+      "recovery_bad_lift_count": 0.0,
+      "recovery_contact_target_delta_max_m": 0.0,
+      "recovery_retreat_xy_delta_max_m": 0.0
+    },
+    "actual_finger_diagnostic_scope": "Policy boundaries, not every physics substep",
+    "wrist_overrun_scope": "Every physics substep",
+    "source_at_run_files_verified": 51,
+    "checkpoint_formal_admission_verified": true,
+    "ordinary_random_initialization_verified": true,
+    "dashboard_points": 8,
+    "invalid_metric_rows": 0,
+    "metrics_prefix_rows": 5,
+    "metrics_first_five_rows_sha256": "007c326e68ee644ed36e19d1b01734038ba3df3f64240e6952b855b1d85f8fa6",
+    "video": {
+      "video_url": "http://127.0.0.1:8766/media/1793110875085905018_periodic_u000000/video.mp4",
+      "http_status": 200,
+      "decode_returncode": 0,
+      "sha256": "3b01c4f66e0c62a04cc082f1a4a24b1c21970545b53b9e14fcdee0a2d5092f4c",
+      "video_duration_s": 10.083333333333334,
+      "bytes": 498925,
+      "frames_rendered": 242,
+      "source": "actual_training",
+      "dynamics_resimulated": false,
+      "reset_cuts": 0,
+      "preview": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793110875085905018_periodic_u000000/preview.jpg",
+      "preserved_copy": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/startup_evidence/video.mp4"
+    }
   }
 }
