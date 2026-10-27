@@ -1,0 +1,277 @@
+{
+  "checked_local": "2026-10-27T15:16:16.098974+08:00",
+  "source_repository": "/home/wangrenpeng/ros2_botyard",
+  "source_commit": "54b34d126c9f2a66909c3fd9137f4f7f862f6a04",
+  "read_only": true,
+  "declared_active_hand_joints": 18,
+  "declared_max_velocity_rad_s": 3.14,
+  "declared_max_acceleration_rad_s2": 3.14,
+  "default_moveit_velocity_scaling": 0.1,
+  "moveit_scaling_applies_to": "MoveIt motion requests; not all ROS direct controllers or the MuJoCo task",
+  "direct_position_controller_default_speed_rad_s": 1.5708,
+  "hardware_write_velocity_validation": "Nonfinite rejected; zero or abs(value)>10 replaced by3.14, other finite commands passed to speed_rad. This branch does not enforce a hard3.14 clamp.",
+  "firmware_enforcement_or_measured_physical_maximum_verified": false,
+  "mimic_joints": "FF/MF/RF/LF J1 have no independent velocity command limit; follow J2",
+  "simulation_change": {
+    "config": "configs/guarded_reacquire_candidate.toml",
+    "finger_speed_before_rad_s": 1.5,
+    "finger_speed_after_rad_s": 0.5,
+    "randomized_after_range_rad_s": [
+      0.4,
+      0.6
+    ],
+    "actual_qvel_clipped": false,
+    "physics_gain_damping_inertia_changed": false,
+    "acceleration_limit_implemented": false
+  },
+  "sources": [
+    {
+      "path": "dexhand_description/config/gs_s1/joint_limits.yaml",
+      "sha256": "1a3cfbcea7a42757b44fefd6aec38f0d84eff51a42634cc448ce9c4d50d3310f",
+      "working_file_matches_commit": true
+    },
+    {
+      "path": "dexhand_description/urdf/gs_s1/right_hand_macro.xacro",
+      "sha256": "30c6e5af13259851209c177b9dee8c156a10064b197a9aead00bae0f276da5a7",
+      "working_file_matches_commit": true
+    },
+    {
+      "path": "dexhand_description/urdf/gs_s1/forearm_macro.xacro",
+      "sha256": "f0bd832687568f706148eede2c0837c42dbfebc7995bd866b89cf260bf04cfe0",
+      "working_file_matches_commit": true
+    },
+    {
+      "path": "dexhand_description/config/dexhand.ros2_control.xacro",
+      "sha256": "eef6d24ebd20cb9b04da0dbd9ab21e7a4610b93d63138b97b3e9a7aeb3c9bea1",
+      "working_file_matches_commit": true
+    },
+    {
+      "path": "dexhand_control/hardwares/dexhand_hardware_interface/src/dexhand_hardware_interface.cpp",
+      "sha256": "12992d2159b801dbd657c9848c09c3c5532b1f5c67fe55b77dbfc15df77eb68f",
+      "working_file_matches_commit": true
+    },
+    {
+      "path": "dexhand_control/controllers/dexhand_controller/include/dexhand_controller/dexhand_controller.hpp",
+      "sha256": "c42d2a9d047f121ce09f930d06a80703278a91e07bf22fcaad2dbe0716285e57",
+      "working_file_matches_commit": true
+    },
+    {
+      "path": "dexhand_control/controllers/dexhand_controller/src/dexhand_controller.cpp",
+      "sha256": "892368df809fc45ff36f934d18dfcad3687518b08ac40881d2acab66eae81a61",
+      "working_file_matches_commit": true
+    }
+  ],
+  "diagnostic": {
+    "kind": "scripted_substep_hand_speed_diagnostic",
+    "trained_policy": false,
+    "configuration_path": "configs/guarded_reacquire_candidate.toml",
+    "source_sha256": {
+      "scripts/validate_hand_speed.py": "b95ad925da855d1992286ac4719820d41fd9d35f1e30cf8640b83b80b0b833c4",
+      "src/boya_blind_grasp/warp_task.py": "e36dcdf9e6e2ff2828f43ef5b899722dc8133454adb0dd98378bfa0196bcfd44",
+      "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+      "configs/guarded_reacquire_candidate.toml": "3bf321acd574332983bcbc8548fb10c97948b2b1ad5318b44bcde010a8e48394"
+    },
+    "worlds": 237,
+    "variants_covered": 237,
+    "seconds": 12.012,
+    "physics_dt": 0.0005,
+    "external_object_disturbances": false,
+    "score": 0,
+    "command_speed_max_rad_s": 0.5994742512702942,
+    "actual_peak": {
+      "world": 6,
+      "object_id": "004_sugar_box",
+      "scale": 0.8,
+      "joint": "LFJ3",
+      "speed_rad_s": 52.79413986206055,
+      "time_s": 9.807,
+      "command_velocity_rad_s": 0.11649435758590698,
+      "qfrc_actuator": 3.030498504638672,
+      "qfrc_constraint": 0.0,
+      "qfrc_passive": -2.619920253753662,
+      "object_linear_speed_m_s": 1.2826961278915405
+    },
+    "joint_substep_samples": 91099008,
+    "joint_substep_samples_over_3p14": 28468,
+    "joint_substep_fraction_over_3p14": 0.0003124951700901068,
+    "worlds_over_3p14": 223,
+    "wrist_overrun_max_deg": 0.0,
+    "ordinary_episode_resets": 237,
+    "actual_state_clipped": false,
+    "interpretation": "3.14 is a ROS description reference, not a proven physical instantaneous hard limit. Constraint torque combines contacts, limits and coupling. No controller or inertia changes were made by this diagnostic.",
+    "run": "runs/slow_hand_speed_237_20261027_v2",
+    "actual_speed_issue_resolved": false,
+    "configuration_qualifies_for_restarting_long_training": false
+  },
+  "stopped_formal_run": {
+    "run": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1",
+    "final_status": {
+      "pid": 1655173,
+      "stage": "finished",
+      "worlds": 4096,
+      "wall_seconds": 3827.5090860180208,
+      "variants": 237,
+      "memory": {
+        "free_gib": 37.2305908203125,
+        "total_gib": 94.97064208984375,
+        "torch_allocated_gib": 0.5171689987182617,
+        "torch_reserved_gib": 2.408203125,
+        "torch_peak_allocated_gib": 2.297117233276367
+      },
+      "policy_steps": 1024,
+      "iteration": 32,
+      "latest_boundary_diagnostics": {
+        "reward_mean": 0.039149943739175797,
+        "coverage_mean": 0.468017578125,
+        "height_mean_m": 0.0017825266113504767,
+        "hold_fraction": 0.0,
+        "wrist_overrun_max_deg": 0.0,
+        "boundary_wrist_speed_max_rad_s": 3.9489104747772217,
+        "boundary_mimic_error_max_rad": 0.000671684741973877,
+        "boundary_constraints_max_per_world": 165.0,
+        "score_mean": 0.44827887415885925,
+        "score_high_fraction": 0.00146484375,
+        "engaged_fraction": 0.520263671875,
+        "lift_phase_fraction": 0.003662109375,
+        "lift_starts_per_policy_step": 4.0,
+        "active_palm_goal_error_max_m": 1.1638264656066895,
+        "object_estimate_error_max_m": 0.6346951723098755,
+        "recovery_free_fraction": 0.264892578125,
+        "recovery_contact_fraction": 0.47998046875,
+        "recovery_retreat_fraction": 0.1220703125,
+        "recovery_align_fraction": 0.127197265625,
+        "recovery_blocked_fraction": 0.005859375,
+        "recovery_retries_max": 2.0,
+        "recovery_retreat_starts": 38.0,
+        "recovery_reapproaches": 21.0,
+        "recovery_bad_engage_count": 0.0,
+        "recovery_bad_lift_count": 0.0,
+        "recovery_contact_target_delta_max_m": 0.0,
+        "recovery_retreat_xy_delta_max_m": 0.0
+      },
+      "progress": {
+        "iterations": 32,
+        "transitions": 4194304,
+        "episodes": 34336,
+        "successful_episodes": 0,
+        "failed_episodes": 34336,
+        "fallen_episodes": 3894,
+        "unreachable_episodes": 1
+      },
+      "last_iteration_seconds": 95.47728839103365,
+      "reason": "stop_requested"
+    },
+    "stop_reason": {
+      "recorded_local": "2026-10-27T15:16:16.101910+08:00",
+      "reason": "User requested slower fingers and ROS hardware speed-limit audit. Stop after complete PPO update before changing the configuration.",
+      "progress": {
+        "iterations": 32,
+        "transitions": 4194304,
+        "episodes": 34336,
+        "successful_episodes": 0,
+        "failed_episodes": 34336,
+        "fallen_episodes": 3894,
+        "unreachable_episodes": 1
+      },
+      "checkpoint_preserved": true,
+      "previous_run_configuration_modified": false,
+      "restart_automatically": false
+    }
+  },
+  "reference_projects": [
+    {
+      "repo": "isaac-sim/IsaacGymEnvs",
+      "commit": "aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3",
+      "path": "isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "url": "https://github.com/isaac-sim/IsaacGymEnvs/blob/aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3/isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/isaac-sim__IsaacGymEnvs/isaacgymenvs/cfg/task/AllegroKuka.yaml",
+      "git_blob_sha1": "1027c3ae5135ea7541ff8bc8aa9eb5ee5dac5249",
+      "sha256": "66ac8a39727eeddb6cc779fed69efdc5fc8016ce894404996e293b8cf9e3e25d",
+      "bytes": 8558,
+      "current_file_hash_verified": true,
+      "fresh_download_this_turn": false,
+      "fresh_download_error": "GitHub web cache miss; raw HTTPS connection reset. Reused previously audited fixed-commit source."
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "assets/hand/ur10e_shadow/right.xml",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/assets/hand/ur10e_shadow/right.xml",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/assets/hand/ur10e_shadow/right.xml",
+      "git_blob_sha1": "4d96ad83ae47a2902676c49bdb74a34d481e8561",
+      "sha256": "a346e6c5eaec348c64261822453381ba8b02d14abcc25887903720de717dc994",
+      "bytes": 31150,
+      "current_file_hash_verified": true,
+      "fresh_download_this_turn": false,
+      "fresh_download_error": "GitHub web cache miss; raw HTTPS connection reset. Reused previously audited fixed-commit source."
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "src/util/hand_util.py",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/util/hand_util.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/src/util/hand_util.py",
+      "git_blob_sha1": "007e3175ad7bc7e6096d83e71e7c61d78041c24f",
+      "sha256": "baf127225319a539de611a776c10526f27fcd44fdc992384e447f928b6ff05a2",
+      "bytes": 14276,
+      "current_file_hash_verified": true,
+      "fresh_download_this_turn": false,
+      "fresh_download_error": "GitHub web cache miss; raw HTTPS connection reset. Reused previously audited fixed-commit source."
+    }
+  ],
+  "web_references": [
+    {
+      "url": "https://arxiv.org/html/2609.31323v1",
+      "role": "Eq4 controls command slew, not a guaranteed instantaneous measured velocity bound"
+    },
+    {
+      "url": "https://mujocolab.github.io/mjlab/main/source/actuators.html",
+      "role": "PD, native implicit drive, and motor torque-speed curve descriptions; no Boya parameters copied"
+    }
+  ],
+  "verification": {
+    "ruff": "passed",
+    "full_cpu_cuda": {
+      "passed": 242,
+      "existing_warp_warnings": 14,
+      "seconds": 461.2
+    },
+    "cpu_lower_speed_smoke": {
+      "kind": "scripted_task_diagnostic",
+      "trained_policy": false,
+      "worlds": 2,
+      "simulation_seconds": 5.04,
+      "maximum_inner_contact_links": 0.0,
+      "finite": true,
+      "wall_seconds_including_compilation": 8.001425191992894,
+      "observation_shapes": {
+        "student": [
+          2,
+          160
+        ],
+        "teacher": [
+          2,
+          40
+        ],
+        "critic": [
+          2,
+          46
+        ]
+      }
+    },
+    "actual_speed_limit_passed": false
+  },
+  "source_revision_record": "runs/hand_speed_review_20261027_v1/source_revision.json",
+  "evidence_sha256": {
+    "runs/slow_hand_speed_237_20261027_v2/report.json": "3650713cd63a0ea6a9813ddbb63a2598369bb175dc38af5d779c065672151fc5",
+    "runs/slow_hand_speed_237_20261027_v2/configuration.json": "122fe4b019c0710b1703c6f5871fa4c11fe8a18db9e5ee8753069ad51f97f289",
+    "runs/slow_hand_speed_237_20261027_v2/peak_policy_step.npz": "70ba2ee3e3c1f43b4866381f742487548f1a2e4b16a8580727e4faf83adab001",
+    "runs/slow_hand_cpu_smoke_20261027_v1/task_smoke.json": "a14fcc8c7213f7bcf61ff7cdd521e6c8b6acf69996bcf08f459933046672f8bb",
+    "runs/hand_speed_review_20261027_v1/regression.log": "8c5a35cc68cb30e995297b6eb4a9aaff6a6660210625817a7a50c076033b84f2",
+    "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/status.json": "f6f14c0a2142eff68a8751454bd340dcca7bb9d43c9781559249a2373293a614",
+    "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/stop_reason.json": "c6a070b204ae211dde54bf4025491bcbd68a82ebfcfebb8bec90033eaf769d28",
+    "configs/guarded_reacquire_candidate.toml": "3bf321acd574332983bcbc8548fb10c97948b2b1ad5318b44bcde010a8e48394",
+    "scripts/validate_hand_speed.py": "b95ad925da855d1992286ac4719820d41fd9d35f1e30cf8640b83b80b0b833c4"
+  },
+  "review_completed_local": "2026-10-27T15:24:26.675087+08:00"
+}
