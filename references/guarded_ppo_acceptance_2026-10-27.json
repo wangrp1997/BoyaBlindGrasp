@@ -1,0 +1,428 @@
+{
+  "date": "2026-10-27",
+  "kind": "finite_full_scale_guarded_PPO_acceptance",
+  "original_paper_environment": false,
+  "passed_runtime_acceptance": true,
+  "learned_grasp_or_convergence_proven": false,
+  "run": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1",
+  "launcher": {
+    "kind": "finite_budget_full_scale_recurrent_PPO_acceptance",
+    "arm_reach_mode": "guarded_reacquire_v1",
+    "engage_distance_m": 0.2,
+    "user_selected_reliable_approach_adaptation": true,
+    "external_perception": "simulated object center and substep hand-object contact, arm controller only",
+    "student_input_changed": false,
+    "paper_static_training_estimate_preserved": false,
+    "paper_departure": "Boya arm adaptation: contact-latched target, bounded retreat and reacquisition; fixed original approach orientation retained",
+    "original_paper_environment": false,
+    "started_local": "2026-10-27T13:33:56.530858+08:00",
+    "started_unix_s": 1793079236.5308788,
+    "pid": 1610194,
+    "dashboard_pid": 1610195,
+    "command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "/home/wangrenpeng/BoyaBlindGrasp/scripts/train_full_ycb.py",
+      "--config",
+      "/home/wangrenpeng/BoyaBlindGrasp/configs/guarded_reacquire_candidate.toml",
+      "--data-root",
+      "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+      "--prior",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+      "--worlds",
+      "4096",
+      "--iterations",
+      "4",
+      "--max-hours",
+      "0.5",
+      "--seed",
+      "0",
+      "--monitor-video",
+      "--video-every-updates",
+      "2",
+      "--video-seconds",
+      "12",
+      "--video-keep",
+      "3",
+      "--output",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1"
+    ],
+    "dashboard_command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "-m",
+      "boya_blind_grasp.training_dashboard",
+      "--run",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1",
+      "--port",
+      "8766"
+    ],
+    "physical_gpu": 0,
+    "fresh_teacher": true,
+    "old_checkpoint_loaded": false,
+    "worlds": 4096,
+    "object_types": 79,
+    "variants": 237,
+    "iterations_cap": 4,
+    "wall_hours_cap": 0.5,
+    "budgets_are_engineering_choices_not_author_settings": true,
+    "budget_checked_after_complete_update": true,
+    "initial_acceptance_updates": 4,
+    "initial_acceptance_scope": "full 237 variants, strict reset/refill, autonomous score and PPO, recovery target/engagement invariants, finite dynamics and per-substep wrist-angle guard; not convergence or learned-grasp acceptance",
+    "gamma_low": 0.35,
+    "gamma_high": 0.75,
+    "push_penalty_added": false,
+    "reward_terms": [
+      "coverage",
+      "height",
+      "hold"
+    ],
+    "grasp_pose_planner_changed": false,
+    "automatic_long_budget_continuation": false,
+    "score_threshold_choice": "user requested more conservative lifting; experiment setting, benefit not established",
+    "prepared_reset_worlds": 4096,
+    "prepared_samples_reused": false,
+    "score_override": false,
+    "engage_override": false,
+    "source_copy": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/source_at_run",
+    "git_head": "a6f7c0fe3f3be5968a6f10a864ffe2a7b0129073",
+    "working_tree_changes_at_launch": true,
+    "video": {
+      "seconds": 12,
+      "every_updates": 2,
+      "keep": 3,
+      "source": "actual training states"
+    },
+    "sha256": {
+      "configs/guarded_reacquire_candidate.toml": "21e67a91ae3a16d80866631c1e586bf1973022acbd11e3ca4ef2eef5f3fb5f6b",
+      "scripts/train_full_ycb.py": "83849cd406fbf5db2bc761d071bf9b7be254e7cf1f0179c888927c786c0e0915",
+      "runs/prior_coverage_20261023/position_rank6.npz": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1"
+    }
+  },
+  "summary": {
+    "completed_updates": 4,
+    "progress": {
+      "iterations": 4,
+      "transitions": 524288,
+      "episodes": 4104,
+      "successful_episodes": 0,
+      "failed_episodes": 4104,
+      "fallen_episodes": 333,
+      "unreachable_episodes": 0
+    },
+    "wall_seconds": 587.6668265089975,
+    "iteration_seconds": 484.7431744589703,
+    "initial_reset": {
+      "implementation": "prepared_reset_v1",
+      "selected_worlds": 4096,
+      "buffer_worlds": 4096,
+      "buffer_samples_consumed": 4096,
+      "buffer_remaining": 0,
+      "refills": 1,
+      "refill_profiles": [
+        {
+          "seed": 7361108121267848589,
+          "implementation": "cuda_graph_v1",
+          "capture_wall_seconds": 1.1647115529631265,
+          "settling_wall_seconds": 53.20221054897411,
+          "substeps_submitted": 7380,
+          "completion_check_interval": 10,
+          "acceptance_check_interval": 1
+        }
+      ],
+      "capture_wall_seconds": 1.1647115529631265,
+      "reset_wall_seconds": 55.98502907902002,
+      "acceptance_check_interval": 1,
+      "samples_reused": 0
+    },
+    "reset_wall_seconds": 101.51091448776424,
+    "reset_calls": 77,
+    "reset_worlds": 4104,
+    "refills_during_rollouts": 2,
+    "wrist_overrun_max_deg": 0.0,
+    "boundary_wrist_speed_max_rad_s": 18.297765731811523,
+    "boundary_mimic_max_rad": 0.0012369155883789062,
+    "boundary_depth_max_mm": {
+      "object_table": 0.8403360843658447,
+      "hand_table": 0.3395676612854004,
+      "hand_object": 1.5403389930725098,
+      "hand_self": 1.382452130317688
+    },
+    "free_gib_after_update4": 36.0615234375,
+    "recovery_invariant_maximum": {
+      "recovery_bad_engage_count": 0.0,
+      "recovery_bad_lift_count": 0.0,
+      "recovery_contact_target_delta_max_m": 0.0,
+      "recovery_retreat_xy_delta_max_m": 0.0
+    },
+    "recovery_event_totals": {
+      "recovery_retreat_starts": 4654,
+      "recovery_reapproaches": 3017
+    },
+    "recovery_phase_fraction_max": {
+      "recovery_free_fraction": 1.0,
+      "recovery_contact_fraction": 0.785400390625,
+      "recovery_retreat_fraction": 0.391845703125,
+      "recovery_align_fraction": 0.322021484375,
+      "recovery_blocked_fraction": 0.06494140625
+    },
+    "score_mean_range_across_update_means": [
+      0.47535756416618824,
+      0.4881019853055477
+    ],
+    "score_high_fraction_max": 0.03515625,
+    "lift_starts": 4744,
+    "completed_episode_object_types": 79,
+    "completed_episode_variants": 237,
+    "numerical_finite": true,
+    "all_runtime_guards_passed": true,
+    "stopped_at_budget": true,
+    "long_training_continued": false,
+    "as_of_local": "2026-10-27T13:44:13.602460+08:00",
+    "reset_fraction_iterations": 0.20941174592311115
+  },
+  "push_penalty_added": false,
+  "reward_terms": [
+    "coverage",
+    "height",
+    "hold"
+  ],
+  "reward_weights": {
+    "coverage_weight": 1.0,
+    "height_weight": 1.0,
+    "hold_weight": 1.0
+  },
+  "grasp_pose_planner_changed": false,
+  "old_checkpoint_loaded": false,
+  "code_validation": {
+    "prior_control_full_cpu_cuda": "242 passed, 24 existing Warp warnings",
+    "full_suite_rerun_this_turn": false,
+    "this_turn": "Ruff, diff check, CLI help and actual full-scale 4-update PPO with read-only invariant monitoring"
+  },
+  "source_commit_record": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/source_revision.json",
+  "limits": [
+    "Four PPO updates check runtime/control integration, not convergence or success-rate performance.",
+    "Known difficult placements and fixed approach remain; no grasp-pose planner was implemented.",
+    "The arm uses ideal simulated object/contact sensing; student observations remain blind.",
+    "Speed, mimic and geometry summaries are policy-boundary samples; wrist-angle guard is per substep.",
+    "GPU was shared and wall-time is not an isolated performance benchmark.",
+    "No automatic long-budget continuation or new push penalty."
+  ],
+  "reward_task_and_config_unchanged_from_control_commit": "a6f7c0fe3f3be5968a6f10a864ffe2a7b0129073",
+  "evidence_sha256": {
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/protocol.json": "3bac07b89ac8be39e6872858e564e379c4024070385b0f5a24e5f78de4120f0c",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/configuration.json": "07621371ecd4f3c10caff4bbc4c3a80c01a5ab14327e5494cc6db78c32d2c3c3",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/assets.json": "8b70e6e00b77c5b1db8f43312762bc001fca0c2c06eaf84664b9709f464a309a",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/launcher.json": "5b762b1a725f29c8389e989abbc694aca847a39a69b2d07216103aaf0258c432",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/status.json": "a97b2c67f1b299f4f2743152170068fbca925cfd4791c82984d6b41f780b941c",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/initial_reset_profile.json": "5c504b7d36bdb4b9958fe01eea79ef78408c95f8960be559c14a9e922105bc2a",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/reset_metrics.jsonl": "dbc36217f1934bed84e5eccda6f899585aef4804dbf87856d189bb8212ca3c0d",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/metrics.jsonl": "02f9135352534a468266c48d18a044f584f0d41c4334df15d1b9ca5a62800751",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/per_variant_training_outcomes.json": "ba1b73c509fc9d5d84e31b86d5752834f58b770a69635c0dfeec7f948bc1291e",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/acceptance_validation/summary.json": "e0b79d1bc55b9baeb3253bb27a4f4508ce648cc4ed5a44b31b41d987df8df636",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/acceptance_validation/metrics_all4.json": "780f14f8b34ca19cade102b50a69dfab8186ce6665421f7287c87c404ac95ed3",
+    "scripts/train_full_ycb.py": "83849cd406fbf5db2bc761d071bf9b7be254e7cf1f0179c888927c786c0e0915",
+    "configs/guarded_reacquire_candidate.toml": "21e67a91ae3a16d80866631c1e586bf1973022acbd11e3ca4ef2eef5f3fb5f6b",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/clip.json": "397308958fe521e2585ab8d72b79ec1d9da8d8085ec2bc32b2b749ca53b4a134",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/motion.npz": "ab7ca91b6128b29fbcc2e1c96b2f35255a7c91ca0e0fca39976732b241b1b06f",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/video.mp4": "4cbd3900284a300cbd9bc976a787d50c4d1ed89e5c90485f3334e1dd21ef3568",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/preview.jpg": "d7871aa85438fff1ed90e9bf10bc5460bad83cb377b6625af3ff2069c06f5599",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/acceptance_validation/video_motion_check.json": "8f000be1db1d9071e5e95d9f1427d6d09a09e059e1c919bcd16e905e3133e257",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/acceptance_validation/video_contact_sheet.jpg": "d64bbaba858a4bbbc1aeb200351e74b1a95e5d44a3ae55870df846aeaedd7e10"
+  },
+  "paper_reward_verification": {
+    "url": "https://arxiv.org/html/2609.31323v1#S3.E",
+    "checked_date": "2026-10-27",
+    "sections": "III-E and Table I",
+    "terms": [
+      "coverage",
+      "height",
+      "hold"
+    ],
+    "explicit_push_penalty_listed": false,
+    "exact_author_weights_published": false,
+    "interpretation": "No additional push-away penalty is included in this reconstruction run."
+  },
+  "ppo_updates": [
+    {
+      "iterations": 1,
+      "transitions": 131072,
+      "episodes": 0,
+      "successful_episodes": 0,
+      "fallen_episodes": 0,
+      "unreachable_episodes": 0,
+      "rollout_reward_mean": 0.00027469435008242726,
+      "policy_loss": -0.00041045277612283826,
+      "value_loss": 0.0011172716040164232,
+      "entropy": 15.610193252563477,
+      "approx_kl": 0.0055015804246068,
+      "gradient_norm": 0.20901697874069214,
+      "lift_starts": 13,
+      "reset_worlds": 0,
+      "reset_calls": 0,
+      "reset_wall_seconds": 0,
+      "iteration_seconds": 78.72522700799163
+    },
+    {
+      "iterations": 2,
+      "transitions": 262144,
+      "episodes": 97,
+      "successful_episodes": 0,
+      "fallen_episodes": 97,
+      "unreachable_episodes": 0,
+      "rollout_reward_mean": 0.021808994933962822,
+      "policy_loss": -0.003194979624822736,
+      "value_loss": 0.13938060402870178,
+      "entropy": 15.563024520874023,
+      "approx_kl": 0.006564022041857243,
+      "gradient_norm": 0.2788921296596527,
+      "lift_starts": 2146,
+      "reset_worlds": 97,
+      "reset_calls": 18,
+      "reset_wall_seconds": 45.51037016598275,
+      "iteration_seconds": 154.9660258689546
+    },
+    {
+      "iterations": 3,
+      "transitions": 393216,
+      "episodes": 264,
+      "successful_episodes": 0,
+      "fallen_episodes": 264,
+      "unreachable_episodes": 0,
+      "rollout_reward_mean": 0.010074717923998833,
+      "policy_loss": -0.0020150509662926197,
+      "value_loss": 0.08640792965888977,
+      "entropy": 15.513745307922363,
+      "approx_kl": 0.0050532519817352295,
+      "gradient_norm": 0.29202237725257874,
+      "lift_starts": 1537,
+      "reset_worlds": 167,
+      "reset_calls": 32,
+      "reset_wall_seconds": 4.5981001068721525,
+      "iteration_seconds": 103.97999282099772
+    },
+    {
+      "iterations": 4,
+      "transitions": 524288,
+      "episodes": 4104,
+      "successful_episodes": 0,
+      "fallen_episodes": 333,
+      "unreachable_episodes": 0,
+      "rollout_reward_mean": 0.008328678086400032,
+      "policy_loss": -0.0022774504031986,
+      "value_loss": 0.06359636783599854,
+      "entropy": 15.47446060180664,
+      "approx_kl": 0.005273520015180111,
+      "gradient_norm": 0.2762356102466583,
+      "lift_starts": 1048,
+      "reset_worlds": 3840,
+      "reset_calls": 27,
+      "reset_wall_seconds": 51.40244421490934,
+      "iteration_seconds": 147.07192876102636
+    }
+  ],
+  "video": {
+    "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/video.mp4",
+    "dashboard_url": "http://127.0.0.1:8766/",
+    "video_url": "http://127.0.0.1:8766/media/1793079342056569318_periodic_u000000/video.mp4",
+    "source": "actual_training",
+    "dynamics_resimulated": false,
+    "rendering": "saved_pose_no_dynamics",
+    "sampling": "measured substep poses; display resampling without interpolation",
+    "requested_duration_s": 12,
+    "captured_duration_s": 10.752,
+    "video_duration_s": 10.791666666666666,
+    "frames_rendered": 259,
+    "bytes": 635197,
+    "sha256": "4cbd3900284a300cbd9bc976a787d50c4d1ed89e5c90485f3334e1dd21ef3568",
+    "partial": true,
+    "reset_cuts": 4,
+    "selected_before_outcomes": true,
+    "motion_check": {
+      "source": "actual_training",
+      "dynamics_resimulated": false,
+      "frames_saved": 385,
+      "time_range": [
+        0.0,
+        10.752
+      ],
+      "worlds": [
+        {
+          "world": 22,
+          "score_min": 0.17931780219078064,
+          "score_max": 0.850802481174469,
+          "recovery_stage_sample_counts": [
+            166,
+            96,
+            75,
+            48,
+            0
+          ],
+          "recovery_bad_engage_count": 0,
+          "recovery_bad_lift_count": 0,
+          "recorded_success": false,
+          "reset_cuts": 1
+        },
+        {
+          "world": 32,
+          "score_min": 0.17332370579242706,
+          "score_max": 0.787903368473053,
+          "recovery_stage_sample_counts": [
+            160,
+            66,
+            39,
+            120,
+            0
+          ],
+          "recovery_bad_engage_count": 0,
+          "recovery_bad_lift_count": 0,
+          "recorded_success": false,
+          "reset_cuts": 1
+        },
+        {
+          "world": 93,
+          "score_min": 0.17635272443294525,
+          "score_max": 0.8239258527755737,
+          "recovery_stage_sample_counts": [
+            145,
+            171,
+            36,
+            33,
+            0
+          ],
+          "recovery_bad_engage_count": 0,
+          "recovery_bad_lift_count": 0,
+          "recorded_success": false,
+          "reset_cuts": 1
+        },
+        {
+          "world": 1088,
+          "score_min": 0.17615382373332977,
+          "score_max": 0.8148658275604248,
+          "recovery_stage_sample_counts": [
+            202,
+            108,
+            36,
+            39,
+            0
+          ],
+          "recovery_bad_engage_count": 0,
+          "recovery_bad_lift_count": 0,
+          "recorded_success": false,
+          "reset_cuts": 1
+        }
+      ]
+    },
+    "visual_review": "Six timestamps across the actual clip show approach, contact-latched behavior, retreat and alignment. Remaining object displacement and no demonstrated stable hold; this is not a successful-grasp demonstration."
+  },
+  "dashboard_check": {
+    "http_status": 200,
+    "video_http_status": 200,
+    "run_matches": true,
+    "completed_updates": 4,
+    "active_training": false,
+    "renderer_active": false,
+    "invalid_metric_rows": 0,
+    "failure": null
+  }
+}

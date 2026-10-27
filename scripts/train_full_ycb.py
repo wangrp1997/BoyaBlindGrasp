@@ -218,6 +218,15 @@ def main():
             "active_palm_goal_error_max_m",
             "object_estimate_error_max_m",
         )
+        guarded_recovery = hasattr(env, "recovery_stage")
+        recovery_names = (
+            "recovery_free_fraction", "recovery_contact_fraction", "recovery_retreat_fraction",
+            "recovery_align_fraction", "recovery_blocked_fraction", "recovery_retries_max",
+            "recovery_retreat_starts", "recovery_reapproaches", "recovery_bad_engage_count",
+            "recovery_bad_lift_count", "recovery_contact_target_delta_max_m",
+            "recovery_retreat_xy_delta_max_m",
+        ) if guarded_recovery else ()
+        diagnostic_names += recovery_names
         original_step = env.step
         diagnostics = []
         contact_diagnostics = []
@@ -236,6 +245,10 @@ def main():
             if recorder is not None:
                 recorder.before_step(trainer.progress, action=action)
             previous_phase = env.phase.clone()
+            if guarded_recovery:
+                old_stage = env.recovery_stage.clone()
+                old_target = env.recovery_target.clone()
+                old_retries = env.recovery_retries.clone()
             result = original_step(action)
             if recorder is not None:
                 recorder.after_step(trainer.progress)
@@ -256,6 +269,22 @@ def main():
                         env.variant_index[done & (info["failure_reason"] == reason)],
                         minlength=len(bank.variants)))
             mimic = torch.stack([(env.qpos[:, c] - env.qpos[:, p]).abs().max() for c, p in pairs])
+            recovery_values = ()
+            if guarded_recovery:
+                stage = env.recovery_stage
+                contact_delta = torch.linalg.vector_norm(env.recovery_target - old_target, dim=-1)
+                retreat_delta = torch.linalg.vector_norm(
+                    env.recovery_target[:, :2] - old_target[:, :2], dim=-1)
+                recovery_values = (
+                    *[(stage == i).float().mean() for i in range(5)],
+                    env.recovery_retries.max().float(),
+                    (env.recovery_retries > old_retries).float().sum(),
+                    ((old_stage == 3) & (stage == 0)).float().sum(),
+                    ((stage >= 2) & env.engaged).float().sum(),
+                    ((stage >= 2) & env.phase).float().sum(),
+                    contact_delta.masked_fill(~((old_stage == 1) & (stage == 1)), 0).max(),
+                    retreat_delta.masked_fill(~((old_stage == 2) & (stage == 2)), 0).max(),
+                )
             diagnostic = (
                 torch.stack(
                     (
@@ -275,12 +304,19 @@ def main():
                         torch.linalg.vector_norm(env.site_position - env.active_goal, dim=-1).max(),
                         torch.linalg.vector_norm(
                             env.object_position - env.object_estimate, dim=-1).max(),
+                        *recovery_values,
                     )
                 )
                 .cpu()
                 .tolist()
             )
             diagnostics.append(diagnostic)
+            if guarded_recovery:
+                checked = dict(zip(diagnostic_names, diagnostic))
+                if (checked["recovery_bad_engage_count"] or checked["recovery_bad_lift_count"]
+                        or checked["recovery_contact_target_delta_max_m"] > 1e-6
+                        or checked["recovery_retreat_xy_delta_max_m"] > 1e-6):
+                    raise RuntimeError("Arm recovery target/engagement invariant failed")
             if wrist_trace is not None:
                 substep_diagnostics.append({
                     "wrist_speed_max_rad_s": float(wrist_trace.values[
@@ -361,6 +397,11 @@ def main():
                     record["substep_diagnostics_max"] = {
                         key: max(row[key] for row in substep_diagnostics)
                         for key in substep_diagnostics[0]
+                    }
+                if guarded_recovery:
+                    record["arm_recovery_totals"] = {
+                        key: int(sampled[:, diagnostic_names.index(key)].sum())
+                        for key in ("recovery_retreat_starts", "recovery_reapproaches")
                     }
                 if contact_diagnostics:
                     record["contact_depth_max_mm"] = {
