@@ -22,6 +22,7 @@ from .contact_model import configure_normal_contacts, normal_contact_profile
 from .control import GraspFSM, PalmController, Phase, VelocityTarget, velocity_reference_correction
 from .datasets import sha256
 from .episode_failure import REASONS, FailureEnd, FailureRegion
+from .finger_drive import FingerDrive
 from .mesh_normals import configure_polygon_normals, polygon_normal_mode
 from .observations import JointHistory, PosturePrior
 from .robot import (
@@ -46,6 +47,7 @@ def load_config(path=None):
     with path.open("rb") as stream:
         config = tomllib.load(stream)
     task = config["task"]
+    FingerDrive.from_config(config)
     if config["simulation"].get("warp_collision_kernel", "legacy") not in (
         "legacy", "support_v1"
     ):
@@ -258,6 +260,8 @@ class ObjectBank:
         visual.set("pos", collision.get("pos"))
         if self.proxies:
             self.proxies.configure_body(object_body, collision, self.variants[0])
+        finger_drive = FingerDrive.from_config(self.config)
+        finger_drive.configure_xml(robot)
         xml = ET.tostring(robot, encoding="unicode")
         self.model = mujoco.MjModel.from_xml_string(xml)
         normal_report = configure_polygon_normals(self.model, self.config["simulation"])
@@ -307,7 +311,9 @@ class ObjectBank:
                  else json.dumps(contact_report, sort_keys=True)) if contact_report else "")
              + (integrator if integrator != "implicitfast" else "")
              + (json.dumps(reach_metadata, sort_keys=True) if reach_metadata else "")
-             + (json.dumps(failure_metadata, sort_keys=True) if failure_metadata else "")).encode()
+             + (json.dumps(failure_metadata, sort_keys=True) if failure_metadata else "")
+             + (json.dumps(finger_drive.metadata(), sort_keys=True)
+                if finger_drive.enabled else "")).encode()
         ).hexdigest()
         self.metadata = {
             "object_dataset": dataset,
@@ -338,6 +344,8 @@ class ObjectBank:
             # Exact legacy metadata is part of saved TaskSnapshot identities.
             self.metadata.pop("collision_mesh_compilation")
             self.metadata.pop("object_inertia_source")
+        if finger_drive.enabled:
+            self.metadata["finger_drive"] = finger_drive.metadata()
         kernel = self.config["simulation"].get("warp_collision_kernel", "legacy")
         if kernel != "legacy":
             self.metadata["warp_collision_kernel"] = kernel
@@ -410,6 +418,7 @@ class PaperTaskEnv:
         self.rng = np.random.default_rng(seed)
         self.base_gain = self.model.actuator_gainprm.copy()
         self.base_bias = self.model.actuator_biasprm.copy()
+        self.finger_drive = FingerDrive.from_config(self.config)
         self.reset()
         self.surfaces = InnerSurfaces(
             self.model,
@@ -457,8 +466,9 @@ class PaperTaskEnv:
             getattr(self.model, field)[self.index.object_body] = value
         self.model.actuator_gainprm[:] = self.base_gain
         self.model.actuator_biasprm[:] = self.base_bias
-        self.model.actuator_gainprm[self.index.finger_act] *= self.gain_multiplier
-        self.model.actuator_biasprm[self.index.finger_act] *= self.gain_multiplier
+        if not self.finger_drive.enabled:
+            self.model.actuator_gainprm[self.index.finger_act] *= self.gain_multiplier
+            self.model.actuator_biasprm[self.index.finger_act] *= self.gain_multiplier
         mujoco.mj_resetData(self.model, self.data)
         mujoco.mj_setConst(self.model, self.data)
         self.data.qpos[self.index.palm_qpos] = HOME
@@ -468,7 +478,9 @@ class PaperTaskEnv:
                 self.model.joint(parent).qposadr
             ]
         self.data.ctrl[self.index.palm_act] = HOME
-        self.data.ctrl[self.index.finger_act] = self.open_pose
+        self.data.ctrl[self.index.finger_act] = (
+            0.0 if self.finger_drive.enabled else self.open_pose
+        )
         xy = np.array(self.task["spawn_xy"], dtype=float)
         if randomized:
             xy += self.rng.uniform(-1, 1, 2) * self.task["spawn_halfwidth"]
@@ -547,7 +559,7 @@ class PaperTaskEnv:
         self.fsm = GraspFSM(self.task["gamma_low"], self.task["gamma_high"])
         self.palm_command = self.data.ctrl[self.index.palm_act].copy()
         self.finger_target = VelocityTarget(
-            self.data.ctrl[self.index.finger_act],
+            self.open_pose if self.finger_drive.enabled else self.data.ctrl[self.index.finger_act],
             self.task["finger_speed"] * self.speed_multiplier,
             self.task["slowdown_distance"],
         )
@@ -690,14 +702,21 @@ class PaperTaskEnv:
                 target if self.engaged else self.open_pose, self.task["physics_dt"]
             )
             self.data.ctrl[self.index.palm_act] = self.palm_command
-            self.data.ctrl[self.index.finger_act] = command
+            if self.finger_drive.enabled:
+                self.data.ctrl[self.index.finger_act] = self.finger_drive.voltage(
+                    command, self.data.qpos[self.index.finger_qpos],
+                    self.finger_target.velocity, self.gain_multiplier,
+                )
+            else:
+                self.data.ctrl[self.index.finger_act] = command
+            servo_count = 8 if self.finger_drive.enabled else 24
             velocity_reference_correction(
                 self.model,
                 self.data,
-                self.robot_act,
-                self.robot_qpos,
-                self.robot_dofs,
-                np.r_[palm_velocity, self.finger_target.velocity],
+                self.robot_act[:servo_count],
+                self.robot_qpos[:servo_count],
+                self.robot_dofs[:servo_count],
+                np.r_[palm_velocity, self.finger_target.velocity][:servo_count],
             )
             mujoco.mj_step(self.model, self.data)
             if hasattr(self, "recovery_state"):

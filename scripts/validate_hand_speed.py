@@ -29,7 +29,8 @@ class HandTrace:
             "command_velocity": torch.empty((*shape, 16), device=env.device),
             **{
                 name: torch.empty((*shape, env.qvel.shape[-1]), device=env.device)
-                for name in ("qvel", "qfrc_actuator", "qfrc_constraint", "qfrc_passive")
+                for name in ("qvel", "qfrc_actuator", "qfrc_constraint", "qfrc_passive",
+                             "qfrc_applied")
             },
         }
 
@@ -74,13 +75,19 @@ def main():
     write("configuration.json", config)
     write("assets.json", bank.metadata)
     sources = {}
-    for rel in (
+    source_paths = [repository_root() / rel for rel in (
         "scripts/validate_hand_speed.py",
         "src/boya_blind_grasp/warp_task.py",
         "src/boya_blind_grasp/control.py",
-        "configs/guarded_reacquire_candidate.toml",
-    ):
-        path = repository_root() / rel
+        "src/boya_blind_grasp/task.py",
+        "src/boya_blind_grasp/finger_drive.py",
+    )]
+    source_paths.append(args.config.resolve())
+    for path in source_paths:
+        try:
+            rel = str(path.relative_to(repository_root()))
+        except ValueError:
+            rel = "configuration_input.toml"
         target = args.output / "source_at_run" / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
@@ -130,7 +137,8 @@ def main():
                 ),
                 **{
                     name: float(trace.fields[name][substep, world, dof])
-                    for name in ("qfrc_actuator", "qfrc_constraint", "qfrc_passive")
+                    for name in ("qfrc_actuator", "qfrc_constraint", "qfrc_passive",
+                                 "qfrc_applied")
                 },
                 "object_linear_speed_m_s": float(
                     torch.linalg.vector_norm(
@@ -152,6 +160,7 @@ def main():
         "kind": "scripted_substep_hand_speed_diagnostic",
         "trained_policy": False,
         "configuration_path": str(args.config),
+        "finger_drive": bank.metadata.get("finger_drive"),
         "source_sha256": sources,
         "worlds": args.worlds,
         "variants_covered": len(set(variants.cpu().tolist())),
@@ -172,7 +181,8 @@ def main():
         "interpretation": (
             "3.14 is a ROS description reference, not a proven physical instantaneous "
             "hard limit. Constraint torque combines contacts, limits and coupling. "
-            "No controller or inertia changes were made by this diagnostic."
+            "Drive parameters are frozen in configuration.json and assets.json; "
+            "the diagnostic adds no further controller or inertia changes."
         ),
     }
     write("report.json", report)

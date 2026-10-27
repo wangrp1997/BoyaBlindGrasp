@@ -1,0 +1,384 @@
+{
+  "date": "2026-10-27",
+  "scope": "read-only primary source review; parameter values are robot-specific",
+  "sources": [
+    {
+      "repository": "google-deepmind/mujoco_playground",
+      "commit": "12ad7f3842791ced39f27e5ac96d066bbe361653",
+      "files": [
+        {
+          "path": "mujoco_playground/_src/manipulation/leap_hand/base.py",
+          "url": "https://github.com/google-deepmind/mujoco_playground/blob/12ad7f3842791ced39f27e5ac96d066bbe361653/mujoco_playground/_src/manipulation/leap_hand/base.py",
+          "sha256": "c461ce8dbcaafa464041699231eff99b49cd269bce7690eb9bcde02561c1f4d9",
+          "bytes": 4323,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/google-deepmind__mujoco_playground/mujoco_playground/_src/manipulation/leap_hand/base.py"
+        },
+        {
+          "path": "mujoco_playground/_src/manipulation/leap_hand/reorient.py",
+          "url": "https://github.com/google-deepmind/mujoco_playground/blob/12ad7f3842791ced39f27e5ac96d066bbe361653/mujoco_playground/_src/manipulation/leap_hand/reorient.py",
+          "sha256": "ebc9b26f4369e650c58189b320bed09272ac46ecf18a73085b14eaf001dfe20c",
+          "bytes": 21684,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/google-deepmind__mujoco_playground/mujoco_playground/_src/manipulation/leap_hand/reorient.py"
+        },
+        {
+          "path": "mujoco_playground/_src/manipulation/leap_hand/README.md",
+          "url": "https://github.com/google-deepmind/mujoco_playground/blob/12ad7f3842791ced39f27e5ac96d066bbe361653/mujoco_playground/_src/manipulation/leap_hand/README.md",
+          "sha256": "7113da2cc9fc2d388fc998454f690c2a8e19b742dac1d0ccebb2a417eb636970",
+          "bytes": 220,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/google-deepmind__mujoco_playground/mujoco_playground/_src/manipulation/leap_hand/README.md"
+        },
+        {
+          "path": "mujoco_playground/_src/manipulation/leap_hand/xmls/leap_rh_mjx.xml",
+          "url": "https://github.com/google-deepmind/mujoco_playground/blob/12ad7f3842791ced39f27e5ac96d066bbe361653/mujoco_playground/_src/manipulation/leap_hand/xmls/leap_rh_mjx.xml",
+          "sha256": "335cb3e2906067f02b49d62753e38a55dc4059f090c5adb9c8a62826749782a1",
+          "bytes": 18349,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/google-deepmind__mujoco_playground/mujoco_playground/_src/manipulation/leap_hand/xmls/leap_rh_mjx.xml"
+        },
+        {
+          "path": "mujoco_playground/_src/manipulation/leap_hand/xmls/reorientation_cube.xml",
+          "url": "https://github.com/google-deepmind/mujoco_playground/blob/12ad7f3842791ced39f27e5ac96d066bbe361653/mujoco_playground/_src/manipulation/leap_hand/xmls/reorientation_cube.xml",
+          "sha256": "9b24a174cf93a67f44663a06a8c71d5fbb72c1d299c4b05e93ca64871c07ccca",
+          "bytes": 1629,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/google-deepmind__mujoco_playground/mujoco_playground/_src/manipulation/leap_hand/xmls/reorientation_cube.xml"
+        },
+        {
+          "path": "mujoco_playground/_src/manipulation/leap_hand/xmls/scene_mjx_cube.xml",
+          "url": "https://github.com/google-deepmind/mujoco_playground/blob/12ad7f3842791ced39f27e5ac96d066bbe361653/mujoco_playground/_src/manipulation/leap_hand/xmls/scene_mjx_cube.xml",
+          "sha256": "0b311f046e4edd4d93f1e65da1c7a414afdc4d12689d5f9dae49c645dcef53ed",
+          "bytes": 2978,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/google-deepmind__mujoco_playground/mujoco_playground/_src/manipulation/leap_hand/xmls/scene_mjx_cube.xml"
+        }
+      ]
+    },
+    {
+      "repository": "google-deepmind/mujoco_menagerie",
+      "commit": "f3b6013629c7b94f8ee93fd977b161fa8350f9bc",
+      "files": [
+        {
+          "path": "leap_hand/right_hand.xml",
+          "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/f3b6013629c7b94f8ee93fd977b161fa8350f9bc/leap_hand/right_hand.xml",
+          "sha256": "9d8f25c38bdb60617f378c07b7e71f97306471353c81bf281eb9943f3f2340d8",
+          "bytes": 22118,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/google-deepmind__mujoco_menagerie/leap_hand/right_hand.xml"
+        }
+      ]
+    },
+    {
+      "repository": "isaac-sim/IsaacLab",
+      "commit": "b8f41429d8d750c05fc9f970c595f878037aa2ea",
+      "files": [
+        {
+          "path": "source/isaaclab_assets/isaaclab_assets/robots/allegro.py",
+          "url": "https://github.com/isaac-sim/IsaacLab/blob/b8f41429d8d750c05fc9f970c595f878037aa2ea/source/isaaclab_assets/isaaclab_assets/robots/allegro.py",
+          "sha256": "eeb2ef0b2aa210a992a37ba8136a8ba299d6b522c67f8975fb4b28a3050f1c7b",
+          "bytes": 3287,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/isaac-sim__IsaacLab/source/isaaclab_assets/isaaclab_assets/robots/allegro.py"
+        },
+        {
+          "path": "source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py",
+          "url": "https://github.com/isaac-sim/IsaacLab/blob/b8f41429d8d750c05fc9f970c595f878037aa2ea/source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py",
+          "sha256": "191c5c8d9563017c63fe063102f923ecf2edab0a4693b9dc53266a967c1d3c64",
+          "bytes": 6304,
+          "cache_path": "downloads/hand_control_reference_2026-10-27/isaac-sim__IsaacLab/source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py"
+        }
+      ]
+    }
+  ],
+  "local_canondex": {
+    "path": "/home/wangrenpeng/CanonDex",
+    "commit": "850b8be9fc86659b3655ec82bfeac9c78c2c4c14",
+    "read_only": true,
+    "files": [
+      {
+        "path": "canondex/robots/ur16e_boya.py",
+        "sha256": "61533dec91ae7d98293b46279d4bb666c1459abfb2a3935a29006799f97a78a7"
+      },
+      {
+        "path": "canondex/robots/hand_actuation.py",
+        "sha256": "48da846f3758f5dbc79922dfc654243803dee96c80e1b60477a5190d941474bb"
+      }
+    ]
+  },
+  "rechecked_cached_sources": [
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "assets/hand/ur10e_shadow/right.xml",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/assets/hand/ur10e_shadow/right.xml",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/assets/hand/ur10e_shadow/right.xml",
+      "git_blob_sha1": "4d96ad83ae47a2902676c49bdb74a34d481e8561",
+      "sha256": "a346e6c5eaec348c64261822453381ba8b02d14abcc25887903720de717dc994",
+      "bytes": 31150,
+      "verification": "cached source rehash; not a new network download"
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "config/hand/ur10e_shadow.yaml",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/config/hand/ur10e_shadow.yaml",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/config/hand/ur10e_shadow.yaml",
+      "git_blob_sha1": "fb0982bf4b5bf2aac6435592151bb2d71368c140",
+      "sha256": "c78241e00da54425365bb89e848f3e8542ce05e3047e7e3a2e1bcd172a6612ac",
+      "bytes": 738,
+      "verification": "cached source rehash; not a new network download"
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "src/util/hand_util.py",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/src/util/hand_util.py",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/src/util/hand_util.py",
+      "git_blob_sha1": "007e3175ad7bc7e6096d83e71e7c61d78041c24f",
+      "sha256": "baf127225319a539de611a776c10526f27fcd44fdc992384e447f928b6ff05a2",
+      "bytes": 14276,
+      "verification": "cached source rehash; not a new network download"
+    },
+    {
+      "repo": "JYChen18/DexGraspBench",
+      "commit": "d9ea6cf282de1f463c20fa54b4f68d7025bad40e",
+      "path": "assets/hand/README.md",
+      "url": "https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/assets/hand/README.md",
+      "local_path": "downloads/arm_hand_reference_2026-10-22/JYChen18__DexGraspBench/assets/hand/README.md",
+      "git_blob_sha1": "44e6e526ac9e27e56ab09c3900f422ea2b9ed805",
+      "sha256": "91b9b4c3e3343f18479139bf76b4d1f0240ea3e1d1b668073ae00f25a5c3e3ce",
+      "bytes": 474,
+      "verification": "cached source rehash; not a new network download"
+    }
+  ],
+  "official_motor_documentation": "https://mujoco.readthedocs.io/en/latest/_static/dcmotor.pdf",
+  "boya_product_specification": {
+    "url": "https://botyard.ai/product",
+    "accessed": "2026-10-27",
+    "stated_specification": "Gaoshan S1 V0.1 2026-09",
+    "max_joint_speed_deg_s": 360,
+    "limitation": "not established as matching the local V3.2 model and firmware; ROS 3.14 is a software declaration, not a measured no-load curve"
+  },
+  "saturation_source_review": [
+    {
+      "path": ".venv/lib/python3.12/site-packages/mujoco_warp/_src/derivative.py",
+      "sha256": "2459749ae85528dc334752b4f36149232b1d3fdad9fd6a11851c1cab8a782972",
+      "scope": "source review; local C source is not proof of installed binary revision"
+    },
+    {
+      "path": "/home/wangrenpeng/mujoco/src/engine/engine_derivative.c",
+      "sha256": "b4bc96ed1cb23a2e4346a9e56d788b70dc2ee1a8fc272756d3c8c2252e41b0f9",
+      "scope": "source review; local C source is not proof of installed binary revision"
+    }
+  ],
+  "local_mujoco_source_commit": "588f356d651badabd92af900f3bd265f4aa87fbb",
+  "rejected_full_object_candidate": {
+    "run": "runs/finger_motor_237_20261027_v1",
+    "report_sha256": "c804e80f151c0afbcdb35ca17ded587c6a679634eb7f88a84c2e4b498ef67f34",
+    "report": {
+      "kind": "scripted_substep_hand_speed_diagnostic",
+      "trained_policy": false,
+      "configuration_path": "configs/finger_motor_candidate.toml",
+      "finger_drive": {
+        "mode": "voltage_motor_v1",
+        "no_load_speed": 3.14,
+        "stall_torque": 10.0,
+        "torque_limit": 10.0,
+        "voltage_fraction": 0.95,
+        "position_gain": 10.0,
+        "calibrated_hardware_model": false,
+        "parameter_source": "provisional ROS speed / legacy model torque and gain"
+      },
+      "source_sha256": {
+        "scripts/validate_hand_speed.py": "c4d580e1602600adacb505e238d25bf6f57e2a3a6b66996d5db04385b779b61f",
+        "src/boya_blind_grasp/warp_task.py": "15d2cfc52bc13ec04b2fb0fe5b327f0ee3da1f29295a3a2040fed30f85415358",
+        "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+        "src/boya_blind_grasp/task.py": "90e86563b26e9e4fc6850bbbed8964f5b4b55cab7c96cfd982ddca4ede27cd58",
+        "src/boya_blind_grasp/finger_drive.py": "be07b33d2366c47567d734bb8b1e214643191d17a4774b7d15b3b6b7369db7a3",
+        "configs/finger_motor_candidate.toml": "619f9b0b9e47bbc4265183f21650d99bc5700ca747064830284388011be1eb6a"
+      },
+      "worlds": 237,
+      "variants_covered": 237,
+      "seconds": 12.012,
+      "physics_dt": 0.0005,
+      "external_object_disturbances": false,
+      "score": 0,
+      "command_speed_max_rad_s": 0.5994742512702942,
+      "actual_peak": {
+        "world": 1,
+        "object_id": "002_master_chef_can",
+        "scale": 1.0,
+        "joint": "THJ2",
+        "speed_rad_s": 201.86520385742188,
+        "time_s": 4.139,
+        "command_velocity_rad_s": 0.03976605832576752,
+        "qfrc_actuator": -10.0,
+        "qfrc_constraint": 0.0,
+        "qfrc_passive": -4.697093963623047,
+        "qfrc_applied": 0.0,
+        "object_linear_speed_m_s": 0.42751798033714294
+      },
+      "joint_substep_samples": 91099008,
+      "joint_substep_samples_over_3p14": 29885,
+      "joint_substep_fraction_over_3p14": 0.00032804967535980195,
+      "worlds_over_3p14": 5,
+      "wrist_overrun_max_deg": 0.0,
+      "ordinary_episode_resets": 237,
+      "actual_state_clipped": false,
+      "interpretation": "3.14 is a ROS description reference, not a proven physical instantaneous hard limit. Constraint torque combines contacts, limits and coupling. Drive parameters are frozen in configuration.json and assets.json; the diagnostic adds no further controller or inertia changes."
+    },
+    "peak_analysis": {
+      "joint": "THJ2",
+      "dof": 10,
+      "peak_substep": 45,
+      "samples_over_3p14_in_peak_policy_step": 127,
+      "sign_changes": 127,
+      "near_peak": [
+        {
+          "substep": 41,
+          "speed": -3.145650863647461,
+          "drive_torque": 3.1824846267700195,
+          "constraint_torque": -10.867165565490723
+        },
+        {
+          "substep": 42,
+          "speed": 12.870121955871582,
+          "drive_torque": 10.0,
+          "constraint_torque": -9.463719367980957
+        },
+        {
+          "substep": 43,
+          "speed": -181.1947021484375,
+          "drive_torque": -10.0,
+          "constraint_torque": 0.0
+        },
+        {
+          "substep": 44,
+          "speed": 93.97328186035156,
+          "drive_torque": 10.0,
+          "constraint_torque": -5.51582670211792
+        },
+        {
+          "substep": 45,
+          "speed": -201.86520385742188,
+          "drive_torque": -10.0,
+          "constraint_torque": 0.0
+        },
+        {
+          "substep": 46,
+          "speed": 189.95404052734375,
+          "drive_torque": 10.0,
+          "constraint_torque": 0.0
+        },
+        {
+          "substep": 47,
+          "speed": -94.62409973144531,
+          "drive_torque": -10.0,
+          "constraint_torque": 5.669271469116211
+        },
+        {
+          "substep": 48,
+          "speed": 199.51654052734375,
+          "drive_torque": 10.0,
+          "constraint_torque": 0.0
+        },
+        {
+          "substep": 49,
+          "speed": -189.93222045898438,
+          "drive_torque": -10.0,
+          "constraint_torque": 0.0
+        }
+      ]
+    }
+  },
+  "native_saturation_probe": {
+    "run": "runs/native_motor_probe_20261027_v1",
+    "report_sha256": "1f972a550e8d85d1666c46eac63bfba16985fa8f6080669f28d0e9279921e252",
+    "report": {
+      "kind": "native_motor_saturation_stress_probe",
+      "trained_policy": false,
+      "mujoco_version": "3.16.0",
+      "script_sha256": "1d09a34b498d99a73f302f6df08faa7e66a42cca65867983ae2b0337554b7a47",
+      "physics_dt": 0.0005,
+      "contacts": false,
+      "actual_state_clipped": false,
+      "scope": "tiny free rotor, uncalibrated; uncapped braking is diagnostic only",
+      "cases": [
+        {
+          "torque_cap_nm": 10.0,
+          "initial_speed_rad_s": 0.0,
+          "max_cpu_warp_speed_difference": 0.0,
+          "backends": {
+            "cpu": {
+              "peak_speed_rad_s": 0.0,
+              "final_speed_rad_s": 0.0,
+              "peak_torque_nm": 0.0
+            },
+            "warp": {
+              "peak_speed_rad_s": 0.0,
+              "final_speed_rad_s": 0.0,
+              "peak_torque_nm": 0.0
+            }
+          }
+        },
+        {
+          "torque_cap_nm": 10.0,
+          "initial_speed_rad_s": 10.0,
+          "max_cpu_warp_speed_difference": 0.02539062500181899,
+          "backends": {
+            "cpu": {
+              "peak_speed_rad_s": 12489.999999999998,
+              "final_speed_rad_s": 10.0,
+              "peak_torque_nm": 10.0
+            },
+            "warp": {
+              "peak_speed_rad_s": 12490.025390625,
+              "final_speed_rad_s": 9.982039451599121,
+              "peak_torque_nm": 10.0
+            }
+          }
+        },
+        {
+          "torque_cap_nm": null,
+          "initial_speed_rad_s": 0.0,
+          "max_cpu_warp_speed_difference": 0.0,
+          "backends": {
+            "cpu": {
+              "peak_speed_rad_s": 0.0,
+              "final_speed_rad_s": 0.0,
+              "peak_torque_nm": 0.0
+            },
+            "warp": {
+              "peak_speed_rad_s": 0.0,
+              "final_speed_rad_s": 0.0,
+              "peak_torque_nm": 0.0
+            }
+          }
+        },
+        {
+          "torque_cap_nm": null,
+          "initial_speed_rad_s": 10.0,
+          "max_cpu_warp_speed_difference": 1.2534250437568062e-07,
+          "backends": {
+            "cpu": {
+              "peak_speed_rad_s": 0.002511369144068354,
+              "final_speed_rad_s": 1.5839142351632413e-10,
+              "peak_torque_nm": 31.84713375796178
+            },
+            "warp": {
+              "peak_speed_rad_s": 0.002511243801563978,
+              "final_speed_rad_s": 1.579730435003398e-28,
+              "peak_torque_nm": 31.84713363647461
+            }
+          }
+        }
+      ]
+    }
+  },
+  "conclusion": "Motor candidate rejected: fewer affected worlds but sustained oscillation and a worse peak. No formal training restart; no physical-state clipping or dependency changes.",
+  "validation": {
+    "ruff": "passed",
+    "cpu_cuda_pytest_passed": 246,
+    "warnings": 20,
+    "warning_kind": "existing Warp overflow encountered in cast RuntimeWarning",
+    "seconds": 360.17,
+    "test_log_sha256": "dae76994e35727835d1c50095f3ea6180b788657d198c9d54dc07bf4742d94f8",
+    "diagnostic_only_guard": true,
+    "long_budget_training_running": false,
+    "hardware_calibrated": false
+  }
+}

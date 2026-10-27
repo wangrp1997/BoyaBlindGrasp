@@ -13,6 +13,7 @@ from .arm_reaching import arm_reach_metadata, arm_reach_mode
 from .collision_proxies import proxy_mode
 from .contact_model import normal_contact_profile
 from .episode_failure import FailureEnd
+from .finger_drive import FingerDrive
 from .mesh_normals import polygon_normal_mode
 from .networks import Student, Teacher, decode_action, distillation_loss
 from .robot import FINGER_JOINTS, integrator_mode, mimic_constraint_mode
@@ -105,6 +106,10 @@ class Progress:
 
 class TeacherPPO:
     def __init__(self, env, *, allow_no_prior=False, seed=0):
+        if FingerDrive.from_config(env.config).enabled:
+            raise ValueError(
+                "Experimental finger motor failed dynamics acceptance; diagnostic only"
+            )
         if env.prior is None and not allow_no_prior:
             raise ValueError(
                 "Supply a Boya-retargeted PCA prior or explicitly select no-PCA ablation"
@@ -412,6 +417,11 @@ def save_checkpoint(path, env, kind, model, optimizer, progress, seed, **extra):
 def load_checkpoint(path, env, *, require_same_assets=True):
     # Checkpoints are locally generated training artifacts; never load unknown pickles.
     checkpoint = torch.load(path, map_location=env.device, weights_only=False)
+    if (FingerDrive.from_config(checkpoint["configuration"]).metadata()
+            != FingerDrive.from_config(env.config).metadata()
+            or checkpoint["assets"].get("finger_drive")
+            != env.bank.metadata.get("finger_drive")):
+        raise ValueError("Checkpoint finger drive differs from current task")
     transition = ("gamma_low", "gamma_high", "engage_distance", "object_in_palm")
     if any(checkpoint["configuration"]["task"].get(key) != env.config["task"].get(key)
            for key in transition):

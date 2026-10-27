@@ -179,6 +179,7 @@ class WarpTask:
         self.initial_qpos[self.palm_qpos] = self.home
         self.initial_qpos[self.finger_qpos] = self.tensor(self.reference.open_pose)
         self.open_pose = self.tensor(self.reference.open_pose)
+        self.finger_drive = self.reference.finger_drive
         self.palm_command = self.ctrl[:, self.palm_act].clone()
         self.palm_planner = (
             _PalmPlanner(self)
@@ -193,6 +194,8 @@ class WarpTask:
             if self.reference.palm.arm_tracking_limits is not None else None
         )
         self.finger_command = self.ctrl[:, self.finger_act].clone()
+        if self.finger_drive.enabled:
+            self.finger_command[:] = self.open_pose
         self.finger_velocity = torch.zeros_like(self.finger_command)
         self.active_target = self.finger_command.clone()
         self.active_goal = self.tensor(self.reference.reach_position).expand(worlds, 3).clone()
@@ -359,7 +362,8 @@ class WarpTask:
                 self._assign("geom_dataid", geom, self.proxy_mesh[choices, slot], mask)
         for name in ("actuator_gainprm", "actuator_biasprm"):
             values = self.model_defaults[name][self.finger_act].unsqueeze(0)
-            values = values * self.gain_multiplier[:, None, None]
+            if not self.finger_drive.enabled:
+                values = values * self.gain_multiplier[:, None, None]
             destination = self.model_fields[name]
             # Advanced indexing returns a copy; assign it back deliberately.
             destination[:, self.finger_act] = torch.where(
@@ -456,7 +460,9 @@ class WarpTask:
             torch.where(mask[:, None], self.ctrl[:, self.palm_act], self.palm_command)
         )
         self.finger_command.copy_(
-            torch.where(mask[:, None], self.ctrl[:, self.finger_act], self.finger_command)
+            torch.where(mask[:, None],
+                        self.open_pose if self.finger_drive.enabled
+                        else self.ctrl[:, self.finger_act], self.finger_command)
         )
         self.finger_velocity.masked_fill_(mask[:, None], 0)
         self.home_rotation.copy_(
@@ -712,20 +718,34 @@ class WarpTask:
                 * ((desired - self.finger_command) / self.task["slowdown_distance"]).clamp(-1, 1)
             )
             self.ctrl[:, self.palm_act] = self.palm_command
-            self.ctrl[:, self.finger_act] = self.finger_command
-            gain = self.model_fields["actuator_gainprm"][:, self.robot_act]
-            bias = self.model_fields["actuator_biasprm"][:, self.robot_act]
+            servo_count = 8 if self.finger_drive.enabled else 24
+            if self.finger_drive.enabled:
+                drive = self.finger_drive
+                voltage = (drive.position_gain * self.gain_multiplier[:, None]
+                           * (self.finger_command - self.qpos[:, self.finger_qpos])
+                           / drive.stall_torque + self.finger_velocity / drive.no_load_speed)
+                self.ctrl[:, self.finger_act] = voltage.clamp(
+                    -drive.voltage_fraction, drive.voltage_fraction
+                )
+            else:
+                self.ctrl[:, self.finger_act] = self.finger_command
+            servo_act = self.robot_act[:servo_count]
+            servo_qpos = self.robot_qpos[:servo_count]
+            servo_dofs = self.robot_dofs[:servo_count]
+            gain = self.model_fields["actuator_gainprm"][:, servo_act]
+            bias = self.model_fields["actuator_biasprm"][:, servo_act]
             servo = (
-                gain[..., 0] * self.ctrl[:, self.robot_act]
+                gain[..., 0] * self.ctrl[:, servo_act]
                 + bias[..., 0]
-                + bias[..., 1] * self.qpos[:, self.robot_qpos]
-                + bias[..., 2] * self.qvel[:, self.robot_dofs]
+                + bias[..., 1] * self.qpos[:, servo_qpos]
+                + bias[..., 2] * self.qvel[:, servo_dofs]
             )
             commanded_velocity = torch.cat((palm_velocity, self.finger_velocity), -1)
+            commanded_velocity = commanded_velocity[:, :servo_count]
             full = servo - bias[..., 2] * commanded_velocity
-            self.applied_force[:, self.robot_dofs] = full.clamp(
-                self.robot_force_low, self.robot_force_high
-            ) - servo.clamp(self.robot_force_low, self.robot_force_high)
+            self.applied_force[:, servo_dofs] = full.clamp(
+                self.robot_force_low[:servo_count], self.robot_force_high[:servo_count]
+            ) - servo.clamp(self.robot_force_low[:servo_count], self.robot_force_high[:servo_count])
             if self.wrist_trace is not None:
                 self.wrist_trace.begin(self, palm_velocity)
             self.physics.step()
