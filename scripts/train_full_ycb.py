@@ -53,6 +53,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--worlds", type=int, default=4096)
     parser.add_argument("--iterations", type=int, default=2000)
+    parser.add_argument("--finger-drive-pilot", action="store_true",
+                        help="Explicit limited_velocity_v2 engineering pilot; at most four updates")
     parser.add_argument("--max-hours", type=float, default=4.0)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="cuda:0")
@@ -73,6 +75,8 @@ def main():
     args = parser.parse_args()
     if args.worlds < 1 or args.iterations < 1 or args.max_hours <= 0:
         parser.error("Positive world count, iterations and time budget required")
+    if args.finger_drive_pilot and args.iterations > 4:
+        parser.error("Finger drive pilot permits at most four updates")
     reset_worlds = args.worlds if args.prepared_reset_worlds is None else args.prepared_reset_worlds
     if reset_worlds < 0 or (reset_worlds and reset_worlds < args.worlds):
         parser.error("Prepared reset buffer must be 0 or at least the training world count")
@@ -134,6 +138,8 @@ def main():
             "prior_choice": "expanded Position rank 6, explicitly chosen for this run",
             "beta": config["prior"]["beta"],
             "iterations_cap": args.iterations,
+            "finger_drive_pilot": args.finger_drive_pilot,
+            "formal_training_accepted": False if args.finger_drive_pilot else None,
             "wall_hours_cap": args.max_hours,
             "budget_provenance": "engineering run budget; paper update count unpublished",
             "seed": args.seed,
@@ -178,7 +184,10 @@ def main():
         env = WarpTask(bank, worlds=args.worlds, device=args.device, seed=args.seed,
                        prepared_reset_worlds=reset_worlds)
         set_status("initializing_teacher_and_reset", memory=memory(env.device))
-        trainer = TeacherPPO(env, seed=args.seed)
+        trainer = TeacherPPO(
+            env, seed=args.seed,
+            finger_drive_pilot_updates=args.iterations if args.finger_drive_pilot else 0,
+        )
         write_json(args.output / "initial_reset_profile.json",
                    env.last_reset_profile or {"implementation": "fixed"})
         if args.monitor_video:
@@ -210,6 +219,10 @@ def main():
             "boundary_wrist_speed_max_rad_s",
             "boundary_mimic_error_max_rad",
             "boundary_constraints_max_per_world",
+            "boundary_finger_speed_max_rad_s",
+            "boundary_finger_overrun_max_deg",
+            "boundary_finger_speed_over_3p14_fraction",
+            "boundary_finger_overrun_over_0p5_fraction",
             "score_mean",
             "score_high_fraction",
             "engaged_fraction",
@@ -269,6 +282,11 @@ def main():
                         env.variant_index[done & (info["failure_reason"] == reason)],
                         minlength=len(bank.variants)))
             mimic = torch.stack([(env.qpos[:, c] - env.qpos[:, p]).abs().max() for c, p in pairs])
+            fingers = env.qpos[:, env.finger_qpos]
+            finger_overrun = torch.maximum(
+                env.finger_limits[:, 0] - fingers, fingers - env.finger_limits[:, 1]
+            ).clamp_min(0)
+            finger_speed = env.qvel[:, env.index.finger_dofs].abs()
             recovery_values = ()
             if guarded_recovery:
                 stage = env.recovery_stage
@@ -296,6 +314,10 @@ def main():
                         env.qvel[:, wrist_dofs].abs().max(),
                         mimic.max(),
                         wp.to_torch(env.physics.data.nefc).max().float(),
+                        finger_speed.max(),
+                        torch.rad2deg(finger_overrun.max()),
+                        (finger_speed > 3.14).float().mean(),
+                        (finger_overrun > np.deg2rad(0.5)).float().mean(),
                         action[:, -1].mean(),
                         (action[:, -1] > env.task["gamma_high"]).float().mean(),
                         info["engaged"].float().mean(),

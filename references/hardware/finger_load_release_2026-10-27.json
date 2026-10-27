@@ -1,0 +1,686 @@
+{
+  "date": "2026-10-27",
+  "kind": "full_batch_finger_load_release_acceptance",
+  "physical_parameters_changed": false,
+  "actual_state_clipped_or_teleported": false,
+  "event_diagnostic_passed": true,
+  "formal_training_accepted": false,
+  "runs": [
+    {
+      "directory": "runs/finger_angle_events_4096_20261027_v1",
+      "report_sha256": "0b5e52c7a9fddd80759e6230be5fbce912f3ef0bf22a3865cbbc20b1f3a345eb",
+      "report": {
+        "kind": "scripted_substep_hand_speed_diagnostic",
+        "trained_policy": false,
+        "configuration_path": "configs/finger_limited_velocity_v2_candidate.toml",
+        "finger_drive": {
+          "mode": "limited_velocity_v2",
+          "position_gain": 10.0,
+          "velocity_gain": 3.0,
+          "speed_limit": 3.14,
+          "torque_limit": 10.0,
+          "torque_reserve_fraction": 0.001,
+          "calibrated_hardware_model": false,
+          "training_approved": false,
+          "parameter_source": "engineering velocity servo; legacy position gain/torque",
+          "saturation": "per_joint_secant_gain_v1",
+          "native_input": "velocity",
+          "velocity_request_limit": "software_speed_limit"
+        },
+        "source_sha256": {
+          "scripts/validate_hand_speed.py": "fac95d841eeb6464ea13e04560665fbc46721e07073b0299bd732493a24575bf",
+          "src/boya_blind_grasp/warp_task.py": "c43d7b3929c6acc1f840a38ca57d1bb3f6b45561a86cfdf4cc509c3d7c668786",
+          "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+          "src/boya_blind_grasp/task.py": "4790262f61bbf5fb5f0143bfbc6d2e9a913c67ac965cdbb8fc64b2d905596497",
+          "src/boya_blind_grasp/finger_drive.py": "393dd43c0d9a8aa340948fb5c688a8650f8bf5a9aa2a4b0ff07aa26f2adc54bc",
+          "src/boya_blind_grasp/finger_drive_device.py": "8e4fcae8807a40d26e8552615971e3a52de0ae6567939abcf35e1179ec05549c",
+          "configs/finger_limited_velocity_v2_candidate.toml": "a658dfc69b286e2396191feb404751ea40f1a20b6ba5eb31f2f1da6145960437"
+        },
+        "worlds": 4096,
+        "variants_covered": 237,
+        "seconds": 12.012,
+        "physics_dt": 0.0005,
+        "external_object_disturbances": false,
+        "score": 0,
+        "command_speed_max_rad_s": 0.5999926924705505,
+        "drive_velocity_request_max_rad_s": 2.982332706451416,
+        "drive_torque_max_abs_nm": 9.990001678466797,
+        "positive_motor_power_samples_when_already_over_3p14": 0,
+        "finger_angle_overrun_max_substep_deg": 6.85196590423584,
+        "angle_peak": {
+          "world": 2441,
+          "object_id": "027_skillet",
+          "scale": 1.2,
+          "joint": "FFJ3",
+          "overrun_deg": 6.85196590423584,
+          "time_s": 3.0395,
+          "angle_rad": -0.11958936601877213,
+          "limits_rad": [
+            0.0,
+            1.5707999467849731
+          ],
+          "command_rad": 0.0,
+          "qvel": -0.014835535548627377,
+          "qfrc_actuator": 1.326167345046997,
+          "qfrc_constraint": -1.2778213024139404,
+          "qfrc_passive": -0.00743010314181447
+        },
+        "longest_continuous_angle_overrun_seconds": {
+          "0.1": 4.8865,
+          "0.5": 4.6930000000000005,
+          "1.0": 3.1235
+        },
+        "mimic_error_max_substep_rad": 0.0007571578025817871,
+        "inner_contact_world_policy_boundaries": 66699,
+        "longest_continuous_over_3p14_seconds": 0.0025,
+        "actual_peak": {
+          "world": 900,
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 0.8,
+          "joint": "THJ3",
+          "speed_rad_s": 8.871909141540527,
+          "time_s": 6.8445,
+          "command_velocity_rad_s": -0.01826840080320835,
+          "qfrc_actuator": -9.989998817443848,
+          "qfrc_constraint": 12.758183479309082,
+          "qfrc_passive": -0.3576854467391968,
+          "qfrc_applied": 0.0,
+          "object_linear_speed_m_s": 0.08396153151988983
+        },
+        "joint_substep_samples": 1574436864,
+        "joint_substep_samples_over_3p14": 116,
+        "joint_substep_fraction_over_3p14": 7.367713666541792e-08,
+        "worlds_over_3p14": 46,
+        "wrist_overrun_max_deg": 0.0,
+        "ordinary_episode_resets": 4096,
+        "actual_state_clipped": false,
+        "interpretation": "3.14 is a ROS description reference, not a proven physical instantaneous hard limit. Constraint torque combines contacts, limits and coupling. Drive parameters are frozen in configuration.json and assets.json; the diagnostic adds no further controller or inertia changes."
+      }
+    },
+    {
+      "directory": "runs/finger_release_4096_20261027_v1",
+      "report_sha256": "1e2adf99903b7b37bfd5469c2f5bda8afd249e28288420923947a860838f8ba2",
+      "report": {
+        "kind": "full_batch_finger_release_diagnostic",
+        "world": 2441,
+        "worlds": 4096,
+        "variants": 237,
+        "configuration": {
+          "provenance": {
+            "paper": "2609.31323v1",
+            "scene_role": "paper_based_reconstruction",
+            "original_paper_environment": false,
+            "unpublished": [
+              "table geometry",
+              "object instance split",
+              "object scales",
+              "randomization ranges",
+              "reward weights",
+              "inner-surface contact definition",
+              "PPO hyperparameters",
+              "PCA rank",
+              "pregrasp",
+              "score thresholds",
+              "arm home and offsets",
+              "servo parameters",
+              "object nominal masses",
+              "collision decomposition",
+              "action distribution and scaling",
+              "episode horizon rounding",
+              "settling procedure",
+              "evaluation sampling"
+            ]
+          },
+          "task": {
+            "arm_reach_mode": "guarded_reacquire_v1",
+            "recovery_clearance": 0.12,
+            "recovery_displacement": 0.04,
+            "recovery_alignment_displacement": 0.02,
+            "recovery_arrival_tolerance": 0.012,
+            "recovery_stable_speed": 0.03,
+            "recovery_stable_seconds": 0.2,
+            "recovery_retreat_timeout": 4.0,
+            "recovery_alignment_timeout": 6.0,
+            "recovery_maximum_retries": 2,
+            "failure_end_mode": "failure_reset_v1",
+            "failure_persistence_seconds": 0.168,
+            "failure_below_table_clearance": 0.02,
+            "failure_reach_clearance": 0.02,
+            "spawn_orientation": "verified_support_pose_v1",
+            "support_pose_catalog": "references/ycb_reference_normal_support_poses_2026-10-26.json",
+            "palm_ik_reference": "command_margin",
+            "physics_dt": 0.0005,
+            "policy_steps": 168,
+            "episode_seconds": 10.0,
+            "evaluation_seconds": 30.0,
+            "history_frames": 5,
+            "goal_tolerance": 0.1,
+            "hold_seconds": 2.0,
+            "gamma_low": 0.35,
+            "gamma_high": 0.75,
+            "engage_distance": 0.2,
+            "finger_speed": 0.5,
+            "slowdown_distance": 0.15,
+            "lift_height": 0.2,
+            "height_cap": 0.2,
+            "settle_seconds": 0.2,
+            "settle_mode": "pose_window_v1",
+            "settle_max_seconds": 5.0,
+            "settle_pose_window_seconds": 2.0,
+            "settle_position_tolerance": 0.0005,
+            "settle_rotation_tolerance": 0.008726646259971648,
+            "settle_hold_seconds": 0.2,
+            "settle_linear_speed": 0.002,
+            "settle_angular_speed": 0.02,
+            "spawn_clearance": 0.0,
+            "object_in_palm": [
+              0.0,
+              0.065,
+              0.13
+            ],
+            "spawn_xy": [
+              0.25,
+              0.15
+            ],
+            "spawn_halfwidth": [
+              0.03,
+              0.03
+            ],
+            "coverage_weight": 1.0,
+            "height_weight": 1.0,
+            "hold_weight": 1.0,
+            "surface_tolerance": 0.002,
+            "surface_normal_cosine": 0.5,
+            "coverage_contact_mode": "dual_surface_witness_v1"
+          },
+          "pregrasp": {
+            "THJ4": -0.75,
+            "THJ3": 0.75,
+            "THJ2": 0.0,
+            "THJ1": 0.0,
+            "FFJ4": 0.0,
+            "FFJ3": 0.0,
+            "FFJ2": 0.0,
+            "MFJ4": 0.0,
+            "MFJ3": 0.0,
+            "MFJ2": 0.0,
+            "RFJ4": 0.0,
+            "RFJ3": 0.0,
+            "RFJ2": 0.0,
+            "LFJ4": 0.0,
+            "LFJ3": 0.0,
+            "LFJ2": 0.0
+          },
+          "coverage_weights": {
+            "palm": 1.0,
+            "thbase": 1.0,
+            "thproximal": 1.0,
+            "thmiddle": 1.0,
+            "thdistal": 1.0,
+            "ffbase": 1.0,
+            "ffproximal": 1.0,
+            "ffmiddle": 1.0,
+            "ffdistal": 1.0,
+            "mfbase": 1.0,
+            "mfproximal": 1.0,
+            "mfmiddle": 1.0,
+            "mfdistal": 1.0,
+            "rfbase": 1.0,
+            "rfproximal": 1.0,
+            "rfmiddle": 1.0,
+            "rfdistal": 1.0,
+            "lfbase": 1.0,
+            "lfproximal": 1.0,
+            "lfmiddle": 1.0,
+            "lfdistal": 1.0
+          },
+          "simulation": {
+            "normal_contact_profile": "discrete_resolved_v1",
+            "mesh_polygon_normal_mode": "newell_v1",
+            "integrator": "discrete",
+            "mimic_constraint_mode": "rigid_ratio_v1",
+            "warp_collision_kernel": "support_v1",
+            "contacts_per_world": 128,
+            "constraints_per_world": 2048
+          },
+          "objects": {
+            "collision_representation": "coacd_v1",
+            "collision_proxy_manifest": "downloads/collision_proxies/source_hull_or_coacd_v1/manifest.json",
+            "collision_mesh_compilation": "all_convex_hulls_v1",
+            "ids": [],
+            "scales": [
+              0.8,
+              1.0,
+              1.2
+            ],
+            "nominal_mass": 0.08
+          },
+          "randomization": {
+            "mass_multiplier": [
+              0.5,
+              1.5
+            ],
+            "gain_multiplier": [
+              0.8,
+              1.2
+            ],
+            "speed_multiplier": [
+              0.8,
+              1.2
+            ],
+            "palm_offset_halfwidth": [
+              0.01,
+              0.01,
+              0.01
+            ],
+            "roll_pitch_halfwidth": 0.0,
+            "object_yaw_halfwidth": 3.141592653589793,
+            "disturbance_probability": 0.0,
+            "disturbance_velocity": 0.1
+          },
+          "ppo": {
+            "worlds": 4096,
+            "rollout_steps": 32,
+            "sequence_length": 8,
+            "epochs": 4,
+            "minibatch_worlds": 64,
+            "learning_rate": 0.0003,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "clip": 0.2,
+            "value_coefficient": 0.5,
+            "entropy_coefficient": 0.001,
+            "max_grad_norm": 1.0,
+            "initial_log_std": -0.5
+          },
+          "dagger": {
+            "learning_rate": 0.0003,
+            "buffer_capacity": 262144,
+            "batch_size": 1024,
+            "updates_per_rollout": 16,
+            "rollout_steps": 32
+          },
+          "prior": {
+            "beta": 0.5,
+            "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz"
+          },
+          "finger_drive": {
+            "mode": "limited_velocity_v2",
+            "position_gain": 10.0,
+            "velocity_gain": 3.0,
+            "speed_limit": 3.14,
+            "torque_limit": 10.0,
+            "torque_reserve_fraction": 0.001
+          }
+        },
+        "baseline_report": "runs/finger_angle_events_4096_20261027_v1/report.json",
+        "source_sha256": {
+          "scripts/probe_finger_release.py": "e71fb59a17d1b66caf657a54353a946e81c741c16c2341e787087cd5f17c9967",
+          "scripts/validate_hand_speed.py": "fac95d841eeb6464ea13e04560665fbc46721e07073b0299bd732493a24575bf",
+          "src/boya_blind_grasp/warp_task.py": "c43d7b3929c6acc1f840a38ca57d1bb3f6b45561a86cfdf4cc509c3d7c668786",
+          "src/boya_blind_grasp/finger_drive.py": "393dd43c0d9a8aa340948fb5c688a8650f8bf5a9aa2a4b0ff07aa26f2adc54bc",
+          "src/boya_blind_grasp/finger_drive_device.py": "8e4fcae8807a40d26e8552615971e3a52de0ae6567939abcf35e1179ec05549c",
+          "src/boya_blind_grasp/task.py": "4790262f61bbf5fb5f0143bfbc6d2e9a913c67ac965cdbb8fc64b2d905596497",
+          "configs/finger_limited_velocity_v2_candidate.toml": "a658dfc69b286e2396191feb404751ea40f1a20b6ba5eb31f2f1da6145960437"
+        },
+        "release_active": true,
+        "release_time_s": 3.108,
+        "release_seconds": 4.032,
+        "command_change": "Only selected world: open fingers and command palm +0.20 m in z",
+        "physical_state_clipped_or_teleported": false,
+        "selected_world_reset_after_release": false,
+        "episode_end_flags_selected_world": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "constraint_reconstruction_max_error_nm": 9.5367431640625e-07,
+        "sparse_jacobian_width_excess": 0,
+        "wrist_overrun_max_deg": 0.0,
+        "angle_peak": {
+          "joint": "FFJ3",
+          "time_s": 3.0395,
+          "overrun_deg": 6.880397036827868,
+          "constraint_by_type_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.9158772826194763,
+            0.0,
+            0.0,
+            0.0,
+            -2.19766902923584
+          ],
+          "qfrc_actuator_nm": 1.3316247463226318,
+          "velocity_rad_s": -0.014495772309601307
+        },
+        "last_0p2s": {
+          "finger_overrun_max_deg": 4.3672075215653275e-06,
+          "finger_speed_max_rad_s": 5.910980689805001e-05,
+          "minimum_contact_distances_m": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "contact_torque_max_abs_nm": 0.0,
+          "palm_height_change_after_release_m": 0.20008867979049683
+        },
+        "mimic_error_max_rad": 4.496518522500992e-05,
+        "constraint_types": [
+          "equality",
+          "dof_friction",
+          "tendon_friction",
+          "joint_limit",
+          "tendon_limit",
+          "contact_frictionless",
+          "contact_pyramidal",
+          "contact_elliptic"
+        ],
+        "contact_distance_categories": [
+          "hand_object",
+          "hand_table",
+          "hand_hand",
+          "hand_other"
+        ],
+        "interpretation": "Engineering diagnostic only. Force components use pre-integration solver rows; qpos/qvel are post-integration. Non-release branch may reset; after release, low-level physics continues without episode resets or rewards."
+      }
+    }
+  ],
+  "recovery_analysis": {
+    "world": 2441,
+    "angle_peak": {
+      "joint": "FFJ3",
+      "time_s": 3.0395,
+      "overrun_deg": 6.880397036827868,
+      "constraint_by_type_nm": [
+        0.0,
+        0.0,
+        0.0,
+        0.9158772826194763,
+        0.0,
+        0.0,
+        0.0,
+        -2.19766902923584
+      ],
+      "qfrc_actuator_nm": 1.3316247463226318,
+      "velocity_rad_s": -0.014495772309601307
+    },
+    "source_report": "/home/wangrenpeng/BoyaBlindGrasp/runs/finger_release_4096_20261027_v1/report.json",
+    "joint_names": [
+      "THJ4",
+      "THJ3",
+      "THJ2",
+      "THJ1",
+      "FFJ4",
+      "FFJ3",
+      "FFJ2",
+      "MFJ4",
+      "MFJ3",
+      "MFJ2",
+      "RFJ4",
+      "RFJ3",
+      "RFJ2",
+      "LFJ4",
+      "LFJ3",
+      "LFJ2"
+    ],
+    "finger_qpos": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26
+    ],
+    "finger_dofs": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26
+    ],
+    "limits_rad": [
+      [
+        -1.0472,
+        1.0472
+      ],
+      [
+        -1.0472,
+        1.0472
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        -0.2618,
+        0.2618
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        -0.2618,
+        0.2618
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        -0.2618,
+        0.2618
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        -0.2618,
+        0.2618
+      ],
+      [
+        0.0,
+        1.5708
+      ],
+      [
+        0.0,
+        1.5708
+      ]
+    ],
+    "constraint_reconstruction_max_error_nm": 9.5367431640625e-07,
+    "sparse_jacobian_width_excess": 0,
+    "release_time_s": 3.108,
+    "first_clear_recovery_0p2s_window_start_s": 3.5835,
+    "recovery_latency_to_window_start_s": 0.4754999999999998,
+    "recovery_window_criteria": {
+      "purpose": "engineering load-release observation, not paper thresholds or hardware calibration",
+      "duration_s": 0.2,
+      "finger_overrun_max_deg": 0.5,
+      "finger_speed_max_rad_s": 3.14,
+      "mimic_error_max_rad": 0.001,
+      "contact_torque_max_nm": 0.001,
+      "no_active_geometric_penetration_below_m": -1e-06
+    },
+    "minimum_contact_distances_m": [
+      -5.871064058737829e-05,
+      null,
+      null,
+      null
+    ],
+    "longest_contact_penetration_over_2mm_s": {
+      "hand_object": 0.0,
+      "hand_table": 0.0,
+      "hand_hand": 0.0,
+      "hand_other": 0.0
+    },
+    "last_0p2s": {
+      "finger_overrun_max_deg": 4.3672075215653275e-06,
+      "finger_speed_max_rad_s": 5.910980689805001e-05,
+      "minimum_contact_distances_m": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "contact_torque_max_abs_nm": 0.0,
+      "palm_height_change_after_release_m": 0.20008867979049683
+    },
+    "wrist_overrun_max_deg": 0.0,
+    "mimic_error_max_rad": 4.496518522500992e-05
+  },
+  "recovery_analysis_sha256": "a87647504da9e3b1c8df466ab1d873bab649327a797593b4ae4ecc2df63e40ac",
+  "analysis_source_sha256": "145da1c5c171a743997628d3e05495e004f8827a7729fdc8af4fb34ab152c4f7",
+  "figure_sha256": "e9e74306d7a89765392d3f0cda3a96e68bca497a0ed9312781e0a82758a9cbf7",
+  "validation": {
+    "targeted_pytest": "55 passed, 1 existing Warp warning, 66.88s",
+    "observer_pytest": "2 passed, 12.65s",
+    "logs_sha256": {
+      "runs/finger_load_acceptance_20261027_v1/targeted_pytest.log": "f3a1253c8301065fc666e9fca15132bad18b3cfd29398985cb31cf6ea29015a4",
+      "runs/finger_load_acceptance_20261027_v1/observer_pytest.log": "7809980ef1ec99836f19d54da938c10b0b927a4d8240f13b587e2072794e92e2"
+    },
+    "full_pytest": "running; result pending",
+    "development_logs_retained": [
+      "/tmp/boya_finger_event_probe_tests.log",
+      "/tmp/boya_finger_event_probe_tests_v2.log",
+      "/tmp/boya_finger_event_probe_tests_v3.log"
+    ],
+    "observer_test_scope": "Fixed native loaded state: bit-identical qpos/qvel after captured observer; compare J^T f sum to native qfrc_constraint. Earlier trajectory-replay checks showed float32 variability and are retained separately; physical thresholds unchanged."
+  },
+  "pilot": {
+    "state": "prepared",
+    "drive_mode": "limited_velocity_v2",
+    "iterations_cap": 4,
+    "transitions_cap": 524288,
+    "worlds": 4096,
+    "object_variants": 237,
+    "formal_training_accepted": false,
+    "weights_from_old_drive_loaded": false
+  },
+  "limits": [
+    "Largest-angle event received exact constraint decomposition; the all-batch longest duration statistics need not belong to this world.",
+    "Contact distances are native collision-geometry values, not an independent full-CAD signed-distance proof.",
+    "No claim of measured Boya actuator calibration or learned grasp success."
+  ]
+}

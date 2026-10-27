@@ -105,11 +105,19 @@ class Progress:
 
 
 class TeacherPPO:
-    def __init__(self, env, *, allow_no_prior=False, seed=0):
-        if FingerDrive.from_config(env.config).enabled:
+    def __init__(self, env, *, allow_no_prior=False, seed=0, finger_drive_pilot_updates=0):
+        drive = FingerDrive.from_config(env.config)
+        if type(finger_drive_pilot_updates) is not int or not 0 <= finger_drive_pilot_updates <= 4:
+            raise ValueError("Finger drive pilot permits at most four updates")
+        if drive.enabled and not (
+            drive.mode == "limited_velocity_v2" and finger_drive_pilot_updates > 0
+        ):
             raise ValueError(
                 "Experimental finger drive has no training acceptance; diagnostic only"
             )
+        if finger_drive_pilot_updates and not drive.enabled:
+            raise ValueError("Finger drive pilot requires the limited_velocity_v2 candidate")
+        self.finger_drive_pilot_updates = finger_drive_pilot_updates
         if env.prior is None and not allow_no_prior:
             raise ValueError(
                 "Supply a Boya-retargeted PCA prior or explicitly select no-PCA ablation"
@@ -139,6 +147,12 @@ class TeacherPPO:
 
     @torch.no_grad()
     def collect(self):
+        if self.finger_drive_pilot_updates and (
+            self.progress.iterations >= self.finger_drive_pilot_updates
+            or self.progress.transitions + self.env.worlds * self.config["rollout_steps"]
+            > (self.finger_drive_pilot_updates * self.env.worlds * self.config["rollout_steps"])
+        ):
+            raise RuntimeError("Finger drive pilot rollout budget exhausted")
         records = {
             key: []
             for key in (
@@ -214,6 +228,9 @@ class TeacherPPO:
         return batch
 
     def update(self, rollout):
+        if (self.finger_drive_pilot_updates
+                and self.progress.iterations >= self.finger_drive_pilot_updates):
+            raise RuntimeError("Finger drive pilot update budget exhausted")
         length = self.config["sequence_length"]
         batch = {key: _sequences(value, length) for key, value in rollout.items()}
         ah = batch["actor_hidden"][:, 0].unsqueeze(0)
@@ -273,8 +290,15 @@ class TeacherPPO:
         )
 
     def save(self, path):
+        extra = ({"finger_drive_pilot": {
+            "updates_cap": self.finger_drive_pilot_updates,
+            "transitions_cap": (self.finger_drive_pilot_updates * self.env.worlds
+                                * self.config["rollout_steps"]),
+            "formal_training_accepted": False,
+        }} if self.finger_drive_pilot_updates else {})
         save_checkpoint(
-            path, self.env, "teacher", self.teacher, self.optimizer, self.progress, self.seed
+            path, self.env, "teacher", self.teacher, self.optimizer, self.progress, self.seed,
+            **extra,
         )
 
 

@@ -57,6 +57,44 @@ def motor_bank(object_bank, tmp_path, mode="voltage_motor_v1"):
     return ObjectBank(tmp_path, config)
 
 
+def test_velocity_pilot_has_a_hard_rollout_update_budget_and_labeled_checkpoint(
+    object_bank, tmp_path
+):
+    import torch
+
+    from boya_blind_grasp.learning import CPUVectorTask, TeacherPPO
+
+    bank = motor_bank(object_bank, tmp_path, "limited_velocity_v2")
+    bank.config["ppo"].update(rollout_steps=2, sequence_length=1, epochs=1, minibatch_worlds=2)
+    env = CPUVectorTask(bank, worlds=2)
+    trainer = TeacherPPO(env, allow_no_prior=True, finger_drive_pilot_updates=1)
+    rollout = trainer.collect()
+    # Repeated collection cannot bypass the bounded interaction budget.
+    with pytest.raises(RuntimeError, match="rollout budget"):
+        trainer.collect()
+    trainer.update(rollout)
+    with pytest.raises(RuntimeError, match="update budget"):
+        trainer.update(rollout)
+    trainer.save(tmp_path / "pilot.pt")
+    saved = torch.load(tmp_path / "pilot.pt", weights_only=False)
+    assert saved["finger_drive_pilot"] == {
+        "updates_cap": 1, "transitions_cap": 4, "formal_training_accepted": False}
+
+
+@pytest.mark.parametrize("mode,budget", [
+    ("limited_velocity_v2", 5), ("limited_velocity_v2", -1),
+    ("voltage_motor_v1", 1), ("bounded_velocity_v1", 1), ("position_v1", 1),
+])
+def test_pilot_does_not_enable_long_runs_or_other_rejected_drives(mode, budget):
+    from types import SimpleNamespace
+
+    from boya_blind_grasp.learning import TeacherPPO
+
+    env = SimpleNamespace(config={"finger_drive": {"mode": mode}})
+    with pytest.raises(ValueError, match="pilot|finger drive"):
+        TeacherPPO(env, finger_drive_pilot_updates=budget)
+
+
 def test_motor_identity_includes_external_servo_settings(object_bank, tmp_path):
     bank = motor_bank(object_bank, tmp_path)
     bank.config["finger_drive"]["position_gain"] = 9.0

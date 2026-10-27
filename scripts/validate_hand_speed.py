@@ -27,6 +27,7 @@ class HandTrace:
         shape = (env.task["policy_steps"], env.worlds)
         self.fields = {
             "command_velocity": torch.empty((*shape, 16), device=env.device),
+            "finger_command": torch.empty((*shape, 16), device=env.device),
             "qpos": torch.empty((*shape, env.qpos.shape[-1]), device=env.device),
             **{
                 name: torch.empty((*shape, env.qvel.shape[-1]), device=env.device)
@@ -40,13 +41,15 @@ class HandTrace:
 
     def begin(self, env, velocity):
         self.fields["command_velocity"][self.index].copy_(env.finger_velocity)
+        self.fields["finger_command"][self.index].copy_(env.finger_command)
         if "drive_velocity" in self.fields:
             self.fields["drive_velocity"][self.index].copy_(env.finger_motor.velocity_request)
             self.fields["velocity_before"][self.index].copy_(env.qvel[:, self.dofs])
 
     def end(self, env, substep):
         for name, target in self.fields.items():
-            if name not in ("command_velocity", "drive_velocity", "velocity_before"):
+            if name not in ("command_velocity", "finger_command", "drive_velocity",
+                            "velocity_before"):
                 target[substep].copy_(wp.to_torch(getattr(env.physics.data, name)))
         self.index = (substep + 1) % env.task["policy_steps"]
 
@@ -107,6 +110,12 @@ def main():
     contact_world_steps = longest_over = 0
     positive_overspeed_power = 0
     finger_overrun = 0.0
+    angle_peak = None
+    angle_thresholds = (0.1, 0.5, 1.0)
+    angle_carry = {value: torch.zeros_like(env.finger_command, dtype=torch.long)
+                   for value in angle_thresholds}
+    angle_longest = dict.fromkeys(angle_thresholds, 0)
+    boundary_q, boundary_v, boundary_command, boundary_done = [], [], [], []
     carried_over = torch.zeros((args.worlds, 16), dtype=torch.long, device=env.device)
     time_index = torch.arange(env.task["policy_steps"], device=env.device)[:, None, None]
     mimic_qpos = [(int(env.reference.model.joint(child).qposadr[0]),
@@ -138,7 +147,32 @@ def main():
         limits = env.finger_limits
         finger_q = trace.fields["qpos"][:, :, env.finger_qpos]
         overrun = torch.maximum(limits[:, 0] - finger_q, finger_q - limits[:, 1]).clamp_min(0)
-        finger_overrun = max(finger_overrun, float(torch.rad2deg(overrun.max())))
+        angle, flat_angle = overrun.flatten().max(0)
+        if angle_peak is None or float(torch.rad2deg(angle)) > finger_overrun:
+            finger_overrun = float(torch.rad2deg(angle))
+            substep, world, joint = np.unravel_index(int(flat_angle), overrun.shape)
+            dof = int(trace.dofs[joint])
+            variant = bank.variants[int(env.variant_index[world])]
+            angle_peak = {
+                "world": int(world), "object_id": variant.object_id, "scale": variant.scale,
+                "joint": FINGER_JOINTS[joint], "overrun_deg": finger_overrun,
+                "time_s": step * env.policy_dt + (substep + 1) * env.task["physics_dt"],
+                "angle_rad": float(finger_q[substep, world, joint]),
+                "limits_rad": limits[joint].cpu().tolist(),
+                "command_rad": float(trace.fields["finger_command"][substep, world, joint]),
+                **{name: float(trace.fields[name][substep, world, dof])
+                   for name in ("qvel", "qfrc_actuator", "qfrc_constraint", "qfrc_passive")},
+            }
+            np.savez_compressed(
+                args.output / "angle_peak_policy_step.npz",
+                **{key: a[:, world].cpu().numpy() for key, a in trace.fields.items()},
+            )
+        for threshold in angle_thresholds:
+            above_angle = overrun > np.deg2rad(threshold)
+            zero = torch.cummax(torch.where(above_angle, -1, time_index), dim=0).values
+            lengths_angle = time_index - zero + torch.where(zero < 0, angle_carry[threshold], 0)
+            angle_longest[threshold] = max(angle_longest[threshold], int(lengths_angle.max()))
+            angle_carry[threshold].copy_(lengths_angle[-1])
         torque_peak = max(torque_peak, float(
             trace.fields["qfrc_actuator"][:, :, trace.dofs].abs().max()
         ))
@@ -192,10 +226,27 @@ def main():
                 **{key: a[:, world].cpu().numpy() for key, a in trace.fields.items()},
             )
         done = terminated | truncated
+        # Keep modest CPU boundary history until the worst world is known. Only
+        # that world's history is written; a reset is never counted as recovery.
+        boundary_q.append(env.qpos.cpu().numpy().copy())
+        boundary_v.append(env.qvel.cpu().numpy().copy())
+        boundary_command.append(env.finger_command.cpu().numpy().copy())
+        boundary_done.append(done.cpu().numpy().copy())
         carried_over.masked_fill_(done[:, None], 0)
+        for value in angle_carry.values():
+            value.masked_fill_(done[:, None], 0)
         resets += int(done.sum())
         if bool(done.any()) and step + 1 < steps:
             env.reset(done, variant=variants, randomize=True)
+    world = angle_peak["world"]
+    np.savez_compressed(
+        args.output / "angle_peak_world_policy_history.npz",
+        time=(np.arange(steps) + 1) * env.policy_dt,
+        qpos=np.stack([value[world] for value in boundary_q]),
+        qvel=np.stack([value[world] for value in boundary_v]),
+        finger_command=np.stack([value[world] for value in boundary_command]),
+        episode_ended=np.asarray([value[world] for value in boundary_done]),
+    )
     report = {
         "kind": "scripted_substep_hand_speed_diagnostic",
         "trained_policy": False,
@@ -215,6 +266,11 @@ def main():
             positive_overspeed_power if env.finger_motor is not None else None
         ),
         "finger_angle_overrun_max_substep_deg": finger_overrun,
+        "angle_peak": angle_peak,
+        "longest_continuous_angle_overrun_seconds": {
+            str(threshold): count * env.task["physics_dt"]
+            for threshold, count in angle_longest.items()
+        },
         "mimic_error_max_substep_rad": mimic_peak,
         "inner_contact_world_policy_boundaries": contact_world_steps,
         "longest_continuous_over_3p14_seconds": longest_over * env.task["physics_dt"],
