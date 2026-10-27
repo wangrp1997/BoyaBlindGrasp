@@ -8,14 +8,21 @@ pytestmark = pytest.mark.skipif(
     os.environ.get("BOYA_TEST_CUDA") != "1", reason="Physical CUDA prepared reset comparison")
 
 
-def test_prepared_samples_are_consumed_once_and_snapshot_restores_queue(object_bank, monkeypatch):
+@pytest.mark.parametrize("reach_mode", ["initial_estimate", "guarded_reacquire_v1"])
+def test_prepared_samples_are_consumed_once_and_snapshot_restores_queue(
+    object_bank, monkeypatch, tmp_path, reach_mode
+):
     import torch
     import warp as wp
 
     from boya_blind_grasp.diagnostics import TaskSnapshot
     from boya_blind_grasp.prepared_reset import INTEGRATION_FIELDS, RESET_FIELDS
+    from boya_blind_grasp.task import ObjectBank
     from boya_blind_grasp.warp_task import WarpTask
 
+    if reach_mode != "initial_estimate":
+        object_bank.config["task"]["arm_reach_mode"] = reach_mode
+        object_bank = ObjectBank(tmp_path, object_bank.config)
     env = WarpTask(object_bank, worlds=4, capture_physics=False, capture_reset=True,
                    prepared_reset_worlds=4)
     mask = torch.tensor([False, False, True, False], device=env.device)
@@ -106,13 +113,20 @@ def test_unaccepted_prepared_batch_raises_without_resampling(object_bank, monkey
     torch.testing.assert_close(env.qpos[~mask], before, atol=0, rtol=0)
 
 
-def test_prepared_resets_preserve_recurrent_ppo_episode_boundaries(object_bank):
+@pytest.mark.parametrize("reach_mode", ["initial_estimate", "guarded_reacquire_v1"])
+def test_prepared_resets_preserve_recurrent_ppo_episode_boundaries(
+    object_bank, tmp_path, reach_mode
+):
     import torch
 
     from boya_blind_grasp.learning import TeacherPPO
+    from boya_blind_grasp.task import ObjectBank
     from boya_blind_grasp.warp_task import WarpTask
 
     object_bank.config["task"]["episode_seconds"] = .168  # Unit-test horizon only.
+    if reach_mode != "initial_estimate":
+        object_bank.config["task"]["arm_reach_mode"] = reach_mode
+        object_bank = ObjectBank(tmp_path, object_bank.config)
     object_bank.config["ppo"].update(rollout_steps=4, sequence_length=2, epochs=1,
                                      minibatch_worlds=2)
     env = WarpTask(object_bank, worlds=4, capture_physics=False, capture_reset=True,

@@ -14,7 +14,7 @@ import warp as wp
 from .arm_reaching import arm_reach_mode
 from .device_contacts import DeviceContacts
 from .episode_failure import FailureEnd, FailureRegion
-from .episode_failure_device import object_floor_contacts
+from .episode_failure_device import hand_object_contacts, object_floor_contacts
 from .robot import HOME
 from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
 from .task import BODY_FIELDS, GEOM_FIELDS, PaperTaskEnv
@@ -223,8 +223,20 @@ class WarpTask:
         self.reach_position = self.tensor(self.reference.reach_position).expand(worlds, 3).clone()
         self.lift_position = self.tensor(self.reference.lift_position).expand(worlds, 3).clone()
         self.object_estimate = self.object_position.clone()
-        if arm_reach_mode(self.task) == "tracked_estimate_v1":
+        if arm_reach_mode(self.task) != "initial_estimate":
             self.reach_offset_world = self.object_estimate - self.reach_position
+        if arm_reach_mode(self.task) == "guarded_reacquire_v1":
+            from .arm_recovery import RecoverySettings, initial_state
+
+            self.recovery_settings = RecoverySettings.from_task(self.task)
+            state = initial_state(self.object_estimate.cpu().numpy(),
+                                  self.reach_position.cpu().numpy())
+            for name, value in state.items():
+                setattr(self, "recovery_" + name,
+                        torch.as_tensor(value, device=self.device).clone())
+            self.recovery_contact_bodies = torch.zeros(
+                self.reference.model.nbody, dtype=torch.int32, device=self.device)
+            self.recovery_contact_bodies[list(self.index.contact_bodies)] = 1
         self.goal = self.tensor(self.reference.goal).expand(worlds, 3).clone()
         self.rest_height = torch.full((worlds,), self.reference.rest_height, device=self.device)
         # Legacy configs keep their historical field layout for saved replay.
@@ -459,7 +471,7 @@ class WarpTask:
                 self.randomization["palm_offset_halfwidth"]
             )
         reach = self.object_estimate - (self.home_rotation @ offset.unsqueeze(-1)).squeeze(-1)
-        if arm_reach_mode(self.task) == "tracked_estimate_v1":
+        if arm_reach_mode(self.task) != "initial_estimate":
             self.reach_offset_world.copy_(torch.where(
                 mask[:, None], (self.home_rotation @ offset.unsqueeze(-1)).squeeze(-1),
                 self.reach_offset_world,
@@ -472,6 +484,13 @@ class WarpTask:
         for name, value in (("reach_position", reach), ("lift_position", lift), ("goal", goal)):
             current = getattr(self, name)
             current.copy_(torch.where(mask[:, None], value, current))
+        if hasattr(self, "recovery_stage"):
+            for name in ("stage", "elapsed", "stable", "retries", "contact"):
+                getattr(self, "recovery_" + name).masked_fill_(mask, 0)
+            self.recovery_engage_allowed.masked_fill_(mask, True)
+            self.recovery_anchor.copy_(torch.where(
+                mask[:, None], self.object_estimate, self.recovery_anchor))
+            self.recovery_target.copy_(torch.where(mask[:, None], reach, self.recovery_target))
         self.rest_height.copy_(torch.where(mask, self.object_position[:, 2], self.rest_height))
         q = self.qpos[:, self.finger_qpos]
         self.history_q.copy_(torch.where(mask[:, None, None], q[:, None, :], self.history_q))
@@ -576,7 +595,7 @@ class WarpTask:
                 f"first failures: {details[:8]}", failures=details,
             )
 
-    def refresh_reach_estimate(self):
+    def refresh_reach_estimate(self, lifting=None):
         if arm_reach_mode(self.task) == "initial_estimate":
             return
         table = self.reference.model.geom("table").id
@@ -587,10 +606,24 @@ class WarpTask:
         position = self.object_position
         valid = (torch.isfinite(position).all(-1) & (position[:, 2] >= top)
                  & ((position[:, :2] - center).abs() <= halfwidth).all(-1))
+        if hasattr(self, "recovery_stage"):
+            from .arm_recovery import STATE_NAMES, advance
+
+            state = {name: getattr(self, "recovery_" + name) for name in STATE_NAMES}
+            result = advance(
+                state, self.site_position, position,
+                self.qvel[:, self.index.object_dof:self.index.object_dof + 3],
+                self.reach_offset_world, valid, self.phase if lifting is None else lifting,
+                self.policy_dt, self.recovery_settings)
+            for name, value in result.items():
+                getattr(self, "recovery_" + name).copy_(value)
+            self.reach_position.copy_(self.recovery_target)
+            self.engaged &= self.recovery_engage_allowed
+            self.phase &= self.recovery_engage_allowed
+        else:
+            self.reach_position.copy_(torch.where(
+                valid[:, None], position - self.reach_offset_world, self.reach_position))
         self.object_estimate.copy_(torch.where(valid[:, None], position, self.object_estimate))
-        self.reach_position.copy_(torch.where(
-            valid[:, None], position - self.reach_offset_world, self.reach_position
-        ))
 
     def update_failure_end(self):
         if not self.failure_settings.enabled:
@@ -662,6 +695,8 @@ class WarpTask:
                 torch.linalg.vector_norm(self.site_position - self.object_estimate, dim=-1)
                 < self.task["engage_distance"]
             )
+            if hasattr(self, "recovery_stage"):
+                self.engaged &= self.recovery_engage_allowed
             candidate = torch.clamp(
                 self.palm_command + dt * self.palm_velocity(self.active_goal),
                 self.palm_limits[:, 0],
@@ -694,6 +729,13 @@ class WarpTask:
             if self.wrist_trace is not None:
                 self.wrist_trace.begin(self, palm_velocity)
             self.physics.step()
+            if hasattr(self, "recovery_stage"):
+                data = self.physics.data
+                wp.launch(hand_object_contacts, dim=data.contact.dist.shape[0], inputs=[
+                    data.nacon, data.contact.worldid, data.contact.dist, data.contact.geom,
+                    self.physics.model.geom_bodyid, wp.from_torch(self.recovery_contact_bodies),
+                    self.index.object_body, wp.from_torch(self.recovery_contact),
+                ], device=self.physics.device)
             if self.wrist_trace is not None:
                 self.wrist_trace.end(self, substep)
             wrist = self.qpos[:, self.palm_qpos[-2:]]
@@ -743,6 +785,8 @@ class WarpTask:
         data = self.physics.data
         saved = {key: wp.to_torch(getattr(data, key)).clone() for key in fields}
         saved_buffers = {key: getattr(self, key).clone() for key in buffers}
+        if hasattr(self, "recovery_stage"):
+            saved_buffers["recovery_contact"] = self.recovery_contact.clone()
         self._physics_loop()
         torch.cuda.synchronize(self.device)
         graph = torch.cuda.CUDAGraph()
@@ -793,7 +837,9 @@ class WarpTask:
             target = (1 - self.prior.beta) * target + self.prior.beta * projected
         target = torch.clamp(target, self.finger_limits[:, 0], self.finger_limits[:, 1])
         previous = self.phase.clone()
-        self.refresh_reach_estimate()
+        lifting = self.engaged & ((action[:, -1] > self.task["gamma_high"])
+                                  | (self.phase & (action[:, -1] >= self.task["gamma_low"])))
+        self.refresh_reach_estimate(lifting=lifting)
         self.phase.copy_(
             torch.where(
                 self.engaged & (action[:, -1] > self.task["gamma_high"]),
@@ -863,6 +909,9 @@ class WarpTask:
             "variant": self.variant_index.clone(),
             "wrist_limit_violation_rad": self.wrist_violation.clone(),
         }
+        if hasattr(self, "recovery_stage"):
+            info["arm_recovery_stage"] = self.recovery_stage.clone()
+            info["arm_recovery_retries"] = self.recovery_retries.clone()
         terminated = self.update_failure_end()
         if terminated is None:
             terminated = torch.zeros_like(truncated)

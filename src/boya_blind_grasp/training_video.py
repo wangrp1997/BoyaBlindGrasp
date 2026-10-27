@@ -25,6 +25,7 @@ def render_clip(run, directory):
 
     run, directory = Path(run), Path(directory)
     manifest = read_json(directory / "clip.json")
+    diagnostic = manifest.get("source") == "paired_control_diagnostic"
     manifest.update(status="rendering", renderer_pid=os.getpid())
     atomic_json(directory / "clip.json", manifest)
     with np.load(directory / "motion.npz", allow_pickle=False) as saved:
@@ -82,10 +83,12 @@ def render_clip(run, directory):
             index = max(0, int(np.searchsorted(times, at, side="right") - 1))
             canvas = Image.new("RGB", (width, height), "#101827")
             draw = ImageDraw.Draw(canvas)
-            draw.text((14, 5), "Boya Blind Grasp · 真实训练片段", font=title, fill="#eef4ff")
+            heading = "控制对照（非训练）" if diagnostic else "真实训练片段"
+            draw.text((14, 5), "Boya Blind Grasp · " + heading, font=title, fill="#eef4ff")
             updates = int(motion["completed_updates"][index, 0])
-            draw.text((14, 39), f"已完成更新 {updates}  ·  原速 {at:.2f} s"
-                      "  ·  保留训练随机扰动", font=font, fill="#adc0d8")
+            subtitle = (f"同初始状态、同手指指令 · 原速 {at:.2f}s" if diagnostic else
+                        f"已完成更新 {updates} · 原速 {at:.2f}s · 保留训练随机扰动")
+            draw.text((14, 39), subtitle, font=font, fill="#adc0d8")
             for slot, world in enumerate(selected):
                 x, y = (slot % columns) * 480, 72 + (slot // columns) * 364
                 variant = int(motion["variant_index"][index, slot])
@@ -104,6 +107,10 @@ def render_clip(run, directory):
                           font=small, fill="#edf3ff")
                 elapsed = float(motion["elapsed"][index, slot])
                 phase = "抬起" if motion["phase"][index, slot] else "接近"
+                if "recovery_stage" in motion:
+                    stage = int(motion["recovery_stage"][index, slot])
+                    labels = ("自由接近", "接触锁定", "退让", "重新对准", "停止重试")
+                    phase += " · " + (labels[stage] if 0 <= stage < len(labels) else "直接追踪")
                 engage = "策略接管" if motion["engaged"][index, slot] else "预张手"
                 z = data.qpos[bank.index.object_qpos + 2] - motion["rest_height"][index, slot]
                 draw.text((x + 10, y + 334), f"回合 {elapsed:.2f}s · {phase} · {engage}"
@@ -120,7 +127,7 @@ def render_clip(run, directory):
                               f"{score_text} · 掌心目标误差 {error:.0f}mm"
                               f" · 物体估计误差 {estimate_error:.0f}mm",
                               font=small, fill="#c1d0e5")
-            draw.text((14, height - 35), "训练中实测姿态重绘；未重跑物理。复位处直接切换，无插值。",
+            draw.text((14, height - 35), "实测姿态重绘；未重跑物理。复位处直接切换，无插值。",
                       font=small, fill="#93a9c4")
             return canvas
 

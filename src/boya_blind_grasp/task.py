@@ -559,8 +559,14 @@ class PaperTaskEnv:
         if randomized:
             offset += self.rng.uniform(-1, 1, 3) * self.randomization["palm_offset_halfwidth"]
         self.reach_position = self.object_estimate - self.reach_rotation @ offset
-        if arm_reach_mode(self.task) == "tracked_estimate_v1":
+        if arm_reach_mode(self.task) != "initial_estimate":
             self.reach_offset_world = self.reach_rotation @ offset
+        if arm_reach_mode(self.task) == "guarded_reacquire_v1":
+            from .arm_recovery import RecoverySettings, initial_state
+
+            self.recovery_settings = RecoverySettings.from_task(self.task)
+            self.recovery_state = initial_state(self.object_estimate[None],
+                                                 self.reach_position[None])
         # III-C specifies a fixed lift pose above HOME, independent of sampled spawn.
         self.lift_position = self.home_palm + [0, 0, self.task["lift_height"]]
         self.goal = self.lift_position + self.reach_rotation @ self.task["object_in_palm"]
@@ -568,7 +574,7 @@ class PaperTaskEnv:
         self.reset_ready = True
         return self.observations() if hasattr(self, "surfaces") else None
 
-    def refresh_reach_estimate(self):
+    def refresh_reach_estimate(self, lifting=False):
         """Update only the optional arm's estimate/target; never edit physical state."""
         if arm_reach_mode(self.task) == "initial_estimate":
             return
@@ -578,7 +584,22 @@ class PaperTaskEnv:
         valid = (np.isfinite(position).all() and position[2] >= top
                  and (np.abs(position[:2] - self.model.geom_pos[table, :2])
                       <= self.model.geom_size[table, :2]).all())
-        if valid:
+        if arm_reach_mode(self.task) == "guarded_reacquire_v1":
+            from .arm_recovery import advance
+
+            self.recovery_state = advance(
+                self.recovery_state, self.data.site_xpos[self.index.palm_site][None],
+                position[None],
+                self.data.qvel[self.index.object_dof:self.index.object_dof + 3][None],
+                self.reach_offset_world[None], np.array([valid]), np.array([lifting]),
+                self.policy_dt, self.recovery_settings)
+            self.reach_position[:] = self.recovery_state["target"][0]
+            if not self.recovery_state["engage_allowed"][0]:
+                self.engaged = False
+                self.fsm.phase = Phase.REACH
+            if valid:
+                self.object_estimate[:] = position
+        elif valid:
             self.object_estimate[:] = position
             self.reach_position[:] = position - self.reach_offset_world
 
@@ -637,7 +658,10 @@ class PaperTaskEnv:
         target = self.prior.project(action[:16]) if self.prior else action[:16]
         target = np.clip(target, self.index.finger_limits[:, 0], self.index.finger_limits[:, 1])
         previous = self.fsm.phase
-        self.refresh_reach_estimate()
+        lifting = self.engaged and (
+            action[-1] > self.task["gamma_high"] or
+            (self.fsm.phase == Phase.LIFT and action[-1] >= self.task["gamma_low"]))
+        self.refresh_reach_estimate(lifting=lifting)
         phase = self.fsm.update(float(action[-1])) if self.engaged else Phase.REACH
         self.attempts += int(previous != Phase.LIFT and phase == Phase.LIFT)
         goal = self.lift_position if phase == Phase.LIFT else self.reach_position
@@ -654,7 +678,9 @@ class PaperTaskEnv:
             distance = np.linalg.norm(
                 self.data.site_xpos[self.index.palm_site] - self.object_estimate
             )
-            self.engaged |= distance < self.task["engage_distance"]
+            allowed = (not hasattr(self, "recovery_state")
+                       or bool(self.recovery_state["engage_allowed"][0]))
+            self.engaged = allowed and (self.engaged or distance < self.task["engage_distance"])
             previous_command = self.palm_command
             self.palm_command = self.palm.command(
                 self.data, self.palm_command, goal, self.reach_rotation, self.task["physics_dt"]
@@ -674,6 +700,14 @@ class PaperTaskEnv:
                 np.r_[palm_velocity, self.finger_target.velocity],
             )
             mujoco.mj_step(self.model, self.data)
+            if hasattr(self, "recovery_state"):
+                self.recovery_state["contact"][0] |= any(
+                    c.dist <= 0 and (
+                        (self.model.geom_bodyid[c.geom1] == self.index.object_body
+                         and self.model.geom_bodyid[c.geom2] in self.index.contact_bodies)
+                        or (self.model.geom_bodyid[c.geom2] == self.index.object_body
+                            and self.model.geom_bodyid[c.geom1] in self.index.contact_bodies))
+                    for c in self.data.contact)
             wrist = self.data.qpos[self.index.palm_qpos[-2:]]
             wrist_violation = max(
                 wrist_violation,
@@ -723,6 +757,9 @@ class PaperTaskEnv:
             "wrist_limit_violation_rad": wrist_violation,
             **self.config["provenance"],
         }
+        if hasattr(self, "recovery_state"):
+            info["arm_recovery_stage"] = int(self.recovery_state["stage"][0])
+            info["arm_recovery_retries"] = int(self.recovery_state["retries"][0])
         terminated = self.update_failure_end()
         if self.failure_settings.enabled:
             info["failure_reason"] = self.failure_reason

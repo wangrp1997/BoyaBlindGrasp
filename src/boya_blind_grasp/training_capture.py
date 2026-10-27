@@ -154,6 +154,8 @@ class TrainingRecorder:
                for name in ("variant_index", "elapsed", "phase", "success", "rest_height",
                             "object_estimate", "reach_position", "active_goal")},
             "completed_updates": np.full(len(self.worlds), progress.iterations),
+            **{name: getattr(env, name)[worlds].cpu().numpy().copy()
+               for name in ("recovery_stage", "recovery_retries") if hasattr(env, name)},
         }
 
     def before_step(self, progress, action=None):
@@ -193,9 +195,11 @@ class TrainingRecorder:
             "engaged": observer.engaged.cpu().numpy().copy(),
         }
         for key in ("variant_index", "phase", "success", "rest_height", "completed_updates",
-                    "object_estimate", "reach_position", "active_goal", "action_score"):
+                    "object_estimate", "reach_position", "active_goal", "action_score",
+                    *[name for name in ("recovery_stage", "recovery_retries")
+                      if name in self.step_before]):
             updated = key in ("phase", "success", "object_estimate",
-                              "reach_position", "active_goal")
+                              "reach_position", "active_goal", "recovery_stage", "recovery_retries")
             value = (getattr(env, key)[observer.worlds].cpu().numpy().copy()
                      if updated else self.step_before[key])
             chunk[key] = np.repeat(value[None], n, axis=0)

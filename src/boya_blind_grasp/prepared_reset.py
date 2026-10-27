@@ -24,6 +24,8 @@ RESET_FIELDS = (
     "lift_position", "object_estimate", "goal", "rest_height", "reset_ready", "settling_steps",
     "palm_command", "finger_command", "finger_velocity", "reach_offset_world",
     "failure_elapsed", "failure_pending", "failure_reason", "failure_floor_contact",
+    "recovery_stage", "recovery_anchor", "recovery_target", "recovery_elapsed",
+    "recovery_stable", "recovery_retries", "recovery_contact", "recovery_engage_allowed",
 )
 
 

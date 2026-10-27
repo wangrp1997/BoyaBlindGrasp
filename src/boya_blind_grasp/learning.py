@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from .arm_reaching import arm_reach_mode
+from .arm_reaching import arm_reach_metadata, arm_reach_mode
 from .collision_proxies import proxy_mode
 from .contact_model import normal_contact_profile
 from .episode_failure import FailureEnd
@@ -423,6 +423,8 @@ def load_checkpoint(path, env, *, require_same_assets=True):
         raise ValueError("Checkpoint episode failure termination differs from current task")
     if (arm_reach_mode(checkpoint["configuration"]["task"])
             != arm_reach_mode(env.config["task"])
+            or arm_reach_metadata(checkpoint["configuration"]["task"])
+            != arm_reach_metadata(env.config["task"])
             or checkpoint["assets"].get("arm_reach_mode", "initial_estimate")
             != env.bank.metadata.get("arm_reach_mode", "initial_estimate")):
         raise ValueError("Checkpoint arm reach estimate mode differs from current task")

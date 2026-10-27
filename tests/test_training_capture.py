@@ -64,7 +64,7 @@ def test_recording_preserves_identity_across_reset_and_manual_request(tmp_path):
 
 
 @pytest.mark.skipif(os.environ.get("BOYA_TEST_CUDA") != "1", reason="Requires CUDA")
-@pytest.mark.parametrize("resolved", [False, True])
+@pytest.mark.parametrize("resolved", [False, True, "recovery"])
 def test_graph_video_observer_does_not_change_warp_step(object_bank, tmp_path, resolved):
     from boya_blind_grasp.diagnostics import TaskSnapshot
     from boya_blind_grasp.learning import Progress
@@ -76,6 +76,8 @@ def test_graph_video_observer_does_not_change_warp_step(object_bank, tmp_path, r
         config = copy.deepcopy(object_bank.config)
         config["task"].update(physics_dt=.0005, policy_steps=168,
                               palm_ik_reference="command_margin")
+        if resolved == "recovery":
+            config["task"]["arm_reach_mode"] = "guarded_reacquire_v1"
         config["simulation"].update(
             integrator="discrete", mimic_constraint_mode="rigid_ratio_v1",
             normal_contact_profile="discrete_resolved_v1", mesh_polygon_normal_mode="newell_v1",
@@ -120,4 +122,7 @@ def test_graph_video_observer_does_not_change_warp_step(object_bank, tmp_path, r
         np.testing.assert_array_equal(motion["object_estimate"][-1],
                                       env.object_estimate.cpu().numpy())
         np.testing.assert_array_equal(motion["action_score"][-1], action[:, -1].cpu().numpy())
+        if resolved == "recovery":
+            np.testing.assert_array_equal(motion["recovery_stage"][-1],
+                                          env.recovery_stage.cpu().numpy())
     recorder.close(Progress())

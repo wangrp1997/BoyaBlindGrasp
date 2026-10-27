@@ -1,0 +1,279 @@
+{
+  "date": "2026-10-27",
+  "kind": "contact_latched_arm_recovery",
+  "original_paper_environment": false,
+  "user_scope": "Implement anti-chasing first. Graspable approach poses explicitly deferred.",
+  "mode": "guarded_reacquire_v1",
+  "configuration": "configs/guarded_reacquire_candidate.toml",
+  "new_grasp_pose_planner": false,
+  "default_verified_support_changed": false,
+  "long_budget_training_started": false,
+  "all_source_objects_retained": true,
+  "source_object_types": 79,
+  "source_variants": 237,
+  "experiment_runs": {
+    "nominal": "runs/guarded_reacquire_nominal_closed_20261027_v1",
+    "random": "runs/guarded_reacquire_random_closed_20261027_v1",
+    "cpu": "runs/guarded_reacquire_cpu_closed_20261027_v1"
+  },
+  "summary": {
+    "nominal": {
+      "worlds": 15,
+      "seconds_cap": 12.012,
+      "median_max_drift_mm": {
+        "tracked": 118.77967071533203,
+        "guarded": 28.90044403076172
+      },
+      "failed_initial_episodes": {
+        "tracked": 1,
+        "guarded": 0
+      },
+      "improved_worlds": 13,
+      "worse_worlds": 2,
+      "retried_worlds": 5,
+      "reapproach_transitions": 4,
+      "wrist_overrun_max_deg": {
+        "tracked": 0.0,
+        "guarded": 0.0
+      },
+      "invariants": {
+        "consecutive_contact_target_change_max_m": 0.0,
+        "consecutive_retreat_lateral_target_change_max_m": 0.0,
+        "engaged_during_recovery": false,
+        "maximum_retries_seen": 2
+      },
+      "worse_rows": [
+        {
+          "world": 7,
+          "object_id": "013_apple",
+          "scale": 1.0,
+          "tracked_max_mm": 461.5932312011719,
+          "guarded_max_mm": 538.1007080078125
+        },
+        {
+          "world": 8,
+          "object_id": "013_apple",
+          "scale": 1.2,
+          "tracked_max_mm": 435.39898681640625,
+          "guarded_max_mm": 648.243408203125
+        }
+      ]
+    },
+    "random": {
+      "worlds": 45,
+      "seconds_cap": 12.012,
+      "median_max_drift_mm": {
+        "tracked": 331.4456481933594,
+        "guarded": 105.17896270751953
+      },
+      "failed_initial_episodes": {
+        "tracked": 9,
+        "guarded": 2
+      },
+      "improved_worlds": 40,
+      "worse_worlds": 5,
+      "retried_worlds": 41,
+      "reapproach_transitions": 58,
+      "wrist_overrun_max_deg": {
+        "tracked": 0.0,
+        "guarded": 0.0
+      },
+      "invariants": {
+        "consecutive_contact_target_change_max_m": 0.0,
+        "consecutive_retreat_lateral_target_change_max_m": 0.0,
+        "engaged_during_recovery": false,
+        "maximum_retries_seen": 2
+      },
+      "worse_rows": [
+        {
+          "world": 7,
+          "object_id": "013_apple",
+          "scale": 1.0,
+          "tracked_max_mm": 271.29522705078125,
+          "guarded_max_mm": 289.2056579589844
+        },
+        {
+          "world": 8,
+          "object_id": "013_apple",
+          "scale": 1.2,
+          "tracked_max_mm": 867.5275268554688,
+          "guarded_max_mm": 1084.1163330078125
+        },
+        {
+          "world": 26,
+          "object_id": "025_mug",
+          "scale": 1.2,
+          "tracked_max_mm": 32.286033630371094,
+          "guarded_max_mm": 33.212615966796875
+        },
+        {
+          "world": 31,
+          "object_id": "011_banana",
+          "scale": 1.0,
+          "tracked_max_mm": 67.86497497558594,
+          "guarded_max_mm": 68.12725830078125
+        },
+        {
+          "world": 36,
+          "object_id": "013_apple",
+          "scale": 0.8,
+          "tracked_max_mm": 800.342529296875,
+          "guarded_max_mm": 993.1144409179688
+        }
+      ]
+    },
+    "cpu": [
+      {
+        "object_id": "011_banana",
+        "branch": "tracked",
+        "failure": null,
+        "seconds": 12.012,
+        "maximum_horizontal_drift_mm": 42.36638178364314,
+        "final_horizontal_drift_mm": 42.36638178364314,
+        "retries": 0,
+        "stages_seen": [
+          -1
+        ],
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "object_id": "011_banana",
+        "branch": "guarded",
+        "failure": null,
+        "seconds": 12.012,
+        "maximum_horizontal_drift_mm": 20.258433122188624,
+        "final_horizontal_drift_mm": 20.258433122188624,
+        "retries": 0,
+        "stages_seen": [
+          0,
+          1
+        ],
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "object_id": "025_mug",
+        "branch": "tracked",
+        "failure": null,
+        "seconds": 12.012,
+        "maximum_horizontal_drift_mm": 468.89352106510796,
+        "final_horizontal_drift_mm": 468.89352106510796,
+        "retries": 0,
+        "stages_seen": [
+          -1
+        ],
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "object_id": "025_mug",
+        "branch": "guarded",
+        "failure": null,
+        "seconds": 12.012,
+        "maximum_horizontal_drift_mm": 132.0639246698255,
+        "final_horizontal_drift_mm": 119.90636965609055,
+        "retries": 2,
+        "stages_seen": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "wrist_overrun_max_deg": 0.0
+      }
+    ]
+  },
+  "validation": {
+    "full_cpu": "179 passed, 61 skipped in 39.92s (before final GPU-only parametrizations)",
+    "full_cpu_cuda": "242 passed, 24 existing Warp cast warnings in 485.44s",
+    "initial_recovery": "6 passed in 13.32s",
+    "test_counts_overlap": true,
+    "ruff": "passed"
+  },
+  "limits": [
+    "The hand policy is not trained or evaluated for learned grasp success here. Raw hand commands are common; recovery deliberately overrides engage to pregrasp.",
+    "Contact is accumulated every physics substep; recovery decisions and goal changes occur at 84 ms boundaries.",
+    "Lifting phase suppresses forced retreat; score is not a grasp certificate.",
+    "Some objects still roll or get pushed during reapproach; all adverse samples are retained.",
+    "Existing fixed orientation and palm offset remain. No graspability or force-closure guarantee.",
+    "Simulated contact/position is external arm sensing; real sensing and hardware response are unvalidated.",
+    "Initial-episode statistics include each world until failure or the 12.012 s cap; later ordinary resets are excluded from these outcome statistics.",
+    "GPU and CPU traces are not claimed bitwise identical; GPU was shared with tests and throughput is not benchmarked."
+  ],
+  "next_scope": "Discuss graspable approach selection separately, as requested. Do not restart long-budget training on these diagnostics alone.",
+  "evidence_sha256": {
+    "src/boya_blind_grasp/arm_recovery.py": "4dbdd5ff4e0f7f0bc222e4dc26c9e656fc78e2209b9c12fe02ba3993436acb63",
+    "src/boya_blind_grasp/arm_reaching.py": "3845e94701bc3b18056168c3b2079ee392fa8dfe0684585b600fd652490f426f",
+    "src/boya_blind_grasp/task.py": "37c38d3774efb378beca57547f8ec777b57da5bf8633aa5396c7eb1f4882c4cc",
+    "src/boya_blind_grasp/warp_task.py": "e36dcdf9e6e2ff2828f43ef5b899722dc8133454adb0dd98378bfa0196bcfd44",
+    "src/boya_blind_grasp/episode_failure_device.py": "208225c9328333913543fc065aa90452d3091d20c6e0ef8a8dbc468db7f628b3",
+    "src/boya_blind_grasp/prepared_reset.py": "c040fc806dcc6f966a3d3cb924989fd06140e3c11d829b234ca3ca8cbe08541b",
+    "src/boya_blind_grasp/learning.py": "4dd17ef07bba8ec0da949a1e1548790220c9f59511cc0bed2ebe6a56a417625f",
+    "src/boya_blind_grasp/training_capture.py": "4f3922381e55383d05687063861595cffdcb3c466eb7b89d89171e8d42b4443d",
+    "src/boya_blind_grasp/training_video.py": "ead3ad7d99cdf14157b2e440a22d2ec041e14a316dbe3b81cd10aa9023bd5f6a",
+    "configs/guarded_reacquire_candidate.toml": "21e67a91ae3a16d80866631c1e586bf1973022acbd11e3ca4ef2eef5f3fb5f6b",
+    "scripts/compare_guarded_reacquisition.py": "14bbe386fddbb87e0059aac2e955ba6a1da63b7676ce309f3729d5717aac7ef4",
+    "tests/test_arm_recovery.py": "4401be7d5ee60e565c926a7d3e34d64315c713b7e62ecaa668108a9384ec8728",
+    "tests/test_prepared_reset.py": "3af2fb22a30661e846bcc48e6a63016108870afbdfabd5c3f0b089eb049367e3",
+    "tests/test_training_capture.py": "78c6bd53278c139cddbc0c9398b1d95c01544ce344fbd03248cecfe5b01ef055",
+    "docs/guarded_recovery_2026-10-27.png": "d8584fb6980ec99628431e597fb88ed015312868d96187abac96364e27df251e",
+    "runs/guarded_reacquire_validation_20261027_v1/summary.json": "e69f491db3bf92b36c66396282a02a50c03b308fe8ecc2485d0e645affd93d5d",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/actions.npy": "65296fb47caf9b345ef2d348cc578ab8260a7a7f0eb7ca290f3a9e77768b9741",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/report.json": "acef52a3e8e18f4445b3e88a608e069f01d1f8535d97821e0d64e4ea8698d823",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/guarded.npz": "263b94c3bf969151bf2b40bd4a203b2cefad66624f91518818d2bbe016bb38c6",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/tracked.npz": "9fb4e549004c9412658f4d3ea0cdc1b01014081d4b17ffa9886d8a17a44402b1",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/tracked_initial.npz": "257248617a7d0c77bcedc1baed1e35662929b1e96c426911a3524a86222150f3",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/guarded_initial.npz": "866192cc6e7822982c0bc3b3460f4130326bf4ee1c09af3b69d8aa33380b148f",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/source_at_run/scripts/compare_guarded_reacquisition.py": "3f19bb578a12166cd6a1eecb9adaa52879c8559b8c659df8b82595adefff2364",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/source_at_run/src/boya_blind_grasp/task.py": "37c38d3774efb378beca57547f8ec777b57da5bf8633aa5396c7eb1f4882c4cc",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/source_at_run/src/boya_blind_grasp/episode_failure_device.py": "208225c9328333913543fc065aa90452d3091d20c6e0ef8a8dbc468db7f628b3",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/source_at_run/src/boya_blind_grasp/warp_task.py": "e36dcdf9e6e2ff2828f43ef5b899722dc8133454adb0dd98378bfa0196bcfd44",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/source_at_run/src/boya_blind_grasp/arm_reaching.py": "3845e94701bc3b18056168c3b2079ee392fa8dfe0684585b600fd652490f426f",
+    "runs/guarded_reacquire_nominal_closed_20261027_v1/source_at_run/src/boya_blind_grasp/arm_recovery.py": "4dbdd5ff4e0f7f0bc222e4dc26c9e656fc78e2209b9c12fe02ba3993436acb63",
+    "runs/guarded_reacquire_random_closed_20261027_v1/actions.npy": "2c31dbcf51e30265c917173d9747c74c093e2de73fa63f8886676fb33c857065",
+    "runs/guarded_reacquire_random_closed_20261027_v1/report.json": "211ca871fbe036abb9ee0ba33460c4d9c92f6d355c956725801747ced4d1d892",
+    "runs/guarded_reacquire_random_closed_20261027_v1/guarded.npz": "9ac7759ca9cf16560a15f33ed45769a88a229652a73d46f489bdbd9a70eda1dc",
+    "runs/guarded_reacquire_random_closed_20261027_v1/tracked.npz": "50257e8fd10f3a750fc9aa64b37cfc633b41012c280d759c3533750234845e6a",
+    "runs/guarded_reacquire_random_closed_20261027_v1/tracked_initial.npz": "352967632403b0b807d0735118d5f15c16c94ad941e66e3c6de8af5b029b7ef4",
+    "runs/guarded_reacquire_random_closed_20261027_v1/guarded_initial.npz": "68aa785e02af5a9c5271943625d195342ce555afa68326642d01c0bad8f895c9",
+    "runs/guarded_reacquire_random_closed_20261027_v1/source_at_run/scripts/compare_guarded_reacquisition.py": "14bbe386fddbb87e0059aac2e955ba6a1da63b7676ce309f3729d5717aac7ef4",
+    "runs/guarded_reacquire_random_closed_20261027_v1/source_at_run/src/boya_blind_grasp/task.py": "37c38d3774efb378beca57547f8ec777b57da5bf8633aa5396c7eb1f4882c4cc",
+    "runs/guarded_reacquire_random_closed_20261027_v1/source_at_run/src/boya_blind_grasp/episode_failure_device.py": "208225c9328333913543fc065aa90452d3091d20c6e0ef8a8dbc468db7f628b3",
+    "runs/guarded_reacquire_random_closed_20261027_v1/source_at_run/src/boya_blind_grasp/warp_task.py": "e36dcdf9e6e2ff2828f43ef5b899722dc8133454adb0dd98378bfa0196bcfd44",
+    "runs/guarded_reacquire_random_closed_20261027_v1/source_at_run/src/boya_blind_grasp/arm_reaching.py": "3845e94701bc3b18056168c3b2079ee392fa8dfe0684585b600fd652490f426f",
+    "runs/guarded_reacquire_random_closed_20261027_v1/source_at_run/src/boya_blind_grasp/arm_recovery.py": "4dbdd5ff4e0f7f0bc222e4dc26c9e656fc78e2209b9c12fe02ba3993436acb63",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/025_mug_tracked.npz": "1eee8dee6b61820c45e8b907160cd3d62135e79ad1a31c08257d45a8e84952ce",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/task.py": "37c38d3774efb378beca57547f8ec777b57da5bf8633aa5396c7eb1f4882c4cc",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/011_banana_guarded.npz": "48a150859fd78f01ca1bffbb7f49333ec6215097b12b2839415195fe74d73b59",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/script_at_run.py": "2eb64708fb9dde247956cab3fbcbb6857f598dc1b3c8e9eb9aece0202ec856df",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/025_mug_guarded.npz": "26990423826b42be160fa6a56b97dadfc2291d142036ff0d250da9a8a0ada4ad",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/011_banana_tracked.npz": "272d21eec281cfd7810189f87b9179ff4eb08148cc261b973857c1f649b14c4d",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/report.json": "85702d7e191769adbb10889e182990da01d3558491dd3fbbc874615a05e58137",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/arm_recovery.py": "4dbdd5ff4e0f7f0bc222e4dc26c9e656fc78e2209b9c12fe02ba3993436acb63",
+    "runs/guarded_reacquire_cpu_closed_20261027_v1/arm_reaching.py": "3845e94701bc3b18056168c3b2079ee392fa8dfe0684585b600fd652490f426f",
+    "runs/guarded_reacquire_validation_20261027_v1/nominal.log": "132a326b1f424461d7171e5948d7e3eececaa2345bb8369d3aab50ce85a7c45b",
+    "runs/guarded_reacquire_validation_20261027_v1/full_cpu.log": "c8786fcb28ceef9b377e8f662a7e079768bac98b2b80b652bade7913335aaf4f",
+    "runs/guarded_reacquire_validation_20261027_v1/initial_recovery.log": "46d6eb030ac85c7240cfe948aa64d5c3c1548154d779504dab52f2e18856f771",
+    "runs/guarded_reacquire_validation_20261027_v1/full_cuda.log": "1631eb3123fdc2ada370aa05e1c86780a6c814c5eaa89af7cedabdfb396345e1",
+    "runs/guarded_reacquire_validation_20261027_v1/cpu_dynamics.log": "7851099873ddafafefe52c0efd5e92ac803689dc30748c0b41b3696039864fc5",
+    "runs/guarded_reacquire_validation_20261027_v1/random.log": "a510506bf717eca04767653efa18ae5f1b66970375a425586245d6748ada7615",
+    "runs/guarded_reacquire_video_20261027_v1/protocol.json": "61397ac446b7df1bf146de752303192e4acb314d6bae8925f150f0814619b8e8",
+    "runs/guarded_reacquire_video_20261027_v1/configuration.json": "07621371ecd4f3c10caff4bbc4c3a80c01a5ab14327e5494cc6db78c32d2c3c3",
+    "runs/guarded_reacquire_video_20261027_v1/render_at_run.py": "91ac0e25e7c49c564a2d6ba0ed2694a63663b8b791f9c1a50df1ae020cb53563",
+    "runs/guarded_reacquire_video_20261027_v1/monitor/clips/nominal_closed_comparison/clip.json": "444db88f2a09e77ea67d12c767862035cd1a14b94baff761a8ac39692bfbe333",
+    "runs/guarded_reacquire_video_20261027_v1/monitor/clips/nominal_closed_comparison/motion.npz": "0fc90a69b3ea737650ca694633f6beb4720bb4ed708ac9047112d12d8c5734ec",
+    "runs/guarded_reacquire_video_20261027_v1/monitor/clips/nominal_closed_comparison/video.mp4": "26a78493efa045b0e5cd7ab454818f4e99bda44573523e4950369bbf7cb93874",
+    "runs/guarded_reacquire_video_20261027_v1/monitor/clips/nominal_closed_comparison/preview.jpg": "6c02da94fec44a3c9c31161fceac2fee34fdb319519168da808b9f437e1413fd"
+  },
+  "video": {
+    "path": "runs/guarded_reacquire_video_20261027_v1/monitor/clips/nominal_closed_comparison/video.mp4",
+    "source": "actual paired diagnostic states at 84 ms boundaries, not training",
+    "layout": "top continuous tracking; bottom guarded recovery",
+    "objects": [
+      "004_sugar_box:1",
+      "025_mug:1"
+    ],
+    "duration_s": 12.041666666666666,
+    "interpolation": false,
+    "dynamics_resimulated": false
+  }
+}
