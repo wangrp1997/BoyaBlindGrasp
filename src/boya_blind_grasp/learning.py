@@ -111,7 +111,8 @@ class TeacherPPO:
         if type(finger_drive_pilot_updates) is not int or not 0 <= finger_drive_pilot_updates <= 4:
             raise ValueError("Finger drive pilot permits at most four updates")
         if drive.enabled and not (
-            drive.mode == "limited_velocity_v2" and finger_drive_pilot_updates > 0
+            drive.training_approved
+            or (drive.mode == "limited_velocity_v2" and finger_drive_pilot_updates > 0)
         ):
             raise ValueError(
                 "Experimental finger drive has no training acceptance; diagnostic only"
@@ -119,6 +120,7 @@ class TeacherPPO:
         if finger_drive_pilot_updates and not drive.enabled:
             raise ValueError("Finger drive pilot requires the limited_velocity_v2 candidate")
         self.finger_drive_pilot_updates = finger_drive_pilot_updates
+        self.finger_drive_acceptance = drive.training_acceptance
         if env.prior is None and not allow_no_prior:
             raise ValueError(
                 "Supply a Boya-retargeted PCA prior or explicitly select no-PCA ablation"
@@ -300,6 +302,12 @@ class TeacherPPO:
                                 * self.config["rollout_steps"]),
             "formal_training_accepted": False,
         }} if self.finger_drive_pilot_updates else {})
+        if self.finger_drive_acceptance and not self.finger_drive_pilot_updates:
+            extra["finger_drive_training_acceptance"] = {
+                "profile": self.finger_drive_acceptance,
+                "formal_training_accepted": True,
+                "scope": "simulation training admission; not hardware or convergence",
+            }
         save_checkpoint(
             path, self.env, "teacher", self.teacher, self.optimizer, self.progress, self.seed,
             teacher_initialization=self.initialization,

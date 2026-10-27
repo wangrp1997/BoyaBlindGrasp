@@ -356,3 +356,47 @@ def test_native_velocity_servo_preserves_position_error_under_load_and_bounds_re
             recovery_peak = max(recovery_peak, float(abs(data.qvel).max()))
     assert 0.6 < recovery_peak <= 3.14
     assert np.max(abs(command - data.qpos)) < 0.025
+
+
+@pytest.mark.parametrize("change", [
+    {"mode": "limited_velocity_v1"}, {"velocity_gain": 4.0}, {"speed_limit": 6.28},
+    {"position_gain": 20.0}, {"torque_limit": 20.0}, {"torque_reserve_fraction": 0.01},
+    {"training_acceptance": "unknown"},
+])
+def test_formal_acceptance_rejects_other_drives_and_changed_parameters(change):
+    settings = {"mode": "limited_velocity_v2", "training_acceptance": "load_release_hold_v1"}
+    settings.update(change)
+    with pytest.raises(ValueError, match="training acceptance"):
+        FingerDrive.from_config({"finger_drive": settings})
+
+
+def test_accepted_velocity_drive_can_train_beyond_pilot_and_records_admission(
+    object_bank, tmp_path
+):
+    import torch
+
+    from boya_blind_grasp.learning import CPUVectorTask, TeacherPPO
+    from boya_blind_grasp.task import load_config
+
+    candidate = load_config("configs/finger_limited_velocity_v2_candidate.toml")
+    formal = load_config("configs/finger_limited_velocity_v2_formal.toml")
+    without_admission = copy.deepcopy(formal)
+    without_admission["finger_drive"].pop("training_acceptance")
+    assert without_admission == candidate
+    drive = FingerDrive.from_config(formal)
+    assert drive.training_approved
+    assert drive.metadata()["calibrated_hardware_model"] is False
+    bank = motor_bank(object_bank, tmp_path, "limited_velocity_v2")
+    bank.config["finger_drive"] = formal["finger_drive"].copy()
+    bank = ObjectBank(tmp_path, bank.config)
+    bank.config["ppo"].update(rollout_steps=1, sequence_length=1, epochs=1, minibatch_worlds=2)
+    env = CPUVectorTask(bank, worlds=2)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    for _ in range(5):
+        trainer.update(trainer.collect())
+    assert trainer.progress.iterations == 5
+    trainer.save(tmp_path / "accepted.pt")
+    saved = torch.load(tmp_path / "accepted.pt", weights_only=False)
+    assert "finger_drive_pilot" not in saved
+    assert saved["finger_drive_training_acceptance"]["profile"] == "load_release_hold_v1"
+    assert saved["finger_drive_training_acceptance"]["formal_training_accepted"] is True

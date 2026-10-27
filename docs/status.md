@@ -1,5 +1,18 @@
 # 当前阶段与下一步
 
+<!-- FORMAL_FINGER_TRAINING_20261027 -->
+**2026-10-27 最新：保持判定CPU/CUDA正例通过，准备放行已验收驱动的正式教师训练。**
+新增受控恒力支撑下的2秒保持、中断重计时、正奖励与成功锁存检查，4项通过；不属于抓取结果。
+关键回归103 passed；完整CPU/CUDA回归291 passed、23已有告警、397.90s，Ruff与pip check通过。
+正式候选`configs/finger_limited_velocity_v2_formal.toml`与已验收候选只差准入标签，物理/奖励不改。
+仅放行固定limited_velocity_v2参数；其他驱动、改参和无标签长预算仍拒绝，4更新pilot保护保留。
+用户授权检查后启动正式训练；计划GPU0/4096世界/全79型号237变体，Position rank6 beta0.5，
+普通初始化，无持续手势约束或CanonDex初始化，教师4小时或2000更新，不自动启动学生。
+完整回归已通过，当前准备先push再启动；随后核对实际首更新与网页。
+见`docs/formal_finger_training_2026-10-27.md`及同名references JSON。
+<!-- END_FORMAL_FINGER_TRAINING_20261027 -->
+
+
 **2026-10-27 最新：按用户请求加入可选CanonDex五指包络初始化，未证明学习加速，默认不切换。**
 只读核对CanonDex 8570fe2的已确认五指握角度，提取16主动手指，腕部/mimic/score接口保留。
 原DexYCB→Boya Position rank6/beta0.5保留；新增教师初始输出均值，仍可独立学习16指。

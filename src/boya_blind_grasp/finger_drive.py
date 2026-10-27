@@ -24,6 +24,7 @@ class FingerDrive:
     velocity_gain: float = 3.0
     speed_limit: float = 3.14
     torque_reserve_fraction: float = 0.001
+    training_acceptance: str = ""
 
     @classmethod
     def from_config(cls, config):
@@ -43,7 +44,19 @@ class FingerDrive:
             raise ValueError("Candidate voltage fraction must be below nominal saturation")
         if not 0 < result.torque_reserve_fraction < 1:
             raise ValueError("Finger torque reserve fraction must lie between zero and one")
+        if result.training_acceptance:
+            expected = cls(mode="limited_velocity_v2", training_acceptance="load_release_hold_v1")
+            if result != expected:
+                raise ValueError(
+                    "Finger drive training acceptance requires the audited "
+                    "limited_velocity_v2 load_release_hold_v1 parameters"
+                )
         return result
+
+    @property
+    def training_approved(self):
+        """Simulation training admission, independent of hardware calibration."""
+        return self.training_acceptance == "load_release_hold_v1"
 
     @property
     def enabled(self):
@@ -71,7 +84,9 @@ class FingerDrive:
                     "velocity_gain": self.velocity_gain, "speed_limit": self.speed_limit,
                     "torque_limit": self.torque_limit,
                     "torque_reserve_fraction": self.torque_reserve_fraction,
-                    "calibrated_hardware_model": False, "training_approved": False,
+                    "calibrated_hardware_model": False, "training_approved": self.training_approved,
+                    **({"training_acceptance": self.training_acceptance}
+                       if self.training_acceptance else {}),
                     "parameter_source": "engineering velocity servo; legacy position gain/torque",
                     "saturation": "per_joint_secant_gain_v1",
                     **({"native_input": "velocity"} if self.mode == "limited_velocity_v2"
@@ -93,6 +108,7 @@ class FingerDrive:
                     "saturation": "uniform_torque_scaling_v1",
                     "velocity_request_limit": "minimum_task_speed_and_software_limit"}
         values = asdict(self)
+        values.pop("training_acceptance")
         values.pop("velocity_gain")
         values.pop("speed_limit")
         values.pop("torque_reserve_fraction")

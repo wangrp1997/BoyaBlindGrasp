@@ -22,6 +22,7 @@ import warp as wp
 
 from boya_blind_grasp.datasets import sha256
 from boya_blind_grasp.diagnostics import TaskSnapshot, enable_wrist_trace
+from boya_blind_grasp.finger_drive import FingerDrive
 from boya_blind_grasp.learning import TeacherPPO
 from boya_blind_grasp.robot import MIMIC_JOINTS, repository_root
 from boya_blind_grasp.task import ObjectBank, load_config
@@ -114,6 +115,7 @@ def main():
     set_status("building_full_object_bank")
     try:
         config = load_config(args.config)
+        drive = FingerDrive.from_config(config)
         palm_reference = args.palm_ik_reference or config["task"].get(
             "palm_ik_reference", "measured"
         )
@@ -139,7 +141,10 @@ def main():
             "beta": config["prior"]["beta"],
             "iterations_cap": args.iterations,
             "finger_drive_pilot": args.finger_drive_pilot,
-            "formal_training_accepted": False if args.finger_drive_pilot else None,
+            "formal_training_accepted": (
+                not args.finger_drive_pilot and (not drive.enabled or drive.training_approved)
+            ),
+            "finger_drive_training_acceptance": drive.training_acceptance or None,
             "wall_hours_cap": args.max_hours,
             "budget_provenance": "engineering run budget; paper update count unpublished",
             "seed": args.seed,

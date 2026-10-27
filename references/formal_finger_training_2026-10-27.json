@@ -1,0 +1,117 @@
+{
+  "date": "2026-10-27",
+  "kind": "formal_simulation_teacher_training_admission",
+  "parent_commit": "6d820555518993ae68fb18f2b76e9acaeea25669",
+  "acceptance_profile": "load_release_hold_v1",
+  "formal_training_admitted": true,
+  "physical_hardware_calibrated": false,
+  "learning_or_grasp_success_demonstrated": false,
+  "formal_configuration_differs_only_by_admission_tag": true,
+  "unchanged_drive_physics_methods": {
+    "configure_xml": true,
+    "velocity_request": true,
+    "limited_velocity_control": true,
+    "velocity_control": true,
+    "implicit_velocity_torque": true
+  },
+  "hold_outcome_checks": [
+    {
+      "file": "runs/formal_hold_acceptance_20261027_v1/cpu_continuous.json",
+      "sha256": "c27fb4b0a4780b89d08ac82991918edea2ca97117f6d6168f9e80992733c5a5d",
+      "backend": "cpu",
+      "interrupted": false,
+      "policy_samples": 25,
+      "first_success_hold_seconds": 2.016,
+      "positive_reward": 0.1008,
+      "test_kind": "externally_supported_outcome_logic_test_not_grasp"
+    },
+    {
+      "file": "runs/formal_hold_acceptance_20261027_v1/cpu_interrupted.json",
+      "sha256": "3ecc911eff809c9393746e4baa04128dad861019cba99c281c1ea4ed3812e86e",
+      "backend": "cpu",
+      "interrupted": true,
+      "policy_samples": 40,
+      "first_success_hold_seconds": 2.016,
+      "positive_reward": 0.1008,
+      "test_kind": "externally_supported_outcome_logic_test_not_grasp"
+    },
+    {
+      "file": "runs/formal_hold_acceptance_20261027_v1/cuda_continuous.json",
+      "sha256": "b95be9b5f57dc2bd4ff3ee4ed7585e9f8246e21ca0473fc9186c42a2553d34a4",
+      "backend": "cuda",
+      "interrupted": false,
+      "policy_samples": 25,
+      "first_success_hold_seconds": 2.016,
+      "positive_reward": 0.10080001503229141,
+      "test_kind": "externally_supported_outcome_logic_test_not_grasp"
+    },
+    {
+      "file": "runs/formal_hold_acceptance_20261027_v1/cuda_interrupted.json",
+      "sha256": "08ddf79cfd62b25b4767bbdf9c5faf6c7de30d0f4fd67a39d4ee306972fb051a",
+      "backend": "cuda",
+      "interrupted": true,
+      "policy_samples": 40,
+      "first_success_hold_seconds": 2.016,
+      "positive_reward": 0.10080001503229141,
+      "test_kind": "externally_supported_outcome_logic_test_not_grasp"
+    }
+  ],
+  "hold_check_scope": "Constant external gravity balance in isolated tests; not a grasp demonstration. No test support force, test goal changes or initial test placement enter training.",
+  "targeted_regression": {
+    "passed": 103,
+    "existing_warnings": 4,
+    "seconds": 114.15
+  },
+  "full_regression": {
+    "status": "passed",
+    "passed": 291,
+    "existing_warnings": 23,
+    "seconds": 397.9,
+    "log_sha256": "d4153037b23cc5c0dab206681e09d174cd186b6d14a1b13476c1c3548802d277"
+  },
+  "ruff": "passed",
+  "pip_check": "passed",
+  "evidence_sha256": {
+    "references/hardware/finger_load_release_2026-10-27.json": "4d307e3ebcfa0c5b3e87eff1090723ee9a01376d333c26ca767703ac9dda6a2c",
+    "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/acceptance_summary.json": "3164ad74754d796b955f40e839d913466929dd142a0f1f01ffc12a42d92bd126",
+    "configs/finger_limited_velocity_v2_candidate.toml": "a658dfc69b286e2396191feb404751ea40f1a20b6ba5eb31f2f1da6145960437",
+    "configs/finger_limited_velocity_v2_formal.toml": "3ce9de4196832eaa1505a9c18d7de8de899072a970d78eb16622bd9b9d5c129e",
+    "runs/prior_coverage_20261023/position_rank6.npz": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1"
+  },
+  "run_plan": {
+    "directory": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1",
+    "worlds": 4096,
+    "object_models": 79,
+    "object_variants": 237,
+    "prepared_reset_worlds": 4096,
+    "prior_beta": 0.5,
+    "seed": 0,
+    "teacher_initialization": "random_v1",
+    "extra_posture_constraint": false,
+    "hours_cap": 4,
+    "updates_cap": 2000,
+    "video_seconds": 10,
+    "video_every_updates": 10,
+    "video_keep": 8,
+    "original_paper_environment": false
+  },
+  "run_status": "accepted_waiting_for_push_and_launch",
+  "gpu_selection_before_launch": {
+    "selected_physical_gpu": 0,
+    "snapshot": [
+      {
+        "index": 0,
+        "memory_used_mib": 31222,
+        "memory_free_mib": 66029,
+        "utilization_percent": 22
+      },
+      {
+        "index": 1,
+        "memory_used_mib": 25586,
+        "memory_free_mib": 71665,
+        "utilization_percent": 93
+      }
+    ],
+    "reason": "Lower observed compute load with sufficient memory; shared jobs preserved"
+  }
+}
