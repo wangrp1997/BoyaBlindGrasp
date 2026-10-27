@@ -188,6 +188,7 @@ def main():
             env, seed=args.seed,
             finger_drive_pilot_updates=args.iterations if args.finger_drive_pilot else 0,
         )
+        write_json(args.output / "teacher_initialization.json", trainer.initialization)
         write_json(args.output / "initial_reset_profile.json",
                    env.last_reset_profile or {"implementation": "fixed"})
         if args.monitor_video:

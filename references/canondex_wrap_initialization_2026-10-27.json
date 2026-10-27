@@ -1,0 +1,484 @@
+{
+  "kind": "Opt-in CanonDex wrap initialization: kinematic audit and bounded matched-budget PPO run check",
+  "date": "2026-10-27",
+  "original_paper_environment": false,
+  "paper_method_deviation": "Additional object-independent teacher initialization; original PCA/action/score/reward pipeline retained",
+  "formal_training_started": false,
+  "learning_speedup_verified": false,
+  "protocol": {
+    "seed": 0,
+    "worlds": 237,
+    "updates_per_mode": 4,
+    "transitions_per_mode": 30336,
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "physical_gpu": 0,
+    "prepared_reset_worlds": 0,
+    "shared_gpu_time_not_a_throughput_comparison": true,
+    "configuration_diff_only_teacher_initialization": true,
+    "same_runtime_source_hashes": true,
+    "same_assets_hash": true,
+    "all_finite": true,
+    "candidate_settings": {
+      "mode": "canondex_wrap_v1",
+      "template": "configs/gestures/canondex_five_finger_wrap_v1.json",
+      "closure_fraction": 0.85,
+      "joint_margin_rad": 0.008726646259971648
+    },
+    "limited_budget_not_convergence_evaluation": true
+  },
+  "static_audit": {
+    "kind": "object-independent initial-mean and kinematic geometry audit",
+    "script_sha256": "3708e9e108c94a5c742feac29d230f145a6a878ce01c7d313a98619d479cf700",
+    "prior_sha256": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1",
+    "protocol": {
+      "seed": 0,
+      "common_noise_samples": 256,
+      "log_std": -0.5,
+      "command_path_seconds": 6,
+      "geometry_sample_dt": 0.01,
+      "physics_executed": false,
+      "ppo_updates": 0,
+      "learning_speedup_verified": false
+    },
+    "candidate_initialization": {
+      "mode": "canondex_wrap_v1",
+      "template_sha256": "7e452f098df5c3462fa2ead2024c8c5c1b4d032bbc16816afe89f3a0620079a4",
+      "source": {
+        "repository": "https://github.com/wangrp1997/CanonDex",
+        "commit": "8570fe22ae59b6ab3f6500556f950efd9a2061ef",
+        "path": "assets/gestures/boya/adaptations/five_finger_wrap.json",
+        "sha256": "a69364df33574e1de8f3f9e5045a150159e58338d44f4bb93cdb3d5d00a27724",
+        "upstream_pose_status": "simulation_initialization_user_approved",
+        "upstream_validation": {
+          "native_drive_ok": true,
+          "source_clearance_ok": true,
+          "source_clearance_m": 0.0005,
+          "max_drive_penetration_m": 0.0,
+          "terminal_max_error_rad": 8.344650268554688e-06,
+          "max_mimic_error_rad": 6.973743438720703e-06,
+          "human_review": "approved",
+          "grasp_success": "not tested"
+        }
+      },
+      "joint_names": [
+        "THJ4",
+        "THJ3",
+        "THJ2",
+        "THJ1",
+        "FFJ4",
+        "FFJ3",
+        "FFJ2",
+        "MFJ4",
+        "MFJ3",
+        "MFJ2",
+        "RFJ4",
+        "RFJ3",
+        "RFJ2",
+        "LFJ4",
+        "LFJ3",
+        "LFJ2"
+      ],
+      "source_template_angles_rad": [
+        0.12509698546362286,
+        -0.2501939709272457,
+        0.12509698546362286,
+        0.8756788982453599,
+        0.0,
+        0.8756788982453599,
+        0.8756788982453599,
+        0.0,
+        0.8256401040599108,
+        0.8756788982453599,
+        0.0,
+        0.7756013098744616,
+        0.8756788982453599,
+        0.0,
+        0.8756788982453599,
+        0.8756788982453599
+      ],
+      "closure_fraction": 0.85,
+      "desired_angles_rad": [
+        -0.006167562355920642,
+        -0.10016487528815876,
+        0.10633243764407943,
+        0.7443270635085559,
+        0.0,
+        0.7443270635085559,
+        0.7443270635085559,
+        0.0,
+        0.7017940884509242,
+        0.7443270635085559,
+        0.0,
+        0.6592611133932924,
+        0.7443270635085559,
+        0.0,
+        0.7443270635085559,
+        0.7443270635085559
+      ],
+      "decoder_target_rad": [
+        0.05261115193528457,
+        -0.07596413230280105,
+        0.008726646259971648,
+        1.425568689838379,
+        0.02962627742886185,
+        0.9130722001520276,
+        0.792227631348917,
+        0.011205324366603856,
+        0.6370362389645746,
+        0.817135109126394,
+        -0.04392376291743116,
+        0.5429204915927467,
+        0.8228786688241105,
+        -0.0234765418872488,
+        0.8268556194074143,
+        0.6714908369603143
+      ],
+      "initial_mean_after_pca_and_clip_rad": [
+        -0.016917256321666935,
+        -0.0937467840046869,
+        0.20675176965919226,
+        0.7434999396448991,
+        0.0026317419063211604,
+        0.7458989166794192,
+        0.730517807390936,
+        0.0007393082545904687,
+        0.6975315524655843,
+        0.7382745998818196,
+        0.0003028137357202719,
+        0.657451633353545,
+        0.7439091787749923,
+        0.0013962909712432678,
+        0.7429882971417657,
+        0.7431728158878168
+      ],
+      "template_max_error_rad": 0.10041933201511283,
+      "template_rmse_rad": 0.02562412119667578,
+      "decoder_margin_rad": 0.008726646259971648,
+      "scope": "initial finger mean only; independent trainable outputs and original score",
+      "learning_speedup_verified": false
+    },
+    "source_template_geometry": {
+      "samples": 1,
+      "over_2mm": 0,
+      "max_depth_m": 0.0,
+      "p95_depth_m": 0.0
+    },
+    "naive_full_template_after_pca_geometry": {
+      "samples": 1,
+      "over_2mm": 0,
+      "max_depth_m": 0.000637185184933882,
+      "p95_depth_m": 0.000637185184933882
+    },
+    "naive_max_joint_change_rad": 0.4049307228365843,
+    "rejected_full_compensation_geometry": {
+      "samples": 1,
+      "over_2mm": 1,
+      "max_depth_m": 0.003268521763015147,
+      "p95_depth_m": 0.003268521763015147
+    },
+    "results": {
+      "baseline": {
+        "initial_mean_angles_rad": [
+          -0.014520247122732338,
+          -0.16157598559038136,
+          0.6916467072448705,
+          0.43620380409787274,
+          -0.0389333656854141,
+          0.7355492582702129,
+          0.8403352963383571,
+          -0.0006332179094047201,
+          0.8343656965783355,
+          0.7547562657403271,
+          0.0428654343425162,
+          0.8152118901517968,
+          0.7223359532899225,
+          0.0016147350451453657,
+          0.8201434455795009,
+          0.7195125870668382
+        ],
+        "mean_pose_geometry": {
+          "samples": 1,
+          "over_2mm": 0,
+          "max_depth_m": 0.0,
+          "p95_depth_m": 0.0
+        },
+        "mean_target_command_path_geometry": {
+          "samples": 601,
+          "over_2mm": 0,
+          "max_depth_m": 0.0,
+          "p95_depth_m": 0.0
+        },
+        "sampled_targets_geometry": {
+          "samples": 256,
+          "over_2mm": 125,
+          "max_depth_m": 0.01706780372826083,
+          "p95_depth_m": 0.011363494387546635
+        },
+        "mean_raw_score": -0.05442587286233902,
+        "sampled_score_above_gamma_high": 6
+      },
+      "candidate": {
+        "initial_mean_angles_rad": [
+          -0.01691729193942669,
+          -0.09374674898163357,
+          0.20675175798190096,
+          0.7434998855291644,
+          0.0026317554697841555,
+          0.745898888825065,
+          0.730517805202666,
+          0.0007393336545895423,
+          0.6975315498829342,
+          0.7382745926882326,
+          0.0003028321264731404,
+          0.6574515702499294,
+          0.7439091749311906,
+          0.0013962982491067533,
+          0.7429882265851654,
+          0.74317282386485
+        ],
+        "mean_pose_geometry": {
+          "samples": 1,
+          "over_2mm": 0,
+          "max_depth_m": 0.0,
+          "p95_depth_m": 0.0
+        },
+        "mean_target_command_path_geometry": {
+          "samples": 601,
+          "over_2mm": 0,
+          "max_depth_m": 0.0,
+          "p95_depth_m": 0.0
+        },
+        "sampled_targets_geometry": {
+          "samples": 256,
+          "over_2mm": 92,
+          "max_depth_m": 0.014370014744296016,
+          "p95_depth_m": 0.010254139012394128
+        },
+        "mean_raw_score": -0.05442587286233902,
+        "sampled_score_above_gamma_high": 6
+      }
+    },
+    "preview_sha256": "e78ba5980e6889edeb566409df2702b52d11d3a5caf47890b7693efda802df95"
+  },
+  "pilots": {
+    "baseline": {
+      "directory": "runs/wrap_initialization_baseline_237_20261027_v1",
+      "stage": "finished",
+      "progress": {
+        "iterations": 4,
+        "transitions": 30336,
+        "episodes": 237,
+        "successful_episodes": 0,
+        "fallen_episodes": 1,
+        "unreachable_episodes": 0
+      },
+      "wall_seconds": 209.1801017689868,
+      "object_bank_models": 79,
+      "object_bank_variants": 237,
+      "completed_models": 75,
+      "completed_variants": 153,
+      "all_metrics_finite": true,
+      "mean_rollout_reward": 0.01776383238393464,
+      "mean_boundary_coverage": 0.21245384018402547,
+      "boundary_peaks": {
+        "boundary_finger_speed_max_rad_s": 1.6166213750839233,
+        "boundary_finger_overrun_max_deg": 6.247684478759766,
+        "boundary_mimic_error_max_rad": 0.0005805492401123047,
+        "boundary_wrist_speed_max_rad_s": 7.629268169403076,
+        "wrist_overrun_max_deg": 0.0,
+        "hold_fraction": 0.0,
+        "recovery_bad_engage_count": 0.0,
+        "recovery_bad_lift_count": 0.0
+      },
+      "initialization": {
+        "mode": "random_v1"
+      },
+      "file_sha256": {
+        "protocol.json": "91dcb12fa41dbef82b19504d9418a91fa4b9150fb9450c3799f342d6ba2c5c44",
+        "configuration.json": "318c41df5b5e9a62a7bb42b763c7611c09b457c4fd948e3f719ad0fe23ee229f",
+        "assets.json": "15b40e84e14c20ace93a81c7a107f5a332f58c76d3a8b30aa195e7e13b367f36",
+        "teacher_initialization.json": "bb8f1d6c22366adbbcc8db3107fb3d67f23a62a3172cb84747396ecf563144a1",
+        "metrics.jsonl": "1c5120f72cf2c23364a57181c7dc4ff5aacc795d122059d7022455aa6572c581",
+        "status.json": "5509bcbf815d1c453492644b643e6212b7d42be7d331aea1f3d9df46019440f1",
+        "per_variant_training_outcomes.json": "a65025af0119069cad8afd9b4adfecf1a46b6d39c29ebea97c1588a5675455c1",
+        "latest.pt": "4e1b1a81e4b6b632a25d3ef75d8e67131db4f99bd6300f5f7a7d234baf0b80c2"
+      }
+    },
+    "candidate": {
+      "directory": "runs/wrap_initialization_candidate_237_20261027_v1",
+      "stage": "finished",
+      "progress": {
+        "iterations": 4,
+        "transitions": 30336,
+        "episodes": 237,
+        "successful_episodes": 0,
+        "fallen_episodes": 1,
+        "unreachable_episodes": 0
+      },
+      "wall_seconds": 201.28346967400284,
+      "object_bank_models": 79,
+      "object_bank_variants": 237,
+      "completed_models": 75,
+      "completed_variants": 153,
+      "all_metrics_finite": true,
+      "mean_rollout_reward": 0.016235966304520844,
+      "mean_boundary_coverage": 0.19382910369313322,
+      "boundary_peaks": {
+        "boundary_finger_speed_max_rad_s": 1.781746506690979,
+        "boundary_finger_overrun_max_deg": 6.244330406188965,
+        "boundary_mimic_error_max_rad": 0.0004284381866455078,
+        "boundary_wrist_speed_max_rad_s": 6.410519123077393,
+        "wrist_overrun_max_deg": 0.0,
+        "hold_fraction": 0.0,
+        "recovery_bad_engage_count": 0.0,
+        "recovery_bad_lift_count": 0.0
+      },
+      "initialization": {
+        "mode": "canondex_wrap_v1",
+        "template_sha256": "7e452f098df5c3462fa2ead2024c8c5c1b4d032bbc16816afe89f3a0620079a4",
+        "source": {
+          "repository": "https://github.com/wangrp1997/CanonDex",
+          "commit": "8570fe22ae59b6ab3f6500556f950efd9a2061ef",
+          "path": "assets/gestures/boya/adaptations/five_finger_wrap.json",
+          "sha256": "a69364df33574e1de8f3f9e5045a150159e58338d44f4bb93cdb3d5d00a27724",
+          "upstream_pose_status": "simulation_initialization_user_approved",
+          "upstream_validation": {
+            "native_drive_ok": true,
+            "source_clearance_ok": true,
+            "source_clearance_m": 0.0005,
+            "max_drive_penetration_m": 0.0,
+            "terminal_max_error_rad": 8.344650268554688e-06,
+            "max_mimic_error_rad": 6.973743438720703e-06,
+            "human_review": "approved",
+            "grasp_success": "not tested"
+          }
+        },
+        "joint_names": [
+          "THJ4",
+          "THJ3",
+          "THJ2",
+          "THJ1",
+          "FFJ4",
+          "FFJ3",
+          "FFJ2",
+          "MFJ4",
+          "MFJ3",
+          "MFJ2",
+          "RFJ4",
+          "RFJ3",
+          "RFJ2",
+          "LFJ4",
+          "LFJ3",
+          "LFJ2"
+        ],
+        "source_template_angles_rad": [
+          0.12509698546362286,
+          -0.2501939709272457,
+          0.12509698546362286,
+          0.8756788982453599,
+          0.0,
+          0.8756788982453599,
+          0.8756788982453599,
+          0.0,
+          0.8256401040599108,
+          0.8756788982453599,
+          0.0,
+          0.7756013098744616,
+          0.8756788982453599,
+          0.0,
+          0.8756788982453599,
+          0.8756788982453599
+        ],
+        "closure_fraction": 0.85,
+        "desired_angles_rad": [
+          -0.006167562355920642,
+          -0.10016487528815876,
+          0.10633243764407943,
+          0.7443270635085559,
+          0.0,
+          0.7443270635085559,
+          0.7443270635085559,
+          0.0,
+          0.7017940884509242,
+          0.7443270635085559,
+          0.0,
+          0.6592611133932924,
+          0.7443270635085559,
+          0.0,
+          0.7443270635085559,
+          0.7443270635085559
+        ],
+        "decoder_target_rad": [
+          0.05261115193528457,
+          -0.07596413230280105,
+          0.008726646259971648,
+          1.425568689838379,
+          0.02962627742886185,
+          0.9130722001520276,
+          0.792227631348917,
+          0.011205324366603856,
+          0.6370362389645746,
+          0.817135109126394,
+          -0.04392376291743116,
+          0.5429204915927467,
+          0.8228786688241105,
+          -0.0234765418872488,
+          0.8268556194074143,
+          0.6714908369603143
+        ],
+        "initial_mean_after_pca_and_clip_rad": [
+          -0.016917256321666935,
+          -0.0937467840046869,
+          0.20675176965919226,
+          0.7434999396448991,
+          0.0026317419063211604,
+          0.7458989166794192,
+          0.730517807390936,
+          0.0007393082545904687,
+          0.6975315524655843,
+          0.7382745998818196,
+          0.0003028137357202719,
+          0.657451633353545,
+          0.7439091787749923,
+          0.0013962909712432678,
+          0.7429882971417657,
+          0.7431728158878168
+        ],
+        "template_max_error_rad": 0.10041933201511283,
+        "template_rmse_rad": 0.02562412119667578,
+        "decoder_margin_rad": 0.008726646259971648,
+        "scope": "initial finger mean only; independent trainable outputs and original score",
+        "learning_speedup_verified": false
+      },
+      "file_sha256": {
+        "protocol.json": "d7d13577755c847d2df6bbfa5d59ed4338f1d5396181aa14647a22b6bcad715f",
+        "configuration.json": "b8943b99a556db0a78eee23ae6bd3a7e74664da3509badb064631850da46a44e",
+        "assets.json": "15b40e84e14c20ace93a81c7a107f5a332f58c76d3a8b30aa195e7e13b367f36",
+        "teacher_initialization.json": "55a86b38eae15d7041c0f4ded58e9ddb52c1557eb71bb33d948faec0abbebb2c",
+        "metrics.jsonl": "df910e7751ce149c917980981d1e43929545643b9e315eb2587db4c72f3e25cc",
+        "status.json": "01ea8adbc903c35bc34d4576f85c7d99dd1b73599c4fa9d5f32977d9051427bd",
+        "per_variant_training_outcomes.json": "5f7d9bb4c589c107629df1ccda2e57b8f5861bd45b5a2b01aabe3df7bdfbc77d",
+        "latest.pt": "56329414ecc263be040d62df1bc7dcd1114e25bfcc66efde62416bc99ea153bb"
+      }
+    }
+  },
+  "validation": {
+    "full_cpu_cuda_tests": 279,
+    "warp_runtime_cast_warnings": 23,
+    "seconds": 412.43,
+    "full_test_log_sha256": "e61a0bfb43ec2795da5a329a56f7566384cdc4c2295754537e036a6dc6527ae6",
+    "ruff": "passed"
+  },
+  "file_sha256": {
+    "src/boya_blind_grasp/gesture_initialization.py": "651eff8a77edc008f9967d21b7d69d81950fb72b82ff9cd394c55d8b2ab16d2e",
+    "src/boya_blind_grasp/learning.py": "01b3e4718455c56fbbc417fd280e00899cc04260b7f06c206dc9f6acc1a3ba87",
+    "scripts/train_full_ycb.py": "0b8ba2d988a21cbc351a45788b73522270234a0a52b69b289d9e9f52cadc6a52",
+    "scripts/audit_wrap_initialization.py": "3708e9e108c94a5c742feac29d230f145a6a878ce01c7d313a98619d479cf700",
+    "configs/canondex_wrap_initialization_candidate.toml": "40802483749be9b46652d4e0f49cd6909e38876941274a430e1c4dcfacdb2474",
+    "configs/gestures/canondex_five_finger_wrap_v1.json": "7e452f098df5c3462fa2ead2024c8c5c1b4d032bbc16816afe89f3a0620079a4",
+    "docs/figures/canondex_wrap_initialization_2026-10-27.png": "e78ba5980e6889edeb566409df2702b52d11d3a5caf47890b7693efda802df95"
+  }
+}

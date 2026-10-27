@@ -57,9 +57,19 @@ def test_rotation_math_matches_mujoco_at_pi_and_nontrivial_euler():
         np.testing.assert_allclose(result.numpy(), axis * np.pi, atol=1e-12)
 
 
-def test_ppo_updates_and_online_dagger_executes_student_and_resets_teacher(object_bank, tmp_path):
+@pytest.mark.parametrize("gesture_initialization", [False, True])
+def test_ppo_updates_and_online_dagger_executes_student_and_resets_teacher(
+    object_bank, tmp_path, gesture_initialization
+):
     torch.set_num_threads(2)
     config = object_bank.config
+    if gesture_initialization:
+        config["teacher_initialization"] = {
+            "mode": "canondex_wrap_v1",
+            "template": "configs/gestures/canondex_five_finger_wrap_v1.json",
+            "closure_fraction": 0.85,
+            "joint_margin_rad": np.deg2rad(0.5),
+        }
     config["task"]["episode_seconds"] = 0.168  # Only a unit-test horizon.
     config["ppo"].update(rollout_steps=4, sequence_length=2, epochs=1, minibatch_worlds=1)
     config["dagger"].update(
@@ -80,6 +90,10 @@ def test_ppo_updates_and_online_dagger_executes_student_and_resets_teacher(objec
     )
     checkpoint = tmp_path / "teacher.pt"
     trainer.save(checkpoint)
+    saved = torch.load(checkpoint, weights_only=False)
+    assert saved["teacher_initialization"]["mode"] == (
+        "canondex_wrap_v1" if gesture_initialization else "random_v1"
+    )
     student = OnlineDAgger(env, checkpoint, seed=9)
     teacher_before = {key: value.clone() for key, value in student.teacher.state_dict().items()}
     original_step = env.step

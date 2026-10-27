@@ -14,6 +14,7 @@ from .collision_proxies import proxy_mode
 from .contact_model import normal_contact_profile
 from .episode_failure import FailureEnd
 from .finger_drive import FingerDrive
+from .gesture_initialization import initialize_teacher_fingers
 from .mesh_normals import polygon_normal_mode
 from .networks import Student, Teacher, decode_action, distillation_loss
 from .robot import FINGER_JOINTS, integrator_mode, mimic_constraint_mode
@@ -134,6 +135,9 @@ class TeacherPPO:
         torch.manual_seed(seed)
         self.teacher = Teacher(len(env.index.contact_bodies), self.config["initial_log_std"]).to(
             env.device
+        )
+        self.initialization = initialize_teacher_fingers(
+            self.teacher, env.finger_limits, env.config, env.prior
         )
         self.optimizer = torch.optim.Adam(
             self.teacher.parameters(), lr=self.config["learning_rate"]
@@ -298,6 +302,7 @@ class TeacherPPO:
         }} if self.finger_drive_pilot_updates else {})
         save_checkpoint(
             path, self.env, "teacher", self.teacher, self.optimizer, self.progress, self.seed,
+            teacher_initialization=self.initialization,
             **extra,
         )
 

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "canondex_five_finger_wrap_v1",
+  "joint_names": [
+    "THJ4",
+    "THJ3",
+    "THJ2",
+    "THJ1",
+    "FFJ4",
+    "FFJ3",
+    "FFJ2",
+    "MFJ4",
+    "MFJ3",
+    "MFJ2",
+    "RFJ4",
+    "RFJ3",
+    "RFJ2",
+    "LFJ4",
+    "LFJ3",
+    "LFJ2"
+  ],
+  "targets_rad": [
+    0.12509698546362286,
+    -0.2501939709272457,
+    0.12509698546362286,
+    0.8756788982453599,
+    0.0,
+    0.8756788982453599,
+    0.8756788982453599,
+    0.0,
+    0.8256401040599108,
+    0.8756788982453599,
+    0.0,
+    0.7756013098744616,
+    0.8756788982453599,
+    0.0,
+    0.8756788982453599,
+    0.8756788982453599
+  ],
+  "source": {
+    "repository": "https://github.com/wangrp1997/CanonDex",
+    "commit": "8570fe22ae59b6ab3f6500556f950efd9a2061ef",
+    "path": "assets/gestures/boya/adaptations/five_finger_wrap.json",
+    "sha256": "a69364df33574e1de8f3f9e5045a150159e58338d44f4bb93cdb3d5d00a27724",
+    "upstream_pose_status": "simulation_initialization_user_approved",
+    "upstream_validation": {
+      "native_drive_ok": true,
+      "source_clearance_ok": true,
+      "source_clearance_m": 0.0005,
+      "max_drive_penetration_m": 0.0,
+      "terminal_max_error_rad": 8.344650268554688e-06,
+      "max_mimic_error_rad": 6.973743438720703e-06,
+      "human_review": "approved",
+      "grasp_success": "not tested"
+    }
+  },
+  "scope": "Static 16-finger initialization only; wrists excluded, no object-grasp success claim; Boya adaptation beyond paper PCA."
+}
