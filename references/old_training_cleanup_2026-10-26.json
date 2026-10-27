@@ -1,0 +1,533 @@
+{
+  "requested_action": "User requested removal of the previous training checkpoints and data.",
+  "scope": "Previous four-hour teacher run and its frozen evaluation copy only.",
+  "created_local": "2026-10-26T23:53:56.432918+08:00",
+  "old_final_status": {
+    "pid": 3959809,
+    "stage": "finished",
+    "worlds": 4096,
+    "wall_seconds": 14452.585842205997,
+    "variants": 237,
+    "memory": {
+      "free_gib": 74.17486572265625,
+      "total_gib": 94.97064208984375,
+      "torch_allocated_gib": 0.4655027389526367,
+      "torch_reserved_gib": 2.46875,
+      "torch_peak_allocated_gib": 1.7019572257995605
+    },
+    "policy_steps": 1984,
+    "iteration": 62,
+    "latest_boundary_diagnostics": {
+      "reward_mean": 0.10245192050933838,
+      "coverage_mean": 1.2177734375,
+      "height_mean_m": 0.0018921169685199857,
+      "hold_fraction": 0.0,
+      "wrist_overrun_max_deg": 0.0,
+      "boundary_wrist_speed_max_rad_s": 2.822087526321411,
+      "boundary_mimic_error_max_rad": 0.0008769631385803223,
+      "boundary_constraints_max_per_world": 155.0
+    },
+    "progress": {
+      "iterations": 62,
+      "transitions": 8126464,
+      "episodes": 65536,
+      "successful_episodes": 1
+    },
+    "last_iteration_seconds": 78.41255560697755,
+    "reason": "run_budget_reached"
+  },
+  "old_status_written_local": "2026-10-26T20:58:35.116443+08:00",
+  "deleted_paths": [
+    "runs/warp_teacher_monitored_gpu0_20261026_v1",
+    "runs/failure_reset_20261026_v1/frozen_policy_evaluation"
+  ],
+  "files": [
+    {
+      "path": "runs/failure_reset_20261026_v1/frozen_policy_evaluation/checkpoint_progress.json",
+      "bytes": 98,
+      "sha256": "6fcc2ac6edc941bef2f22f37a73b285d21c721740ddffd2ec72a04309c4a93d0"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/frozen_policy_evaluation/evaluate.log",
+      "bytes": 6563,
+      "sha256": "6bac60b9d90eb44f6f44d89a3780782e2ed53c5969f01dfa19a8d219e9d61b42"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/frozen_policy_evaluation/frozen_teacher.pt",
+      "bytes": 8202577,
+      "sha256": "a9b9c4357e0557c2d7b9948a6e62609b307cde3e0950262b3a52035e5461a1a2"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/frozen_policy_evaluation/original_configuration.toml",
+      "bytes": 5481,
+      "sha256": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/frozen_policy_evaluation/result/assets.json",
+      "bytes": 4005,
+      "sha256": "478b6c6e6ce74e13aaab811b1c4a359555e9e8b0382425f7b58db689743a8b96"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/frozen_policy_evaluation/result/configuration.json",
+      "bytes": 4373,
+      "sha256": "be88cd0e65711d6c8cc14f6679db34ee968a1be2ceda5dc8416d7f3abd05d37f"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/frozen_policy_evaluation/result/evaluation.json",
+      "bytes": 11887,
+      "sha256": "8ed2c6fa17bdb4e8ac1ee50d6c5ce64912e4c302384bc78ce26a5a34f657101a"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/assets.json",
+      "bytes": 82726,
+      "sha256": "ce99a9ee4903c57ccd86ad0360942f3505e66512163656e3e4b378727ad574b8"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_all_tests.log",
+      "bytes": 3636,
+      "sha256": "c5311dd0cb874b3a08a103f9162fe04323a478397c0bfb10457dc0df81d0bdde"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_cuda_recheck.log",
+      "bytes": 2491,
+      "sha256": "02745b96e77b5df21c95b9eb6ee8709c0bf223de6cf91b6ed4bf0e06733f0465"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_final_targeted.log",
+      "bytes": 552,
+      "sha256": "ea3d25db6f040f76b53f06de0fa69d937363deaf28316884af0683132affe45f"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_final_tests.log",
+      "bytes": 3761,
+      "sha256": "cc29afa3db4240abbbeb009a41afef0bf37238be6bf86b4554600eae126d0cab"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_new_features_final.log",
+      "bytes": 99,
+      "sha256": "56cea2471fbcf8cbfbd86f822e703a8e58d2a356837420948a9f3b92d25b619f"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/boya_monitor_support_final_tests.log",
+      "bytes": 3615,
+      "sha256": "1f827fc11e8b3fca8aca101806eeef4fe1681acb0b14e15a0bb14cf0f8938e92"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/browser_live_video_check.json",
+      "bytes": 644,
+      "sha256": "3b40a50c3a256feeb526feff7dc4562c0ee6d9a31d0b8ac30e1850cf8de50727"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/browser_startup_check.json",
+      "bytes": 274,
+      "sha256": "160e1928e11943bafe69e758594c6ba84f950e4a5f1c4e309fb3a45d6dfbc745"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/browser_training_check.json",
+      "bytes": 385,
+      "sha256": "933f7dae9d0b18dbfb34c922007d486c4cdb87696cdd95fdb1080bddadd7d1a6"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/configuration.json",
+      "bytes": 4406,
+      "sha256": "93749eb6df6a2fea25ac0407c82c62fedb13ed0437f608d283f2e99b9a42ba80"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/dashboard.log",
+      "bytes": 1810,
+      "sha256": "19b1e9fb60993731ae512a54cc14103b770b12549eb5ddbda1f33f3737aab337"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/dashboard_first_video.png",
+      "bytes": 166578,
+      "sha256": "f52c7465c57aaaa2a3651297debdf8168c5467a7a41ba6b5fe68c7c6584e0f78"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/dashboard_mobile_startup.png",
+      "bytes": 252790,
+      "sha256": "269be5a98147f8520ecf5c3d18a01d30bece061fc8bc754171335ec4b19413a1"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/dashboard_startup.png",
+      "bytes": 251228,
+      "sha256": "d78182689831aa6c6e36b894d982cd7e9cd90dd7ab0c29cc4033e61eb63e5ffc"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/dashboard_training.png",
+      "bytes": 325935,
+      "sha256": "b7db00eec263a5409c346a5e1042d9f3b60e0f94d22e7991636d1820cecc56ee"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/default_identity_after_arm_candidate.json",
+      "bytes": 503,
+      "sha256": "2e3734724d0feacc3ac300412c7d34c6b00b111ef9ce38b04a10fb2908f42838"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/first_training_demo.mp4",
+      "bytes": 436992,
+      "sha256": "6c30cbfa523cccc2ed108cfa13e50d9d421faa0cf7f553bcd7b1b493015ddcef"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/first_training_video_card.png",
+      "bytes": 123961,
+      "sha256": "60af1aaa751404ef4871e86bbda7416b1e2761f1beb6b8df1ce4ef874aa4f3aa"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/latest.pt",
+      "bytes": 8202577,
+      "sha256": "bfb4eabadc1f9b933b8cceaa448d833a65045c358c606301c1d88a651fc55183"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/launcher.json",
+      "bytes": 1346,
+      "sha256": "82d0f6e4f1707f385b7bff89ae6e8b5f79e7c541eae9351ef70cf290853c9eaa"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/metrics.jsonl",
+      "bytes": 89367,
+      "sha256": "9f36e710818195a9042e8ed574f9480b3b01894a18d441cf90b3e3ed8315a709"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793005593884217957_periodic_u000000/clip.json",
+      "bytes": 17362,
+      "sha256": "986a47b22105fa34f0b7539758acc664d5e56fc798e664425632855665a45c18"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793005593884217957_periodic_u000000/motion.npz",
+      "bytes": 361321,
+      "sha256": "97a3e50bf7ac099ae6dcbaff8e69b9098cf3a9d9c1092328754922663e55bb8b"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793005593884217957_periodic_u000000/preview.jpg",
+      "bytes": 82919,
+      "sha256": "d92ef18939e257c8b37d3279abc70212269e03b87aae4e7eb84f3178c0b23592"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793005593884217957_periodic_u000000/video.mp4",
+      "bytes": 436992,
+      "sha256": "6c30cbfa523cccc2ed108cfa13e50d9d421faa0cf7f553bcd7b1b493015ddcef"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793006348645221865_manual_u000003/clip.json",
+      "bytes": 17369,
+      "sha256": "1cdcaee729168d4ad90163cb1b723a0467461cdf8f96f4d8cb1a6f912418589d"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793006348645221865_manual_u000003/motion.npz",
+      "bytes": 368600,
+      "sha256": "925fbadb33674515944daf9d2b011484bf99fad0e04b338a98730a57fe1bad1b"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793006348645221865_manual_u000003/preview.jpg",
+      "bytes": 83326,
+      "sha256": "aae734d40f62425f67c2a4d2d3fb496336e8eb7e7393ab9e83445e9150c122b7"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793006348645221865_manual_u000003/video.mp4",
+      "bytes": 433212,
+      "sha256": "d9e7e67842e5cf447b1a3d6cc54e04761b9e7684499fd7d37b6351e4fcfd08c2"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793011231690388694_periodic_u000028/clip.json",
+      "bytes": 17379,
+      "sha256": "38845349c120eb07674d91dec0779d9bbeb3beea770a997923c9457c317a35ed"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793011231690388694_periodic_u000028/motion.npz",
+      "bytes": 367438,
+      "sha256": "76528ed1806b25a9d375168c24d0a35b564d149df8a996e0fad2ec2caddc8c65"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793011231690388694_periodic_u000028/preview.jpg",
+      "bytes": 78966,
+      "sha256": "e3a97be40316283440743e2f4b4fe6efb6051cdde5970adb70016ce530db57f5"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793011231690388694_periodic_u000028/video.mp4",
+      "bytes": 358292,
+      "sha256": "3f6b498cbd91ee263ce284c1e0cf5e9f861e9d218f3d174212ee9a7fbdc1a4f9"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793017099314636640_periodic_u000053/clip.json",
+      "bytes": 17379,
+      "sha256": "eb2a69a0a296c7bca5502502a08d0a1620a9cc07330c1f563728224f86989092"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793017099314636640_periodic_u000053/motion.npz",
+      "bytes": 372938,
+      "sha256": "98f80b354e368145f2fa0922c482f77ae07e18641437a1bc30d04c777a8f8b99"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793017099314636640_periodic_u000053/preview.jpg",
+      "bytes": 83733,
+      "sha256": "888b3c5c7dd02a6d4fdce0c68e81fab409e4bd7e5be57e4ec39c5c3166bfcd8c"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/clips/1793017099314636640_periodic_u000053/video.mp4",
+      "bytes": 356436,
+      "sha256": "a3c05e81c84557721e3c9fd1a15ff084544fb9fa918a7bf1491989cef55e29ce"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/dashboard.json",
+      "bytes": 190,
+      "sha256": "f487515795e16a4a8b512b4a5b4c4493be085d64e9e394d1e386c15c5b8cfdbf"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/state.json",
+      "bytes": 429,
+      "sha256": "fe252b6bf7ac2ee3d00a2f67e798f36f0200851bd431f5c6af6be82c2777c5db"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/ui_revision.json",
+      "bytes": 527,
+      "sha256": "d25c7acafccf5ccce86ee563fe25484b33e2cb579e461acc8bfe5274cdba0694"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/ui_revision_01.json",
+      "bytes": 364,
+      "sha256": "4c07a6f3d967c2f35cd92e5661d047dfc235be4ad039398b7b3ea32975079b70"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/ui_revision_02.json",
+      "bytes": 442,
+      "sha256": "d65f0bd8eb37347eac84abd56d0b93c9e56e2534bc5d33c9ddd47b877dc197fa"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/monitor/ui_revision_03.json",
+      "bytes": 482,
+      "sha256": "3997a904a9177a464702f89d6e970b047c2228cb8f60a82fe7d71daa71852f1a"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/per_variant_training_outcomes.json",
+      "bytes": 26541,
+      "sha256": "a203dcfd9a5dd194eb911cbca4610803d9355ed659852ed67a57d98253cf1e09"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/protocol.json",
+      "bytes": 7219,
+      "sha256": "8265b6628175d5799c0d5e5a05dc549f42176efeba3cde33a4220089c873a1ad"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/assets/dashboard/training.html",
+      "bytes": 24083,
+      "sha256": "821fa308a01b3cac38ea6e8d0c66f7845dedb907693a1232e5541f9f26ffea24"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/configs/verified_support.toml",
+      "bytes": 5481,
+      "sha256": "5814487340684825649e644af326d45cd75c5615c9618cd115c003dc9e28bfb9"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/scripts/train_full_ycb.py",
+      "bytes": 18369,
+      "sha256": "5eb855676fe77a98d26cd9a7dd7535f9900e55262445ff69f6809279593c0ec4"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/__init__.py",
+      "bytes": 97,
+      "sha256": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/cli.py",
+      "bytes": 5176,
+      "sha256": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/collision_proxies.py",
+      "bytes": 7201,
+      "sha256": "7581d3d9bff8ac94a18eba327c4ae7c22dfd7c0322210e66020d804ad8e79372"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/contact_model.py",
+      "bytes": 1734,
+      "sha256": "e3a952ff41c4038891ced570be9b46b03c2578d877767c0112cac0d380c9c728"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/control.py",
+      "bytes": 9648,
+      "sha256": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/datasets.py",
+      "bytes": 12092,
+      "sha256": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/device_contacts.py",
+      "bytes": 9899,
+      "sha256": "95999c20ed5839a1f1b7d5470c3b4a9ab64fec3c9bf286bcfc1a3725bc4d6772"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/diagnostics.py",
+      "bytes": 11066,
+      "sha256": "30ea6a9d9d9bf3979dec6a521b24f47976a01faf00c9ea0f097f567965f85af6"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/env.py",
+      "bytes": 9240,
+      "sha256": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/graspxl.py",
+      "bytes": 4614,
+      "sha256": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/landmarks.py",
+      "bytes": 1845,
+      "sha256": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/learning.py",
+      "bytes": 23726,
+      "sha256": "98f93588824b2023c7bcc45dc53b0a6f45bcbabf6df88e973dacb1ea9fcfb594"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/mesh_audit.py",
+      "bytes": 3057,
+      "sha256": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/mesh_normals.py",
+      "bytes": 2918,
+      "sha256": "1ab19f472436eb4134ae054be9ef9b06f48d23e6fee9a376805c63d977af3500"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/networks.py",
+      "bytes": 3003,
+      "sha256": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/observations.py",
+      "bytes": 3833,
+      "sha256": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/prior.py",
+      "bytes": 12209,
+      "sha256": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/retargeting.py",
+      "bytes": 21344,
+      "sha256": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/retargeting_refinement.py",
+      "bytes": 5047,
+      "sha256": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/reward_audit.py",
+      "bytes": 10568,
+      "sha256": "13ad9e696a445b562c83a2f159e4cc568c9778ee65574ddc2bc11b17dd9d9a9d"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/robot.py",
+      "bytes": 6735,
+      "sha256": "23ad2bb5030b172ddb9f286e1b1a81f32499ed52b50230e6372ec2bceffc1eae"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/settling.py",
+      "bytes": 3563,
+      "sha256": "45de9ab0321a624555c1d05c62a1d1f8527e20b324c90c813098178f15eff74e"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/support_poses.py",
+      "bytes": 2668,
+      "sha256": "297680cfef8a13891ea8f0d5d6db13c83e915e3457b2ac4264abc81e1319bbf7"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/surfaces.py",
+      "bytes": 7171,
+      "sha256": "bdcf910fcdc57448987d6fdeff9db76f35a12731ea5239e254715ffb3306d855"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/task.py",
+      "bytes": 33508,
+      "sha256": "b8a45a664a536f502b0d03e2d0e13056e4e1e875dbe8a501de36bb6be9e00f1d"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/tensor_math.py",
+      "bytes": 4712,
+      "sha256": "a791f60fc51eb48ed1ef36b864ab25ebd4f91ab439f86485bcaf74fb4b531347"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/train.py",
+      "bytes": 9734,
+      "sha256": "fe05f7eabc3307c691a38228e6a955d0d9daa98d7b224343380061c3f3577104"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/training_capture.py",
+      "bytes": 10470,
+      "sha256": "9d8b0e015108a85e06ea3fd789229b3d832baa7cc0cc4544d8f550bd873abfaa"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/training_dashboard.py",
+      "bytes": 12456,
+      "sha256": "19588e6c3e86c4c16fafd2fbbc5db69c6366eaea0ca1901c61a9714be5335287"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/training_video.py",
+      "bytes": 8782,
+      "sha256": "ee1d1d4cdb0b0d9bab256631065fb9b4fd3036abfa9c215a96f212ed6aed59c2"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/video.py",
+      "bytes": 8428,
+      "sha256": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/visualization.py",
+      "bytes": 3147,
+      "sha256": "a11edd8196a12d0e02d9995750422522f14f323b41b9632e22543882b0130763"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/warp_backend.py",
+      "bytes": 4007,
+      "sha256": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/warp_collision.py",
+      "bytes": 14899,
+      "sha256": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/source_at_run/src/boya_blind_grasp/warp_task.py",
+      "bytes": 40018,
+      "sha256": "bdbff93fc3ca4a76749a10e7c9c85e92213b72ee63b41b821ab8193db5dc6c7e"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/status.json",
+      "bytes": 972,
+      "sha256": "a02d214554632bfaac0787d81a2daef4a0a84614c36bdcee25392fe498839547"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/stdout.log",
+      "bytes": 435930,
+      "sha256": "84ff3cda9ec8ec03f748e90b6b39883c8a739f3fce66b541cc77b0173b4a04cd"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/teacher_000025.pt",
+      "bytes": 8203377,
+      "sha256": "a8d7325aae01802b141b81bbf0f28deb403b8ff9590e42b56f4a8329b4d894bf"
+    },
+    {
+      "path": "runs/warp_teacher_monitored_gpu0_20261026_v1/teacher_000050.pt",
+      "bytes": 8203377,
+      "sha256": "caec987fb338bce0e745fb18931c6bbe1495817879094a051486d1213c17ba7b"
+    }
+  ],
+  "file_count": 96,
+  "bytes": 38900720,
+  "source_datasets_and_code_retained": true,
+  "historical_document_claims": "Historical hashes/results retained; removed runtime files are no longer locally replayable.",
+  "stage": "completed",
+  "completed_local": "2026-10-26T23:53:56.589767+08:00",
+  "old_dashboard_stopped": true
+}

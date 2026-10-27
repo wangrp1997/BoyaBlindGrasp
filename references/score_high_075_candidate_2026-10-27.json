@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-27",
+  "kind": "optional_higher_lift_threshold_candidate",
+  "base_config": "configs/verified_support.toml",
+  "candidate_config": "configs/score_high_075_candidate.toml",
+  "differences": [
+    "task.gamma_high"
+  ],
+  "gamma_low": 0.35,
+  "old_gamma_high": 0.65,
+  "candidate_gamma_high": 0.75,
+  "default_changed": false,
+  "new_training_started": false,
+  "benefit_verified": false,
+  "reason": "User observed premature/repeated lifting; higher threshold reduces switching opportunities but score is not a calibrated grasp-stability probability.",
+  "existing_run": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1",
+  "validation": "Both configurations load successfully; only task.gamma_high differs.",
+  "sha256": {
+    "configs/verified_support.toml": "008b2d42d0002bad222017a507517aa0c2482426cf2363d659cee075c0fe8fea",
+    "configs/score_high_075_candidate.toml": "dd94fddf4d58c4f474710cef85549afd2c82a1afcb0df3ccc0d83e2c3500d7f5"
+  },
+  "record_scope": "Creation-time candidate validation; subsequent full-scale experiment recorded separately.",
+  "subsequent_use": {
+    "run": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1",
+    "configuration_selected_for_experiment": true,
+    "benefit_verified": false,
+    "record": "references/full_training_start_2026-10-27.json"
+  }
+}

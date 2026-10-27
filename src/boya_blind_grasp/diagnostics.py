@@ -47,6 +47,12 @@ def task_arrays(env):
     )
     values["contacts.any"] = wp.to_torch(env.contacts.any)
     values["contacts.inner"] = wp.to_torch(env.contacts.inner)
+    pool = getattr(env, "_prepared_reset", None)
+    if pool is not None:
+        # Fresh queued episodes are part of future task state. Include the
+        # allocated buffer so restoring RNG/cursor cannot expose different draws.
+        values.update({f"prepared_reset.{key}": value
+                       for key, value in task_arrays(pool.source).items()})
     return values
 
 
@@ -64,6 +70,9 @@ class TaskSnapshot:
             "configuration": env.config,
             "assets": env.bank.metadata,
         }
+        pool = getattr(env, "_prepared_reset", None)
+        if pool is not None:
+            payload["prepared_reset_worlds"] = pool.worlds
         return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
     @classmethod

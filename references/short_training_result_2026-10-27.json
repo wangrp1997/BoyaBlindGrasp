@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-27",
+  "kind": "completed_short_diagnostic_training_analysis",
+  "run": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1",
+  "summary": {
+    "finished_local_from_file": "2026-10-27T00:12:53.184983+08:00",
+    "wall_seconds": 1042.3923207110493,
+    "reset_seconds": 815.5446070630569,
+    "reset_fraction_total": 0.7823777965926954,
+    "reset_fraction_iterations": 0.8290002173955797,
+    "total_iteration_seconds": 983.7688699590508,
+    "reset_calls": 25,
+    "reset_worlds": 1024,
+    "initial_reset_profile": {
+      "implementation": "cuda_graph_v1",
+      "capture_wall_seconds": 0.38642754399916157,
+      "settling_wall_seconds": 20.700723637011833,
+      "substeps_submitted": 6940,
+      "completion_check_interval": 10,
+      "acceptance_check_interval": 1
+    },
+    "lift_starts": 6838,
+    "progress": {
+      "iterations": 4,
+      "transitions": 131072,
+      "episodes": 1024,
+      "successful_episodes": 0,
+      "failed_episodes": 1024,
+      "fallen_episodes": 30,
+      "unreachable_episodes": 0
+    },
+    "time_limit_episodes": 994,
+    "variant_rows": 237,
+    "variants_with_completed_episodes": 233,
+    "object_types_with_completed_episodes": 79,
+    "boundary_depth_max_mm": {
+      "object_table": 0.2987086772918701,
+      "hand_table": 0.24023652076721191,
+      "hand_object": 1.1743443012237549,
+      "hand_self": 1.262022852897644
+    },
+    "boundary_wrist_speed_max_rad_s": 9.795072555541992,
+    "boundary_mimic_max_rad": 0.0009789466857910156,
+    "wrist_overrun_max_deg": 0.0,
+    "kl_range": [
+      0.006995915435254574,
+      0.008649550378322601
+    ],
+    "gradient_range": [
+      0.1910126954317093,
+      0.2569032907485962
+    ]
+  },
+  "interpretation": "Run finished normally; no learned grasp result; synchronous reset costs dominate.",
+  "production_code_changed": false,
+  "new_training_started": false,
+  "evidence_sha256": {
+    "docs/short_training_result_2026-10-27.md": "fbee007fa0fa7c2ce6c1d92291c7640112d5bc99312ff1fb0db1ddc2e82e65c2",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/analysis_summary_20261027.json": "5ea9b326c669eb57d88efe4b4a64ba0403cbfa057be9d25842aae0d86accb20a",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/configuration.json": "22a5a652689836af64f82fca5549f56f296f5e8291cbf8184c67da8664c86fa9",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/initial_reset_profile.json": "c57989e4aafda91ac58aa0141035ec3dfcc57c9ba32bcc23f4de8b276aa2c24a",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/latest.pt": "ce34ea164f14b0e1c7d9cddc81dcf7b8f81c4b55090d33a7972c066703d908c4",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/launcher.json": "e403cd634d001c37d54c5f41f268c216811a19d467ec89c2aecfc0b262e259d5",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/metrics.jsonl": "ec502c2cb4adcdb5d4605cacfb445ae3e67ea99a119228b357f40f35554b6a2f",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/clips/1793030189392688114_periodic_u000000/clip.json": "09ed5d41136ab2b30739f76adf07544ffe0efeb4617ef2f248e0dd555c3a3d76",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/clips/1793030189392688114_periodic_u000000/motion.npz": "f354849842639cb9547ce8b1695181312ad9a047b970ed8a9a945f484a845efb",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/clips/1793030189392688114_periodic_u000000/preview.jpg": "a6440c0c87c3884aa9492312db8813f5680f49b3bb99775b53bf9a42113fcc10",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/clips/1793030189392688114_periodic_u000000/video.mp4": "ee1c94e56c2a7c85b36a0a1e8709de8f4c2ea6bfb79309edcd1a2ac3e982886b",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/per_variant_training_outcomes.json": "8cdb001b8b6d4d3e293f8c7316cc84bae8d12346c4ce776c043d83efc86caeca",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/protocol.json": "2c3b008444f29ee0db5ea1d215986087a4aa6284343d6754572b577bdb452eab",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/status.json": "5ef850e114df92bc1c524cda977f571b7463e4d1179334dd1568b07672cfab95",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/stdout.log": "d24245d544559fc713c6f92a72539ae3cd9a439ac7b8bf671adf0f8f338ed663",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/video_contact_sheet.jpg": "acfa4da878eb2f2a6fd392dd09e794759e9c575fca38270a8c32fe9c6c0eeeec",
+    "src/boya_blind_grasp/learning.py": "b9f5750ac4217f8746928a8c44668731f3e8dae4c9438b536bdfe5dd1596d4e0",
+    "src/boya_blind_grasp/reset_graph.py": "47588d7a1b31fbba3240b21b0026c20e0d5ef74018a01f1352fa7e18e8b93416",
+    "src/boya_blind_grasp/warp_task.py": "2488258a2866970ce6aec840255cb808013364263a013b2c1083a1a6da6a734d"
+  }
+}

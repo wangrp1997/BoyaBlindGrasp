@@ -59,10 +59,12 @@ class _PalmPlanner:
 class WarpTask:
     def __init__(
         self, bank, worlds=8, *, device="cuda:0", seed=0, evaluation=False, capture_physics=True,
-        capture_reset=None,
+        capture_reset=None, compact_reset=True, prepared_reset_worlds=0,
     ):
         if worlds < 1:
             raise ValueError("Positive number of worlds required")
+        if prepared_reset_worlds < 0:
+            raise ValueError("Prepared reset world count must be nonnegative")
         self.bank, self.config = bank, bank.config
         self.task, self.randomization = self.config["task"], self.config["randomization"]
         self.worlds, self.device, self.evaluation = worlds, torch.device(device), evaluation
@@ -197,6 +199,9 @@ class WarpTask:
         self.capture_physics, self.physics_graph = capture_physics, None
         self.capture_reset = capture_physics if capture_reset is None else bool(capture_reset)
         self._reset_graph = self._reset_graph_key = None
+        self.compact_reset = bool(compact_reset)
+        self._compact_resets = {}
+        self._compact_reset_key = None
         self.last_reset_profile = None
         self.wrist_trace = None
         self.phase = torch.zeros(worlds, dtype=torch.bool, device=self.device)
@@ -246,6 +251,14 @@ class WarpTask:
             self.failure_reason = torch.zeros_like(self.failure_pending)
             self.failure_floor_contact = torch.zeros(worlds, dtype=torch.int32, device=self.device)
 
+        self._prepared_reset = None
+        if prepared_reset_worlds:
+            from .prepared_reset import PreparedReset
+
+            if evaluation:
+                raise ValueError("Prepared reset sampling is for randomized training only")
+            self._prepared_reset = PreparedReset(self, prepared_reset_worlds)
+
     def tensor(self, value, dtype=torch.float32):
         return torch.as_tensor(np.array(value, copy=True), dtype=dtype, device=self.device)
 
@@ -276,6 +289,9 @@ class WarpTask:
             raise ValueError("Reset mask must have one entry per world")
         if not bool(mask.any()):
             return self.observations()
+        if (self._prepared_reset is not None and variant is None and randomize
+                and not self.evaluation):
+            return self._prepared_reset.run(mask)
         self.last_reset_profile = None
         if self.reset_ready is not None:
             self.reset_ready.masked_fill_(mask, False)
@@ -481,6 +497,21 @@ class WarpTask:
 
             # Settings and diagnostic step hooks may change between resets.
             key = (settings, table, table_top, self.task["physics_dt"], self.physics.step)
+            count = int(mask.sum())
+            if self.compact_reset and count <= self.worlds // 4:
+                from .compact_reset import CompactReset
+
+                if self._compact_reset_key != key:
+                    self._compact_resets.clear()
+                    self._compact_reset_key = key
+                # Fourfold buckets bound allocation/capture costs and padding.
+                size = 1
+                while size < count:
+                    size *= 4
+                if size not in self._compact_resets:
+                    self._compact_resets[size] = CompactReset(
+                        self, size, settings, table, table_top, accepted_state)
+                return self._compact_resets[size].run(mask, accepted_state)
             if self._reset_graph_key != key:
                 self._reset_graph = ResetGraph(self, settings, table, table_top, accepted_state)
                 self._reset_graph_key = key

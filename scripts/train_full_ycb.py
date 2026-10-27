@@ -62,6 +62,8 @@ def main():
         choices=("measured", "command", "bounded", "command_margin"),
         help="Override the palm reference in the reproduction config",
     )
+    parser.add_argument("--prepared-reset-worlds", type=int, default=None,
+                        help="Fresh strict reset buffer size; default matches worlds; 0 disables")
     parser.add_argument("--trace-wrist", action="store_true")
     parser.add_argument("--monitor-video", action="store_true",
                         help="Capture small periodic/on-demand actual training clips")
@@ -71,6 +73,9 @@ def main():
     args = parser.parse_args()
     if args.worlds < 1 or args.iterations < 1 or args.max_hours <= 0:
         parser.error("Positive world count, iterations and time budget required")
+    reset_worlds = args.worlds if args.prepared_reset_worlds is None else args.prepared_reset_worlds
+    if reset_worlds < 0 or (reset_worlds and reset_worlds < args.worlds):
+        parser.error("Prepared reset buffer must be 0 or at least the training world count")
     if args.monitor_video and args.trace_wrist:
         parser.error("Video monitoring and the full force trace use different graph observers")
     if not (1 <= args.video_keep <= 32 and 0 < args.video_seconds <= 15
@@ -141,6 +146,13 @@ def main():
                 "actual speed, mimic error and forces"
             ),
             "capture_before_each_policy_step": args.capture_failure_snapshot,
+            "reset_execution": {
+                "implementation": "prepared_reset_v1" if reset_worlds else "immediate_reset",
+                "buffer_worlds": reset_worlds,
+                "sample_reuse": False,
+                "fixed_seed_sequence_matches_immediate_reset": not bool(reset_worlds),
+                "strict_acceptance_unchanged": True,
+            },
             "palm_ik_reference": palm_reference,
             "arm_reach_mode": config["task"].get("arm_reach_mode", "initial_estimate"),
             "arm_tracking_is_paper_training": False,
@@ -163,7 +175,8 @@ def main():
         }
         write_json(args.output / "protocol.json", protocol)
         set_status("allocating_4096_world_physics", variants=len(bank.variants))
-        env = WarpTask(bank, worlds=args.worlds, device=args.device, seed=args.seed)
+        env = WarpTask(bank, worlds=args.worlds, device=args.device, seed=args.seed,
+                       prepared_reset_worlds=reset_worlds)
         set_status("initializing_teacher_and_reset", memory=memory(env.device))
         trainer = TeacherPPO(env, seed=args.seed)
         write_json(args.output / "initial_reset_profile.json",
@@ -197,6 +210,11 @@ def main():
             "boundary_wrist_speed_max_rad_s",
             "boundary_mimic_error_max_rad",
             "boundary_constraints_max_per_world",
+            "score_mean",
+            "score_high_fraction",
+            "engaged_fraction",
+            "lift_phase_fraction",
+            "lift_starts_per_policy_step",
         )
         original_step = env.step
         diagnostics = []
@@ -215,6 +233,7 @@ def main():
             last_action = action.detach().clone()
             if recorder is not None:
                 recorder.before_step(trainer.progress)
+            previous_phase = env.phase.clone()
             result = original_step(action)
             if recorder is not None:
                 recorder.after_step(trainer.progress)
@@ -246,6 +265,11 @@ def main():
                         env.qvel[:, wrist_dofs].abs().max(),
                         mimic.max(),
                         wp.to_torch(env.physics.data.nefc).max().float(),
+                        action[:, -1].mean(),
+                        (action[:, -1] > env.task["gamma_high"]).float().mean(),
+                        info["engaged"].float().mean(),
+                        info["phase"].float().mean(),
+                        (~previous_phase & info["phase"]).float().sum(),
                     )
                 )
                 .cpu()
@@ -279,11 +303,15 @@ def main():
             reset_started = time.monotonic()
             result = original_reset(*reset_args, **reset_kwargs)
             mask = reset_args[0] if reset_args else reset_kwargs.get("mask")
-            reset_diagnostics.append({
+            row = {
                 "seconds": time.monotonic() - reset_started,
                 "worlds": int(mask.sum()) if mask is not None else env.worlds,
                 "profile": env.last_reset_profile or {},
-            })
+                "policy_steps": step_count,
+            }
+            reset_diagnostics.append(row)
+            with (args.output / "reset_metrics.jsonl").open("a") as reset_log:
+                reset_log.write(json.dumps(row) + "\n")
             set_status("collecting", progress=asdict(trainer.progress))
             return result
 
@@ -312,6 +340,8 @@ def main():
                         zip(diagnostic_names, sampled.max(0).tolist())
                     ),
                     "memory": memory(env.device),
+                    "lift_starts": int(sampled[:, diagnostic_names.index(
+                        "lift_starts_per_policy_step")].sum()),
                     "reset_calls": len(reset_diagnostics),
                     "reset_worlds": sum(row["worlds"] for row in reset_diagnostics),
                     "reset_wall_seconds": sum(row["seconds"] for row in reset_diagnostics),
