@@ -215,6 +215,8 @@ def main():
             "engaged_fraction",
             "lift_phase_fraction",
             "lift_starts_per_policy_step",
+            "active_palm_goal_error_max_m",
+            "object_estimate_error_max_m",
         )
         original_step = env.step
         diagnostics = []
@@ -232,7 +234,7 @@ def main():
                 before_step = TaskSnapshot.capture(env)
             last_action = action.detach().clone()
             if recorder is not None:
-                recorder.before_step(trainer.progress)
+                recorder.before_step(trainer.progress, action=action)
             previous_phase = env.phase.clone()
             result = original_step(action)
             if recorder is not None:
@@ -270,6 +272,9 @@ def main():
                         info["engaged"].float().mean(),
                         info["phase"].float().mean(),
                         (~previous_phase & info["phase"]).float().sum(),
+                        torch.linalg.vector_norm(env.site_position - env.active_goal, dim=-1).max(),
+                        torch.linalg.vector_norm(
+                            env.object_position - env.object_estimate, dim=-1).max(),
                     )
                 )
                 .cpu()

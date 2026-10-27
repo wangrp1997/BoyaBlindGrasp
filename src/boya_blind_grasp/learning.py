@@ -412,6 +412,11 @@ def save_checkpoint(path, env, kind, model, optimizer, progress, seed, **extra):
 def load_checkpoint(path, env, *, require_same_assets=True):
     # Checkpoints are locally generated training artifacts; never load unknown pickles.
     checkpoint = torch.load(path, map_location=env.device, weights_only=False)
+    transition = ("gamma_low", "gamma_high", "engage_distance", "object_in_palm")
+    if any(checkpoint["configuration"]["task"].get(key) != env.config["task"].get(key)
+           for key in transition):
+        raise ValueError(
+            "Checkpoint grasp transition or palm offset settings differ from current task")
     if (FailureEnd.from_task(checkpoint["configuration"]["task"]).metadata()
             != FailureEnd.from_task(env.config["task"]).metadata()
             or checkpoint["assets"].get("failure_end") != env.bank.metadata.get("failure_end")):

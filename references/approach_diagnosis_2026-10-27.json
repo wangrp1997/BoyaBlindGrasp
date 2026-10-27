@@ -1,0 +1,1637 @@
+{
+  "date": "2026-10-27",
+  "kind": "approach_target_and_engagement_diagnosis",
+  "original_paper_environment": false,
+  "user_choice": "Prioritize reliable approach: enable current object-position tracking and nearer engagement; label explicitly as a Boya arm adaptation.",
+  "old_run": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1",
+  "old_run_final_status": {
+    "pid": 1299797,
+    "stage": "finished",
+    "worlds": 4096,
+    "wall_seconds": 2331.855221173959,
+    "variants": 237,
+    "memory": {
+      "free_gib": 45.945556640625,
+      "total_gib": 94.97064208984375,
+      "torch_allocated_gib": 0.5166034698486328,
+      "torch_reserved_gib": 2.408203125,
+      "torch_peak_allocated_gib": 2.2965593338012695
+    },
+    "policy_steps": 896,
+    "iteration": 28,
+    "latest_boundary_diagnostics": {
+      "reward_mean": 0.06353780627250671,
+      "coverage_mean": 0.75634765625,
+      "height_mean_m": 0.0016856390284374356,
+      "hold_fraction": 0.0,
+      "wrist_overrun_max_deg": 0.0,
+      "boundary_wrist_speed_max_rad_s": 5.209392547607422,
+      "boundary_mimic_error_max_rad": 0.0009330511093139648,
+      "boundary_constraints_max_per_world": 150.0,
+      "score_mean": 0.4382804036140442,
+      "score_high_fraction": 0.00146484375,
+      "engaged_fraction": 0.94970703125,
+      "lift_phase_fraction": 0.00927734375,
+      "lift_starts_per_policy_step": 6.0
+    },
+    "progress": {
+      "iterations": 28,
+      "transitions": 3670016,
+      "episodes": 29002,
+      "successful_episodes": 0,
+      "failed_episodes": 29002,
+      "fallen_episodes": 2029,
+      "unreachable_episodes": 0
+    },
+    "last_iteration_seconds": 76.99524144502357,
+    "reason": "stop_requested"
+  },
+  "old_recorded_geometry": {
+    "source": "runs/recorded_reach_check_20261027_v1",
+    "banana": [
+      {
+        "clip": "1793069507122521460_periodic_u000010",
+        "slot": 1,
+        "world": 93,
+        "object_id": "011_banana",
+        "scale": 0.8,
+        "first_frame": 0,
+        "last_frame": 120,
+        "elapsed_range": [
+          6.720005989074707,
+          10.079999336242675
+        ],
+        "object_start": [
+          0.3231116831302643,
+          0.11703316122293472,
+          0.6142733097076416
+        ],
+        "object_end": [
+          0.3250860869884491,
+          0.12007862329483032,
+          0.6141941547393799
+        ],
+        "object_displacement_mm": 3.630340939301739,
+        "palm_object_min_mm": 219.0419526591115,
+        "surface_gap_min_mm": 4.523779773015585,
+        "surface_gap_start_mm": 37.13349984185783,
+        "surface_gap_end_mm": 7.650350436356926,
+        "engaged_frames": 121,
+        "lift_frames": 16,
+        "first_engaged_surface_gap_mm": 37.13349984185783,
+        "first_engaged_palm_distance_mm": 250.26092640248132
+      }
+    ],
+    "first_clip_objects": [
+      {
+        "clip": "1793068716320532768_periodic_u000000",
+        "slot": 0,
+        "world": 32,
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "first_frame": 0,
+        "last_frame": 288,
+        "elapsed_range": [
+          0.0,
+          8.064007648468017
+        ],
+        "object_start": [
+          0.2511627674102783,
+          0.12947812676429749,
+          0.6462123990058899
+        ],
+        "object_end": [
+          0.2545855939388275,
+          0.13829560577869415,
+          0.6461743116378784
+        ],
+        "object_displacement_mm": 9.458600756003385,
+        "palm_object_min_mm": 162.31784655347772,
+        "surface_gap_min_mm": -0.0746430766482777,
+        "surface_gap_start_mm": 351.13109628512825,
+        "surface_gap_end_mm": -0.053430472489749574,
+        "engaged_frames": 213,
+        "lift_frames": 48,
+        "first_engaged_surface_gap_mm": 68.20817570328813,
+        "first_engaged_palm_distance_mm": 267.1969066550701
+      },
+      {
+        "clip": "1793068716320532768_periodic_u000000",
+        "slot": 1,
+        "world": 93,
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "first_frame": 0,
+        "last_frame": 288,
+        "elapsed_range": [
+          0.0,
+          8.064007648468017
+        ],
+        "object_start": [
+          0.23038330674171448,
+          0.13158433139324188,
+          0.6334125995635986
+        ],
+        "object_end": [
+          0.14525723457336426,
+          0.10330147296190262,
+          0.6377414464950562
+        ],
+        "object_displacement_mm": 89.80594167210953,
+        "palm_object_min_mm": 81.53093972374239,
+        "surface_gap_min_mm": -0.46001750505553535,
+        "surface_gap_start_mm": 392.60191883021247,
+        "surface_gap_end_mm": 2.82559061741041,
+        "engaged_frames": 213,
+        "lift_frames": 30,
+        "first_engaged_surface_gap_mm": 85.19627402952524,
+        "first_engaged_palm_distance_mm": 264.5951776770345
+      },
+      {
+        "clip": "1793068716320532768_periodic_u000000",
+        "slot": 2,
+        "world": 1088,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "first_frame": 0,
+        "last_frame": 288,
+        "elapsed_range": [
+          0.0,
+          8.064007648468017
+        ],
+        "object_start": [
+          0.2316821664571762,
+          0.14011403918266296,
+          0.6382402181625366
+        ],
+        "object_end": [
+          0.26293542981147766,
+          0.10618769377470016,
+          0.6444912552833557
+        ],
+        "object_displacement_mm": 46.54931630131187,
+        "palm_object_min_mm": 175.35800837837408,
+        "surface_gap_min_mm": -0.48214382160748986,
+        "surface_gap_start_mm": 372.87201534599865,
+        "surface_gap_end_mm": -0.058701682404507946,
+        "engaged_frames": 213,
+        "lift_frames": 66,
+        "first_engaged_surface_gap_mm": 71.30314541112206,
+        "first_engaged_palm_distance_mm": 268.2394051342164
+      },
+      {
+        "clip": "1793068716320532768_periodic_u000000",
+        "slot": 3,
+        "world": 447,
+        "object_id": "072-b_toy_airplane",
+        "scale": 1.0,
+        "first_frame": 0,
+        "last_frame": 288,
+        "elapsed_range": [
+          0.0,
+          8.064007648468017
+        ],
+        "object_start": [
+          0.2237659990787506,
+          0.14210256934165955,
+          0.6255234479904175
+        ],
+        "object_end": [
+          0.16372674703598022,
+          0.14873112738132477,
+          0.6255233287811279
+        ],
+        "object_displacement_mm": 60.40405257559073,
+        "palm_object_min_mm": 138.84366089200216,
+        "surface_gap_min_mm": -0.12776680917289215,
+        "surface_gap_start_mm": 395.57585610636755,
+        "surface_gap_end_mm": 27.672624223564032,
+        "engaged_frames": 212,
+        "lift_frames": 27,
+        "first_engaged_surface_gap_mm": 101.30596222357576,
+        "first_engaged_palm_distance_mm": 267.9125119328858
+      }
+    ],
+    "initial_target_not_saved": true,
+    "banana_segment_starts_mid_episode_not_first_engagement": true
+  },
+  "paired_dynamics": {
+    "scope": "Paired ordinary dynamics, open fingers and low score; no learned-grasp or paper-environment claim.",
+    "worlds": 15,
+    "results": [
+      {
+        "kind": "nominal",
+        "branch": "base",
+        "steps": 72,
+        "failure": null,
+        "variants": [
+          {
+            "object_id": "011_banana",
+            "scale": 0.8,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.26762855052948,
+            "final_target_error_m": 0.0009478953434154391,
+            "final_current_object_target_error_m": 0.00168633705470711,
+            "final_object": [
+              0.24923673272132874,
+              0.14872395992279053,
+              0.614395797252655
+            ],
+            "first_engage_surface_gap_m": 0.10964698047939578,
+            "last_surface_gap_m": -2.7099986008212818e-06
+          },
+          {
+            "object_id": "011_banana",
+            "scale": 1.0,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.26492762565612793,
+            "final_target_error_m": 0.0008241677423939109,
+            "final_current_object_target_error_m": 0.0008207294740714133,
+            "final_object": [
+              0.24995636940002441,
+              0.1499258130788803,
+              0.6177430152893066
+            ],
+            "first_engage_surface_gap_m": 0.09571511929402321,
+            "last_surface_gap_m": 0.011456647202312861
+          },
+          {
+            "object_id": "011_banana",
+            "scale": 1.2,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.2623194456100464,
+            "final_target_error_m": 0.0008120984421111643,
+            "final_current_object_target_error_m": 0.0008075387449935079,
+            "final_object": [
+              0.25003188848495483,
+              0.1499815285205841,
+              0.6212921142578125
+            ],
+            "first_engage_surface_gap_m": 0.10861048654932261,
+            "last_surface_gap_m": 0.0004016829205013974
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 0.8,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.2621428370475769,
+            "final_target_error_m": 0.0007596975192427635,
+            "final_current_object_target_error_m": 0.0007596975192427635,
+            "final_object": [
+              0.24996450543403625,
+              0.1500428169965744,
+              0.6369696855545044
+            ],
+            "first_engage_surface_gap_m": 0.08222753122360285,
+            "last_surface_gap_m": 0.01124935398115192
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 1.0,
+            "first_engage_seconds": 2.184,
+            "first_engage_palm_distance_m": 0.2668638229370117,
+            "final_target_error_m": 0.0007254960364662111,
+            "final_current_object_target_error_m": 0.002289303345605731,
+            "final_object": [
+              0.2522474229335785,
+              0.149719700217247,
+              0.6462127566337585
+            ],
+            "first_engage_surface_gap_m": 0.08222655803235003,
+            "last_surface_gap_m": -4.666777514467238e-07
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 1.2,
+            "first_engage_seconds": 2.184,
+            "first_engage_palm_distance_m": 0.26017361879348755,
+            "final_target_error_m": 0.009908624924719334,
+            "final_current_object_target_error_m": 0.009478280320763588,
+            "final_object": [
+              0.25583943724632263,
+              0.15128976106643677,
+              0.6554659605026245
+            ],
+            "first_engage_surface_gap_m": 0.05611071185715529,
+            "last_surface_gap_m": -2.1691515797984652e-05
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 0.8,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.26967474818229675,
+            "final_target_error_m": 0.0007926188409328461,
+            "final_current_object_target_error_m": 0.0007926409016363323,
+            "final_object": [
+              0.2500378489494324,
+              0.1499774307012558,
+              0.6267297863960266
+            ],
+            "first_engage_surface_gap_m": 0.10056137935369641,
+            "last_surface_gap_m": 0.023028925413307377
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 1.0,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.26476186513900757,
+            "final_target_error_m": 0.0007705477764829993,
+            "final_current_object_target_error_m": 0.0007705477764829993,
+            "final_object": [
+              0.24998609721660614,
+              0.1500398963689804,
+              0.6334125995635986
+            ],
+            "first_engage_surface_gap_m": 0.08702258856632232,
+            "last_surface_gap_m": 0.014942392691796208
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 1.2,
+            "first_engage_seconds": 2.184,
+            "first_engage_palm_distance_m": 0.26845189929008484,
+            "final_target_error_m": 0.0007402917835861444,
+            "final_current_object_target_error_m": 0.000799747125711292,
+            "final_object": [
+              0.24997881054878235,
+              0.15032963454723358,
+              0.6440503001213074
+            ],
+            "first_engage_surface_gap_m": 0.08183518815816967,
+            "last_surface_gap_m": 0.007471978267949124
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 0.8,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.2633867859840393,
+            "final_target_error_m": 0.0007639088435098529,
+            "final_current_object_target_error_m": 0.0007639088435098529,
+            "final_object": [
+              0.2499859631061554,
+              0.1500035524368286,
+              0.635272204875946
+            ],
+            "first_engage_surface_gap_m": 0.08509757417614172,
+            "last_surface_gap_m": 0.01709391772966015
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 1.0,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.26122522354125977,
+            "final_target_error_m": 0.0007556097698397934,
+            "final_current_object_target_error_m": 0.00133921776432544,
+            "final_object": [
+              0.25112438201904297,
+              0.15020424127578735,
+              0.6382402181625366
+            ],
+            "first_engage_surface_gap_m": 0.06368222881759511,
+            "last_surface_gap_m": 0.001067257635189668
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 1.2,
+            "first_engage_seconds": 2.184,
+            "first_engage_palm_distance_m": 0.2620090842247009,
+            "final_target_error_m": 0.0008938355604186654,
+            "final_current_object_target_error_m": 0.004575467202812433,
+            "final_object": [
+              0.24962681531906128,
+              0.15420399606227875,
+              0.652912974357605
+            ],
+            "first_engage_surface_gap_m": 0.0632789069817089,
+            "last_surface_gap_m": -2.6265020688862007e-06
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 0.8,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.26296669244766235,
+            "final_target_error_m": 0.0008392640738748014,
+            "final_current_object_target_error_m": 0.0008707325323484838,
+            "final_object": [
+              0.25038304924964905,
+              0.14973129332065582,
+              0.6204178929328918
+            ],
+            "first_engage_surface_gap_m": 0.0907828710481312,
+            "last_surface_gap_m": -5.557513003868953e-07
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 1.0,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.2591693103313446,
+            "final_target_error_m": 0.007302477024495602,
+            "final_current_object_target_error_m": 0.03531237691640854,
+            "final_object": [
+              0.2810586988925934,
+              0.17272725701332092,
+              0.637721598148346
+            ],
+            "first_engage_surface_gap_m": 0.08867580907719368,
+            "last_surface_gap_m": -4.199918498137717e-05
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 1.2,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.2668086588382721,
+            "final_target_error_m": 0.0013262733118608594,
+            "final_current_object_target_error_m": 0.0013360269367694855,
+            "final_object": [
+              0.2499883472919464,
+              0.14989231526851654,
+              0.6306271553039551
+            ],
+            "first_engage_surface_gap_m": 0.0967780535254102,
+            "last_surface_gap_m": -6.236417419224472e-06
+          }
+        ],
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "kind": "nominal",
+        "branch": "candidate",
+        "steps": 72,
+        "failure": null,
+        "variants": [
+          {
+            "object_id": "011_banana",
+            "scale": 0.8,
+            "first_engage_seconds": 2.9400000000000004,
+            "first_engage_palm_distance_m": 0.19033218920230865,
+            "final_target_error_m": 0.0009589826222509146,
+            "final_current_object_target_error_m": 0.0009691694285720587,
+            "final_object": [
+              0.24881611764431,
+              0.14816933870315552,
+              0.6145153045654297
+            ],
+            "first_engage_surface_gap_m": 0.031879630708925105,
+            "last_surface_gap_m": -4.4025003801041045e-06
+          },
+          {
+            "object_id": "011_banana",
+            "scale": 1.0,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.19840176403522491,
+            "final_target_error_m": 0.0008268703240901232,
+            "final_current_object_target_error_m": 0.0008268172387033701,
+            "final_object": [
+              0.24995647370815277,
+              0.14992491900920868,
+              0.6177430748939514
+            ],
+            "first_engage_surface_gap_m": 0.04960025054406865,
+            "last_surface_gap_m": 0.011432715568188635
+          },
+          {
+            "object_id": "011_banana",
+            "scale": 1.2,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.19590473175048828,
+            "final_target_error_m": 0.0008082747226580977,
+            "final_current_object_target_error_m": 0.0008082145941443741,
+            "final_object": [
+              0.25003284215927124,
+              0.14998120069503784,
+              0.6212921142578125
+            ],
+            "first_engage_surface_gap_m": 0.05076870906156584,
+            "last_surface_gap_m": 0.00038582916679340225
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 0.8,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.1955200880765915,
+            "final_target_error_m": 0.0007596950163133442,
+            "final_current_object_target_error_m": 0.0007596950163133442,
+            "final_object": [
+              0.24996450543403625,
+              0.1500428169965744,
+              0.6369696855545044
+            ],
+            "first_engage_surface_gap_m": 0.03585438762093076,
+            "last_surface_gap_m": 0.011249338630638431
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 1.0,
+            "first_engage_seconds": 2.688,
+            "first_engage_palm_distance_m": 0.19983085989952087,
+            "final_target_error_m": 0.0007162034744396806,
+            "final_current_object_target_error_m": 0.0007175368955358863,
+            "final_object": [
+              0.25430113077163696,
+              0.14933060109615326,
+              0.6462131142616272
+            ],
+            "first_engage_surface_gap_m": 0.024339317991078156,
+            "last_surface_gap_m": -2.8738734861351126e-06
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 1.2,
+            "first_engage_seconds": 2.688,
+            "first_engage_palm_distance_m": 0.19338957965373993,
+            "final_target_error_m": 0.010088905692100525,
+            "final_current_object_target_error_m": 0.010064886882901192,
+            "final_object": [
+              0.2614946663379669,
+              0.15190854668617249,
+              0.6554383635520935
+            ],
+            "first_engage_surface_gap_m": 0.02315997904047845,
+            "last_surface_gap_m": -2.57759987533889e-05
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 0.8,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.19204717874526978,
+            "final_target_error_m": 0.0007935597095638514,
+            "final_current_object_target_error_m": 0.0007935597095638514,
+            "final_object": [
+              0.25003793835639954,
+              0.1499774008989334,
+              0.6267297863960266
+            ],
+            "first_engage_surface_gap_m": 0.035802992679873274,
+            "last_surface_gap_m": 0.023029250184526548
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 1.0,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.1980314999818802,
+            "final_target_error_m": 0.0007704896270297468,
+            "final_current_object_target_error_m": 0.0007704896270297468,
+            "final_object": [
+              0.24998609721660614,
+              0.1500398963689804,
+              0.6334125995635986
+            ],
+            "first_engage_surface_gap_m": 0.03260153230818166,
+            "last_surface_gap_m": 0.014942385191009619
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 1.2,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.1906237006187439,
+            "final_target_error_m": 0.0007430894183926284,
+            "final_current_object_target_error_m": 0.0007436471059918404,
+            "final_object": [
+              0.24997888505458832,
+              0.15032963454723358,
+              0.6440503001213074
+            ],
+            "first_engage_surface_gap_m": 0.017070566416604285,
+            "last_surface_gap_m": 0.007640374187010973
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 0.8,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.196712464094162,
+            "final_target_error_m": 0.0007639088435098529,
+            "final_current_object_target_error_m": 0.0007639088435098529,
+            "final_object": [
+              0.2499859631061554,
+              0.1500035524368286,
+              0.635272204875946
+            ],
+            "first_engage_surface_gap_m": 0.028470309423967093,
+            "last_surface_gap_m": 0.017093919327100332
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 1.0,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.194636732339859,
+            "final_target_error_m": 0.000756306282710284,
+            "final_current_object_target_error_m": 0.000756306282710284,
+            "final_object": [
+              0.2504638135433197,
+              0.15001168847084045,
+              0.6382402777671814
+            ],
+            "first_engage_surface_gap_m": 0.006054503675391357,
+            "last_surface_gap_m": 0.000892461869828307
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 1.2,
+            "first_engage_seconds": 2.688,
+            "first_engage_palm_distance_m": 0.19515810906887054,
+            "final_target_error_m": 0.0007204775465652347,
+            "final_current_object_target_error_m": 0.0007204775465652347,
+            "final_object": [
+              0.2492211014032364,
+              0.14776407182216644,
+              0.6529092788696289
+            ],
+            "first_engage_surface_gap_m": 0.007828487583908783,
+            "last_surface_gap_m": 7.887839550616975e-05
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 0.8,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.19652584195137024,
+            "final_target_error_m": 0.000850468990392983,
+            "final_current_object_target_error_m": 0.0008488470339216292,
+            "final_object": [
+              0.25047048926353455,
+              0.1496347337961197,
+              0.6204180717468262
+            ],
+            "first_engage_surface_gap_m": 0.04321135277145999,
+            "last_surface_gap_m": -1.3956626285214216e-06
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 1.0,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.19288744032382965,
+            "final_target_error_m": 0.00534006766974926,
+            "final_current_object_target_error_m": 0.006027384661138058,
+            "final_object": [
+              0.25638413429260254,
+              0.15336957573890686,
+              0.6335040330886841
+            ],
+            "first_engage_surface_gap_m": 0.023599769089868505,
+            "last_surface_gap_m": -4.554111157258094e-05
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 1.2,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.1892983615398407,
+            "final_target_error_m": 0.001343281241133809,
+            "final_current_object_target_error_m": 0.0013447647215798497,
+            "final_object": [
+              0.24998879432678223,
+              0.14988765120506287,
+              0.6306270956993103
+            ],
+            "first_engage_surface_gap_m": 0.03368925061607353,
+            "last_surface_gap_m": -6.310705577288865e-06
+          }
+        ],
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "kind": "banana_push",
+        "branch": "base",
+        "steps": 72,
+        "failure": null,
+        "variants": [
+          {
+            "object_id": "011_banana",
+            "scale": 0.8,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.3323471248149872,
+            "final_target_error_m": 0.0008357550832442939,
+            "final_current_object_target_error_m": 0.05119328200817108,
+            "final_object": [
+              0.3011397421360016,
+              0.1453232616186142,
+              0.6141942143440247
+            ],
+            "first_engage_surface_gap_m": 0.13334657310545625,
+            "last_surface_gap_m": 0.007212236450536645
+          },
+          {
+            "object_id": "011_banana",
+            "scale": 1.0,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.3293275237083435,
+            "final_target_error_m": 0.0008241677423939109,
+            "final_current_object_target_error_m": 0.08161691576242447,
+            "final_object": [
+              0.3317168354988098,
+              0.1500890851020813,
+              0.6177430748939514
+            ],
+            "first_engage_surface_gap_m": 0.11776278778243668,
+            "last_surface_gap_m": 0.018286497981661484
+          },
+          {
+            "object_id": "011_banana",
+            "scale": 1.2,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.35575199127197266,
+            "final_target_error_m": 0.0008120877901092172,
+            "final_current_object_target_error_m": 0.15777316689491272,
+            "final_object": [
+              0.40184229612350464,
+              0.10660290718078613,
+              0.6203245520591736
+            ],
+            "first_engage_surface_gap_m": 0.16130581448891346,
+            "last_surface_gap_m": 0.05675476836871779
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 0.8,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.2621428370475769,
+            "final_target_error_m": 0.0007597434450872242,
+            "final_current_object_target_error_m": 0.0007597434450872242,
+            "final_object": [
+              0.24996450543403625,
+              0.1500428169965744,
+              0.6369696855545044
+            ],
+            "first_engage_surface_gap_m": 0.08222753450998538,
+            "last_surface_gap_m": 0.01124938977819667
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 1.0,
+            "first_engage_seconds": 2.184,
+            "first_engage_palm_distance_m": 0.2668638229370117,
+            "final_target_error_m": 0.0007241226267069578,
+            "final_current_object_target_error_m": 0.0022842814214527607,
+            "final_object": [
+              0.2522418200969696,
+              0.14971096813678741,
+              0.6462127566337585
+            ],
+            "first_engage_surface_gap_m": 0.08222655902481388,
+            "last_surface_gap_m": -5.342142039939286e-07
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 1.2,
+            "first_engage_seconds": 2.184,
+            "first_engage_palm_distance_m": 0.2601737678050995,
+            "final_target_error_m": 0.00991247408092022,
+            "final_current_object_target_error_m": 0.009467165917158127,
+            "final_object": [
+              0.25578439235687256,
+              0.15127921104431152,
+              0.6554661989212036
+            ],
+            "first_engage_surface_gap_m": 0.056110692236978406,
+            "last_surface_gap_m": -2.1840142579277165e-05
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 0.8,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.26967471837997437,
+            "final_target_error_m": 0.000792688864748925,
+            "final_current_object_target_error_m": 0.0007927016704343259,
+            "final_object": [
+              0.25003787875175476,
+              0.1499774008989334,
+              0.6267297863960266
+            ],
+            "first_engage_surface_gap_m": 0.10056133757591446,
+            "last_surface_gap_m": 0.023028947876593608
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 1.0,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.26476186513900757,
+            "final_target_error_m": 0.0007705530733801425,
+            "final_current_object_target_error_m": 0.0007705495809204876,
+            "final_object": [
+              0.24998606741428375,
+              0.15003986656665802,
+              0.6334125995635986
+            ],
+            "first_engage_surface_gap_m": 0.08702262387503962,
+            "last_surface_gap_m": 0.014942327901400208
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 1.2,
+            "first_engage_seconds": 2.184,
+            "first_engage_palm_distance_m": 0.26845186948776245,
+            "final_target_error_m": 0.0007403128547593951,
+            "final_current_object_target_error_m": 0.0007997886859811842,
+            "final_object": [
+              0.24997884035110474,
+              0.15032963454723358,
+              0.6440503001213074
+            ],
+            "first_engage_surface_gap_m": 0.08183512441789731,
+            "last_surface_gap_m": 0.007471968842977158
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 0.8,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.2633867859840393,
+            "final_target_error_m": 0.0007639088435098529,
+            "final_current_object_target_error_m": 0.0007639088435098529,
+            "final_object": [
+              0.2499859631061554,
+              0.1500035524368286,
+              0.635272204875946
+            ],
+            "first_engage_surface_gap_m": 0.0850975805613439,
+            "last_surface_gap_m": 0.017093926813727803
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 1.0,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.2612251341342926,
+            "final_target_error_m": 0.0007555952179245651,
+            "final_current_object_target_error_m": 0.001386431511491537,
+            "final_object": [
+              0.25115931034088135,
+              0.15027251839637756,
+              0.6382402777671814
+            ],
+            "first_engage_surface_gap_m": 0.06368203948423322,
+            "last_surface_gap_m": 0.0010670651709827432
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 1.2,
+            "first_engage_seconds": 2.184,
+            "first_engage_palm_distance_m": 0.2620090842247009,
+            "final_target_error_m": 0.0008812083979137242,
+            "final_current_object_target_error_m": 0.004588976502418518,
+            "final_object": [
+              0.2496628314256668,
+              0.1542455106973648,
+              0.6529085636138916
+            ],
+            "first_engage_surface_gap_m": 0.06327875588978632,
+            "last_surface_gap_m": -2.508427043358853e-06
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 0.8,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.26296675205230713,
+            "final_target_error_m": 0.0008396133780479431,
+            "final_current_object_target_error_m": 0.0008711676928214729,
+            "final_object": [
+              0.25038182735443115,
+              0.14972805976867676,
+              0.6204178929328918
+            ],
+            "first_engage_surface_gap_m": 0.09078297514978582,
+            "last_surface_gap_m": -5.348461322039773e-07
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 1.0,
+            "first_engage_seconds": 2.3520000000000003,
+            "first_engage_palm_distance_m": 0.2591693699359894,
+            "final_target_error_m": 0.007302841637283564,
+            "final_current_object_target_error_m": 0.03530842065811157,
+            "final_object": [
+              0.2810550034046173,
+              0.17272579669952393,
+              0.6377221345901489
+            ],
+            "first_engage_surface_gap_m": 0.08867587532174394,
+            "last_surface_gap_m": -4.189873897788637e-05
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 1.2,
+            "first_engage_seconds": 2.2680000000000002,
+            "first_engage_palm_distance_m": 0.2668086588382721,
+            "final_target_error_m": 0.0013262216234579682,
+            "final_current_object_target_error_m": 0.0013358782744035125,
+            "final_object": [
+              0.24998870491981506,
+              0.1498921662569046,
+              0.6306271553039551
+            ],
+            "first_engage_surface_gap_m": 0.09677805538084823,
+            "last_surface_gap_m": -6.420120628744184e-06
+          }
+        ],
+        "wrist_overrun_max_deg": 0.0
+      },
+      {
+        "kind": "banana_push",
+        "branch": "candidate",
+        "steps": 72,
+        "failure": null,
+        "variants": [
+          {
+            "object_id": "011_banana",
+            "scale": 0.8,
+            "first_engage_seconds": 3.108,
+            "first_engage_palm_distance_m": 0.1946461796760559,
+            "final_target_error_m": 0.0012200484052300453,
+            "final_current_object_target_error_m": 0.0012908745557069778,
+            "final_object": [
+              0.29993346333503723,
+              0.13930559158325195,
+              0.6146681904792786
+            ],
+            "first_engage_surface_gap_m": 0.0319211851470375,
+            "last_surface_gap_m": -1.4194366957301214e-05
+          },
+          {
+            "object_id": "011_banana",
+            "scale": 1.0,
+            "first_engage_seconds": 3.2760000000000002,
+            "first_engage_palm_distance_m": 0.19076275825500488,
+            "final_target_error_m": 0.0006362618296407163,
+            "final_current_object_target_error_m": 0.0006360046099871397,
+            "final_object": [
+              0.3316311240196228,
+              0.14980296790599823,
+              0.6177430748939514
+            ],
+            "first_engage_surface_gap_m": 0.03432781137640019,
+            "last_surface_gap_m": 0.01268610246008602
+          },
+          {
+            "object_id": "011_banana",
+            "scale": 1.2,
+            "first_engage_seconds": 3.024,
+            "first_engage_palm_distance_m": 0.19555765390396118,
+            "final_target_error_m": 0.0007089938153512776,
+            "final_current_object_target_error_m": 0.0007128629949875176,
+            "final_object": [
+              0.29464128613471985,
+              0.15705740451812744,
+              0.6213231086730957
+            ],
+            "first_engage_surface_gap_m": 0.04673614634020089,
+            "last_surface_gap_m": -2.364296334654465e-06
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 0.8,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.1955200880765915,
+            "final_target_error_m": 0.0007596950163133442,
+            "final_current_object_target_error_m": 0.0007596950163133442,
+            "final_object": [
+              0.24996450543403625,
+              0.1500428169965744,
+              0.6369696855545044
+            ],
+            "first_engage_surface_gap_m": 0.03585436260930081,
+            "last_surface_gap_m": 0.011249393381141464
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 1.0,
+            "first_engage_seconds": 2.688,
+            "first_engage_palm_distance_m": 0.1998308151960373,
+            "final_target_error_m": 0.0007172360201366246,
+            "final_current_object_target_error_m": 0.0007185550057329237,
+            "final_object": [
+              0.2543029189109802,
+              0.149345263838768,
+              0.6462131142616272
+            ],
+            "first_engage_surface_gap_m": 0.02433928162761005,
+            "last_surface_gap_m": -2.834650562470793e-06
+          },
+          {
+            "object_id": "004_sugar_box",
+            "scale": 1.2,
+            "first_engage_seconds": 2.688,
+            "first_engage_palm_distance_m": 0.19338957965373993,
+            "final_target_error_m": 0.010087888687849045,
+            "final_current_object_target_error_m": 0.010063727386295795,
+            "final_object": [
+              0.261368066072464,
+              0.15187124907970428,
+              0.6554384231567383
+            ],
+            "first_engage_surface_gap_m": 0.023159979390031234,
+            "last_surface_gap_m": -2.563747251535642e-05
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 0.8,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.19204717874526978,
+            "final_target_error_m": 0.0007924815290607512,
+            "final_current_object_target_error_m": 0.0007924815290607512,
+            "final_object": [
+              0.2500377297401428,
+              0.14997738599777222,
+              0.6267297863960266
+            ],
+            "first_engage_surface_gap_m": 0.035803058582710365,
+            "last_surface_gap_m": 0.023029055133706598
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 1.0,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.198031485080719,
+            "final_target_error_m": 0.0007705477764829993,
+            "final_current_object_target_error_m": 0.0007705477764829993,
+            "final_object": [
+              0.24998609721660614,
+              0.1500398963689804,
+              0.6334125995635986
+            ],
+            "first_engage_surface_gap_m": 0.03260157297928426,
+            "last_surface_gap_m": 0.014942367921235083
+          },
+          {
+            "object_id": "013_apple",
+            "scale": 1.2,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.19062364101409912,
+            "final_target_error_m": 0.0007428728276863694,
+            "final_current_object_target_error_m": 0.0007434309809468687,
+            "final_object": [
+              0.24997876584529877,
+              0.15032963454723358,
+              0.6440503001213074
+            ],
+            "first_engage_surface_gap_m": 0.01707045693607218,
+            "last_surface_gap_m": 0.007640384952566396
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 0.8,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.19671238958835602,
+            "final_target_error_m": 0.0007639088435098529,
+            "final_current_object_target_error_m": 0.0007639088435098529,
+            "final_object": [
+              0.2499859631061554,
+              0.1500035524368286,
+              0.635272204875946
+            ],
+            "first_engage_surface_gap_m": 0.028470348288404973,
+            "last_surface_gap_m": 0.017093908657392427
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 1.0,
+            "first_engage_seconds": 2.7720000000000002,
+            "first_engage_palm_distance_m": 0.194636732339859,
+            "final_target_error_m": 0.0007563956896774471,
+            "final_current_object_target_error_m": 0.0007563956896774471,
+            "final_object": [
+              0.2504427433013916,
+              0.1499900072813034,
+              0.6382402181625366
+            ],
+            "first_engage_surface_gap_m": 0.006054514451219391,
+            "last_surface_gap_m": 0.0008930342619619608
+          },
+          {
+            "object_id": "025_mug",
+            "scale": 1.2,
+            "first_engage_seconds": 2.688,
+            "first_engage_palm_distance_m": 0.19515810906887054,
+            "final_target_error_m": 0.0007088682614266872,
+            "final_current_object_target_error_m": 0.0007088682614266872,
+            "final_object": [
+              0.24970321357250214,
+              0.14820732176303864,
+              0.6529093384742737
+            ],
+            "first_engage_surface_gap_m": 0.00782848899211845,
+            "last_surface_gap_m": 6.441776621534778e-05
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 0.8,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.19652585685253143,
+            "final_target_error_m": 0.0008494543726556003,
+            "final_current_object_target_error_m": 0.0008476823568344116,
+            "final_object": [
+              0.2504720985889435,
+              0.14963316917419434,
+              0.6204180121421814
+            ],
+            "first_engage_surface_gap_m": 0.04321143716682647,
+            "last_surface_gap_m": -1.18333231293913e-06
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 1.0,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.19288744032382965,
+            "final_target_error_m": 0.005326592363417149,
+            "final_current_object_target_error_m": 0.006008434109389782,
+            "final_object": [
+              0.25652068853378296,
+              0.15350981056690216,
+              0.6335327625274658
+            ],
+            "first_engage_surface_gap_m": 0.02359976936235796,
+            "last_surface_gap_m": -4.546216993594769e-05
+          },
+          {
+            "object_id": "072-b_toy_airplane",
+            "scale": 1.2,
+            "first_engage_seconds": 2.8560000000000003,
+            "first_engage_palm_distance_m": 0.1892983466386795,
+            "final_target_error_m": 0.0013432964915409684,
+            "final_current_object_target_error_m": 0.0013447771780192852,
+            "final_object": [
+              0.24998882412910461,
+              0.14988809823989868,
+              0.6306270956993103
+            ],
+            "first_engage_surface_gap_m": 0.033689091227913644,
+            "last_surface_gap_m": -6.14870193041499e-06
+          }
+        ],
+        "wrist_overrun_max_deg": 0.0
+      }
+    ],
+    "limits": "Open-finger low-score diagnostic. Policy-boundary proxy distances, not all-substep CAD guarantees. Paired initial state/RNG are identical; subsequent object motion can differ with feedback."
+  },
+  "paired_scope": {
+    "nominal_reset": true,
+    "same_complete_initial_task_model_rng": true,
+    "same_initial_qpos_qvel_asserted": true,
+    "open_fingers": true,
+    "score": 0,
+    "worlds": 15,
+    "object_types": 5,
+    "scales": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "policy_steps_each": 72,
+    "seconds_each": 6.048,
+    "banana_impulse": {
+      "at_s": 1.68,
+      "velocity_delta_x_m_s": 0.9
+    },
+    "production_randomization_changed": false,
+    "executed_diagnostic": "runs/near_tracking_check_20261027_v1/diagnostic_at_run.py",
+    "executed_geometry": "runs/near_tracking_check_20261027_v1/geometry_at_run.py",
+    "permanent_cli_refactored_after_run": "scripts/compare_near_tracking.py",
+    "learned_grasp_proof": false
+  },
+  "chosen_configuration": {
+    "path": "configs/near_tracked_reach_candidate.toml",
+    "arm_reach_mode": "tracked_estimate_v1",
+    "engage_distance_m": 0.2,
+    "previous_engage_distance_m": 0.27,
+    "gamma_low": 0.35,
+    "gamma_high": 0.75,
+    "external_perception": "ideal simulated object center at each 84 ms policy boundary",
+    "arm_target": "object_estimate - home_rotation @ episode_local_offset",
+    "nominal_local_offset_m": [
+      0,
+      0.065,
+      0.13
+    ],
+    "student_inputs_changed": false,
+    "student_outputs_changed": false,
+    "paper_static_training_condition_preserved": false,
+    "verified_support_global_default_changed": false,
+    "physics_and_full_237_variant_distribution_changed": false,
+    "new_checkpoint_transition_parameter_guard": true
+  },
+  "new_run": "runs/warp_teacher_near_tracked_gpu0_20261027_v1",
+  "launcher": {
+    "kind": "full_scale_reconstruction_teacher_training",
+    "arm_reach_mode": "tracked_estimate_v1",
+    "engage_distance_m": 0.2,
+    "user_selected_reliable_approach_adaptation": true,
+    "external_perception": "current simulated object center, arm controller only",
+    "student_input_changed": false,
+    "paper_static_training_estimate_preserved": false,
+    "paper_departure": "Boya arm control adaptation: update object position at policy boundaries; delay finger engagement from .27 to .20 m",
+    "original_paper_environment": false,
+    "started_local": "2026-10-27T11:47:51.154446+08:00",
+    "started_unix_s": 1793072871.1544712,
+    "pid": 1414509,
+    "dashboard_pid": 1414510,
+    "command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "/home/wangrenpeng/BoyaBlindGrasp/scripts/train_full_ycb.py",
+      "--config",
+      "/home/wangrenpeng/BoyaBlindGrasp/configs/near_tracked_reach_candidate.toml",
+      "--data-root",
+      "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+      "--prior",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+      "--worlds",
+      "4096",
+      "--iterations",
+      "2000",
+      "--max-hours",
+      "4",
+      "--seed",
+      "0",
+      "--monitor-video",
+      "--video-every-updates",
+      "10",
+      "--video-seconds",
+      "8",
+      "--video-keep",
+      "8",
+      "--output",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_near_tracked_gpu0_20261027_v1"
+    ],
+    "dashboard_command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "-m",
+      "boya_blind_grasp.training_dashboard",
+      "--run",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_near_tracked_gpu0_20261027_v1",
+      "--port",
+      "8766"
+    ],
+    "physical_gpu": 0,
+    "fresh_teacher": true,
+    "old_checkpoint_loaded": false,
+    "worlds": 4096,
+    "object_types": 79,
+    "variants": 237,
+    "iterations_cap": 2000,
+    "wall_hours_cap": 4,
+    "budgets_are_engineering_choices_not_author_settings": true,
+    "budget_checked_after_complete_update": true,
+    "initial_acceptance_updates": 4,
+    "initial_acceptance_scope": "full-scale allocation, strict reset buffer refill, finite PPO, per-substep wrist angle guard; not a grasp-success requirement",
+    "gamma_low": 0.35,
+    "gamma_high": 0.75,
+    "score_threshold_choice": "user requested more conservative lifting; experiment setting, benefit not established",
+    "prepared_reset_worlds": 4096,
+    "prepared_samples_reused": false,
+    "score_override": false,
+    "engage_override": false,
+    "source_copy": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_near_tracked_gpu0_20261027_v1/source_at_run",
+    "git_head": "7cb22c9bd3c5a03c2a13d7ec0321a69807811ac0",
+    "working_tree_changes_at_launch": true,
+    "video": {
+      "seconds": 8,
+      "every_updates": 10,
+      "keep": 8,
+      "source": "actual training states"
+    },
+    "sha256": {
+      "configs/near_tracked_reach_candidate.toml": "56e41ead3271f98b083a0b0f4f32ee45b0873ae7507630f86a2c45aac57781b5",
+      "scripts/train_full_ycb.py": "a17b2b005f272136e3143b43e80360789aaabf839b342d2886e42a0985612cc2",
+      "runs/prior_coverage_20261023/position_rank6.npz": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1"
+    }
+  },
+  "code_validation": {
+    "cpu": "27 passed, 2 skipped in 7.03s",
+    "cuda": "17 passed, 1 existing Warp warning in 33.97s",
+    "cpu_log": "runs/near_tracking_check_20261027_v1/cpu_regression.log",
+    "cuda_log": "runs/near_tracking_check_20261027_v1/cuda_regression.log",
+    "test_scopes_overlap": true
+  },
+  "limitations": [
+    "Old video does not retain initial estimate or target; exact prior push history cannot be recovered.",
+    "Engagement is activation of finger policy, not contact, arrival or stable grasp.",
+    "Candidate banana activation still precedes contact by roughly 3-5 cm in the paired diagnostic.",
+    "Fixed orientation and fixed offset are retained; this does not guarantee every object is graspable.",
+    "Tracking can interact with pushing; the paired diagnostic is not universal anti-pushing validation.",
+    "Current simulated object position is extra arm perception, not the paper static training estimate.",
+    "Fresh training and its success must be measured independently; no old weights loaded.",
+    "Actual new early-policy clip still shows substantial pushing; no general anti-pushing or grasp-performance improvement is established."
+  ],
+  "evidence_sha256": {
+    "configs/near_tracked_reach_candidate.toml": "56e41ead3271f98b083a0b0f4f32ee45b0873ae7507630f86a2c45aac57781b5",
+    "configs/near_static_reach_candidate.toml": "5231430615fd35c021d9b34f89c21b8b0f5233659ee16867865049eeea82c0b8",
+    "scripts/compare_near_tracking.py": "1c9e8ee356b8be90f9953d875888cc6a1708357386281c667f31edbcfb45b32f",
+    "scripts/analyze_training_reach.py": "52cb7d02783e6c3b876671a5cf006e0aac7834360a3bd8317ea0e453b299a8f3",
+    "scripts/train_full_ycb.py": "a17b2b005f272136e3143b43e80360789aaabf839b342d2886e42a0985612cc2",
+    "src/boya_blind_grasp/training_capture.py": "2a11e175f014332431e5b5fe5cb78a517fecea9646c33983c676eb293fe36364",
+    "src/boya_blind_grasp/training_video.py": "8ac8c84bf7eb03104a4e1b56d27812b84279ab56d7dc79963eb8fd895d926141",
+    "src/boya_blind_grasp/learning.py": "075ff1a516a15588997fbdb7557d1e979db144fef73f9ee0758a3b73f3e863b3",
+    "docs/approach_diagnosis_2026-10-27.png": "966cb3255c3706ca725412897335c1950725a9136016f1d067aef1d9badd4977",
+    "runs/recorded_reach_check_20261027_v1/report.json": "0d4954c6f753446c579cdde007a3263aa630fd5af8c40cc1dbc1b025c1216c90",
+    "runs/near_tracking_check_20261027_v1/report_with_geometry.json": "518c10a5ae45c062d3e640fd66fb484e952b57204112afed8f68d66160238218",
+    "runs/near_tracking_check_20261027_v1/cpu_regression.log": "f95c07af5c873e94741d71ebca7232a4ca9da555b34ddd11998c67e626ef7fde",
+    "runs/near_tracking_check_20261027_v1/banana_push_candidate.npz": "bf5ee49c9a1fdbc8346f677e32df04946cf24043bd47e3b29f0cc6cfc5b7c66b",
+    "runs/near_tracking_check_20261027_v1/diagnostic_at_run.py": "2f86842a6f06690a4dfef3cd58e1ffa7b4ac0318718387430484f47bef22a7e7",
+    "runs/near_tracking_check_20261027_v1/geometry_at_run.py": "ee7a05c98b427d07baf45df4187f51c35ea6f046afbd409f927c656a8aab11d7",
+    "runs/near_tracking_check_20261027_v1/banana_push_base.npz": "3a0bc6877585f633fccd0d6beb7083c7ad25ec2c7c18642231696f91138201ba",
+    "runs/near_tracking_check_20261027_v1/nominal_base.npz": "e3ff05121e4978f05fd15357b56a9a907ee948fa7f31f487223e80ecdc8ae196",
+    "runs/near_tracking_check_20261027_v1/nominal_candidate.npz": "4dd14c7d0ed0fabe74d35d8f73fb58d7c74906f2cd5ef6b63714c36c106a9a33",
+    "runs/near_tracking_check_20261027_v1/cuda_regression.log": "d3fdd889b779b86fe0b3ab8132dbc3cb87940efd9a4858893565ff28836c3073",
+    "runs/near_tracking_check_20261027_v1/stdout.log": "43570e6de82914fd3364644227575462fcbf879dc469dadfbb7df34536abcec9",
+    "runs/near_tracking_check_20261027_v1/report.json": "9d0b02df5c9a309b674eacdef009a0d050d22e18c17cae1c4c02f8d1a2b483bb",
+    "runs/near_tracking_check_20261027_v1/geometry.log": "09524785d6ae322756c43bf6221a8b7f8d5ed8129365eb60787443d572d27aae",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/protocol.json": "4170a07e668b8b031222daad6390d9e6716dd2d71da429bf85e65615872d1f63",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/configuration.json": "a2536f211d30c5e8e0d57fd777548011eb9a878729908be31d179c0be41df433",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/assets.json": "6e4d789db6b199babd7dfb3b6cb04f7e1856bcb5f2157fab2e42b6b1906a3875",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/launcher.json": "c10dae15fe219cea17ced81f33b67090ab2e0af9ec9bc62058df13df6974c843",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/initial_reset_profile.json": "17e6c283fbf0200d8e9afc11d13fcb195c72d675775662a3b157d6a912ca8efa",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/startup_validation/summary.json": "d881d5aa3bb2e2ce5a1a100e21c48264f695b30031068425736636ea3ff9844e",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/startup_validation/metrics_first4.json": "86f8eb5cdb7e6ceca465074cca10e97b7f2458d8dfd169aa52fc0b9c00f05e97",
+    "runs/near_tracked_training_reach_check_20261027_v1/report.json": "264d9d0dd3e3d60d1679ec20382345fa4c8720a714717f27da5cd3f3a508482a",
+    "runs/near_tracked_training_reach_check_20261027_v1/1793072950427450460_periodic_u000000_slot1_frame0.npy": "8d7bba8389fd0c74bdc063f5d22d050d124516929fc523acfea4b71a038f87c6",
+    "runs/near_tracked_training_reach_check_20261027_v1/1793072950427450460_periodic_u000000_slot3_frame0.npy": "603821d2e2b59a672eee243190bfe460ce7e8a5055d6d24be97590f597f02a11",
+    "runs/near_tracked_training_reach_check_20261027_v1/configuration.json": "a2536f211d30c5e8e0d57fd777548011eb9a878729908be31d179c0be41df433",
+    "runs/near_tracked_training_reach_check_20261027_v1/protocol.json": "4170a07e668b8b031222daad6390d9e6716dd2d71da429bf85e65615872d1f63",
+    "runs/near_tracked_training_reach_check_20261027_v1/1793072950427450460_periodic_u000000_slot2_frame0.npy": "6f5a9a71200da7ffaaadd6c0ec2ca4a950461134c81975afcb2c55ffbaffa839",
+    "runs/near_tracked_training_reach_check_20261027_v1/1793072950427450460_periodic_u000000_slot0_frame0.npy": "2f5809c8ddff68bddd277cd74207c3a6e08239ce86ea4790bc20e7cf06ce9794",
+    "runs/near_tracked_training_reach_check_20261027_v1/saved_clip/motion.npz": "51bc5f731fd02d8dbf34440acda45a47adf893f3ac97a56a0d3e17fa04bc9626",
+    "runs/near_tracked_training_reach_check_20261027_v1/saved_clip/preview.jpg": "1ccdbe4b865a7844ba728a5d7e55fd784010f3a27c9f6ae54e7a2aef02b764dd",
+    "runs/near_tracked_training_reach_check_20261027_v1/saved_clip/clip.json": "c388b13d9541d4396c394c67d262d6cdd2e16a5ce28f564c9471c29fcf6e66e6",
+    "runs/near_tracked_training_reach_check_20261027_v1/saved_clip/video.mp4": "3b660f7b5433e6e86614a9cd6f55ff1ade3def21240c76dcc418966cfb66c7e7",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/status.json": "1a826efeede0e93a7b8817e208381b7a7b1f0839bdc101e7b6a3c331fb143ad9",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/stop_validation.json": "4bbf241ee50dcc2214cedb73fce564ddf18786bf84abfe685c521773c201d276",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1/contact_recovery_stop_request.json": "572d0d3f05718bd2ca4b003d8ced9c7876b6729d326325168c74c4f6840090c4"
+  },
+  "new_run_startup_validation": {
+    "completed_updates": 4,
+    "progress_after_update4": {
+      "iterations": 4,
+      "transitions": 524288,
+      "episodes": 4100,
+      "successful_episodes": 0,
+      "failed_episodes": 4100,
+      "fallen_episodes": 484,
+      "unreachable_episodes": 0
+    },
+    "iteration_seconds": 340.79746149107814,
+    "wall_seconds_after_update4": 415.8566320320242,
+    "reset_wall_seconds": 68.3264169919421,
+    "reset_calls": 78,
+    "reset_worlds": 4100,
+    "refills": 2,
+    "wrist_overrun_max_deg": 0.0,
+    "boundary_wrist_speed_max_rad_s": 16.307485580444336,
+    "boundary_mimic_max_rad": 0.0013494491577148438,
+    "boundary_depth_max_mm": {
+      "object_table": 0.5758702754974365,
+      "hand_table": 0.4412829875946045,
+      "hand_object": 2.157802104949951,
+      "hand_self": 2.7888317108154297
+    },
+    "free_gib_after_update4": 45.30364990234375,
+    "numerical_finite_and_runtime_guards_passed": true,
+    "initial_reset_profile": {
+      "implementation": "prepared_reset_v1",
+      "selected_worlds": 4096,
+      "buffer_worlds": 4096,
+      "buffer_samples_consumed": 4096,
+      "buffer_remaining": 0,
+      "refills": 1,
+      "refill_profiles": [
+        {
+          "seed": 7361108121267848589,
+          "implementation": "cuda_graph_v1",
+          "capture_wall_seconds": 0.9210828689974733,
+          "settling_wall_seconds": 31.33938074600883,
+          "substeps_submitted": 7500,
+          "completion_check_interval": 10,
+          "acceptance_check_interval": 1
+        }
+      ],
+      "capture_wall_seconds": 0.9210828689974733,
+      "reset_wall_seconds": 33.53494513302576,
+      "acceptance_check_interval": 1,
+      "samples_reused": 0
+    },
+    "as_of_local": "2026-10-27T11:55:06.406668+08:00",
+    "reset_fraction_iterations": 0.20048980615347348
+  },
+  "new_training_continues_after_startup": false,
+  "source_commit_record": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/source_revision.json",
+  "new_actual_training_clip": {
+    "source": "runs/near_tracked_training_reach_check_20261027_v1",
+    "scope": "actual first training clip, not scripted dynamics",
+    "rows": [
+      {
+        "clip": "1793072950427450460_periodic_u000000",
+        "slot": 0,
+        "world": 22,
+        "object_id": "011_banana",
+        "scale": 1.0,
+        "first_frame": 0,
+        "last_frame": 288,
+        "elapsed_range": [
+          0.0,
+          8.064007648468017
+        ],
+        "object_start": [
+          0.24570819735527039,
+          0.15442755818367004,
+          0.6177430748939514
+        ],
+        "object_end": [
+          0.003874890273436904,
+          -0.12025650590658188,
+          0.6427119374275208
+        ],
+        "object_displacement_mm": 366.82165636109096,
+        "palm_object_min_mm": 97.84196789093947,
+        "surface_gap_min_mm": -1.046350838785121,
+        "surface_gap_start_mm": 440.2101387337634,
+        "surface_gap_end_mm": 204.04293493940511,
+        "engaged_frames": 188,
+        "lift_frames": 12,
+        "first_engaged_surface_gap_mm": 33.840104642892584,
+        "first_engaged_palm_distance_mm": 193.3469549988527,
+        "engagement_transition_observed": true,
+        "active_goal_error_min_mm": 17.48056125116651,
+        "object_estimate_error_max_mm": 100.39995070914428
+      },
+      {
+        "clip": "1793072950427450460_periodic_u000000",
+        "slot": 1,
+        "world": 32,
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "first_frame": 0,
+        "last_frame": 288,
+        "elapsed_range": [
+          0.0,
+          8.064007648468017
+        ],
+        "object_start": [
+          0.2511627674102783,
+          0.12947812676429749,
+          0.6462123990058899
+        ],
+        "object_end": [
+          0.17504116892814636,
+          -0.13760021328926086,
+          0.622002363204956
+        ],
+        "object_displacement_mm": 278.7677587432262,
+        "palm_object_min_mm": 152.75498193406415,
+        "surface_gap_min_mm": -0.12073430102784427,
+        "surface_gap_start_mm": 351.13109571143997,
+        "surface_gap_end_mm": -0.02700109235457101,
+        "engaged_frames": 195,
+        "lift_frames": 48,
+        "first_engaged_surface_gap_mm": 27.167946106809406,
+        "first_engaged_palm_distance_mm": 199.73115441712963,
+        "engagement_transition_observed": true,
+        "active_goal_error_min_mm": 23.677227114506294,
+        "object_estimate_error_max_mm": 96.21066037337556
+      },
+      {
+        "clip": "1793072950427450460_periodic_u000000",
+        "slot": 2,
+        "world": 93,
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "first_frame": 0,
+        "last_frame": 288,
+        "elapsed_range": [
+          0.0,
+          8.064007648468017
+        ],
+        "object_start": [
+          0.23038330674171448,
+          0.13158433139324188,
+          0.6334125995635986
+        ],
+        "object_end": [
+          -0.153902068734169,
+          -0.15657304227352142,
+          0.6334407329559326
+        ],
+        "object_displacement_mm": 480.3227275433208,
+        "palm_object_min_mm": 95.0541470355676,
+        "surface_gap_min_mm": -0.31138947394243854,
+        "surface_gap_start_mm": 392.6019181985853,
+        "surface_gap_end_mm": -0.06273754924647733,
+        "engaged_frames": 195,
+        "lift_frames": 30,
+        "first_engaged_surface_gap_mm": 27.402952182139625,
+        "first_engaged_palm_distance_mm": 196.8462889178783,
+        "engagement_transition_observed": true,
+        "active_goal_error_min_mm": 12.748100628539,
+        "object_estimate_error_max_mm": 29.175271460897708
+      },
+      {
+        "clip": "1793072950427450460_periodic_u000000",
+        "slot": 3,
+        "world": 1088,
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "first_frame": 0,
+        "last_frame": 288,
+        "elapsed_range": [
+          0.0,
+          8.064007648468017
+        ],
+        "object_start": [
+          0.23168213665485382,
+          0.14011400938034058,
+          0.6382402181625366
+        ],
+        "object_end": [
+          0.17513079941272736,
+          0.01870640739798546,
+          0.6425900459289551
+        ],
+        "object_displacement_mm": 134.00291252273655,
+        "palm_object_min_mm": 160.09354359191326,
+        "surface_gap_min_mm": -0.32876526854920624,
+        "surface_gap_start_mm": 372.8719956162621,
+        "surface_gap_end_mm": -0.05454156121325852,
+        "engaged_frames": 194,
+        "lift_frames": 69,
+        "first_engaged_surface_gap_mm": 6.131496317554499,
+        "first_engaged_palm_distance_mm": 198.065887940217,
+        "engagement_transition_observed": true,
+        "active_goal_error_min_mm": 24.526011563077365,
+        "object_estimate_error_max_mm": 52.07047337565831
+      }
+    ],
+    "clip_retained_outside_automatic_pruning": true,
+    "banana_contact_reached": true,
+    "pushing_resolved": false,
+    "note": "Banana later moves 366.8 mm with the random early policy. Tracking repairs a stale target; it does not prevent chase-pushing or establish learned grasp."
+  },
+  "new_vs_old_first4_fallen": {
+    "new": 484,
+    "old": 271,
+    "matched_trajectory_or_causal_learning_comparison": false
+  },
+  "new_run_final_status": {
+    "pid": 1414509,
+    "stage": "finished",
+    "worlds": 4096,
+    "wall_seconds": 725.5128969910438,
+    "variants": 237,
+    "memory": {
+      "free_gib": 45.947509765625,
+      "total_gib": 94.97064208984375,
+      "torch_allocated_gib": 0.5176715850830078,
+      "torch_reserved_gib": 2.40625,
+      "torch_peak_allocated_gib": 2.2966508865356445
+    },
+    "policy_steps": 256,
+    "iteration": 8,
+    "latest_boundary_diagnostics": {
+      "reward_mean": 0.0059520285576581955,
+      "coverage_mean": 0.070556640625,
+      "height_mean_m": 0.0003008410567417741,
+      "hold_fraction": 0.0,
+      "wrist_overrun_max_deg": 0.0,
+      "boundary_wrist_speed_max_rad_s": 3.16257905960083,
+      "boundary_mimic_error_max_rad": 0.0007996559143066406,
+      "boundary_constraints_max_per_world": 102.0,
+      "score_mean": 0.46611255407333374,
+      "score_high_fraction": 0.01220703125,
+      "engaged_fraction": 0.1689453125,
+      "lift_phase_fraction": 0.010009765625,
+      "lift_starts_per_policy_step": 8.0,
+      "active_palm_goal_error_max_m": 1.005393624305725,
+      "object_estimate_error_max_m": 0.5161584615707397
+    },
+    "progress": {
+      "iterations": 8,
+      "transitions": 1048576,
+      "episodes": 8222,
+      "successful_episodes": 0,
+      "failed_episodes": 8222,
+      "fallen_episodes": 1008,
+      "unreachable_episodes": 0
+    },
+    "last_iteration_seconds": 97.0124535280047,
+    "reason": "stop_requested"
+  },
+  "behavioral_acceptance": {
+    "passed": false,
+    "reason": "Contact-phase chasing remains; a fixed approach can also lack a feasible grasp. Runtime acceptance was insufficient.",
+    "long_budget_restarted": false,
+    "prior_warning": "docs/grasp_recovery_2026-10-26.md",
+    "existing_retreat_scope": "independent CPU only; not integrated in Warp",
+    "all_object_graspable_approach_validation": false
+  },
+  "next_controller_requirements": [
+    "Validate approach orientation, local contact region, table/self clearance and 8-axis IK; do not confuse optimizer convergence with feasibility.",
+    "Track only in free approach. Contact requires a fixed acquisition target, not continuous lateral chasing.",
+    "After an ungrasped object is displaced, release contact by a bounded retreat, reacquire and align before another approach; terminal failure must still reset normally.",
+    "Validate with actual closing fingers and paired states, not just open fingers and target errors.",
+    "Keep all 79/237 source objects; retain failed or unverified approaches explicitly instead of silently filtering.",
+    "Arm-side geometry and recovery are adaptations; preserve blind student observations."
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2609.31323v1",
+      "supports": "The arm guides toward a feasible grasp; training uses static estimates; hand/arm modules are distinct."
+    },
+    {
+      "url": "https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html",
+      "supports": "Generate candidate grasp poses and IK; organize explicit approach, close and lift stages. Planning reference only, not imported attachment behavior."
+    }
+  ]
+}

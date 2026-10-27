@@ -102,7 +102,10 @@ class TrainingRecorder:
         self.seconds, self.every_updates, self.keep, self.fps = seconds, every_updates, keep, fps
         choices = env.variant_index.cpu().tolist()
         selected = []
-        for object_id in ("004_sugar_box", "013_apple", "025_mug", "072-b_toy_airplane"):
+        for object_id in ("011_banana", "004_sugar_box", "013_apple", "025_mug",
+                          "072-b_toy_airplane"):
+            if len(selected) >= min(4, env.worlds):
+                break
             candidates = [i for i, v in enumerate(choices)
                           if env.bank.variants[v].object_id == object_id
                           and env.bank.variants[v].scale == 1.0]
@@ -139,18 +142,21 @@ class TrainingRecorder:
         }
         atomic_json(self.root / "state.json", self.state)
 
-    def _frame(self, progress):
+    def _frame(self, progress, action=None):
         env, worlds = self.env, self.observer.worlds
         return {
             "qpos": env.qpos[worlds].cpu().numpy().copy(),
             "qvel": env.qvel[worlds].cpu().numpy().copy(),
             "engaged": env.engaged[worlds].cpu().numpy().copy(),
+            "action_score": (np.full(len(self.worlds), np.nan, dtype=np.float32)
+                             if action is None else action[worlds, -1].cpu().numpy().copy()),
             **{name: getattr(env, name)[worlds].cpu().numpy().copy()
-               for name in ("variant_index", "elapsed", "phase", "success", "rest_height")},
+               for name in ("variant_index", "elapsed", "phase", "success", "rest_height",
+                            "object_estimate", "reach_position", "active_goal")},
             "completed_updates": np.full(len(self.worlds), progress.iterations),
         }
 
-    def before_step(self, progress):
+    def before_step(self, progress, action=None):
         if self.current is None:
             requests = sorted((self.root / "requests").glob("*.json"))
             request = read_json(requests[0], {}) if requests else None
@@ -165,14 +171,14 @@ class TrainingRecorder:
                     "requested_duration_s": self.seconds, "captured_duration_s": 0.,
                     "source": "actual_training", "dynamics_resimulated": False,
                 }
-                initial = self._frame(progress)
+                initial = self._frame(progress, action)
                 self.chunks = [{"time": np.array([0.]),
                                 **{key: value[None] for key, value in initial.items()}}]
                 self.next_update = progress.iterations + self.every_updates
                 self._status()
                 if requests:
                     requests[0].unlink(missing_ok=True)
-        self.step_before = self._frame(progress) if self.current else None
+        self.step_before = self._frame(progress, action) if self.current else None
 
     def after_step(self, progress):
         if self.current is None:
@@ -186,10 +192,12 @@ class TrainingRecorder:
             "qvel": observer.qvel.cpu().numpy().copy(),
             "engaged": observer.engaged.cpu().numpy().copy(),
         }
-        for key in ("variant_index", "phase", "success", "rest_height", "completed_updates"):
-            value = self.step_before[key] if key not in ("phase", "success") else (
-                getattr(env, key)[observer.worlds].cpu().numpy().copy()
-            )
+        for key in ("variant_index", "phase", "success", "rest_height", "completed_updates",
+                    "object_estimate", "reach_position", "active_goal", "action_score"):
+            updated = key in ("phase", "success", "object_estimate",
+                              "reach_position", "active_goal")
+            value = (getattr(env, key)[observer.worlds].cpu().numpy().copy()
+                     if updated else self.step_before[key])
             chunk[key] = np.repeat(value[None], n, axis=0)
         chunk["elapsed"] = self.step_before["elapsed"][None] + offsets[:, None]
         self.chunks.append(chunk)

@@ -22,6 +22,8 @@ def test_recording_preserves_identity_across_reset_and_manual_request(tmp_path):
         engaged=torch.zeros(2, dtype=torch.bool), phase=torch.zeros(2, dtype=torch.bool),
         success=torch.zeros(2, dtype=torch.bool), rest_height=torch.ones(2),
         wrist_trace=None, physics_graph=None,
+        object_estimate=torch.zeros((2, 3)), reach_position=torch.zeros((2, 3)),
+        active_goal=torch.zeros((2, 3)),
         bank=SimpleNamespace(variants=[
             SimpleNamespace(object_id=str(i), scale=1.) for i in range(2)
         ]),
@@ -34,7 +36,10 @@ def test_recording_preserves_identity_across_reset_and_manual_request(tmp_path):
         if step == 1:
             env.variant_index[:] = torch.tensor([1, 0])
             env.elapsed.zero_()  # A real reset cut, never interpolated in the renderer.
-        recorder.before_step(progress)
+        action = torch.zeros((2, 17))
+        action[:, -1] = .25 + step * .1
+        recorder.before_step(progress, action=action)
+        env.active_goal.fill_(step + 1)  # This step's target is selected after before_step.
         torch.testing.assert_close(env.qpos, before)
         for index in range(84):
             recorder.observer.end(env, index)
@@ -52,6 +57,9 @@ def test_recording_preserves_identity_across_reset_and_manual_request(tmp_path):
         assert (np.diff(motion["elapsed"], axis=0) < 0).any()
         np.testing.assert_array_equal(motion["variant_index"][-1], [1, 0])
         np.testing.assert_array_equal(motion["qpos"][-1], before.numpy())
+        np.testing.assert_array_equal(motion["active_goal"][0], np.zeros((2, 3)))
+        np.testing.assert_array_equal(motion["active_goal"][-1], np.full((2, 3), 3.))
+        np.testing.assert_allclose(motion["action_score"][-1], [.45, .45])
     recorder.close(progress)
 
 
@@ -83,7 +91,7 @@ def test_graph_video_observer_does_not_change_warp_step(object_bank, tmp_path, r
     snapshot.restore(env)
     env.physics_graph = None
     recorder = TrainingRecorder(env, tmp_path, seconds=.084, start_worker=False)
-    recorder.before_step(Progress())
+    recorder.before_step(Progress(), action=action)
     result = env.step(action)
     recorder.after_step(Progress())
     for name, value in expected.items():
@@ -106,4 +114,10 @@ def test_graph_video_observer_does_not_change_warp_step(object_bank, tmp_path, r
     clip = next((tmp_path / "monitor/clips").glob("*/motion.npz"))
     with np.load(clip) as motion:
         np.testing.assert_array_equal(motion["qpos"][-1], env.qpos.cpu().numpy())
+        np.testing.assert_array_equal(motion["active_goal"][-1], env.active_goal.cpu().numpy())
+        np.testing.assert_array_equal(motion["reach_position"][-1],
+                                      env.reach_position.cpu().numpy())
+        np.testing.assert_array_equal(motion["object_estimate"][-1],
+                                      env.object_estimate.cpu().numpy())
+        np.testing.assert_array_equal(motion["action_score"][-1], action[:, -1].cpu().numpy())
     recorder.close(Progress())

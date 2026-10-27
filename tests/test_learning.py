@@ -256,3 +256,19 @@ def test_checkpoint_rejects_physics_modes_even_for_different_objects(
     env.config["simulation"][key] = value
     with pytest.raises(ValueError, match=message):
         load_checkpoint(path, env, require_same_assets=False)
+
+
+@pytest.mark.parametrize("key,value", [("gamma_low", .25), ("gamma_high", .75),
+                                       ("engage_distance", .20),
+                                       ("object_in_palm", [0., .06, .13])])
+def test_checkpoint_rejects_changed_grasp_transition_settings(object_bank, tmp_path, key, value):
+    from boya_blind_grasp.learning import load_checkpoint
+
+    env = CPUVectorTask(object_bank, worlds=1)
+    trainer = TeacherPPO(env, allow_no_prior=True)
+    checkpoint = tmp_path / "teacher.pt"
+    trainer.save(checkpoint)
+    load_checkpoint(checkpoint, env)
+    env.config["task"][key] = value
+    with pytest.raises(ValueError, match="grasp transition or palm offset"):
+        load_checkpoint(checkpoint, env, require_same_assets=False)

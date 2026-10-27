@@ -108,6 +108,18 @@ def render_clip(run, directory):
                 z = data.qpos[bank.index.object_qpos + 2] - motion["rest_height"][index, slot]
                 draw.text((x + 10, y + 334), f"回合 {elapsed:.2f}s · {phase} · {engage}"
                           f" · 高度 {z * 1000:+.0f}mm", font=small, fill="#c1d0e5")
+                keys = ("active_goal", "object_estimate", "action_score")
+                if all(key in motion for key in keys):
+                    error = np.linalg.norm(data.site_xpos[bank.index.palm_site]
+                                           - motion["active_goal"][index, slot]) * 1000
+                    estimate_error = np.linalg.norm(data.xpos[bank.index.object_body]
+                                                    - motion["object_estimate"][index, slot]) * 1000
+                    score = motion["action_score"][index, slot]
+                    score_text = f"score {score:.2f}" if np.isfinite(score) else "score 未记录"
+                    draw.text((x + 10, y + 350),
+                              f"{score_text} · 掌心目标误差 {error:.0f}mm"
+                              f" · 物体估计误差 {estimate_error:.0f}mm",
+                              font=small, fill="#c1d0e5")
             draw.text((14, height - 35), "训练中实测姿态重绘；未重跑物理。复位处直接切换，无插值。",
                       font=small, fill="#93a9c4")
             return canvas
