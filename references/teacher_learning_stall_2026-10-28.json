@@ -1,0 +1,498 @@
+{
+  "checked_local": "2026-10-28T11:32:41.339510+08:00",
+  "kind": "teacher_learning_stall_diagnosis",
+  "training_run": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1",
+  "training_finished_local": "2026-10-28T02:21:34.527449+08:00",
+  "termination_reason": "run_budget_reached",
+  "training_failure_file_present": false,
+  "final_progress": {
+    "iterations": 177,
+    "transitions": 23199744,
+    "episodes": 192548,
+    "successful_episodes": 0,
+    "failed_episodes": 192548,
+    "fallen_episodes": 1256,
+    "unreachable_episodes": 0
+  },
+  "wall_seconds": 14495.72863364598,
+  "independent_30_second_benchmark_completed": false,
+  "blind_student_trained": false,
+  "training_metric_segments": [
+    {
+      "updates": [
+        1,
+        10
+      ],
+      "mean": {
+        "coverage_mean": 0.24066619873046874,
+        "height_mean_m": 0.0007365809873135732,
+        "hold_fraction": 0.0,
+        "score_mean": 0.46871897522360084,
+        "score_high_fraction": 0.015789794921875,
+        "lift_phase_fraction": 0.0364593505859375
+      }
+    },
+    {
+      "updates": [
+        11,
+        40
+      ],
+      "mean": {
+        "coverage_mean": 0.34948323567708334,
+        "height_mean_m": 0.0006678135539762782,
+        "hold_fraction": 0.0,
+        "score_mean": 0.43753177669520177,
+        "score_high_fraction": 0.0021959940592447915,
+        "lift_phase_fraction": 0.0042724609375
+      }
+    },
+    {
+      "updates": [
+        41,
+        80
+      ],
+      "mean": {
+        "coverage_mean": 0.5377937316894531,
+        "height_mean_m": 0.0007965899994132996,
+        "hold_fraction": 0.0,
+        "score_mean": 0.41871044421568515,
+        "score_high_fraction": 0.000351715087890625,
+        "lift_phase_fraction": 0.0007862091064453125
+      }
+    },
+    {
+      "updates": [
+        81,
+        120
+      ],
+      "mean": {
+        "coverage_mean": 0.7484973907470703,
+        "height_mean_m": 0.0011640473805869078,
+        "hold_fraction": 0.0,
+        "score_mean": 0.4138949668733403,
+        "score_high_fraction": 0.000135040283203125,
+        "lift_phase_fraction": 0.0003253936767578125
+      }
+    },
+    {
+      "updates": [
+        121,
+        177
+      ],
+      "mean": {
+        "coverage_mean": 0.889404296875,
+        "height_mean_m": 0.0015305932948458097,
+        "hold_fraction": 0.0,
+        "score_mean": 0.4227877330165683,
+        "score_high_fraction": 9.663899739583333e-05,
+        "lift_phase_fraction": 0.0003140098170230263
+      }
+    }
+  ],
+  "boundary_diagnostic_maxima": {
+    "wrist_overrun_max_deg": 0.0,
+    "boundary_finger_speed_max_rad_s": 7.321033477783203,
+    "boundary_finger_overrun_max_deg": 16.43315315246582,
+    "boundary_mimic_error_max_rad": 0.00074005126953125,
+    "recovery_bad_engage_count": 0.0,
+    "recovery_bad_lift_count": 0.0
+  },
+  "boundary_contact_proxy_depth_max_mm": {
+    "object_table": 1.3478398323059082,
+    "hand_table": 0.14850497245788574,
+    "hand_object": 0.4399571716785431,
+    "hand_self": 0.12263083457946777
+  },
+  "coverage_fraction_of_recorded_unweighted_boundary_component_means": 0.9983245134493236,
+  "component_fraction_scope": "Ratio from recorded component means, not exact integrated per-world returns; hold is zero",
+  "probe": {
+    "physical_gpu": 1,
+    "seconds": 304.9542858739733,
+    "prefix_seconds": 6.048,
+    "suffix_seconds": 6.048,
+    "scope": "Four nominal objects; deterministic actions; not a success-rate estimate",
+    "same_complete_state_and_rng_restored": true,
+    "finger_policy": "same frozen teacher, closed loop; only sent score forced in intervention",
+    "natural_and_forced_results": {
+      "natural_score": [
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "suffix_steps": 72,
+          "score_predicted_range": [
+            0.43209242820739746,
+            0.45345374941825867
+          ],
+          "lift_phase_fraction": 0.0,
+          "max_object_lift_m": 0.002010643482208252,
+          "max_coverage": 6.0,
+          "coverage_return": 30.07200050354004,
+          "height_return": 0.011305897496640682,
+          "hold_return": 0.0,
+          "suffix_return": 30.083309173583984,
+          "hold_seconds_max": 0.0,
+          "palm_z_start_end": [
+            0.7219501733779907,
+            0.7157983183860779
+          ],
+          "minimum_object_to_goal_m": 0.6216443181037903,
+          "success": false,
+          "failure_reason": 0
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.0,
+          "suffix_steps": 72,
+          "score_predicted_range": [
+            0.4318092465400696,
+            0.4435217082500458
+          ],
+          "lift_phase_fraction": 0.0,
+          "max_object_lift_m": 0.0014175772666931152,
+          "max_coverage": 4.0,
+          "coverage_return": 24.107999801635742,
+          "height_return": 0.0055868118070065975,
+          "hold_return": 0.0,
+          "suffix_return": 24.113590240478516,
+          "hold_seconds_max": 0.0,
+          "palm_z_start_end": [
+            0.7072029113769531,
+            0.710567831993103
+          ],
+          "minimum_object_to_goal_m": 0.6451099514961243,
+          "success": false,
+          "failure_reason": 0
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.0,
+          "suffix_steps": 72,
+          "score_predicted_range": [
+            0.4162730574607849,
+            0.44467100501060486
+          ],
+          "lift_phase_fraction": 0.0,
+          "max_object_lift_m": 0.007389068603515625,
+          "max_coverage": 5.0,
+          "coverage_return": 17.555999755859375,
+          "height_return": 0.03996122628450394,
+          "hold_return": 0.0,
+          "suffix_return": 17.595962524414062,
+          "hold_seconds_max": 0.0,
+          "palm_z_start_end": [
+            0.7151256203651428,
+            0.7006747126579285
+          ],
+          "minimum_object_to_goal_m": 0.6269568800926208,
+          "success": false,
+          "failure_reason": 0
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.0,
+          "suffix_steps": 72,
+          "score_predicted_range": [
+            0.41709333658218384,
+            0.45573773980140686
+          ],
+          "lift_phase_fraction": 0.0,
+          "max_object_lift_m": 2.473592758178711e-05,
+          "max_coverage": 3.0,
+          "coverage_return": 12.515999794006348,
+          "height_return": 4.852080382988788e-05,
+          "hold_return": 0.0,
+          "suffix_return": 12.516050338745117,
+          "hold_seconds_max": 0.0,
+          "palm_z_start_end": [
+            0.7157103419303894,
+            0.703718900680542
+          ],
+          "minimum_object_to_goal_m": 0.6250823140144348,
+          "success": false,
+          "failure_reason": 0
+        }
+      ],
+      "score_one_after_contact": [
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "suffix_steps": 72,
+          "score_predicted_range": [
+            0.4348541498184204,
+            0.45341330766677856
+          ],
+          "lift_phase_fraction": 1.0,
+          "max_object_lift_m": 0.20000000298023224,
+          "max_coverage": 6.0,
+          "coverage_return": 28.559999465942383,
+          "height_return": 1.0476115942001343,
+          "hold_return": 2.5199999809265137,
+          "suffix_return": 32.12761306762695,
+          "hold_seconds_max": 2.4665000438690186,
+          "palm_z_start_end": [
+            0.7245386242866516,
+            1.2691551446914673
+          ],
+          "minimum_object_to_goal_m": 0.022133056074380875,
+          "success": true,
+          "failure_reason": 0
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.0,
+          "suffix_steps": 72,
+          "score_predicted_range": [
+            0.405242919921875,
+            0.4376518726348877
+          ],
+          "lift_phase_fraction": 1.0,
+          "max_object_lift_m": 0.0019159317016601562,
+          "max_coverage": 3.0,
+          "coverage_return": 0.335999995470047,
+          "height_return": 0.0009306371212005615,
+          "hold_return": 0.0,
+          "suffix_return": 0.33693069219589233,
+          "hold_seconds_max": 0.0,
+          "palm_z_start_end": [
+            0.7101404070854187,
+            1.2697687149047852
+          ],
+          "minimum_object_to_goal_m": 0.6385655403137207,
+          "success": false,
+          "failure_reason": 0
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.0,
+          "suffix_steps": 72,
+          "score_predicted_range": [
+            0.41442063450813293,
+            0.4446127414703369
+          ],
+          "lift_phase_fraction": 1.0,
+          "max_object_lift_m": 0.20000000298023224,
+          "max_coverage": 4.0,
+          "coverage_return": 9.65999984741211,
+          "height_return": 0.47579795122146606,
+          "hold_return": 0.0,
+          "suffix_return": 10.135799407958984,
+          "hold_seconds_max": 0.0,
+          "palm_z_start_end": [
+            0.7168989777565002,
+            1.269774079322815
+          ],
+          "minimum_object_to_goal_m": 0.21863076090812683,
+          "success": false,
+          "failure_reason": 0
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.0,
+          "suffix_steps": 72,
+          "score_predicted_range": [
+            0.40664491057395935,
+            0.4238165616989136
+          ],
+          "lift_phase_fraction": 1.0,
+          "max_object_lift_m": 0.0008423328399658203,
+          "max_coverage": 1.0,
+          "coverage_return": 0.08399999886751175,
+          "height_return": 0.00013043689250480384,
+          "hold_return": 0.0,
+          "suffix_return": 0.08413044363260269,
+          "hold_seconds_max": 0.0,
+          "palm_z_start_end": [
+            0.7184790968894958,
+            1.2697805166244507
+          ],
+          "minimum_object_to_goal_m": 0.6186175346374512,
+          "success": false,
+          "failure_reason": 0
+        }
+      ]
+    },
+    "actual_uncapped_object_heights": {
+      "natural_score": [
+        {
+          "object_id": "004_sugar_box",
+          "maximum_object_height_above_rest_m": 0.002010643482208252,
+          "final_height_above_rest_m": 0.0019336938858032227
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "maximum_object_height_above_rest_m": 0.0014175772666931152,
+          "final_height_above_rest_m": 0.0014175772666931152
+        },
+        {
+          "object_id": "013_apple",
+          "maximum_object_height_above_rest_m": 0.007389068603515625,
+          "final_height_above_rest_m": 0.006566464900970459
+        },
+        {
+          "object_id": "025_mug",
+          "maximum_object_height_above_rest_m": 2.473592758178711e-05,
+          "final_height_above_rest_m": -5.4836273193359375e-06
+        }
+      ],
+      "score_one_after_contact": [
+        {
+          "object_id": "004_sugar_box",
+          "maximum_object_height_above_rest_m": 0.548392117023468,
+          "final_height_above_rest_m": 0.5479719042778015
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "maximum_object_height_above_rest_m": 0.0019159317016601562,
+          "final_height_above_rest_m": 2.0265579223632812e-05
+        },
+        {
+          "object_id": "013_apple",
+          "maximum_object_height_above_rest_m": 0.3718372583389282,
+          "final_height_above_rest_m": 0.004994451999664307
+        },
+        {
+          "object_id": "025_mug",
+          "maximum_object_height_above_rest_m": 0.0008423328399658203,
+          "final_height_above_rest_m": 0.0
+        }
+      ]
+    },
+    "horizon_comparison": [
+      {
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "branch": "natural_score",
+        "original_10s_suffix_return": 19.09543843460083,
+        "extended_12s_suffix_return": 30.083309173583984,
+        "hold_reward_seconds_before_10s": 0.0,
+        "first_success_boundary_seconds": null,
+        "first_hold_reward_boundary_seconds": null,
+        "first_inner_contact_seconds": 3.2760016918182373,
+        "first_engage_seconds": 2.6880009174346924,
+        "actual_object_vertical_displacement_suffix_max_m": 0.0
+      },
+      {
+        "object_id": "006_mustard_bottle",
+        "scale": 1.0,
+        "branch": "natural_score",
+        "original_10s_suffix_return": 15.811020051956179,
+        "extended_12s_suffix_return": 24.113590240478516,
+        "hold_reward_seconds_before_10s": 0.0,
+        "first_success_boundary_seconds": null,
+        "first_hold_reward_boundary_seconds": null,
+        "first_inner_contact_seconds": 3.360001802444458,
+        "first_engage_seconds": 2.856001138687134,
+        "actual_object_vertical_displacement_suffix_max_m": 0.0009216666221618652
+      },
+      {
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "branch": "natural_score",
+        "original_10s_suffix_return": 14.649442051887512,
+        "extended_12s_suffix_return": 17.595962524414062,
+        "hold_reward_seconds_before_10s": 0.0,
+        "first_success_boundary_seconds": null,
+        "first_hold_reward_boundary_seconds": null,
+        "first_inner_contact_seconds": 3.7800023555755615,
+        "first_engage_seconds": 2.772001028060913,
+        "actual_object_vertical_displacement_suffix_max_m": 0.0015581846237182617
+      },
+      {
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "branch": "natural_score",
+        "original_10s_suffix_return": 9.332022186279296,
+        "extended_12s_suffix_return": 12.516050338745117,
+        "hold_reward_seconds_before_10s": 0.0,
+        "first_success_boundary_seconds": null,
+        "first_hold_reward_boundary_seconds": null,
+        "first_inner_contact_seconds": 3.1920015811920166,
+        "first_engage_seconds": 2.772001028060913,
+        "actual_object_vertical_displacement_suffix_max_m": 1.1980533599853516e-05
+      },
+      {
+        "object_id": "004_sugar_box",
+        "scale": 1.0,
+        "branch": "score_one_after_contact",
+        "original_10s_suffix_return": 20.55641107940674,
+        "extended_12s_suffix_return": 32.12761306762695,
+        "hold_reward_seconds_before_10s": 0.42400000000000004,
+        "first_success_boundary_seconds": 11.675992012023926,
+        "first_hold_reward_boundary_seconds": 9.660000801086426,
+        "first_inner_contact_seconds": 3.2760016918182373,
+        "first_engage_seconds": 2.6880009174346924,
+        "actual_object_vertical_displacement_suffix_max_m": 0.5452948212623596
+      },
+      {
+        "object_id": "006_mustard_bottle",
+        "scale": 1.0,
+        "branch": "score_one_after_contact",
+        "original_10s_suffix_return": 0.336888109922409,
+        "extended_12s_suffix_return": 0.33693069219589233,
+        "hold_reward_seconds_before_10s": 0.0,
+        "first_success_boundary_seconds": null,
+        "first_hold_reward_boundary_seconds": null,
+        "first_inner_contact_seconds": 3.360001802444458,
+        "first_engage_seconds": 2.856001138687134,
+        "actual_object_vertical_displacement_suffix_max_m": 0.0012043118476867676
+      },
+      {
+        "object_id": "013_apple",
+        "scale": 1.0,
+        "branch": "score_one_after_contact",
+        "original_10s_suffix_return": 10.12383030217886,
+        "extended_12s_suffix_return": 10.135799407958984,
+        "hold_reward_seconds_before_10s": 0.0,
+        "first_success_boundary_seconds": null,
+        "first_hold_reward_boundary_seconds": null,
+        "first_inner_contact_seconds": 3.7800023555755615,
+        "first_engage_seconds": 2.772001028060913,
+        "actual_object_vertical_displacement_suffix_max_m": 0.3660222291946411
+      },
+      {
+        "object_id": "025_mug",
+        "scale": 1.0,
+        "branch": "score_one_after_contact",
+        "original_10s_suffix_return": 0.08413043689727785,
+        "extended_12s_suffix_return": 0.08413044363260269,
+        "hold_reward_seconds_before_10s": 0.0,
+        "first_success_boundary_seconds": null,
+        "first_hold_reward_boundary_seconds": null,
+        "first_inner_contact_seconds": 3.1920015811920166,
+        "first_engage_seconds": 2.772001028060913,
+        "actual_object_vertical_displacement_suffix_max_m": 0.0007330179214477539
+      }
+    ],
+    "sugar_forced_success_is_autonomous_policy_success": false,
+    "published_script_postprocessing_correction": {
+      "advance_function_ast_unchanged": true,
+      "change": "Only reported height field corrected to unclipped qpos displacement; capped reward recorded separately. Executed script and raw arrays preserved.",
+      "original_v1_max_object_lift_m_was_capped_reward": true
+    }
+  },
+  "findings": [
+    "The 177-update teacher run has zero recorded success and no hold reward; training finished normally at its budget.",
+    "The teacher increasingly receives contact coverage while high-score exploration and lifting diminish.",
+    "The same frozen finger policy can carry the nominal sugar box and hold at the goal when score is overridden after contact; natural score does not lift.",
+    "Forced lifting fails on the nominal mustard bottle and mug; apple is raised but does not hold at the target. A score-only fix is not sufficient for all objects.",
+    "The sugar intervention reaches the 2-second success criterion after the original 10-second training window. Partial hold reward exists before the deadline, and its 10-second suffix return exceeds staying on the table in this one example.",
+    "Reward weighting, score exploration and task timing are leading learning bottlenecks; these comparisons do not prove a unique cause or establish all-object feasibility.",
+    "The boundary finger angle peak is larger than the prior release example; force attribution and recovery of this new event were not recorded."
+  ],
+  "training_or_physical_parameters_changed": false,
+  "long_budget_restarted": false,
+  "validation": {
+    "new_probe": "completed two paired branches on four nominal objects; reward identity and state/RNG checks passed",
+    "ruff": "passed"
+  },
+  "evidence_sha256": {
+    "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/status.json": "096e8ca8b7e8b81ea7e106205caeed96cc1babe51d5f52533229624b4d953eb8",
+    "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/metrics.jsonl": "65a542f549b6b89fea1140acc730dd164f007863ff36a8ea1c1fa7bb7776318a",
+    "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/latest.pt": "f79561a1b0b28514bf381a28bbbae0c7ae062aeaf427379bb2680154bf77a70b",
+    "runs/teacher_learning_stall_20261028_v1/report.json": "bfcc9839f17c3ebb1f1447091fa54f11bc8a4b5f17bdd154481ca9ebc0c28aab",
+    "runs/teacher_learning_stall_20261028_v1/horizon_comparison.json": "04ac5fd687dc79b040e23dce8e3b4366305e99c53e774b3bed7fb9957c5a2f77",
+    "runs/teacher_learning_stall_20261028_v1/script_at_run.py": "c6f9f525a49ad0815bc1f0bb3ed40fba7924d426ffeb5aa12e45e314a5cb2523",
+    "scripts/probe_teacher_learning_stall.py": "2733efc96ef0da55eb067fa52cda027e4643023688ea4c4c42dc1b6933324591"
+  },
+  "paper_source": "https://arxiv.org/html/2609.31323v1#S3.SS5"
+}

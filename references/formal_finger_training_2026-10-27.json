@@ -95,7 +95,7 @@
     "video_keep": 8,
     "original_paper_environment": false
   },
-  "run_status": "running_startup_acceptance_passed",
+  "run_status": "finished_budget_zero_recorded_success",
   "gpu_selection_before_launch": {
     "selected_physical_gpu": 0,
     "snapshot": [
@@ -238,5 +238,19 @@
       "preview": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793110875085905018_periodic_u000000/preview.jpg",
       "preserved_copy": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/startup_evidence/video.mp4"
     }
+  },
+  "final_summary": {
+    "finished_local": "2026-10-28T02:21:34.527449+08:00",
+    "progress": {
+      "iterations": 177,
+      "transitions": 23199744,
+      "episodes": 192548,
+      "successful_episodes": 0,
+      "failed_episodes": 192548,
+      "fallen_episodes": 1256,
+      "unreachable_episodes": 0
+    },
+    "reason": "run_budget_reached",
+    "diagnosis": "references/teacher_learning_stall_2026-10-28.json"
   }
 }
