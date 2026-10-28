@@ -1,6 +1,6 @@
 {
   "date": "2026-10-28",
-  "status": "ready_to_launch",
+  "status": "running_formal_continuation",
   "request": "Continue the remaining formal teacher update budget without frozen evaluation or reward/control changes",
   "source_checkpoint": "runs/warp_teacher_lift_reward_formal_gpu1_20261028_v1/latest.pt",
   "source_checkpoint_sha256": "632d687fa623383b293f64dfa6af704e138cf065697f13ff4f25afa2adc9d592",
@@ -66,5 +66,39 @@
   },
   "student_started": false,
   "independent_evaluation_performed": false,
-  "prepared_local": "2026-10-28T17:22:59.670165+08:00"
+  "prepared_local": "2026-10-28T17:22:59.670165+08:00",
+  "started_local": "2026-10-28T17:25:35.857828+08:00",
+  "training_pid": 3920605,
+  "dashboard_pid": 3920607,
+  "source_git_commit": "3cc7b9bb620bdbf342844c2b0a3706638f717e8a",
+  "startup_verification": {
+    "verified_local": "2026-10-28T17:29:42.719341+08:00",
+    "first_resumed_update": 125,
+    "saved_progress": {
+      "iterations": 125,
+      "transitions": 16384000,
+      "episodes": 135186,
+      "successful_episodes": 473,
+      "failed_episodes": 134713,
+      "fallen_episodes": 1249,
+      "unreachable_episodes": 0
+    },
+    "old_adam_steps": [
+      31744
+    ],
+    "new_adam_steps": [
+      32000
+    ],
+    "all_model_values_finite": true,
+    "model_updated": true,
+    "configuration_unchanged": true,
+    "historical_metric_rows_retained": 124,
+    "source_files_verified": 52,
+    "first_iteration_seconds": 52.216682541009504,
+    "wrist_overrun_max_deg": 0.0,
+    "initial_reset_seconds": 32.51772778300801,
+    "initial_reset_worlds": 4096,
+    "initial_reset_samples_reused": 0,
+    "local_startup_summary_sha256": "a26ee6541997cc91eb699a1c0fe43e12e87c80f8e46814dffe8bc008b7d59f39"
+  }
 }
