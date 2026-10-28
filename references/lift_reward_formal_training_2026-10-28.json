@@ -182,7 +182,7 @@
     "video_seconds": 10,
     "video_keep": 8
   },
-  "run_status": "accepted_cleaned_waiting_for_push_and_launch",
+  "run_status": "running_startup_checks_passed",
   "cleanup_summary": {
     "status": "deleted",
     "file_count": 304,
@@ -190,5 +190,112 @@
     "deleted_bytes": 428104383,
     "deleted_local": "2026-10-28T11:56:51.956908+08:00"
   },
-  "old_policy_weight_files_remaining_before_launch": 0
+  "old_policy_weight_files_remaining_before_launch": 0,
+  "launch": {
+    "pid": 3518494,
+    "started_utc": "2026-10-28T03:59:01.204727+00:00",
+    "started_local": "2026-10-28T11:59:01.204727+08:00",
+    "estimated_budget_end_local": "2026-10-28T15:59:01.204727+08:00",
+    "command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "/home/wangrenpeng/BoyaBlindGrasp/scripts/train_full_ycb.py",
+      "--config",
+      "/home/wangrenpeng/BoyaBlindGrasp/configs/lift_reward_formal.toml",
+      "--data-root",
+      "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+      "--prior",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+      "--output",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_formal_gpu1_20261028_v1",
+      "--worlds",
+      "4096",
+      "--iterations",
+      "2000",
+      "--max-hours",
+      "4",
+      "--prepared-reset-worlds",
+      "4096",
+      "--monitor-video",
+      "--video-every-updates",
+      "10",
+      "--video-seconds",
+      "10",
+      "--video-keep",
+      "8"
+    ],
+    "git_commit": "e69b4a53202e10b3ca3a84bb6d5fe9bfe84540ed",
+    "physical_gpu": 1,
+    "kind": "formal_simulation_teacher_training",
+    "formal_training": true,
+    "acceptance_profile": "load_release_hold_v1",
+    "hours_cap": 4,
+    "iterations_cap": 2000,
+    "note": "Run admission, not a hardware or convergence claim"
+  },
+  "runtime_weights_verified": true,
+  "frozen_files_verified": 51,
+  "checked_local": "2026-10-28T12:00:46.134955+08:00",
+  "startup_acceptance": {
+    "checked_local": "2026-10-28T12:03:50.921585+08:00",
+    "first_update": {
+      "iterations": 1,
+      "transitions": 131072,
+      "episodes": 0,
+      "successful_episodes": 0,
+      "policy_loss": -0.0006489718798547983,
+      "value_loss": 1.2282887837500311e-05,
+      "gradient_norm": 0.23933851718902588,
+      "approx_kl": 0.0036925217136740685,
+      "wall_seconds": 174.30031330900965,
+      "iteration_seconds": 77.01095806900412
+    },
+    "actual_reward_weights": {
+      "coverage_weight": 0.05,
+      "height_weight": 5.0,
+      "hold_weight": 2.0
+    },
+    "first_update_reward_formula_verified": true,
+    "checkpoint_saved_and_finite": true,
+    "checkpoint_initialization": "random_v1",
+    "new_optimizer": true,
+    "old_policy_weights_loaded": false,
+    "old_cleanup_paths_remain_absent": true,
+    "source_files_verified": 51,
+    "initial_reset": {
+      "implementation": "prepared_reset_v1",
+      "selected_worlds": 4096,
+      "buffer_worlds": 4096,
+      "buffer_samples_consumed": 4096,
+      "buffer_remaining": 0,
+      "refills": 1,
+      "refill_profiles": [
+        {
+          "seed": 7361108121267848589,
+          "implementation": "cuda_graph_v1",
+          "capture_wall_seconds": 1.1472699939622544,
+          "settling_wall_seconds": 52.05410175496945,
+          "substeps_submitted": 7380,
+          "completion_check_interval": 10,
+          "acceptance_check_interval": 1
+        }
+      ],
+      "capture_wall_seconds": 1.1472699939622544,
+      "reset_wall_seconds": 54.7675845589838,
+      "acceptance_check_interval": 1,
+      "samples_reused": 0
+    },
+    "dashboard_active": true,
+    "invalid_metric_rows": 0,
+    "video_renderer_alive": true,
+    "video_status": [
+      {
+        "id": "1793160040598703150_periodic_u000000",
+        "status": "recording",
+        "video_url": null
+      }
+    ],
+    "per_substep_wrist_overrun_max_deg": 0.0,
+    "learning_success_claimed": false
+  }
 }
