@@ -1,0 +1,2491 @@
+{
+  "created_local": "2026-10-28T11:53:29.534366+08:00",
+  "user_request": "Delete previous policy weights and training logs, change reward weights and restart formal training from scratch.",
+  "status": "deleted",
+  "scope": "All old policy .pt/.pth and training logs/media within detected training output directories under runs; physical diagnostic arrays and PCA inputs retained.",
+  "prior_input": "runs/prior_coverage_20261023/position_rank6.npz",
+  "prior_sha256": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1",
+  "file_count": 304,
+  "policy_weight_count": 48,
+  "bytes": 428104383,
+  "old_training_roots": [
+    "runs/common_damping_ppo_gpu0_20261025_v2",
+    "runs/contact_boundary_cpu_warp_20261026_v1",
+    "runs/discrete_contact_ppo_gpu0_20261025_v1",
+    "runs/discrete_convex_ppo_gpu0_20261025_v2",
+    "runs/discrete_convex_ppo_gpu0_20261025_v3",
+    "runs/discrete_halfstep_ppo_gpu0_20261026_v1",
+    "runs/discrete_mimic_ppo_gpu0_20261025_v1",
+    "runs/discrete_resolved_contacts_gpu0_20261026_v2",
+    "runs/discrete_resolved_ppo_gpu0_20261026_v1",
+    "runs/dual_surface_ppo_gpu0_20261025_212718",
+    "runs/failure_reset_20261026_v1/ppo16",
+    "runs/full_ycb_fault_recheck_4096_20261023_113408",
+    "runs/full_ycb_position_4096_20261023_112222",
+    "runs/newell_convex_ppo_gpu1_20261026_v2",
+    "runs/palm_command_full_ycb_4096_20261023_125007",
+    "runs/palm_command_margin_full_ycb_4096_20261023_131956",
+    "runs/prior_pilot_2026-10-22/no_prior_seed0",
+    "runs/reference_normal_ppo_gpu1_20261026_v2",
+    "runs/remaining_contact_capture_gpu1_20261026_v1",
+    "runs/reproduction/final_student",
+    "runs/reproduction/final_teacher",
+    "runs/reproduction/student_smoke",
+    "runs/reproduction/teacher_smoke",
+    "runs/reset_graph_20261026_v1/ppo16",
+    "runs/reward_contact_gpu0_20261025_200256",
+    "runs/rigid_mimic_ppo_gpu0_20261025_v1",
+    "runs/surface_candidate_gpu0_20261025_202721",
+    "runs/training_dashboard_preview_20261026_v1",
+    "runs/verified_support_ppo_demo_gpu0_20261025_184412",
+    "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1",
+    "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1",
+    "runs/warp_teacher_full4096_score075_gpu0_20261027_v1",
+    "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1",
+    "runs/warp_teacher_guarded_formal_gpu0_20261027_v1",
+    "runs/warp_teacher_near_tracked_gpu0_20261027_v1",
+    "runs/warp_teacher_prepared_reset_gpu0_20261027_v1",
+    "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1",
+    "runs/wrap_initialization_baseline_237_20261027_v1",
+    "runs/wrap_initialization_candidate_237_20261027_v1",
+    "runs/wrist_peak_video_4096_20261023_135223",
+    "runs/wrist_runtime_v2_2026-10-22/ppo_no_prior_seed0"
+  ],
+  "files": [
+    {
+      "path": "runs/common_damping_ppo_gpu0_20261025_v2/metrics.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/common_damping_ppo_gpu0_20261025_v2/status.json",
+      "bytes": 1048,
+      "sha256": "7ccf25b2d7092db62e1fbc5cc9ada562dc2012bc95bb50f6a153bc2991d5fdfe",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1048,
+      "sha256_at_deletion": "7ccf25b2d7092db62e1fbc5cc9ada562dc2012bc95bb50f6a153bc2991d5fdfe"
+    },
+    {
+      "path": "runs/contact_boundary_cpu_warp_20261026_v1/latest.pt",
+      "bytes": 8201553,
+      "sha256": "43be660545c82935ce07e68aa05764c5ed31948c9dc34b705af2296571ec8556",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8201553,
+      "sha256_at_deletion": "43be660545c82935ce07e68aa05764c5ed31948c9dc34b705af2296571ec8556"
+    },
+    {
+      "path": "runs/contact_boundary_cpu_warp_20261026_v1/metrics.jsonl",
+      "bytes": 1285,
+      "sha256": "3630e3951f6d6c6771c4aa705e24e2e49092a3561fd0c5cf8e1a174eb46240df",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1285,
+      "sha256_at_deletion": "3630e3951f6d6c6771c4aa705e24e2e49092a3561fd0c5cf8e1a174eb46240df"
+    },
+    {
+      "path": "runs/contact_boundary_cpu_warp_20261026_v1/per_variant_training_outcomes.json",
+      "bytes": 26067,
+      "sha256": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26067,
+      "sha256_at_deletion": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7"
+    },
+    {
+      "path": "runs/contact_boundary_cpu_warp_20261026_v1/status.json",
+      "bytes": 972,
+      "sha256": "d635f95fed329137ad44d25c3404d4b0bc4617ed1b0c19cbf6c3998de18d672f",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 972,
+      "sha256_at_deletion": "d635f95fed329137ad44d25c3404d4b0bc4617ed1b0c19cbf6c3998de18d672f"
+    },
+    {
+      "path": "runs/discrete_contact_ppo_gpu0_20261025_v1/latest.pt",
+      "bytes": 8201425,
+      "sha256": "f21acb86914ca59686e779a98f64ded069f823eda798c2c07fb9ceac30b57c0f",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8201425,
+      "sha256_at_deletion": "f21acb86914ca59686e779a98f64ded069f823eda798c2c07fb9ceac30b57c0f"
+    },
+    {
+      "path": "runs/discrete_contact_ppo_gpu0_20261025_v1/metrics.jsonl",
+      "bytes": 5148,
+      "sha256": "110a7b6d7c83db553e8b3025ef4a3a8ea205cdce8e32158aecda8de97df8655e",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5148,
+      "sha256_at_deletion": "110a7b6d7c83db553e8b3025ef4a3a8ea205cdce8e32158aecda8de97df8655e"
+    },
+    {
+      "path": "runs/discrete_contact_ppo_gpu0_20261025_v1/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/discrete_contact_ppo_gpu0_20261025_v1/status.json",
+      "bytes": 967,
+      "sha256": "5c49d2eb3ee56924f7a5060ef3861a0e582d86f0f2df97da1507deecf95ead4a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 967,
+      "sha256_at_deletion": "5c49d2eb3ee56924f7a5060ef3861a0e582d86f0f2df97da1507deecf95ead4a"
+    },
+    {
+      "path": "runs/discrete_convex_ppo_gpu0_20261025_v2/latest.pt",
+      "bytes": 8201553,
+      "sha256": "38e03277d46eb8100e94da561b166f99e569cebb14efd51fe861379257658f83",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8201553,
+      "sha256_at_deletion": "38e03277d46eb8100e94da561b166f99e569cebb14efd51fe861379257658f83"
+    },
+    {
+      "path": "runs/discrete_convex_ppo_gpu0_20261025_v2/metrics.jsonl",
+      "bytes": 5131,
+      "sha256": "d5b3567f94abe856c53c0917c1e6403b6bbbf4598f760e4e5e80bfdea9eb47d4",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5131,
+      "sha256_at_deletion": "d5b3567f94abe856c53c0917c1e6403b6bbbf4598f760e4e5e80bfdea9eb47d4"
+    },
+    {
+      "path": "runs/discrete_convex_ppo_gpu0_20261025_v2/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/discrete_convex_ppo_gpu0_20261025_v2/status.json",
+      "bytes": 965,
+      "sha256": "85cafc409af941e7dd911683f46e6bdd35736d95d9242c60b7d2097efbdc1d0a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 965,
+      "sha256_at_deletion": "85cafc409af941e7dd911683f46e6bdd35736d95d9242c60b7d2097efbdc1d0a"
+    },
+    {
+      "path": "runs/discrete_convex_ppo_gpu0_20261025_v3/latest.pt",
+      "bytes": 8201553,
+      "sha256": "ef0fa748a9694f0a4817164b00bfc1852b2a8bde47e21d32e358ba49b82a990a",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8201553,
+      "sha256_at_deletion": "ef0fa748a9694f0a4817164b00bfc1852b2a8bde47e21d32e358ba49b82a990a"
+    },
+    {
+      "path": "runs/discrete_convex_ppo_gpu0_20261025_v3/metrics.jsonl",
+      "bytes": 5161,
+      "sha256": "68a0c4811cde796d35e601d18bc32a811f946e0a14f008dc521a5b35ac6b424a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5161,
+      "sha256_at_deletion": "68a0c4811cde796d35e601d18bc32a811f946e0a14f008dc521a5b35ac6b424a"
+    },
+    {
+      "path": "runs/discrete_convex_ppo_gpu0_20261025_v3/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/discrete_convex_ppo_gpu0_20261025_v3/status.json",
+      "bytes": 965,
+      "sha256": "677b38e6bb3482d68178cfb5b7511ddcde1d56d1c8439dfc7acbbaac031e0a97",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 965,
+      "sha256_at_deletion": "677b38e6bb3482d68178cfb5b7511ddcde1d56d1c8439dfc7acbbaac031e0a97"
+    },
+    {
+      "path": "runs/discrete_halfstep_ppo_gpu0_20261026_v1/latest.pt",
+      "bytes": 8202577,
+      "sha256": "e532ff396aebdee5901b34ff717981d62303b0a3144e21fab247121cc73c103c",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8202577,
+      "sha256_at_deletion": "e532ff396aebdee5901b34ff717981d62303b0a3144e21fab247121cc73c103c"
+    },
+    {
+      "path": "runs/discrete_halfstep_ppo_gpu0_20261026_v1/metrics.jsonl",
+      "bytes": 5121,
+      "sha256": "3c8d087d79481965f15d8aeb6e2b06c035dabfcd5eede5bd4c4f54ef00d7f8bf",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5121,
+      "sha256_at_deletion": "3c8d087d79481965f15d8aeb6e2b06c035dabfcd5eede5bd4c4f54ef00d7f8bf"
+    },
+    {
+      "path": "runs/discrete_halfstep_ppo_gpu0_20261026_v1/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/discrete_halfstep_ppo_gpu0_20261026_v1/status.json",
+      "bytes": 965,
+      "sha256": "96c7e4527e38df3673c9439c9182aa4f6603d077e514f5f89391a5ebc96f9100",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 965,
+      "sha256_at_deletion": "96c7e4527e38df3673c9439c9182aa4f6603d077e514f5f89391a5ebc96f9100"
+    },
+    {
+      "path": "runs/discrete_mimic_ppo_gpu0_20261025_v1/latest.pt",
+      "bytes": 8201233,
+      "sha256": "d76b1093887a3609e12d545314631ee1e2ebb57d922e0ad97f183469ef9ca9f6",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8201233,
+      "sha256_at_deletion": "d76b1093887a3609e12d545314631ee1e2ebb57d922e0ad97f183469ef9ca9f6"
+    },
+    {
+      "path": "runs/discrete_mimic_ppo_gpu0_20261025_v1/metrics.jsonl",
+      "bytes": 5129,
+      "sha256": "25043818b6b932f4abdf1ce3f89bfd0a5d213e83fcae7a54ce4fd4128b6120d5",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5129,
+      "sha256_at_deletion": "25043818b6b932f4abdf1ce3f89bfd0a5d213e83fcae7a54ce4fd4128b6120d5"
+    },
+    {
+      "path": "runs/discrete_mimic_ppo_gpu0_20261025_v1/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/discrete_mimic_ppo_gpu0_20261025_v1/status.json",
+      "bytes": 966,
+      "sha256": "3b3ad4eefc9f99399d2488e69d53ae04b26c6f1d3d04c729a9c2dc9ca9e94212",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 966,
+      "sha256_at_deletion": "3b3ad4eefc9f99399d2488e69d53ae04b26c6f1d3d04c729a9c2dc9ca9e94212"
+    },
+    {
+      "path": "runs/discrete_resolved_contacts_gpu0_20261026_v2/latest.pt",
+      "bytes": 8202577,
+      "sha256": "738d00dbd8fe9938b323ef49a6dd26cac7d80def0866b03a83041eeb1cfc3209",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8202577,
+      "sha256_at_deletion": "738d00dbd8fe9938b323ef49a6dd26cac7d80def0866b03a83041eeb1cfc3209"
+    },
+    {
+      "path": "runs/discrete_resolved_contacts_gpu0_20261026_v2/metrics.jsonl",
+      "bytes": 3838,
+      "sha256": "d829d29233b6de952568092f29cdd02ca35e68b58d5f823a6ff864a65299da70",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 3838,
+      "sha256_at_deletion": "d829d29233b6de952568092f29cdd02ca35e68b58d5f823a6ff864a65299da70"
+    },
+    {
+      "path": "runs/discrete_resolved_contacts_gpu0_20261026_v2/per_variant_training_outcomes.json",
+      "bytes": 26067,
+      "sha256": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26067,
+      "sha256_at_deletion": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7"
+    },
+    {
+      "path": "runs/discrete_resolved_contacts_gpu0_20261026_v2/status.json",
+      "bytes": 964,
+      "sha256": "8d61b77ffda02815800873ad6ea74c0f773d2b508b506d6395981ee9362bfda0",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 964,
+      "sha256_at_deletion": "8d61b77ffda02815800873ad6ea74c0f773d2b508b506d6395981ee9362bfda0"
+    },
+    {
+      "path": "runs/discrete_resolved_ppo_gpu0_20261026_v1/latest.pt",
+      "bytes": 8202577,
+      "sha256": "882ab8d53c827b329e2449c4e43c2f4ebb4cde0302f8f885540c599f51c43a4e",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8202577,
+      "sha256_at_deletion": "882ab8d53c827b329e2449c4e43c2f4ebb4cde0302f8f885540c599f51c43a4e"
+    },
+    {
+      "path": "runs/discrete_resolved_ppo_gpu0_20261026_v1/metrics.jsonl",
+      "bytes": 5147,
+      "sha256": "e3f422019ded22361e5ac3acffecd5733ada2e3a09c51e0d0647dbd48ba3cf28",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5147,
+      "sha256_at_deletion": "e3f422019ded22361e5ac3acffecd5733ada2e3a09c51e0d0647dbd48ba3cf28"
+    },
+    {
+      "path": "runs/discrete_resolved_ppo_gpu0_20261026_v1/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/discrete_resolved_ppo_gpu0_20261026_v1/status.json",
+      "bytes": 963,
+      "sha256": "c7e793f3e63b4a632b4de7a56c4370b78f8d1ca0f33a3a7821285a8c1635ad73",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 963,
+      "sha256_at_deletion": "c7e793f3e63b4a632b4de7a56c4370b78f8d1ca0f33a3a7821285a8c1635ad73"
+    },
+    {
+      "path": "runs/dual_surface_ppo_gpu0_20261025_212718/latest.pt",
+      "bytes": 8200913,
+      "sha256": "39b9789a4589ed21ef518f85dc98628fc1b3ae106c6b7683e24d1b5d367b9e7f",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8200913,
+      "sha256_at_deletion": "39b9789a4589ed21ef518f85dc98628fc1b3ae106c6b7683e24d1b5d367b9e7f"
+    },
+    {
+      "path": "runs/dual_surface_ppo_gpu0_20261025_212718/metrics.jsonl",
+      "bytes": 5099,
+      "sha256": "ea3501fc92b0c1ddd8ba9b471666a8acbcbaad7cb7432f15ae13f51f8cc80e35",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5099,
+      "sha256_at_deletion": "ea3501fc92b0c1ddd8ba9b471666a8acbcbaad7cb7432f15ae13f51f8cc80e35"
+    },
+    {
+      "path": "runs/dual_surface_ppo_gpu0_20261025_212718/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/dual_surface_ppo_gpu0_20261025_212718/status.json",
+      "bytes": 961,
+      "sha256": "7c27ebaae6784a5ab98033cd04458ac0ca7b9a67fe821b16b348cdb161992e6c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 961,
+      "sha256_at_deletion": "7c27ebaae6784a5ab98033cd04458ac0ca7b9a67fe821b16b348cdb161992e6c"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/ppo16/latest.pt",
+      "bytes": 8203409,
+      "sha256": "ad48d3dd6e078350639910e3566b24fa5625f8d3d47e100b48de79ddb452a3b7",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8203409,
+      "sha256_at_deletion": "ad48d3dd6e078350639910e3566b24fa5625f8d3d47e100b48de79ddb452a3b7"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/ppo16/metrics.jsonl",
+      "bytes": 5606,
+      "sha256": "deee81765314ca12c854db4e6b45c6d4cc0a738b2e2d2ea7b43e66efb772bc05",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5606,
+      "sha256_at_deletion": "deee81765314ca12c854db4e6b45c6d4cc0a738b2e2d2ea7b43e66efb772bc05"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/ppo16/per_variant_training_outcomes.json",
+      "bytes": 39576,
+      "sha256": "dcdf7edb98d432c586a8dcd036a25891a25cf95e7ea100abbd000cd64bea45d2",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39576,
+      "sha256_at_deletion": "dcdf7edb98d432c586a8dcd036a25891a25cf95e7ea100abbd000cd64bea45d2"
+    },
+    {
+      "path": "runs/failure_reset_20261026_v1/ppo16/status.json",
+      "bytes": 1045,
+      "sha256": "1b742f9cd36211329963e806171b68cc42f9fc6513a7f981e52f0ebfadaeb6da",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1045,
+      "sha256_at_deletion": "1b742f9cd36211329963e806171b68cc42f9fc6513a7f981e52f0ebfadaeb6da"
+    },
+    {
+      "path": "runs/full_ycb_fault_recheck_4096_20261023_113408/latest.pt",
+      "bytes": 8199633,
+      "sha256": "02113fd7e8815918820280f78beca91ecdfa8ef10a8341577b273e8bdd8ea25b",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8199633,
+      "sha256_at_deletion": "02113fd7e8815918820280f78beca91ecdfa8ef10a8341577b273e8bdd8ea25b"
+    },
+    {
+      "path": "runs/full_ycb_fault_recheck_4096_20261023_113408/metrics.jsonl",
+      "bytes": 1258,
+      "sha256": "ad3d1fc768490be4739ac4856524c4576d87cb7d7d5316b0df20a83dc621d7e6",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1258,
+      "sha256_at_deletion": "ad3d1fc768490be4739ac4856524c4576d87cb7d7d5316b0df20a83dc621d7e6"
+    },
+    {
+      "path": "runs/full_ycb_fault_recheck_4096_20261023_113408/per_variant_training_outcomes.json",
+      "bytes": 26067,
+      "sha256": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26067,
+      "sha256_at_deletion": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7"
+    },
+    {
+      "path": "runs/full_ycb_fault_recheck_4096_20261023_113408/status.json",
+      "bytes": 1045,
+      "sha256": "848f8e2e6e41dacdde16bec9f3c0087497da5c58d50cb9964b6c0e17e3f0d966",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1045,
+      "sha256_at_deletion": "848f8e2e6e41dacdde16bec9f3c0087497da5c58d50cb9964b6c0e17e3f0d966"
+    },
+    {
+      "path": "runs/full_ycb_fault_recheck_4096_20261023_113408/stdout.log",
+      "bytes": 16805,
+      "sha256": "aa91adaf9f619745de28c312406569f0a754cf537c9d6eee5893694cb995a61c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 16805,
+      "sha256_at_deletion": "aa91adaf9f619745de28c312406569f0a754cf537c9d6eee5893694cb995a61c"
+    },
+    {
+      "path": "runs/full_ycb_position_4096_20261023_112222/latest.pt",
+      "bytes": 8199633,
+      "sha256": "1c3e35e5cb423faf424ee78ade21a1d9d39c860614559c584101eaa9540518e0",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8199633,
+      "sha256_at_deletion": "1c3e35e5cb423faf424ee78ade21a1d9d39c860614559c584101eaa9540518e0"
+    },
+    {
+      "path": "runs/full_ycb_position_4096_20261023_112222/metrics.jsonl",
+      "bytes": 1268,
+      "sha256": "b3d03086597792eb7e65f7e0aa284c7411cca25c599f943fdebd7538b2e9f704",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1268,
+      "sha256_at_deletion": "b3d03086597792eb7e65f7e0aa284c7411cca25c599f943fdebd7538b2e9f704"
+    },
+    {
+      "path": "runs/full_ycb_position_4096_20261023_112222/per_variant_training_outcomes.json",
+      "bytes": 26067,
+      "sha256": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26067,
+      "sha256_at_deletion": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7"
+    },
+    {
+      "path": "runs/full_ycb_position_4096_20261023_112222/status.json",
+      "bytes": 1034,
+      "sha256": "8b151f9382f6520deca214919393f5de05349b25e628f25e41e592da5c6b0adb",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1034,
+      "sha256_at_deletion": "8b151f9382f6520deca214919393f5de05349b25e628f25e41e592da5c6b0adb"
+    },
+    {
+      "path": "runs/full_ycb_position_4096_20261023_112222/stdout.log",
+      "bytes": 17653,
+      "sha256": "2469dccedb16cf9a43b8f16f6eaf291b877b2597dfa1fa0467c27c8b1237cfab",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17653,
+      "sha256_at_deletion": "2469dccedb16cf9a43b8f16f6eaf291b877b2597dfa1fa0467c27c8b1237cfab"
+    },
+    {
+      "path": "runs/newell_convex_ppo_gpu1_20261026_v2/latest.pt",
+      "bytes": 8202065,
+      "sha256": "c1da67b4f2f97cbed03b271e4147fe3615a9e5bd2d3fe3d22bcb7fd6bf7f396a",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8202065,
+      "sha256_at_deletion": "c1da67b4f2f97cbed03b271e4147fe3615a9e5bd2d3fe3d22bcb7fd6bf7f396a"
+    },
+    {
+      "path": "runs/newell_convex_ppo_gpu1_20261026_v2/metrics.jsonl",
+      "bytes": 5153,
+      "sha256": "40231f864235298483d93315bd4391da053461977bfb24a9de5c24b278f388b9",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5153,
+      "sha256_at_deletion": "40231f864235298483d93315bd4391da053461977bfb24a9de5c24b278f388b9"
+    },
+    {
+      "path": "runs/newell_convex_ppo_gpu1_20261026_v2/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/newell_convex_ppo_gpu1_20261026_v2/status.json",
+      "bytes": 965,
+      "sha256": "6ecf48c5c76925a72c4623e173550334b9557feabf897b4311553c8c1eb37fb0",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 965,
+      "sha256_at_deletion": "6ecf48c5c76925a72c4623e173550334b9557feabf897b4311553c8c1eb37fb0"
+    },
+    {
+      "path": "runs/palm_command_full_ycb_4096_20261023_125007/latest.pt",
+      "bytes": 8199697,
+      "sha256": "1c49f887e8be4e010bdf29eae9fcc2645e7fc4094ea98b370a26e330b369e75d",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8199697,
+      "sha256_at_deletion": "1c49f887e8be4e010bdf29eae9fcc2645e7fc4094ea98b370a26e330b369e75d"
+    },
+    {
+      "path": "runs/palm_command_full_ycb_4096_20261023_125007/metrics.jsonl",
+      "bytes": 5734,
+      "sha256": "e4ef256ede05d84e9c56a417db85ee3a21f365913690b843504b37d8eddde55c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5734,
+      "sha256_at_deletion": "e4ef256ede05d84e9c56a417db85ee3a21f365913690b843504b37d8eddde55c"
+    },
+    {
+      "path": "runs/palm_command_full_ycb_4096_20261023_125007/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/palm_command_full_ycb_4096_20261023_125007/status.json",
+      "bytes": 958,
+      "sha256": "46c9b037431b448c5511c6663b2b1acac19abd257c400266c20f16c1085f0a8f",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 958,
+      "sha256_at_deletion": "46c9b037431b448c5511c6663b2b1acac19abd257c400266c20f16c1085f0a8f"
+    },
+    {
+      "path": "runs/palm_command_full_ycb_4096_20261023_125007/stdout.log",
+      "bytes": 33247,
+      "sha256": "695d91e6953a2fc8df6ebbdfd50b3298b3df1bdf4fb1b07983579c9da2b56898",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 33247,
+      "sha256_at_deletion": "695d91e6953a2fc8df6ebbdfd50b3298b3df1bdf4fb1b07983579c9da2b56898"
+    },
+    {
+      "path": "runs/palm_command_margin_full_ycb_4096_20261023_131956/latest.pt",
+      "bytes": 8199697,
+      "sha256": "c67a528e58a3e10ae9888e5f8d9bc3b2776208d2f0785c697373615557c36457",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8199697,
+      "sha256_at_deletion": "c67a528e58a3e10ae9888e5f8d9bc3b2776208d2f0785c697373615557c36457"
+    },
+    {
+      "path": "runs/palm_command_margin_full_ycb_4096_20261023_131956/metrics.jsonl",
+      "bytes": 5698,
+      "sha256": "9778d74c3d28c8d6bf474733dbd10331469a12f9a19199b75d89692754c755b5",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5698,
+      "sha256_at_deletion": "9778d74c3d28c8d6bf474733dbd10331469a12f9a19199b75d89692754c755b5"
+    },
+    {
+      "path": "runs/palm_command_margin_full_ycb_4096_20261023_131956/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/palm_command_margin_full_ycb_4096_20261023_131956/status.json",
+      "bytes": 965,
+      "sha256": "014f5ca35bd87f0f1303a83e85bd349c478513842ea3653e0e89dd4cfae1aa02",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 965,
+      "sha256_at_deletion": "014f5ca35bd87f0f1303a83e85bd349c478513842ea3653e0e89dd4cfae1aa02"
+    },
+    {
+      "path": "runs/palm_command_margin_full_ycb_4096_20261023_131956/stdout.log",
+      "bytes": 33386,
+      "sha256": "809a76c429e9a11cfabca9bce596846e66dfd0293b547a3084b0e6010eb445f3",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 33386,
+      "sha256_at_deletion": "809a76c429e9a11cfabca9bce596846e66dfd0293b547a3084b0e6010eb445f3"
+    },
+    {
+      "path": "runs/prior_pilot_2026-10-22/no_prior_seed0/latest.pt",
+      "bytes": 8164625,
+      "sha256": "3a6294abf04612b89ec450e4823064e4d0f35a01147ba88826c4c6dd37e63ab7",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8164625,
+      "sha256_at_deletion": "3a6294abf04612b89ec450e4823064e4d0f35a01147ba88826c4c6dd37e63ab7"
+    },
+    {
+      "path": "runs/prior_pilot_2026-10-22/no_prior_seed0/metrics.jsonl",
+      "bytes": 886,
+      "sha256": "69d719ddd19b6f5120db7bc6e676125eafa7b632d97895394c97973c21e29c73",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 886,
+      "sha256_at_deletion": "69d719ddd19b6f5120db7bc6e676125eafa7b632d97895394c97973c21e29c73"
+    },
+    {
+      "path": "runs/reference_normal_ppo_gpu1_20261026_v2/latest.pt",
+      "bytes": 8202577,
+      "sha256": "5a6c6e9d347c223660fba25c0483b04444b20e1b343944c8093ae72605676b7c",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8202577,
+      "sha256_at_deletion": "5a6c6e9d347c223660fba25c0483b04444b20e1b343944c8093ae72605676b7c"
+    },
+    {
+      "path": "runs/reference_normal_ppo_gpu1_20261026_v2/metrics.jsonl",
+      "bytes": 5154,
+      "sha256": "e8c8289ba526025e47c0ef616c4895ddbc811e7169d51fe6f19559776752d099",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5154,
+      "sha256_at_deletion": "e8c8289ba526025e47c0ef616c4895ddbc811e7169d51fe6f19559776752d099"
+    },
+    {
+      "path": "runs/reference_normal_ppo_gpu1_20261026_v2/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/reference_normal_ppo_gpu1_20261026_v2/status.json",
+      "bytes": 964,
+      "sha256": "2a0d344696baf73f91c029926e9bd877942c84766a5ce2154bd1b34370ce6844",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 964,
+      "sha256_at_deletion": "2a0d344696baf73f91c029926e9bd877942c84766a5ce2154bd1b34370ce6844"
+    },
+    {
+      "path": "runs/remaining_contact_capture_gpu1_20261026_v1/latest.pt",
+      "bytes": 8202065,
+      "sha256": "f8c743820425f557e59db93ccb35689defb621931c85855673bc743dcbcf2026",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8202065,
+      "sha256_at_deletion": "f8c743820425f557e59db93ccb35689defb621931c85855673bc743dcbcf2026"
+    },
+    {
+      "path": "runs/remaining_contact_capture_gpu1_20261026_v1/metrics.jsonl",
+      "bytes": 3877,
+      "sha256": "ddd83ed9aa00b1a3b327304f5082f8be5b2642ea519b0e4eeb28747d5ee5d623",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 3877,
+      "sha256_at_deletion": "ddd83ed9aa00b1a3b327304f5082f8be5b2642ea519b0e4eeb28747d5ee5d623"
+    },
+    {
+      "path": "runs/remaining_contact_capture_gpu1_20261026_v1/per_variant_training_outcomes.json",
+      "bytes": 26067,
+      "sha256": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26067,
+      "sha256_at_deletion": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7"
+    },
+    {
+      "path": "runs/remaining_contact_capture_gpu1_20261026_v1/status.json",
+      "bytes": 968,
+      "sha256": "0473e8910e41abe0f3922498f95e04ee29357b657e672c1b27cbeb7066543c94",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 968,
+      "sha256_at_deletion": "0473e8910e41abe0f3922498f95e04ee29357b657e672c1b27cbeb7066543c94"
+    },
+    {
+      "path": "runs/reproduction/final_student/latest.pt",
+      "bytes": 1018831,
+      "sha256": "908fc9375bebcb19bedd14cccfa072fe9b547f4255419e8efccf33c35e190029",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 1018831,
+      "sha256_at_deletion": "908fc9375bebcb19bedd14cccfa072fe9b547f4255419e8efccf33c35e190029"
+    },
+    {
+      "path": "runs/reproduction/final_student/metrics.jsonl",
+      "bytes": 176,
+      "sha256": "3166482b4de8b6d9349a6738fcf09f36990bfd6363b9fa1925d10549c638250d",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 176,
+      "sha256_at_deletion": "3166482b4de8b6d9349a6738fcf09f36990bfd6363b9fa1925d10549c638250d"
+    },
+    {
+      "path": "runs/reproduction/final_teacher/latest.pt",
+      "bytes": 8164625,
+      "sha256": "29ef9ebc3976e3d732c1248058489dd020830885e4af8aa1aadf3b9f368fcd43",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8164625,
+      "sha256_at_deletion": "29ef9ebc3976e3d732c1248058489dd020830885e4af8aa1aadf3b9f368fcd43"
+    },
+    {
+      "path": "runs/reproduction/final_teacher/metrics.jsonl",
+      "bytes": 294,
+      "sha256": "992676687c26a3808e217e78fd58bc2ad796b33f107160d41cf7aba60d1f6635",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 294,
+      "sha256_at_deletion": "992676687c26a3808e217e78fd58bc2ad796b33f107160d41cf7aba60d1f6635"
+    },
+    {
+      "path": "runs/reproduction/student_smoke/latest.pt",
+      "bytes": 1016911,
+      "sha256": "e776182d07712c93757ffc861a0cda01b004e0e543d59987d671179d2b1202a2",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 1016911,
+      "sha256_at_deletion": "e776182d07712c93757ffc861a0cda01b004e0e543d59987d671179d2b1202a2"
+    },
+    {
+      "path": "runs/reproduction/student_smoke/metrics.jsonl",
+      "bytes": 357,
+      "sha256": "4195ad690e79761701f3c3292fa92a45f07942bd5a91753ca1e3a9d3ecdacdc7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 357,
+      "sha256_at_deletion": "4195ad690e79761701f3c3292fa92a45f07942bd5a91753ca1e3a9d3ecdacdc7"
+    },
+    {
+      "path": "runs/reproduction/teacher_smoke/latest.pt",
+      "bytes": 8162641,
+      "sha256": "d858be8358304d20bd58453f92ce3619b61d0705f2cb41dbe949008b2fbd3967",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8162641,
+      "sha256_at_deletion": "d858be8358304d20bd58453f92ce3619b61d0705f2cb41dbe949008b2fbd3967"
+    },
+    {
+      "path": "runs/reproduction/teacher_smoke/metrics.jsonl",
+      "bytes": 1164,
+      "sha256": "c42976e0af852e6fe52ac1f9a908832a9f409898e74308eb3e6133276c3400c8",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1164,
+      "sha256_at_deletion": "c42976e0af852e6fe52ac1f9a908832a9f409898e74308eb3e6133276c3400c8"
+    },
+    {
+      "path": "runs/reset_graph_20261026_v1/ppo16/latest.pt",
+      "bytes": 8203345,
+      "sha256": "e40b834874807acb3faf8a1f22ccab30938276972b0f62f2a8d04c283a56a95f",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8203345,
+      "sha256_at_deletion": "e40b834874807acb3faf8a1f22ccab30938276972b0f62f2a8d04c283a56a95f"
+    },
+    {
+      "path": "runs/reset_graph_20261026_v1/ppo16/metrics.jsonl",
+      "bytes": 5863,
+      "sha256": "2bbaa7d6ca09c5f922f3c9dfd49b4bb2e8b528bce5a233d3ae1e4d98091c4cbb",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5863,
+      "sha256_at_deletion": "2bbaa7d6ca09c5f922f3c9dfd49b4bb2e8b528bce5a233d3ae1e4d98091c4cbb"
+    },
+    {
+      "path": "runs/reset_graph_20261026_v1/ppo16/per_variant_training_outcomes.json",
+      "bytes": 39576,
+      "sha256": "dcdf7edb98d432c586a8dcd036a25891a25cf95e7ea100abbd000cd64bea45d2",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39576,
+      "sha256_at_deletion": "dcdf7edb98d432c586a8dcd036a25891a25cf95e7ea100abbd000cd64bea45d2"
+    },
+    {
+      "path": "runs/reset_graph_20261026_v1/ppo16/status.json",
+      "bytes": 1043,
+      "sha256": "68c32d8b5a87e7f1e310face5829c647165ed0ed891abf82f2e673824d6d91e6",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1043,
+      "sha256_at_deletion": "68c32d8b5a87e7f1e310face5829c647165ed0ed891abf82f2e673824d6d91e6"
+    },
+    {
+      "path": "runs/reward_contact_gpu0_20261025_200256/latest.pt",
+      "bytes": 8200721,
+      "sha256": "1e9e9644e84e4be495b0c39adc8cba78bec754318b02a56723879a209184a546",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8200721,
+      "sha256_at_deletion": "1e9e9644e84e4be495b0c39adc8cba78bec754318b02a56723879a209184a546"
+    },
+    {
+      "path": "runs/reward_contact_gpu0_20261025_200256/metrics.jsonl",
+      "bytes": 5104,
+      "sha256": "8bd62a8e2fc9ddb7511f78db507f862ee80a3b2a767e3278c15cab5873681bc8",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5104,
+      "sha256_at_deletion": "8bd62a8e2fc9ddb7511f78db507f862ee80a3b2a767e3278c15cab5873681bc8"
+    },
+    {
+      "path": "runs/reward_contact_gpu0_20261025_200256/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/reward_contact_gpu0_20261025_200256/status.json",
+      "bytes": 965,
+      "sha256": "8c1402f25be2071599e53db63d23bcfcef891c1c67c6eb688a634af09b22c4b0",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 965,
+      "sha256_at_deletion": "8c1402f25be2071599e53db63d23bcfcef891c1c67c6eb688a634af09b22c4b0"
+    },
+    {
+      "path": "runs/rigid_mimic_ppo_gpu0_20261025_v1/latest.pt",
+      "bytes": 8201105,
+      "sha256": "d08c64ae62d4910a1d58a5760e436e681fabf92f3dc8d6c93fd0dd43477b24ea",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8201105,
+      "sha256_at_deletion": "d08c64ae62d4910a1d58a5760e436e681fabf92f3dc8d6c93fd0dd43477b24ea"
+    },
+    {
+      "path": "runs/rigid_mimic_ppo_gpu0_20261025_v1/metrics.jsonl",
+      "bytes": 5116,
+      "sha256": "13c2a53371c512480912a1134ce340d055937d3ac95aa2776b6993ae8e39be9a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5116,
+      "sha256_at_deletion": "13c2a53371c512480912a1134ce340d055937d3ac95aa2776b6993ae8e39be9a"
+    },
+    {
+      "path": "runs/rigid_mimic_ppo_gpu0_20261025_v1/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/rigid_mimic_ppo_gpu0_20261025_v1/status.json",
+      "bytes": 965,
+      "sha256": "7b35a08934c49106e3d9f8aaa98c81d273069798b2c65faee016017a5448a4e4",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 965,
+      "sha256_at_deletion": "7b35a08934c49106e3d9f8aaa98c81d273069798b2c65faee016017a5448a4e4"
+    },
+    {
+      "path": "runs/surface_candidate_gpu0_20261025_202721/latest.pt",
+      "bytes": 8200721,
+      "sha256": "a8eec7ea3bf6b78f0423f5e2e70d238bf21a6e803176c752a908b060855d49ee",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8200721,
+      "sha256_at_deletion": "a8eec7ea3bf6b78f0423f5e2e70d238bf21a6e803176c752a908b060855d49ee"
+    },
+    {
+      "path": "runs/surface_candidate_gpu0_20261025_202721/metrics.jsonl",
+      "bytes": 3832,
+      "sha256": "0c570e69f3510901b7c61437f54e21e1831e47e37466a1f96c861f186a978224",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 3832,
+      "sha256_at_deletion": "0c570e69f3510901b7c61437f54e21e1831e47e37466a1f96c861f186a978224"
+    },
+    {
+      "path": "runs/surface_candidate_gpu0_20261025_202721/per_variant_training_outcomes.json",
+      "bytes": 26067,
+      "sha256": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26067,
+      "sha256_at_deletion": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7"
+    },
+    {
+      "path": "runs/surface_candidate_gpu0_20261025_202721/status.json",
+      "bytes": 967,
+      "sha256": "5e484913e983b4974d6b3e04edc749b0f4ba60e4dc10a72fd6937a371d9824f5",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 967,
+      "sha256_at_deletion": "5e484913e983b4974d6b3e04edc749b0f4ba60e4dc10a72fd6937a371d9824f5"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/dashboard.log",
+      "bytes": 1603,
+      "sha256": "124af7654922df408a585220563f06bef9c0a12fb504bb0a61cf2d10903e8397",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1603,
+      "sha256_at_deletion": "124af7654922df408a585220563f06bef9c0a12fb504bb0a61cf2d10903e8397"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/metrics.jsonl",
+      "bytes": 5121,
+      "sha256": "3c8d087d79481965f15d8aeb6e2b06c035dabfcd5eede5bd4c4f54ef00d7f8bf",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5121,
+      "sha256_at_deletion": "3c8d087d79481965f15d8aeb6e2b06c035dabfcd5eede5bd4c4f54ef00d7f8bf"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/monitor/clips/history_20261026/clip.json",
+      "bytes": 17068,
+      "sha256": "ddb8d3b32bf1b067bc82c68d9fb96653af0e942b32b738290aa2cd4a94fa4807",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17068,
+      "sha256_at_deletion": "ddb8d3b32bf1b067bc82c68d9fb96653af0e942b32b738290aa2cd4a94fa4807"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/monitor/clips/history_20261026/motion.npz",
+      "bytes": 157466,
+      "sha256": "9e6106ee49d6f72f466a7879da7c709fa5c6757df719528d18ec659ed5213138",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 157466,
+      "sha256_at_deletion": "9e6106ee49d6f72f466a7879da7c709fa5c6757df719528d18ec659ed5213138"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/monitor/clips/history_20261026/preview.jpg",
+      "bytes": 48524,
+      "sha256": "bdf4626fa1e1df3d5cc80641198d53e42e169d9c6c9dbcc7aa7e508ed3354fda",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 48524,
+      "sha256_at_deletion": "bdf4626fa1e1df3d5cc80641198d53e42e169d9c6c9dbcc7aa7e508ed3354fda"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/monitor/clips/history_20261026/video.mp4",
+      "bytes": 251435,
+      "sha256": "a53ae82fde1a7cbf01b4d068993a9896b8caf0b68a804d15aad7537d7420ca4e",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 251435,
+      "sha256_at_deletion": "a53ae82fde1a7cbf01b4d068993a9896b8caf0b68a804d15aad7537d7420ca4e"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/monitor/dashboard.json",
+      "bytes": 189,
+      "sha256": "393accf6258415b20537b7d833d6ee93d7fff4f785a8d16540f152a4e15fbd96",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 189,
+      "sha256_at_deletion": "393accf6258415b20537b7d833d6ee93d7fff4f785a8d16540f152a4e15fbd96"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/training_dashboard_preview_20261026_v1/status.json",
+      "bytes": 1025,
+      "sha256": "03f1656b886fbe971e64510b38dbcdd10e0ccd0cb7904fdf38001f331eabe150",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1025,
+      "sha256_at_deletion": "03f1656b886fbe971e64510b38dbcdd10e0ccd0cb7904fdf38001f331eabe150"
+    },
+    {
+      "path": "runs/verified_support_ppo_demo_gpu0_20261025_184412/latest.pt",
+      "bytes": 8200721,
+      "sha256": "73eb9d1db97521516286ca986029140e808aa3c984b7fa2ef51648bb7fdedea6",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8200721,
+      "sha256_at_deletion": "73eb9d1db97521516286ca986029140e808aa3c984b7fa2ef51648bb7fdedea6"
+    },
+    {
+      "path": "runs/verified_support_ppo_demo_gpu0_20261025_184412/metrics.jsonl",
+      "bytes": 5113,
+      "sha256": "f4caae201f5ed3299fae57b445e4d8dcb3df719ead48c2244909593b0504f435",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 5113,
+      "sha256_at_deletion": "f4caae201f5ed3299fae57b445e4d8dcb3df719ead48c2244909593b0504f435"
+    },
+    {
+      "path": "runs/verified_support_ppo_demo_gpu0_20261025_184412/per_variant_training_outcomes.json",
+      "bytes": 26298,
+      "sha256": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26298,
+      "sha256_at_deletion": "c0b15cbdf675f64d00f40782b0faa8308ad24e730dde9bc07af1e3f81738f09c"
+    },
+    {
+      "path": "runs/verified_support_ppo_demo_gpu0_20261025_184412/status.json",
+      "bytes": 967,
+      "sha256": "992adc7597e252df02b8f70e3dbc2cc27ec4b7947d60112b1e26ecd7c5ea8215",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 967,
+      "sha256_at_deletion": "992adc7597e252df02b8f70e3dbc2cc27ec4b7947d60112b1e26ecd7c5ea8215"
+    },
+    {
+      "path": "runs/verified_support_ppo_demo_gpu0_20261025_184412/stdout.log",
+      "bytes": 32808,
+      "sha256": "7cefc9a156ef24286c0454943e3af313334e1f019f4cee74ef344bc21a3acc4b",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 32808,
+      "sha256_at_deletion": "7cefc9a156ef24286c0454943e3af313334e1f019f4cee74ef344bc21a3acc4b"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/dashboard.log",
+      "bytes": 1618,
+      "sha256": "c5afb1651875c920dfd7960befa9517b645d143421d96f99ce7976a36136f7df",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1618,
+      "sha256_at_deletion": "c5afb1651875c920dfd7960befa9517b645d143421d96f99ce7976a36136f7df"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/latest.pt",
+      "bytes": 8205777,
+      "sha256": "f79561a1b0b28514bf381a28bbbae0c7ae062aeaf427379bb2680154bf77a70b",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8205777,
+      "sha256_at_deletion": "f79561a1b0b28514bf381a28bbbae0c7ae062aeaf427379bb2680154bf77a70b"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/metrics.jsonl",
+      "bytes": 668235,
+      "sha256": "65a542f549b6b89fea1140acc730dd164f007863ff36a8ea1c1fa7bb7776318a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 668235,
+      "sha256_at_deletion": "65a542f549b6b89fea1140acc730dd164f007863ff36a8ea1c1fa7bb7776318a"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793118266021009951_periodic_u000100/clip.json",
+      "bytes": 17563,
+      "sha256": "d5ff1605894a60f6d7c5ae0eb57083f22ab06f1b8bc452ebc87294c4ac6a23d7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17563,
+      "sha256_at_deletion": "d5ff1605894a60f6d7c5ae0eb57083f22ab06f1b8bc452ebc87294c4ac6a23d7"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793118266021009951_periodic_u000100/motion.npz",
+      "bytes": 372706,
+      "sha256": "52cc445b7100968ad8c7beface1e814f6fbdea5464a9d6637dbe81f70474d87a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 372706,
+      "sha256_at_deletion": "52cc445b7100968ad8c7beface1e814f6fbdea5464a9d6637dbe81f70474d87a"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793118266021009951_periodic_u000100/preview.jpg",
+      "bytes": 95737,
+      "sha256": "803f676e40ee9a56c1330f50e9b6c2198ed1d28390ec8c5b76e89003eaca1ef3",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 95737,
+      "sha256_at_deletion": "803f676e40ee9a56c1330f50e9b6c2198ed1d28390ec8c5b76e89003eaca1ef3"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793118266021009951_periodic_u000100/video.mp4",
+      "bytes": 437774,
+      "sha256": "5ceb0e6a107a711ca54719a58c75c9f3d901c59011681cc151bc62690e23bf92",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 437774,
+      "sha256_at_deletion": "5ceb0e6a107a711ca54719a58c75c9f3d901c59011681cc151bc62690e23bf92"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793119055327124930_periodic_u000110/clip.json",
+      "bytes": 17564,
+      "sha256": "f4dbf6185a7ec8af8110458127cb46c8f8c604d6745728782e4d0a45a4eba207",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17564,
+      "sha256_at_deletion": "f4dbf6185a7ec8af8110458127cb46c8f8c604d6745728782e4d0a45a4eba207"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793119055327124930_periodic_u000110/motion.npz",
+      "bytes": 373021,
+      "sha256": "de176629b94dbd3a878028f2cdedce4b964f14dc31657f9a3163c61c916fdc4d",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 373021,
+      "sha256_at_deletion": "de176629b94dbd3a878028f2cdedce4b964f14dc31657f9a3163c61c916fdc4d"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793119055327124930_periodic_u000110/preview.jpg",
+      "bytes": 95979,
+      "sha256": "7696816317a745968c01411a9b6f45d82c164611a2c44dc1323b5c3a5f34acf7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 95979,
+      "sha256_at_deletion": "7696816317a745968c01411a9b6f45d82c164611a2c44dc1323b5c3a5f34acf7"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793119055327124930_periodic_u000110/video.mp4",
+      "bytes": 431749,
+      "sha256": "e46ed4cbb9977a3e9d0c01e82b913b6327bb630b65b2dfdac4ee7149c8e01b60",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 431749,
+      "sha256_at_deletion": "e46ed4cbb9977a3e9d0c01e82b913b6327bb630b65b2dfdac4ee7149c8e01b60"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793119890262179006_periodic_u000120/clip.json",
+      "bytes": 17565,
+      "sha256": "bb2300354bf655be1c6c655a45863bf016f300bb6abed5235bdad57478cb0365",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17565,
+      "sha256_at_deletion": "bb2300354bf655be1c6c655a45863bf016f300bb6abed5235bdad57478cb0365"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793119890262179006_periodic_u000120/motion.npz",
+      "bytes": 375471,
+      "sha256": "9015830568d3c934714035b7015e0155fb9782635544ddf3ce272990544c1753",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 375471,
+      "sha256_at_deletion": "9015830568d3c934714035b7015e0155fb9782635544ddf3ce272990544c1753"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793119890262179006_periodic_u000120/preview.jpg",
+      "bytes": 96823,
+      "sha256": "cb89edf785459ebffbd430c7c1b28c24b1401c651c05126d43245701409bc496",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 96823,
+      "sha256_at_deletion": "cb89edf785459ebffbd430c7c1b28c24b1401c651c05126d43245701409bc496"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793119890262179006_periodic_u000120/video.mp4",
+      "bytes": 386439,
+      "sha256": "9c5edbfea98cabffa9183f51848272f7b74025f8b1c4b30ac15a1e57dea958bc",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 386439,
+      "sha256_at_deletion": "9c5edbfea98cabffa9183f51848272f7b74025f8b1c4b30ac15a1e57dea958bc"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793120654222077066_periodic_u000130/clip.json",
+      "bytes": 17565,
+      "sha256": "39a9323d712bf6891c71217b6ec59d2465048df059fb3204de13a3cb4700d964",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17565,
+      "sha256_at_deletion": "39a9323d712bf6891c71217b6ec59d2465048df059fb3204de13a3cb4700d964"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793120654222077066_periodic_u000130/motion.npz",
+      "bytes": 372492,
+      "sha256": "0797da9c6abb6a5cd81b69fa3c5ad460180ff3ec06428135ec74f4ef25142742",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 372492,
+      "sha256_at_deletion": "0797da9c6abb6a5cd81b69fa3c5ad460180ff3ec06428135ec74f4ef25142742"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793120654222077066_periodic_u000130/preview.jpg",
+      "bytes": 93901,
+      "sha256": "941815e0154260eee5ed25db8c7746f2708e8430693cbd7acc66e6fb92e30823",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 93901,
+      "sha256_at_deletion": "941815e0154260eee5ed25db8c7746f2708e8430693cbd7acc66e6fb92e30823"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793120654222077066_periodic_u000130/video.mp4",
+      "bytes": 414085,
+      "sha256": "1b79ed6bd2efec81df41bf5f698c6fe48c66447ee1a58ad27b24abd7886c47cf",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 414085,
+      "sha256_at_deletion": "1b79ed6bd2efec81df41bf5f698c6fe48c66447ee1a58ad27b24abd7886c47cf"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793121565229143186_periodic_u000140/clip.json",
+      "bytes": 17565,
+      "sha256": "a946fb29c3429c5f21cf485ab2a3b74c0375322b89b613a601bc67f0d1138649",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17565,
+      "sha256_at_deletion": "a946fb29c3429c5f21cf485ab2a3b74c0375322b89b613a601bc67f0d1138649"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793121565229143186_periodic_u000140/motion.npz",
+      "bytes": 371971,
+      "sha256": "80d7395a2e54c8d80238dcbc18012d956aa4370c229a8008c8e69b04db8f7cd0",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 371971,
+      "sha256_at_deletion": "80d7395a2e54c8d80238dcbc18012d956aa4370c229a8008c8e69b04db8f7cd0"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793121565229143186_periodic_u000140/preview.jpg",
+      "bytes": 97545,
+      "sha256": "92f5df25ff7950dfe54d78f6d8fa85cc78a7f999e9453d23c156f63e9dea8472",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 97545,
+      "sha256_at_deletion": "92f5df25ff7950dfe54d78f6d8fa85cc78a7f999e9453d23c156f63e9dea8472"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793121565229143186_periodic_u000140/video.mp4",
+      "bytes": 440229,
+      "sha256": "5626a45a4ea5bf49c57fe745460843968d3581b0c55db5528fa7fb24a971eda1",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 440229,
+      "sha256_at_deletion": "5626a45a4ea5bf49c57fe745460843968d3581b0c55db5528fa7fb24a971eda1"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793122568492495173_periodic_u000150/clip.json",
+      "bytes": 17565,
+      "sha256": "ac4846db69442e2c348096193cb819635450e1fb929720e58c809627bed2ec8c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17565,
+      "sha256_at_deletion": "ac4846db69442e2c348096193cb819635450e1fb929720e58c809627bed2ec8c"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793122568492495173_periodic_u000150/motion.npz",
+      "bytes": 369625,
+      "sha256": "50834426caedd30874d57345254048b5d0ad312095844bcc408d9c34e5a7a93c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 369625,
+      "sha256_at_deletion": "50834426caedd30874d57345254048b5d0ad312095844bcc408d9c34e5a7a93c"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793122568492495173_periodic_u000150/preview.jpg",
+      "bytes": 96629,
+      "sha256": "f3e38bdf7b6d782bc773223bf28980f743959f5420144bca1cfd135adb3ed18c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 96629,
+      "sha256_at_deletion": "f3e38bdf7b6d782bc773223bf28980f743959f5420144bca1cfd135adb3ed18c"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793122568492495173_periodic_u000150/video.mp4",
+      "bytes": 382454,
+      "sha256": "0dc23ed97cc69c98118106578f4f75b5466e45176a1d0a9154e7e14713e157c1",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 382454,
+      "sha256_at_deletion": "0dc23ed97cc69c98118106578f4f75b5466e45176a1d0a9154e7e14713e157c1"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793123530277957405_periodic_u000160/clip.json",
+      "bytes": 17565,
+      "sha256": "bb2f6dd241837ae144f07aea3106a911dc7874c2f1c850ab6c4fe48bf565cdd1",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17565,
+      "sha256_at_deletion": "bb2f6dd241837ae144f07aea3106a911dc7874c2f1c850ab6c4fe48bf565cdd1"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793123530277957405_periodic_u000160/motion.npz",
+      "bytes": 373210,
+      "sha256": "6775a0c5d3132d5637fcdb7368fe1c649839a3f330387526324240e766d0bf22",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 373210,
+      "sha256_at_deletion": "6775a0c5d3132d5637fcdb7368fe1c649839a3f330387526324240e766d0bf22"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793123530277957405_periodic_u000160/preview.jpg",
+      "bytes": 96559,
+      "sha256": "369a2bfd570c45eacd00c2456e758f4f4fd1d9a0b87484acf10925f95ff090da",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 96559,
+      "sha256_at_deletion": "369a2bfd570c45eacd00c2456e758f4f4fd1d9a0b87484acf10925f95ff090da"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793123530277957405_periodic_u000160/video.mp4",
+      "bytes": 386786,
+      "sha256": "fef82573af5e53f73b5448bd727ab49a6c14bf8784fe8f21cc07f50183a3a5a6",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 386786,
+      "sha256_at_deletion": "fef82573af5e53f73b5448bd727ab49a6c14bf8784fe8f21cc07f50183a3a5a6"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793124558890262197_periodic_u000170/clip.json",
+      "bytes": 17565,
+      "sha256": "66a26bb204a0fc5797e5adfab3951c6ec9931378821b12709cea5fdde824fa15",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17565,
+      "sha256_at_deletion": "66a26bb204a0fc5797e5adfab3951c6ec9931378821b12709cea5fdde824fa15"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793124558890262197_periodic_u000170/motion.npz",
+      "bytes": 378594,
+      "sha256": "a086492e45477d63fee0b4f052af722109b28eda00c742ea229775888739ddef",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 378594,
+      "sha256_at_deletion": "a086492e45477d63fee0b4f052af722109b28eda00c742ea229775888739ddef"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793124558890262197_periodic_u000170/preview.jpg",
+      "bytes": 98699,
+      "sha256": "78906fe8ba1b702b21d020aefffa0c3eefa7f52d392c037559a101314c53b748",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 98699,
+      "sha256_at_deletion": "78906fe8ba1b702b21d020aefffa0c3eefa7f52d392c037559a101314c53b748"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/clips/1793124558890262197_periodic_u000170/video.mp4",
+      "bytes": 398452,
+      "sha256": "d6f77181c80833f47e10c2ffc9287f1dad5956f38562960a0d8c58c1d541ab65",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 398452,
+      "sha256_at_deletion": "d6f77181c80833f47e10c2ffc9287f1dad5956f38562960a0d8c58c1d541ab65"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/dashboard.json",
+      "bytes": 203,
+      "sha256": "131d7018c0815d6362b34187cae1a28000c72b7252d06efe3f231ef2fcca4315",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 203,
+      "sha256_at_deletion": "131d7018c0815d6362b34187cae1a28000c72b7252d06efe3f231ef2fcca4315"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/monitor/state.json",
+      "bytes": 428,
+      "sha256": "19dc122c7af303c195337c510d4af06a3ccff2e7ceac7ac3bb79c9d2b70e146a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 428,
+      "sha256_at_deletion": "19dc122c7af303c195337c510d4af06a3ccff2e7ceac7ac3bb79c9d2b70e146a"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 40078,
+      "sha256": "a664cf289b773658bbd5b8fbd77298f1889543ebb23629d3ecc5ade94fece8f5",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 40078,
+      "sha256_at_deletion": "a664cf289b773658bbd5b8fbd77298f1889543ebb23629d3ecc5ade94fece8f5"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/reset_metrics.jsonl",
+      "bytes": 1689081,
+      "sha256": "6f7330db91fc4e72ce684d9e7d233444fd370312cd2bc39dd28cb16cf3c506fc",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1689081,
+      "sha256_at_deletion": "6f7330db91fc4e72ce684d9e7d233444fd370312cd2bc39dd28cb16cf3c506fc"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/startup_acceptance.json",
+      "bytes": 2230,
+      "sha256": "333a5e42e2488da92f2d084d22d3e1d6106803f5a9a0cb75c309756410a0e195",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 2230,
+      "sha256_at_deletion": "333a5e42e2488da92f2d084d22d3e1d6106803f5a9a0cb75c309756410a0e195"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/startup_evidence/clip.json",
+      "bytes": 17530,
+      "sha256": "7b309b28a20a10977a0a684fec041daa93134b7a67b06ba793a222af90bf0987",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17530,
+      "sha256_at_deletion": "7b309b28a20a10977a0a684fec041daa93134b7a67b06ba793a222af90bf0987"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/startup_evidence/preview.jpg",
+      "bytes": 93671,
+      "sha256": "074d9ab5bff5f80d711a3d37f4c99091df527e1cb8f29d34bfc39681a944a96d",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 93671,
+      "sha256_at_deletion": "074d9ab5bff5f80d711a3d37f4c99091df527e1cb8f29d34bfc39681a944a96d"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/startup_evidence/video.mp4",
+      "bytes": 498925,
+      "sha256": "3b01c4f66e0c62a04cc082f1a4a24b1c21970545b53b9e14fcdee0a2d5092f4c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 498925,
+      "sha256_at_deletion": "3b01c4f66e0c62a04cc082f1a4a24b1c21970545b53b9e14fcdee0a2d5092f4c"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/startup_video_check.json",
+      "bytes": 531,
+      "sha256": "97a4a2d3bc0d58ddf705fc9fb33eb49b961befb147e0c0398f00a2a57d1ab225",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 531,
+      "sha256_at_deletion": "97a4a2d3bc0d58ddf705fc9fb33eb49b961befb147e0c0398f00a2a57d1ab225"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/status.json",
+      "bytes": 2111,
+      "sha256": "096e8ca8b7e8b81ea7e106205caeed96cc1babe51d5f52533229624b4d953eb8",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 2111,
+      "sha256_at_deletion": "096e8ca8b7e8b81ea7e106205caeed96cc1babe51d5f52533229624b4d953eb8"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/stdout.log",
+      "bytes": 19169847,
+      "sha256": "8388206637a0290e8039b18e90b0bd281991c7e803179fe8a4227cff460d4cd4",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 19169847,
+      "sha256_at_deletion": "8388206637a0290e8039b18e90b0bd281991c7e803179fe8a4227cff460d4cd4"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/teacher_000025.pt",
+      "bytes": 8206577,
+      "sha256": "a387832d26f714ce72c3c08c12bb9cd6084cf36740b16478eadfceca8f9033ac",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8206577,
+      "sha256_at_deletion": "a387832d26f714ce72c3c08c12bb9cd6084cf36740b16478eadfceca8f9033ac"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/teacher_000050.pt",
+      "bytes": 8206577,
+      "sha256": "e56000e3627f48784c7207c525f6eeb80a39374d98b1b72ba993aceb19bc7587",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8206577,
+      "sha256_at_deletion": "e56000e3627f48784c7207c525f6eeb80a39374d98b1b72ba993aceb19bc7587"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/teacher_000075.pt",
+      "bytes": 8206577,
+      "sha256": "25ec3a8afedc8d01efd2954f22bb71d42cdba4985a072511976dde71f9f97bd4",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8206577,
+      "sha256_at_deletion": "25ec3a8afedc8d01efd2954f22bb71d42cdba4985a072511976dde71f9f97bd4"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/teacher_000100.pt",
+      "bytes": 8206577,
+      "sha256": "7a09fce3f2fda604b28a6d3bfffffdf34901fb0c374af7f68fa9bdf1bb4ea7c6",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8206577,
+      "sha256_at_deletion": "7a09fce3f2fda604b28a6d3bfffffdf34901fb0c374af7f68fa9bdf1bb4ea7c6"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/teacher_000125.pt",
+      "bytes": 8206577,
+      "sha256": "1ae427b11e39c3423d2d1218c2581c81ce8c6864c9c532f5dc0231a639490ec9",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8206577,
+      "sha256_at_deletion": "1ae427b11e39c3423d2d1218c2581c81ce8c6864c9c532f5dc0231a639490ec9"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/teacher_000150.pt",
+      "bytes": 8206577,
+      "sha256": "7c1ab84a5f7a8e8dcf48ef9c0e2756eddd40b2c25b1711fc6d7a5e0a9ff82433",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8206577,
+      "sha256_at_deletion": "7c1ab84a5f7a8e8dcf48ef9c0e2756eddd40b2c25b1711fc6d7a5e0a9ff82433"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_formal_gpu0_20261027_v1/teacher_000175.pt",
+      "bytes": 8206577,
+      "sha256": "396c3f57b9c9f2cfd3134347eadd7d46adfe9122e2f83b59bf08cdf2e0d82d3b",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8206577,
+      "sha256_at_deletion": "396c3f57b9c9f2cfd3134347eadd7d46adfe9122e2f83b59bf08cdf2e0d82d3b"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/dashboard.log",
+      "bytes": 48,
+      "sha256": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 48,
+      "sha256_at_deletion": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/latest.pt",
+      "bytes": 8205521,
+      "sha256": "847a9992c338132bd3a96ce3e59c060e542830219a98f3565ffd656df039fed4",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8205521,
+      "sha256_at_deletion": "847a9992c338132bd3a96ce3e59c060e542830219a98f3565ffd656df039fed4"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/metrics.jsonl",
+      "bytes": 14984,
+      "sha256": "fd62d2e42a30bb2df11fece02782b79068d409170f5a8ff6ffe7a1581b220e78",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 14984,
+      "sha256_at_deletion": "fd62d2e42a30bb2df11fece02782b79068d409170f5a8ff6ffe7a1581b220e78"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/monitor/clips/1793097431280521577_periodic_u000000/clip.json",
+      "bytes": 17529,
+      "sha256": "42b6179c3902934ae47122b4086eb8fa68069dd0edd1c3702175c70f40bfff00",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17529,
+      "sha256_at_deletion": "42b6179c3902934ae47122b4086eb8fa68069dd0edd1c3702175c70f40bfff00"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/monitor/clips/1793097431280521577_periodic_u000000/motion.npz",
+      "bytes": 370777,
+      "sha256": "add03001b5984e2aeb8da83340712aed04a964563feaae9d1a61638a7bfb7942",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 370777,
+      "sha256_at_deletion": "add03001b5984e2aeb8da83340712aed04a964563feaae9d1a61638a7bfb7942"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/monitor/clips/1793097431280521577_periodic_u000000/preview.jpg",
+      "bytes": 93697,
+      "sha256": "845a0eb68197b367be0f56e1aaa6c5d0822f72c8e74f4526136d4a1aa581259f",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 93697,
+      "sha256_at_deletion": "845a0eb68197b367be0f56e1aaa6c5d0822f72c8e74f4526136d4a1aa581259f"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/monitor/clips/1793097431280521577_periodic_u000000/video.mp4",
+      "bytes": 499484,
+      "sha256": "679a0ba559b18993b3eaf42423e86dbd8553f98558a998c410f80161942ea694",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 499484,
+      "sha256_at_deletion": "679a0ba559b18993b3eaf42423e86dbd8553f98558a998c410f80161942ea694"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/monitor/dashboard.json",
+      "bytes": 202,
+      "sha256": "30eb7ad688877d0ed250b09324f122ad0114be20eec97007232d327320045565",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 202,
+      "sha256_at_deletion": "30eb7ad688877d0ed250b09324f122ad0114be20eec97007232d327320045565"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/monitor/state.json",
+      "bytes": 427,
+      "sha256": "8db48fc461a637fc51ffa0462b2a552dc9d985fe562cc1340e6f619be5c3a325",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 427,
+      "sha256_at_deletion": "8db48fc461a637fc51ffa0462b2a552dc9d985fe562cc1340e6f619be5c3a325"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 39809,
+      "sha256": "811cef5f8bd099c6909be1ff116b7e922f4a083f8a64b976ee6b2cfb9739651d",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39809,
+      "sha256_at_deletion": "811cef5f8bd099c6909be1ff116b7e922f4a083f8a64b976ee6b2cfb9739651d"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/reset_metrics.jsonl",
+      "bytes": 14640,
+      "sha256": "99bfc3d81083f0a2d07486ba2f0589f8a23f56f9f3e5a5ebcf8d0d9b6a5a064b",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 14640,
+      "sha256_at_deletion": "99bfc3d81083f0a2d07486ba2f0589f8a23f56f9f3e5a5ebcf8d0d9b6a5a064b"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/status.json",
+      "bytes": 2096,
+      "sha256": "226758111dec5f5e25819fa2a7fb02611bb0cf543995930b5c97196aba76c079",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 2096,
+      "sha256_at_deletion": "226758111dec5f5e25819fa2a7fb02611bb0cf543995930b5c97196aba76c079"
+    },
+    {
+      "path": "runs/warp_teacher_finger_velocity_pilot_gpu0_20261027_v1/stdout.log",
+      "bytes": 212230,
+      "sha256": "0aa5f06247c6027d5e5f85f2547678fe7301fad7cdfce5f7161852d34f6cc393",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 212230,
+      "sha256_at_deletion": "0aa5f06247c6027d5e5f85f2547678fe7301fad7cdfce5f7161852d34f6cc393"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/dashboard.log",
+      "bytes": 48,
+      "sha256": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 48,
+      "sha256_at_deletion": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/latest.pt",
+      "bytes": 8203409,
+      "sha256": "62dfc2657a2aae34c5a469d7b84210620963a925b45ab12b6fb4be78263ab896",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8203409,
+      "sha256_at_deletion": "62dfc2657a2aae34c5a469d7b84210620963a925b45ab12b6fb4be78263ab896"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/metrics.jsonl",
+      "bytes": 58306,
+      "sha256": "892ed2a32883f0c5aa6aeccf13f8e1efdc9acc1805e8313d1186ae8f773260b5",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 58306,
+      "sha256_at_deletion": "892ed2a32883f0c5aa6aeccf13f8e1efdc9acc1805e8313d1186ae8f773260b5"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793068716320532768_periodic_u000000/clip.json",
+      "bytes": 17530,
+      "sha256": "08cde64bb5d00d59c93c298371add39414d3eff45226a1f634d5cbfc1e83e69e",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17530,
+      "sha256_at_deletion": "08cde64bb5d00d59c93c298371add39414d3eff45226a1f634d5cbfc1e83e69e"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793068716320532768_periodic_u000000/motion.npz",
+      "bytes": 295006,
+      "sha256": "26822fec6679dd4e565b29861eac6754762c96ad94329bc011407e39b170ce13",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 295006,
+      "sha256_at_deletion": "26822fec6679dd4e565b29861eac6754762c96ad94329bc011407e39b170ce13"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793068716320532768_periodic_u000000/preview.jpg",
+      "bytes": 82267,
+      "sha256": "1c51ceb9204e3377d7ed6d84988a7c87425d11e3e19809f6d87cee8cd6ff4ddd",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 82267,
+      "sha256_at_deletion": "1c51ceb9204e3377d7ed6d84988a7c87425d11e3e19809f6d87cee8cd6ff4ddd"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793068716320532768_periodic_u000000/video.mp4",
+      "bytes": 338531,
+      "sha256": "7a32cd8e4e73f0ea98a5b398925734cf17e1c7aa8503c347aec51535f4b1ec40",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 338531,
+      "sha256_at_deletion": "7a32cd8e4e73f0ea98a5b398925734cf17e1c7aa8503c347aec51535f4b1ec40"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793069507122521460_periodic_u000010/clip.json",
+      "bytes": 17553,
+      "sha256": "1a1f2ab236d218d38220c0a891ec899884614cd5429be71ede0f3b4a252f548b",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17553,
+      "sha256_at_deletion": "1a1f2ab236d218d38220c0a891ec899884614cd5429be71ede0f3b4a252f548b"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793069507122521460_periodic_u000010/motion.npz",
+      "bytes": 298175,
+      "sha256": "6269a2dfff512801a4a789548bf3b824c8015a2654e8686faf24a3c7ddb6f100",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 298175,
+      "sha256_at_deletion": "6269a2dfff512801a4a789548bf3b824c8015a2654e8686faf24a3c7ddb6f100"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793069507122521460_periodic_u000010/preview.jpg",
+      "bytes": 80091,
+      "sha256": "a466659c10545792f54627989ecf0f0c0ec60e18fda6712af83820667c7c2508",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 80091,
+      "sha256_at_deletion": "a466659c10545792f54627989ecf0f0c0ec60e18fda6712af83820667c7c2508"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793069507122521460_periodic_u000010/video.mp4",
+      "bytes": 332084,
+      "sha256": "967c7f9d85c922f2988a26a6974a29a7c66e080414f990dccc849fbe0ab2e219",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 332084,
+      "sha256_at_deletion": "967c7f9d85c922f2988a26a6974a29a7c66e080414f990dccc849fbe0ab2e219"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793070307462497172_periodic_u000020/clip.json",
+      "bytes": 17556,
+      "sha256": "8f9f9f52f07d94c713c951ba658e9ddedf6060a43e435ed3d112d9172ed55101",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17556,
+      "sha256_at_deletion": "8f9f9f52f07d94c713c951ba658e9ddedf6060a43e435ed3d112d9172ed55101"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793070307462497172_periodic_u000020/motion.npz",
+      "bytes": 302377,
+      "sha256": "312682e50ba5df91f5fc48d957a5006b28a00cc7bb69206328e847096a62d02a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 302377,
+      "sha256_at_deletion": "312682e50ba5df91f5fc48d957a5006b28a00cc7bb69206328e847096a62d02a"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793070307462497172_periodic_u000020/preview.jpg",
+      "bytes": 84545,
+      "sha256": "182e0dce27d56363362f90fad8807db68e230b0cb4a7f512c27c1921cb370238",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 84545,
+      "sha256_at_deletion": "182e0dce27d56363362f90fad8807db68e230b0cb4a7f512c27c1921cb370238"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/clips/1793070307462497172_periodic_u000020/video.mp4",
+      "bytes": 314633,
+      "sha256": "b42e4cbd33927ff51ca22381300b8d10794c3dcfe27417331aca88a1f9d09c58",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 314633,
+      "sha256_at_deletion": "b42e4cbd33927ff51ca22381300b8d10794c3dcfe27417331aca88a1f9d09c58"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/dashboard.json",
+      "bytes": 198,
+      "sha256": "40755422ca7837c7fe3f2c2d2fa67805be674a1185912dc0c5bec5adf17a91b1",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 198,
+      "sha256_at_deletion": "40755422ca7837c7fe3f2c2d2fa67805be674a1185912dc0c5bec5adf17a91b1"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/monitor/state.json",
+      "bytes": 428,
+      "sha256": "6ab0ce8da294ce5612efdd4945ff9938e1f143113ddc4e3e59b472a05bb93083",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 428,
+      "sha256_at_deletion": "6ab0ce8da294ce5612efdd4945ff9938e1f143113ddc4e3e59b472a05bb93083"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 40095,
+      "sha256": "145a7830096e04390216bcf09bfad20fbcaf264d8e5f4ea6d2942c290333baac",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 40095,
+      "sha256_at_deletion": "145a7830096e04390216bcf09bfad20fbcaf264d8e5f4ea6d2942c290333baac"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/reset_metrics.jsonl",
+      "bytes": 283774,
+      "sha256": "43036ca60103fde87befd26a37aabae9fc008c342b24286913c0a844cf328256",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 283774,
+      "sha256_at_deletion": "43036ca60103fde87befd26a37aabae9fc008c342b24286913c0a844cf328256"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/status.json",
+      "bytes": 1260,
+      "sha256": "58f1ff8df7a3cce5f907f83f4dedb933cd343a3dffacbca878234666ca2eb572",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1260,
+      "sha256_at_deletion": "58f1ff8df7a3cce5f907f83f4dedb933cd343a3dffacbca878234666ca2eb572"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/stdout.log",
+      "bytes": 1878020,
+      "sha256": "1ec467887ac5b686e75f45693fb0b04982400335bb8b616a89d9e60d93242266",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1878020,
+      "sha256_at_deletion": "1ec467887ac5b686e75f45693fb0b04982400335bb8b616a89d9e60d93242266"
+    },
+    {
+      "path": "runs/warp_teacher_full4096_score075_gpu0_20261027_v1/teacher_000025.pt",
+      "bytes": 8204209,
+      "sha256": "2d59a3a0dc6928b5695513fd1e7dda9d0666c6d46a7b3cc424b1e46bb58ddbed",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8204209,
+      "sha256_at_deletion": "2d59a3a0dc6928b5695513fd1e7dda9d0666c6d46a7b3cc424b1e46bb58ddbed"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/dashboard.log",
+      "bytes": 182,
+      "sha256": "5128272d34380202646a7f05bddb61abe7872381d961bfa1d3e7c785ac02fdd9",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 182,
+      "sha256_at_deletion": "5128272d34380202646a7f05bddb61abe7872381d961bfa1d3e7c785ac02fdd9"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/latest.pt",
+      "bytes": 8204625,
+      "sha256": "0f5b828d4d88105ce3c176ed841cfa4d00ad54af92f32d2113158bbc2fba44ac",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8204625,
+      "sha256_at_deletion": "0f5b828d4d88105ce3c176ed841cfa4d00ad54af92f32d2113158bbc2fba44ac"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/metrics.jsonl",
+      "bytes": 13188,
+      "sha256": "02f9135352534a468266c48d18a044f584f0d41c4334df15d1b9ca5a62800751",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 13188,
+      "sha256_at_deletion": "02f9135352534a468266c48d18a044f584f0d41c4334df15d1b9ca5a62800751"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/clip.json",
+      "bytes": 17535,
+      "sha256": "397308958fe521e2585ab8d72b79ec1d9da8d8085ec2bc32b2b749ca53b4a134",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17535,
+      "sha256_at_deletion": "397308958fe521e2585ab8d72b79ec1d9da8d8085ec2bc32b2b749ca53b4a134"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/motion.npz",
+      "bytes": 405572,
+      "sha256": "ab7ca91b6128b29fbcc2e1c96b2f35255a7c91ca0e0fca39976732b241b1b06f",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 405572,
+      "sha256_at_deletion": "ab7ca91b6128b29fbcc2e1c96b2f35255a7c91ca0e0fca39976732b241b1b06f"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/preview.jpg",
+      "bytes": 92888,
+      "sha256": "d7871aa85438fff1ed90e9bf10bc5460bad83cb377b6625af3ff2069c06f5599",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 92888,
+      "sha256_at_deletion": "d7871aa85438fff1ed90e9bf10bc5460bad83cb377b6625af3ff2069c06f5599"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/clips/1793079342056569318_periodic_u000000/video.mp4",
+      "bytes": 635197,
+      "sha256": "4cbd3900284a300cbd9bc976a787d50c4d1ed89e5c90485f3334e1dd21ef3568",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 635197,
+      "sha256_at_deletion": "4cbd3900284a300cbd9bc976a787d50c4d1ed89e5c90485f3334e1dd21ef3568"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/dashboard.json",
+      "bytes": 199,
+      "sha256": "7e99c63f35e59af8e1ccedbe16b0e8d51c5c404766acf7a349435207682b3121",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 199,
+      "sha256_at_deletion": "7e99c63f35e59af8e1ccedbe16b0e8d51c5c404766acf7a349435207682b3121"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/monitor/state.json",
+      "bytes": 427,
+      "sha256": "2a7d841713f95fe8cb169a49ec25cb5ab53c079d36056518f21be7dc393c1a07",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 427,
+      "sha256_at_deletion": "2a7d841713f95fe8cb169a49ec25cb5ab53c079d36056518f21be7dc393c1a07"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 39821,
+      "sha256": "ba1b73c509fc9d5d84e31b86d5752834f58b770a69635c0dfeec7f948bc1291e",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39821,
+      "sha256_at_deletion": "ba1b73c509fc9d5d84e31b86d5752834f58b770a69635c0dfeec7f948bc1291e"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/reset_metrics.jsonl",
+      "bytes": 29648,
+      "sha256": "dbc36217f1934bed84e5eccda6f899585aef4804dbf87856d189bb8212ca3c0d",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 29648,
+      "sha256_at_deletion": "dbc36217f1934bed84e5eccda6f899585aef4804dbf87856d189bb8212ca3c0d"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/status.json",
+      "bytes": 1863,
+      "sha256": "a97b2c67f1b299f4f2743152170068fbca925cfd4791c82984d6b41f780b941c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1863,
+      "sha256_at_deletion": "a97b2c67f1b299f4f2743152170068fbca925cfd4791c82984d6b41f780b941c"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_acceptance_gpu0_20261027_v1/stdout.log",
+      "bytes": 317067,
+      "sha256": "d500353219bf4387206c069a3db60251ffc97ea8cb4b9ed6ef708492c50e4558",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 317067,
+      "sha256_at_deletion": "d500353219bf4387206c069a3db60251ffc97ea8cb4b9ed6ef708492c50e4558"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/dashboard.log",
+      "bytes": 48,
+      "sha256": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 48,
+      "sha256_at_deletion": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/latest.pt",
+      "bytes": 8204625,
+      "sha256": "8ae08b17ce1c7c3a9df80c8a5d0bf21531d27391a52fba4a8621a373732abcf4",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8204625,
+      "sha256_at_deletion": "8ae08b17ce1c7c3a9df80c8a5d0bf21531d27391a52fba4a8621a373732abcf4"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/metrics.jsonl",
+      "bytes": 106310,
+      "sha256": "cdad7608120022159664ebba851622bd6e01c3df278fb77f33c528c1c25ec91e",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 106310,
+      "sha256_at_deletion": "cdad7608120022159664ebba851622bd6e01c3df278fb77f33c528c1c25ec91e"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793080851483559732_periodic_u000000/clip.json",
+      "bytes": 17531,
+      "sha256": "8867d5c20d32b1be03fe2372974df41acf132725a34a477428329f1ce705783b",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17531,
+      "sha256_at_deletion": "8867d5c20d32b1be03fe2372974df41acf132725a34a477428329f1ce705783b"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793080851483559732_periodic_u000000/motion.npz",
+      "bytes": 380537,
+      "sha256": "b5b841417e96c4c99caffe3bdf476434ad6ee115e6b456323d7cce2d86566a21",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 380537,
+      "sha256_at_deletion": "b5b841417e96c4c99caffe3bdf476434ad6ee115e6b456323d7cce2d86566a21"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793080851483559732_periodic_u000000/preview.jpg",
+      "bytes": 93194,
+      "sha256": "a6d618b4fc8b13d8d64b0047a6dd416bc3a248779473603697cdc4c02d5f4e95",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 93194,
+      "sha256_at_deletion": "a6d618b4fc8b13d8d64b0047a6dd416bc3a248779473603697cdc4c02d5f4e95"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793080851483559732_periodic_u000000/video.mp4",
+      "bytes": 540127,
+      "sha256": "7e4459d3112ac08e98ad61e1b374c26ad1d48ab9ddb9e6857e2d68b23389fc02",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 540127,
+      "sha256_at_deletion": "7e4459d3112ac08e98ad61e1b374c26ad1d48ab9ddb9e6857e2d68b23389fc02"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793081991787306140_periodic_u000010/clip.json",
+      "bytes": 17554,
+      "sha256": "9c480b39768a5a7b7cd3c6a6a9ee8cc2b1d5987d3a1b5cd07542391ce6e068b2",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17554,
+      "sha256_at_deletion": "9c480b39768a5a7b7cd3c6a6a9ee8cc2b1d5987d3a1b5cd07542391ce6e068b2"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793081991787306140_periodic_u000010/motion.npz",
+      "bytes": 383242,
+      "sha256": "0291db97c8b4993beef87e6506767156162c0e3091e9370bd8f2242843f9a4af",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 383242,
+      "sha256_at_deletion": "0291db97c8b4993beef87e6506767156162c0e3091e9370bd8f2242843f9a4af"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793081991787306140_periodic_u000010/preview.jpg",
+      "bytes": 96254,
+      "sha256": "3774e4a04f3e2c57739057ce270184d9ccb4256e05804c657621c30a2cf74c35",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 96254,
+      "sha256_at_deletion": "3774e4a04f3e2c57739057ce270184d9ccb4256e05804c657621c30a2cf74c35"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793081991787306140_periodic_u000010/video.mp4",
+      "bytes": 532572,
+      "sha256": "83f7ce48a48da06523707b97752d301b1f136e55cfa559aa9a5d1329adeb75cc",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 532572,
+      "sha256_at_deletion": "83f7ce48a48da06523707b97752d301b1f136e55cfa559aa9a5d1329adeb75cc"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793083184189137147_periodic_u000020/clip.json",
+      "bytes": 17558,
+      "sha256": "19f89b500f2d84c0c6cd18655aa1868f87a6b896982f399b0545b0129abbddb3",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17558,
+      "sha256_at_deletion": "19f89b500f2d84c0c6cd18655aa1868f87a6b896982f399b0545b0129abbddb3"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793083184189137147_periodic_u000020/motion.npz",
+      "bytes": 384727,
+      "sha256": "90d416d5cd3414abce59588c784bb016997398852016006869ede4c5f790bec5",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 384727,
+      "sha256_at_deletion": "90d416d5cd3414abce59588c784bb016997398852016006869ede4c5f790bec5"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793083184189137147_periodic_u000020/preview.jpg",
+      "bytes": 94952,
+      "sha256": "e1aa4c85fcb3b28a3cf3719e72969cc222be25234a49dec42e8e90699465223f",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 94952,
+      "sha256_at_deletion": "e1aa4c85fcb3b28a3cf3719e72969cc222be25234a49dec42e8e90699465223f"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793083184189137147_periodic_u000020/video.mp4",
+      "bytes": 544878,
+      "sha256": "b5f46ab563ceb2df98c6e53daab23e1bc8c0f5e00beff5fad299f806f52a76e2",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 544878,
+      "sha256_at_deletion": "b5f46ab563ceb2df98c6e53daab23e1bc8c0f5e00beff5fad299f806f52a76e2"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793084381767628682_periodic_u000030/clip.json",
+      "bytes": 17556,
+      "sha256": "a5607ec6ecdb106f3a89981bfa212cd6ba7e7ba3829309f7270ba182c9599b1f",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17556,
+      "sha256_at_deletion": "a5607ec6ecdb106f3a89981bfa212cd6ba7e7ba3829309f7270ba182c9599b1f"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793084381767628682_periodic_u000030/motion.npz",
+      "bytes": 205239,
+      "sha256": "e3e014474b706ae93026b4aef9b8f5a3cae45ac9e555eb241a4f9a49d3d7ba28",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 205239,
+      "sha256_at_deletion": "e3e014474b706ae93026b4aef9b8f5a3cae45ac9e555eb241a4f9a49d3d7ba28"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793084381767628682_periodic_u000030/preview.jpg",
+      "bytes": 97136,
+      "sha256": "11e5c32abefcf3280048b9580a580e2ee724f51abe9957bbf33386e22cf125ff",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 97136,
+      "sha256_at_deletion": "11e5c32abefcf3280048b9580a580e2ee724f51abe9957bbf33386e22cf125ff"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/clips/1793084381767628682_periodic_u000030/video.mp4",
+      "bytes": 278038,
+      "sha256": "f6329401d09c1ac822957812b022edbf4120252fc6e98d95c74756724fed59ad",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 278038,
+      "sha256_at_deletion": "f6329401d09c1ac822957812b022edbf4120252fc6e98d95c74756724fed59ad"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/dashboard.json",
+      "bytes": 195,
+      "sha256": "aef52d51332cf25f2e7aaf709e9fe349ef3bf4f97dcb06d0b9819cd5e4d50391",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 195,
+      "sha256_at_deletion": "aef52d51332cf25f2e7aaf709e9fe349ef3bf4f97dcb06d0b9819cd5e4d50391"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/monitor/state.json",
+      "bytes": 428,
+      "sha256": "3371419dbfd0a3e54d30f0a2785f8800574167047861eddccbdf0823805c5eaa",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 428,
+      "sha256_at_deletion": "3371419dbfd0a3e54d30f0a2785f8800574167047861eddccbdf0823805c5eaa"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 40134,
+      "sha256": "473141411292d137680aba340d4b01e09c98e5795d00ad37b248666101baf882",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 40134,
+      "sha256_at_deletion": "473141411292d137680aba340d4b01e09c98e5795d00ad37b248666101baf882"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/reset_metrics.jsonl",
+      "bytes": 356255,
+      "sha256": "53beb3ba8972dcc84fd125b2df3db69f001342633896e3cd36ddfc70a8989deb",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 356255,
+      "sha256_at_deletion": "53beb3ba8972dcc84fd125b2df3db69f001342633896e3cd36ddfc70a8989deb"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/status.json",
+      "bytes": 1883,
+      "sha256": "f6f14c0a2142eff68a8751454bd340dcca7bb9d43c9781559249a2373293a614",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1883,
+      "sha256_at_deletion": "f6f14c0a2142eff68a8751454bd340dcca7bb9d43c9781559249a2373293a614"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/stdout.log",
+      "bytes": 3521009,
+      "sha256": "aec31207e87a8f30dbdb772a23d5723cf521f266a4723ee46f4adc55229c3cfa",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 3521009,
+      "sha256_at_deletion": "aec31207e87a8f30dbdb772a23d5723cf521f266a4723ee46f4adc55229c3cfa"
+    },
+    {
+      "path": "runs/warp_teacher_guarded_formal_gpu0_20261027_v1/teacher_000025.pt",
+      "bytes": 8205425,
+      "sha256": "4f87d96e71de41a62b7ea4cf1ece6f96a0fcf5cc2c806dc7ac1b3391e2b66e60",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8205425,
+      "sha256_at_deletion": "4f87d96e71de41a62b7ea4cf1ece6f96a0fcf5cc2c806dc7ac1b3391e2b66e60"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/dashboard.log",
+      "bytes": 48,
+      "sha256": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 48,
+      "sha256_at_deletion": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/latest.pt",
+      "bytes": 8203793,
+      "sha256": "9bfcc0a443363395868b228c4bf629c485740715e481fee4e70e374b09cce7e1",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8203793,
+      "sha256_at_deletion": "9bfcc0a443363395868b228c4bf629c485740715e481fee4e70e374b09cce7e1"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/metrics.jsonl",
+      "bytes": 18250,
+      "sha256": "e24db86c98bc88face23b6b5ffcd8f0dc83ec4428013c2912069c91fb3a82a96",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 18250,
+      "sha256_at_deletion": "e24db86c98bc88face23b6b5ffcd8f0dc83ec4428013c2912069c91fb3a82a96"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/monitor/clips/1793072950427450460_periodic_u000000/clip.json",
+      "bytes": 17531,
+      "sha256": "c388b13d9541d4396c394c67d262d6cdd2e16a5ce28f564c9471c29fcf6e66e6",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17531,
+      "sha256_at_deletion": "c388b13d9541d4396c394c67d262d6cdd2e16a5ce28f564c9471c29fcf6e66e6"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/monitor/clips/1793072950427450460_periodic_u000000/motion.npz",
+      "bytes": 305837,
+      "sha256": "51bc5f731fd02d8dbf34440acda45a47adf893f3ac97a56a0d3e17fa04bc9626",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 305837,
+      "sha256_at_deletion": "51bc5f731fd02d8dbf34440acda45a47adf893f3ac97a56a0d3e17fa04bc9626"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/monitor/clips/1793072950427450460_periodic_u000000/preview.jpg",
+      "bytes": 92790,
+      "sha256": "1ccdbe4b865a7844ba728a5d7e55fd784010f3a27c9f6ae54e7a2aef02b764dd",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 92790,
+      "sha256_at_deletion": "1ccdbe4b865a7844ba728a5d7e55fd784010f3a27c9f6ae54e7a2aef02b764dd"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/monitor/clips/1793072950427450460_periodic_u000000/video.mp4",
+      "bytes": 450694,
+      "sha256": "3b660f7b5433e6e86614a9cd6f55ff1ade3def21240c76dcc418966cfb66c7e7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 450694,
+      "sha256_at_deletion": "3b660f7b5433e6e86614a9cd6f55ff1ade3def21240c76dcc418966cfb66c7e7"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/monitor/dashboard.json",
+      "bytes": 192,
+      "sha256": "b49dcf9dc4d7df1a7f36128ca2c2cbb09760ed66fa11de32a7358c812fe19676",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 192,
+      "sha256_at_deletion": "b49dcf9dc4d7df1a7f36128ca2c2cbb09760ed66fa11de32a7358c812fe19676"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/monitor/state.json",
+      "bytes": 427,
+      "sha256": "22871b473946eb766a1c75be28d32799844f66944e94c916a47fa72fa1939b76",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 427,
+      "sha256_at_deletion": "22871b473946eb766a1c75be28d32799844f66944e94c916a47fa72fa1939b76"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 39846,
+      "sha256": "eea89adbad5d45ca29476a7eb29b192c2c61f5bbb86951f066a25ff11e4cd809",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39846,
+      "sha256_at_deletion": "eea89adbad5d45ca29476a7eb29b192c2c61f5bbb86951f066a25ff11e4cd809"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/reset_metrics.jsonl",
+      "bytes": 67289,
+      "sha256": "e5032338972321a9357eac1a2a452c2349a91a648fe30d115b8380b866cfa5df",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 67289,
+      "sha256_at_deletion": "e5032338972321a9357eac1a2a452c2349a91a648fe30d115b8380b866cfa5df"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/status.json",
+      "bytes": 1364,
+      "sha256": "1a826efeede0e93a7b8817e208381b7a7b1f0839bdc101e7b6a3c331fb143ad9",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1364,
+      "sha256_at_deletion": "1a826efeede0e93a7b8817e208381b7a7b1f0839bdc101e7b6a3c331fb143ad9"
+    },
+    {
+      "path": "runs/warp_teacher_near_tracked_gpu0_20261027_v1/stdout.log",
+      "bytes": 502041,
+      "sha256": "259fa2ba4e5dc6eb19114d267013fa329f4db5d06e08ad1cf5fc8d7802933653",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 502041,
+      "sha256_at_deletion": "259fa2ba4e5dc6eb19114d267013fa329f4db5d06e08ad1cf5fc8d7802933653"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/dashboard.log",
+      "bytes": 48,
+      "sha256": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 48,
+      "sha256_at_deletion": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/latest.pt",
+      "bytes": 8203409,
+      "sha256": "4795e9a000be7240d2a83745e5a57253d29448c8293558f37c59218cb52947e7",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8203409,
+      "sha256_at_deletion": "4795e9a000be7240d2a83745e5a57253d29448c8293558f37c59218cb52947e7"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/metrics.jsonl",
+      "bytes": 8188,
+      "sha256": "9d92c2f835ecbd67a7127a8ce4ba5fcf0887be6720c9a7ca41ca5c45094c007c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 8188,
+      "sha256_at_deletion": "9d92c2f835ecbd67a7127a8ce4ba5fcf0887be6720c9a7ca41ca5c45094c007c"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/monitor/clips/1793034266628250914_periodic_u000000/clip.json",
+      "bytes": 17520,
+      "sha256": "37f1e411cc7fdbf0d75c191bca85cd360286ebce9bce50daa4440f7d4703a07c",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17520,
+      "sha256_at_deletion": "37f1e411cc7fdbf0d75c191bca85cd360286ebce9bce50daa4440f7d4703a07c"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/monitor/clips/1793034266628250914_periodic_u000000/motion.npz",
+      "bytes": 218232,
+      "sha256": "a03f2a53d798dc955dc0c1cfc9a78525759a6b0fd9cdc2821d37784d90c742c5",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 218232,
+      "sha256_at_deletion": "a03f2a53d798dc955dc0c1cfc9a78525759a6b0fd9cdc2821d37784d90c742c5"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/monitor/clips/1793034266628250914_periodic_u000000/preview.jpg",
+      "bytes": 81715,
+      "sha256": "f0606771b5b9b69ba5fc3b9941316b13373b641ed9074265336be6ef7842c9e7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 81715,
+      "sha256_at_deletion": "f0606771b5b9b69ba5fc3b9941316b13373b641ed9074265336be6ef7842c9e7"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/monitor/clips/1793034266628250914_periodic_u000000/video.mp4",
+      "bytes": 281375,
+      "sha256": "8d1de56b978aeab2a35379b6bf302a09e0bb4c0f38f51d728ceac224daeffc61",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 281375,
+      "sha256_at_deletion": "8d1de56b978aeab2a35379b6bf302a09e0bb4c0f38f51d728ceac224daeffc61"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/monitor/dashboard.json",
+      "bytes": 194,
+      "sha256": "1ddd07477646f711ef96e34adec82598a98a0dd55d4fb744661335ba70a48540",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 194,
+      "sha256_at_deletion": "1ddd07477646f711ef96e34adec82598a98a0dd55d4fb744661335ba70a48540"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/monitor/state.json",
+      "bytes": 423,
+      "sha256": "77b40135dd017c90dd2e45c3376295761a06d6b83660cf1dca1e2c3e1095b8f3",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 423,
+      "sha256_at_deletion": "77b40135dd017c90dd2e45c3376295761a06d6b83660cf1dca1e2c3e1095b8f3"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 39578,
+      "sha256": "a702004542d64a7a93e5940211e22a2791d4e350b9badecb3fe9e99fdb28b811",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39578,
+      "sha256_at_deletion": "a702004542d64a7a93e5940211e22a2791d4e350b9badecb3fe9e99fdb28b811"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/reset_metrics.jsonl",
+      "bytes": 7831,
+      "sha256": "9c84f2a793d0e8e1fa122ed5686a1e13b4a2979c79234b1c21d664b406d94125",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 7831,
+      "sha256_at_deletion": "9c84f2a793d0e8e1fa122ed5686a1e13b4a2979c79234b1c21d664b406d94125"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/status.json",
+      "bytes": 1252,
+      "sha256": "ae0112a59b3e03f0bee434337a7e36e3b40a29a8042b0ef805983f9ea2918f60",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1252,
+      "sha256_at_deletion": "ae0112a59b3e03f0bee434337a7e36e3b40a29a8042b0ef805983f9ea2918f60"
+    },
+    {
+      "path": "runs/warp_teacher_prepared_reset_gpu0_20261027_v1/stdout.log",
+      "bytes": 86095,
+      "sha256": "bec1840cc80daf4c1935e57dd8d58cbd0c9d50c52edb5a4b2c3ca180ac0dd712",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 86095,
+      "sha256_at_deletion": "bec1840cc80daf4c1935e57dd8d58cbd0c9d50c52edb5a4b2c3ca180ac0dd712"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/dashboard.log",
+      "bytes": 48,
+      "sha256": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 48,
+      "sha256_at_deletion": "21b7f28e9144339b94445046a7379fc2b432eaad5a5ba82dbf537d15d7036aa7"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/latest.pt",
+      "bytes": 8203409,
+      "sha256": "ce34ea164f14b0e1c7d9cddc81dcf7b8f81c4b55090d33a7972c066703d908c4",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8203409,
+      "sha256_at_deletion": "ce34ea164f14b0e1c7d9cddc81dcf7b8f81c4b55090d33a7972c066703d908c4"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/metrics.jsonl",
+      "bytes": 8175,
+      "sha256": "ec502c2cb4adcdb5d4605cacfb445ae3e67ea99a119228b357f40f35554b6a2f",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 8175,
+      "sha256_at_deletion": "ec502c2cb4adcdb5d4605cacfb445ae3e67ea99a119228b357f40f35554b6a2f"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/clips/1793030189392688114_periodic_u000000/clip.json",
+      "bytes": 17523,
+      "sha256": "09ed5d41136ab2b30739f76adf07544ffe0efeb4617ef2f248e0dd555c3a3d76",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 17523,
+      "sha256_at_deletion": "09ed5d41136ab2b30739f76adf07544ffe0efeb4617ef2f248e0dd555c3a3d76"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/clips/1793030189392688114_periodic_u000000/motion.npz",
+      "bytes": 217681,
+      "sha256": "f354849842639cb9547ce8b1695181312ad9a047b970ed8a9a945f484a845efb",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 217681,
+      "sha256_at_deletion": "f354849842639cb9547ce8b1695181312ad9a047b970ed8a9a945f484a845efb"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/clips/1793030189392688114_periodic_u000000/preview.jpg",
+      "bytes": 81873,
+      "sha256": "a6440c0c87c3884aa9492312db8813f5680f49b3bb99775b53bf9a42113fcc10",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 81873,
+      "sha256_at_deletion": "a6440c0c87c3884aa9492312db8813f5680f49b3bb99775b53bf9a42113fcc10"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/clips/1793030189392688114_periodic_u000000/video.mp4",
+      "bytes": 279040,
+      "sha256": "ee1c94e56c2a7c85b36a0a1e8709de8f4c2ea6bfb79309edcd1a2ac3e982886b",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 279040,
+      "sha256_at_deletion": "ee1c94e56c2a7c85b36a0a1e8709de8f4c2ea6bfb79309edcd1a2ac3e982886b"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/dashboard.json",
+      "bytes": 195,
+      "sha256": "dc8f10983763fcbd1be53870bcf30d29f6c33c5c38da3faa0119d1a2220b4314",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 195,
+      "sha256_at_deletion": "dc8f10983763fcbd1be53870bcf30d29f6c33c5c38da3faa0119d1a2220b4314"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/renderer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 0,
+      "sha256_at_deletion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/monitor/state.json",
+      "bytes": 426,
+      "sha256": "361c7a0f3559a1ec463a494020cf0d8f51854612ade82a6bcda0f75ea95ddbeb",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 426,
+      "sha256_at_deletion": "361c7a0f3559a1ec463a494020cf0d8f51854612ade82a6bcda0f75ea95ddbeb"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/per_variant_training_outcomes.json",
+      "bytes": 39581,
+      "sha256": "8cdb001b8b6d4d3e293f8c7316cc84bae8d12346c4ce776c043d83efc86caeca",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39581,
+      "sha256_at_deletion": "8cdb001b8b6d4d3e293f8c7316cc84bae8d12346c4ce776c043d83efc86caeca"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/status.json",
+      "bytes": 1237,
+      "sha256": "5ef850e114df92bc1c524cda977f571b7463e4d1179334dd1568b07672cfab95",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1237,
+      "sha256_at_deletion": "5ef850e114df92bc1c524cda977f571b7463e4d1179334dd1568b07672cfab95"
+    },
+    {
+      "path": "runs/warp_teacher_short_diagnostic_gpu0_20261026_v1/stdout.log",
+      "bytes": 96457,
+      "sha256": "d24245d544559fc713c6f92a72539ae3cd9a439ac7b8bf671adf0f8f338ed663",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 96457,
+      "sha256_at_deletion": "d24245d544559fc713c6f92a72539ae3cd9a439ac7b8bf671adf0f8f338ed663"
+    },
+    {
+      "path": "runs/wrap_initialization_baseline_237_20261027_v1/latest.pt",
+      "bytes": 8205585,
+      "sha256": "4e1b1a81e4b6b632a25d3ef75d8e67131db4f99bd6300f5f7a7d234baf0b80c2",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8205585,
+      "sha256_at_deletion": "4e1b1a81e4b6b632a25d3ef75d8e67131db4f99bd6300f5f7a7d234baf0b80c2"
+    },
+    {
+      "path": "runs/wrap_initialization_baseline_237_20261027_v1/metrics.jsonl",
+      "bytes": 14322,
+      "sha256": "1c5120f72cf2c23364a57181c7dc4ff5aacc795d122059d7022455aa6572c581",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 14322,
+      "sha256_at_deletion": "1c5120f72cf2c23364a57181c7dc4ff5aacc795d122059d7022455aa6572c581"
+    },
+    {
+      "path": "runs/wrap_initialization_baseline_237_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 39576,
+      "sha256": "a65025af0119069cad8afd9b4adfecf1a46b6d39c29ebea97c1588a5675455c1",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39576,
+      "sha256_at_deletion": "a65025af0119069cad8afd9b4adfecf1a46b6d39c29ebea97c1588a5675455c1"
+    },
+    {
+      "path": "runs/wrap_initialization_baseline_237_20261027_v1/reset_metrics.jsonl",
+      "bytes": 690,
+      "sha256": "4e2749cddac34f1066b13b4eca50c805fbbc97d5d3d9498daa84b7a2fc47d26e",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 690,
+      "sha256_at_deletion": "4e2749cddac34f1066b13b4eca50c805fbbc97d5d3d9498daa84b7a2fc47d26e"
+    },
+    {
+      "path": "runs/wrap_initialization_baseline_237_20261027_v1/status.json",
+      "bytes": 2076,
+      "sha256": "5509bcbf815d1c453492644b643e6212b7d42be7d331aea1f3d9df46019440f1",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 2076,
+      "sha256_at_deletion": "5509bcbf815d1c453492644b643e6212b7d42be7d331aea1f3d9df46019440f1"
+    },
+    {
+      "path": "runs/wrap_initialization_candidate_237_20261027_v1/latest.pt",
+      "bytes": 8207761,
+      "sha256": "56329414ecc263be040d62df1bc7dcd1114e25bfcc66efde62416bc99ea153bb",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8207761,
+      "sha256_at_deletion": "56329414ecc263be040d62df1bc7dcd1114e25bfcc66efde62416bc99ea153bb"
+    },
+    {
+      "path": "runs/wrap_initialization_candidate_237_20261027_v1/metrics.jsonl",
+      "bytes": 14379,
+      "sha256": "df910e7751ce149c917980981d1e43929545643b9e315eb2587db4c72f3e25cc",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 14379,
+      "sha256_at_deletion": "df910e7751ce149c917980981d1e43929545643b9e315eb2587db4c72f3e25cc"
+    },
+    {
+      "path": "runs/wrap_initialization_candidate_237_20261027_v1/per_variant_training_outcomes.json",
+      "bytes": 39576,
+      "sha256": "5f7d9bb4c589c107629df1ccda2e57b8f5861bd45b5a2b01aabe3df7bdfbc77d",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 39576,
+      "sha256_at_deletion": "5f7d9bb4c589c107629df1ccda2e57b8f5861bd45b5a2b01aabe3df7bdfbc77d"
+    },
+    {
+      "path": "runs/wrap_initialization_candidate_237_20261027_v1/reset_metrics.jsonl",
+      "bytes": 691,
+      "sha256": "29b66b7f448d17460d4d367af689432c548cfba78d5f2e789948707df1d772e5",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 691,
+      "sha256_at_deletion": "29b66b7f448d17460d4d367af689432c548cfba78d5f2e789948707df1d772e5"
+    },
+    {
+      "path": "runs/wrap_initialization_candidate_237_20261027_v1/status.json",
+      "bytes": 2077,
+      "sha256": "01ea8adbc903c35bc34d4576f85c7d99dd1b73599c4fa9d5f32977d9051427bd",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 2077,
+      "sha256_at_deletion": "01ea8adbc903c35bc34d4576f85c7d99dd1b73599c4fa9d5f32977d9051427bd"
+    },
+    {
+      "path": "runs/wrist_peak_video_4096_20261023_135223/latest.pt",
+      "bytes": 8199697,
+      "sha256": "4bc60ae06f345b8fc32040f061dd405652fb7586430cbb37a465ca15441d4c9a",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8199697,
+      "sha256_at_deletion": "4bc60ae06f345b8fc32040f061dd405652fb7586430cbb37a465ca15441d4c9a"
+    },
+    {
+      "path": "runs/wrist_peak_video_4096_20261023_135223/metrics.jsonl",
+      "bytes": 2840,
+      "sha256": "9b8480cf88b4cfb436c87d7c74628c9006b3dccc551826a8e5d6d92cf702aa59",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 2840,
+      "sha256_at_deletion": "9b8480cf88b4cfb436c87d7c74628c9006b3dccc551826a8e5d6d92cf702aa59"
+    },
+    {
+      "path": "runs/wrist_peak_video_4096_20261023_135223/per_variant_training_outcomes.json",
+      "bytes": 26067,
+      "sha256": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 26067,
+      "sha256_at_deletion": "7cc2dd86bffbf8962751187b1df60f4f7a0e634a37fcd45d86306c6a5291e8f7"
+    },
+    {
+      "path": "runs/wrist_peak_video_4096_20261023_135223/status.json",
+      "bytes": 963,
+      "sha256": "67e8190962f98b44454bcaf8231b191c93aef44711b09831f6354fe91cc3ed9a",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 963,
+      "sha256_at_deletion": "67e8190962f98b44454bcaf8231b191c93aef44711b09831f6354fe91cc3ed9a"
+    },
+    {
+      "path": "runs/wrist_peak_video_4096_20261023_135223/stdout.log",
+      "bytes": 28181,
+      "sha256": "1b9f91b330581d41979ed25e4bf10d715297446e0e9a8408b69d37d0ce9f1563",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 28181,
+      "sha256_at_deletion": "1b9f91b330581d41979ed25e4bf10d715297446e0e9a8408b69d37d0ce9f1563"
+    },
+    {
+      "path": "runs/wrist_runtime_v2_2026-10-22/ppo_no_prior_seed0/latest.pt",
+      "bytes": 8165521,
+      "sha256": "6f7aaaae59c7cce06162ee1f74265298f4960121595312632a94c02d20fa6fde",
+      "kind": "policy_weight",
+      "bytes_at_deletion": 8165521,
+      "sha256_at_deletion": "6f7aaaae59c7cce06162ee1f74265298f4960121595312632a94c02d20fa6fde"
+    },
+    {
+      "path": "runs/wrist_runtime_v2_2026-10-22/ppo_no_prior_seed0/metrics.jsonl",
+      "bytes": 1229,
+      "sha256": "8ce666446a6cc7b2089a808d59a1236574aeb22d331eadab2066d6f197435e13",
+      "kind": "training_log_or_recording",
+      "bytes_at_deletion": 1229,
+      "sha256_at_deletion": "8ce666446a6cc7b2089a808d59a1236574aeb22d331eadab2066d6f197435e13"
+    }
+  ],
+  "deleted_local": "2026-10-28T11:56:51.956908+08:00",
+  "deleted_bytes": 428104383,
+  "old_dashboard_pid_stopped": 2545291
+}

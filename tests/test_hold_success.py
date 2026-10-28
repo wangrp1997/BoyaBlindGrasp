@@ -15,17 +15,22 @@ import mujoco
 import numpy as np
 import pytest
 
-from boya_blind_grasp.task import ObjectBank, PaperTaskEnv
+from boya_blind_grasp.task import ObjectBank, PaperTaskEnv, load_config
 
 
+@pytest.mark.parametrize("reward_profile", ["original", "lift_reward"])
 @pytest.mark.parametrize("backend", ["cpu", "cuda"])
 @pytest.mark.parametrize("interrupted", [False, True])
 def test_elevated_object_hold_reward_and_two_second_success(
-    object_bank, tmp_path, backend, interrupted
+    object_bank, tmp_path, backend, interrupted, reward_profile
 ):
     if backend == "cuda" and os.environ.get("BOYA_TEST_CUDA") != "1":
         pytest.skip("Set BOYA_TEST_CUDA=1 for physical CUDA integration checks")
     config = copy.deepcopy(object_bank.config)
+    if reward_profile == "lift_reward":
+        profile = load_config("configs/lift_reward_formal.toml")
+        for key in ("coverage_weight", "height_weight", "hold_weight"):
+            config["task"][key] = profile["task"][key]
     config["task"].update(physics_dt=0.0005, policy_steps=168, hold_seconds=2.0)
     config["finger_drive"] = {"mode": "limited_velocity_v2"}
     bank = ObjectBank(tmp_path, config)
@@ -110,8 +115,10 @@ def test_elevated_object_hold_reward_and_two_second_success(
     if output:
         directory = Path(output)
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / f"{backend}_{'interrupted' if interrupted else 'continuous'}.json").write_text(
+        case = f"{backend}_{'interrupted' if interrupted else 'continuous'}_{reward_profile}"
+        (directory / f"{case}.json").write_text(
             json.dumps({"backend": backend, "interrupted": interrupted,
+                        "reward_profile": reward_profile,
                         "kind": "externally_supported_outcome_logic_test_not_grasp",
                         "hold_threshold_seconds": 2.0, "physics_dt": 0.0005,
                         "policy_dt": 0.084, "rows": rows}, indent=2) + "\n")

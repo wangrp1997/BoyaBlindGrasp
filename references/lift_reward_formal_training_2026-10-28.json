@@ -1,0 +1,194 @@
+{
+  "kind": "user_requested_fresh_formal_training_with_reweighted_paper_terms",
+  "date": "2026-10-28",
+  "weights": {
+    "coverage_weight": 0.05,
+    "height_weight": 5.0,
+    "hold_weight": 2.0
+  },
+  "previous_weights": {
+    "coverage_weight": 1.0,
+    "height_weight": 1.0,
+    "hold_weight": 1.0
+  },
+  "only_reward_weights_changed": true,
+  "per_second_bounds": {
+    "coverage": 1.05,
+    "height": 1.0,
+    "hold": 2.0
+  },
+  "bound_scope": "Before control-period scaling; height is capped at 0.20m and hold requires actual object proximity",
+  "paper_numerical_weights_published": false,
+  "original_paper_environment": false,
+  "frozen_trace_reweighting": [
+    {
+      "object_id": "004_sugar_box",
+      "scale": 1.0,
+      "branch": "natural_score",
+      "old_return": 30.083306401968002,
+      "new_return": 1.5601295173168184
+    },
+    {
+      "object_id": "006_mustard_bottle",
+      "scale": 1.0,
+      "branch": "natural_score",
+      "old_return": 24.11358661344275,
+      "new_return": 1.23333404911682
+    },
+    {
+      "object_id": "013_apple",
+      "scale": 1.0,
+      "branch": "natural_score",
+      "old_return": 17.59596098214388,
+      "new_return": 1.0776061192154884
+    },
+    {
+      "object_id": "025_mug",
+      "scale": 1.0,
+      "branch": "natural_score",
+      "old_return": 12.516049268484494,
+      "new_return": 0.6260426414031827
+    },
+    {
+      "object_id": "004_sugar_box",
+      "scale": 1.0,
+      "branch": "score_one_after_contact",
+      "old_return": 32.12761116027832,
+      "new_return": 11.706058502197266
+    },
+    {
+      "object_id": "006_mustard_bottle",
+      "scale": 1.0,
+      "branch": "score_one_after_contact",
+      "old_return": 0.3369306624517776,
+      "new_return": 0.02145318716065958
+    },
+    {
+      "object_id": "013_apple",
+      "scale": 1.0,
+      "branch": "score_one_after_contact",
+      "old_return": 10.135797828435898,
+      "new_return": 2.861989897489548
+    },
+    {
+      "object_id": "025_mug",
+      "scale": 1.0,
+      "branch": "score_one_after_contact",
+      "old_return": 0.08413044322514907,
+      "new_return": 0.004852184851188213
+    }
+  ],
+  "trace_reweighting_scope": "Same saved trajectories; confirms reward direction only, not new learning performance",
+  "config_sha256": "d32ad7fdba74a5330f4c9eb8799951fdb66dea59a1dddac289fa224f6d8ae6b2",
+  "validation": {
+    "status": "passed",
+    "passed": 48,
+    "existing_warnings": 4,
+    "seconds": 114.47,
+    "scope": "CPU/CUDA actual reward, hold interruption, anti-empty-lift, contact attribution and task regression; no learning pilot",
+    "log_sha256": "79510e36519da255639034052ae76801cfc1a0ff48f1a3d7bf590f6e7d4cf6cd",
+    "hold_cases": [
+      {
+        "file": "runs/lift_reward_acceptance_20261028_v1/cpu_continuous_lift_reward.json",
+        "sha256": "b380247a7c9e58dba771ea9fc1c39831095c7a6ac9fcb07b069a3bd143419f46",
+        "profile": "lift_reward",
+        "backend": "cpu",
+        "interrupted": false,
+        "positive_reward": 0.252,
+        "first_success_hold_seconds": 2.016
+      },
+      {
+        "file": "runs/lift_reward_acceptance_20261028_v1/cpu_continuous_original.json",
+        "sha256": "0f54c00a854cc19b19f4b8bc92135e0c316e92f04515295fe7951743acc078a2",
+        "profile": "original",
+        "backend": "cpu",
+        "interrupted": false,
+        "positive_reward": 0.1008,
+        "first_success_hold_seconds": 2.016
+      },
+      {
+        "file": "runs/lift_reward_acceptance_20261028_v1/cpu_interrupted_lift_reward.json",
+        "sha256": "5597e5b9820648fc17e789bbd00126626438c66ba75c6a70cfe49ac3f72069f9",
+        "profile": "lift_reward",
+        "backend": "cpu",
+        "interrupted": true,
+        "positive_reward": 0.252,
+        "first_success_hold_seconds": 2.016
+      },
+      {
+        "file": "runs/lift_reward_acceptance_20261028_v1/cpu_interrupted_original.json",
+        "sha256": "b53eac0e09ebb03b0e72bd00e2a49ae636b8cf3e9842c30061ca5d271e78d30e",
+        "profile": "original",
+        "backend": "cpu",
+        "interrupted": true,
+        "positive_reward": 0.1008,
+        "first_success_hold_seconds": 2.016
+      },
+      {
+        "file": "runs/lift_reward_acceptance_20261028_v1/cuda_continuous_lift_reward.json",
+        "sha256": "fcf3cd308c45c56fbef4aae8d1ab3742f5ebd688439a08c8357fc0f456afb2c0",
+        "profile": "lift_reward",
+        "backend": "cuda",
+        "interrupted": false,
+        "positive_reward": 0.25200003385543823,
+        "first_success_hold_seconds": 2.016
+      },
+      {
+        "file": "runs/lift_reward_acceptance_20261028_v1/cuda_continuous_original.json",
+        "sha256": "275c9fcb569b5481fa6843d61dedd5d6e28aa9c54fb0acf980e2ea46ca84c638",
+        "profile": "original",
+        "backend": "cuda",
+        "interrupted": false,
+        "positive_reward": 0.10080001503229141,
+        "first_success_hold_seconds": 2.016
+      },
+      {
+        "file": "runs/lift_reward_acceptance_20261028_v1/cuda_interrupted_lift_reward.json",
+        "sha256": "cfc0106039884f10e505570a9d3fa15a24c9164c4983fec73c2b63f3c1bc527e",
+        "profile": "lift_reward",
+        "backend": "cuda",
+        "interrupted": true,
+        "positive_reward": 0.25200003385543823,
+        "first_success_hold_seconds": 2.016
+      },
+      {
+        "file": "runs/lift_reward_acceptance_20261028_v1/cuda_interrupted_original.json",
+        "sha256": "1dbf9ba5dbbda62831059be05d147619f642e5382d1655ac0a07c663a61bd85f",
+        "profile": "original",
+        "backend": "cuda",
+        "interrupted": true,
+        "positive_reward": 0.10080001503229141,
+        "first_success_hold_seconds": 2.016
+      }
+    ],
+    "ruff": "passed"
+  },
+  "cleanup_audit": "references/old_policy_cleanup_2026-10-28.json",
+  "run_plan": {
+    "directory": "runs/warp_teacher_lift_reward_formal_gpu1_20261028_v1",
+    "physical_gpu": 1,
+    "worlds": 4096,
+    "object_models": 79,
+    "object_variants": 237,
+    "hours_cap": 4,
+    "iterations_cap": 2000,
+    "prepared_reset_worlds": 4096,
+    "prior": "runs/prior_coverage_20261023/position_rank6.npz",
+    "beta": 0.5,
+    "seed": 0,
+    "initialization": "random_v1",
+    "load_checkpoint": false,
+    "video_every_updates": 10,
+    "video_seconds": 10,
+    "video_keep": 8
+  },
+  "run_status": "accepted_cleaned_waiting_for_push_and_launch",
+  "cleanup_summary": {
+    "status": "deleted",
+    "file_count": 304,
+    "policy_weight_count": 48,
+    "deleted_bytes": 428104383,
+    "deleted_local": "2026-10-28T11:56:51.956908+08:00"
+  },
+  "old_policy_weight_files_remaining_before_launch": 0
+}
