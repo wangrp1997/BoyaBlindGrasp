@@ -182,7 +182,7 @@
     "video_seconds": 10,
     "video_keep": 8
   },
-  "run_status": "running_startup_checks_passed",
+  "run_status": "finished_budget_with_training_successes",
   "cleanup_summary": {
     "status": "deleted",
     "file_count": 304,
@@ -297,5 +297,59 @@
     ],
     "per_substep_wrist_overrun_max_deg": 0.0,
     "learning_success_claimed": false
+  },
+  "final_result": {
+    "checked_local": "2026-10-28T17:03:13.293663+08:00",
+    "finished_local": "2026-10-28T15:59:43.843993+08:00",
+    "termination_reason": "run_budget_reached",
+    "progress": {
+      "iterations": 124,
+      "transitions": 16252928,
+      "episodes": 135186,
+      "successful_episodes": 473,
+      "failed_episodes": 134713,
+      "fallen_episodes": 1249,
+      "unreachable_episodes": 0
+    },
+    "cumulative_training_success_rate": 0.00349888302043111,
+    "recent_training_windows": [
+      {
+        "last_updates": 4,
+        "episodes": 4108,
+        "successes": 95,
+        "success_rate": 0.023125608568646542
+      },
+      {
+        "last_updates": 8,
+        "episodes": 11407,
+        "successes": 264,
+        "success_rate": 0.023143683702989394
+      },
+      {
+        "last_updates": 16,
+        "episodes": 19880,
+        "successes": 375,
+        "success_rate": 0.01886317907444668
+      },
+      {
+        "last_updates": 32,
+        "episodes": 36725,
+        "successes": 455,
+        "success_rate": 0.012389380530973451
+      }
+    ],
+    "successful_object_models": 50,
+    "successful_variants": 102,
+    "first_success_update": 60,
+    "first_success_transitions": 7864320,
+    "latest_rollout_hold_fraction": 0.1198577880859375,
+    "latest_rollout_lift_phase_fraction": 0.28122711181640625,
+    "wrist_overrun_max_substep_deg": 0.0,
+    "checkpoint_exists": true,
+    "independent_evaluation_completed": false,
+    "blind_student_trained": false,
+    "selected_recent_training_clips_show_success": false,
+    "claim_scope": "Automatic training outcome counters; recent windows use changing stochastic training policies, not frozen-policy evaluation or video-verified success cases",
+    "metrics_sha256": "395927f92cfd5e75980365169b859f3821cb280bf706669eb06205a8b4951f3e"
   }
 }
