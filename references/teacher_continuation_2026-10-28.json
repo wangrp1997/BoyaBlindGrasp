@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-28",
+  "status": "ready_to_launch",
+  "request": "Continue the remaining formal teacher update budget without frozen evaluation or reward/control changes",
+  "source_checkpoint": "runs/warp_teacher_lift_reward_formal_gpu1_20261028_v1/latest.pt",
+  "source_checkpoint_sha256": "632d687fa623383b293f64dfa6af704e138cf065697f13ff4f25afa2adc9d592",
+  "starting_progress": {
+    "iterations": 124,
+    "transitions": 16252928,
+    "episodes": 135186,
+    "successful_episodes": 473,
+    "failed_episodes": 134713,
+    "fallen_episodes": 1249,
+    "unreachable_episodes": 0
+  },
+  "run": "runs/warp_teacher_lift_reward_resume_gpu0_20261028_v1",
+  "configuration": "configs/lift_reward_formal.toml",
+  "physical_gpu": 0,
+  "worlds": 4096,
+  "objects": 79,
+  "variants": 237,
+  "budget": {
+    "cumulative_updates": 2000,
+    "remaining_updates": 1876,
+    "cumulative_transitions": 262144000,
+    "remaining_transitions": 245891072,
+    "session_wall_hours_cap": null,
+    "previous_4h_cap_removed_by_user_request": true,
+    "paper_update_count_published": false
+  },
+  "restored": [
+    "teacher parameters",
+    "Adam moments and step counters",
+    "cumulative progress",
+    "initialization provenance",
+    "historical metric rows",
+    "per-variant outcome counts"
+  ],
+  "episode_restart": {
+    "fresh_strict_reset": true,
+    "zero_recurrent_state_at_episode_start": true,
+    "physics_rnn_rng_snapshots_available": false,
+    "exact_trajectory_continuation": false
+  },
+  "unchanged": [
+    "reward weights 0.05/5/2",
+    "physical/task/control configuration",
+    "16-finger PCA beta0.5",
+    "score autonomy",
+    "237-variant distribution"
+  ],
+  "validation": {
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "pytest_command": ".venv/bin/python -m pytest -q tests/test_teacher_resume.py tests/test_learning.py",
+    "pytest_passed": 33,
+    "pytest_seconds": 21.82,
+    "adam_next_update_equivalence": "passed",
+    "real_checkpoint_configuration_and_history": "passed"
+  },
+  "monitor": {
+    "port": 8766,
+    "video_every_updates": 10,
+    "video_seconds": 10,
+    "keep": 8
+  },
+  "student_started": false,
+  "independent_evaluation_performed": false,
+  "prepared_local": "2026-10-28T17:22:59.670165+08:00"
+}

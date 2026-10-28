@@ -12,6 +12,7 @@ from torch import nn
 from .arm_reaching import arm_reach_metadata, arm_reach_mode
 from .collision_proxies import proxy_mode
 from .contact_model import normal_contact_profile
+from .datasets import sha256
 from .episode_failure import FailureEnd
 from .finger_drive import FingerDrive
 from .gesture_initialization import initialize_teacher_fingers
@@ -150,6 +151,54 @@ class TeacherPPO:
         self.observation = env.reset()
         self.progress = Progress()
         self.seed = seed
+
+    def resume(self, path):
+        """Continue model/Adam/progress with fresh episodes and recurrent state.
+
+        Historical checkpoints do not contain physics, RNN or RNG snapshots, so
+        this is an optimization continuation rather than an exact trajectory replay.
+        """
+        if self.progress != Progress():
+            raise ValueError("Resume requires a fresh trainer before collecting rollouts")
+        checkpoint = load_checkpoint(path, self.env)
+        if checkpoint["kind"] != "teacher":
+            raise ValueError("Teacher continuation requires a teacher checkpoint")
+        if self.finger_drive_pilot_updates or "finger_drive_pilot" in checkpoint:
+            raise ValueError("Pilot checkpoints cannot enter formal teacher continuation")
+        if checkpoint["configuration"] != self.env.config:
+            raise ValueError("Teacher continuation requires identical training configuration")
+        if (checkpoint["actual_worlds"] != self.env.worlds
+                or checkpoint["backend"] != type(self.env).__name__):
+            raise ValueError("Teacher continuation requires the same world count and backend")
+        if checkpoint["seed"] != self.seed:
+            raise ValueError("Teacher continuation requires the original seed")
+        progress = Progress(**checkpoint["progress"])
+        if (any(type(value) is not int or value < 0 for value in asdict(progress).values())
+                or progress.transitions != (progress.iterations * self.env.worlds
+                                            * self.config["rollout_steps"])
+                or progress.episodes != progress.successful_episodes + progress.failed_episodes
+                or progress.fallen_episodes + progress.unreachable_episodes > progress.episodes):
+            raise ValueError("Checkpoint training progress is inconsistent")
+        if progress.iterations and not checkpoint["optimizer"]["state"]:
+            raise ValueError("Checkpoint has no Adam state for completed updates")
+        self.teacher.load_state_dict(checkpoint["model"])
+        self.optimizer.load_state_dict(checkpoint["optimizer"])
+        self.progress = progress
+        self.initialization = checkpoint.get("teacher_initialization", {"mode": "random_v1"})
+        self.actor_hidden.zero_()
+        self.critic_hidden.zero_()
+        self.starts.fill_(True)
+        self.continuation = {
+            "checkpoint": str(Path(path).resolve()),
+            "checkpoint_sha256": sha256(path),
+            "starting_progress": asdict(progress),
+            "restored": ["teacher", "adam", "progress", "teacher_initialization"],
+            "episode_state": "fresh_strict_reset",
+            "recurrent_state": "zero_at_episode_start",
+            "rng_state": "restarted_from_seed; historical checkpoint has no RNG state",
+            "exact_trajectory_continuation": False,
+        }
+        return self.continuation
 
     @torch.no_grad()
     def collect(self):
@@ -308,6 +357,8 @@ class TeacherPPO:
                 "formal_training_accepted": True,
                 "scope": "simulation training admission; not hardware or convergence",
             }
+        if hasattr(self, "continuation"):
+            extra["training_continuation"] = self.continuation
         save_checkpoint(
             path, self.env, "teacher", self.teacher, self.optimizer, self.progress, self.seed,
             teacher_initialization=self.initialization,

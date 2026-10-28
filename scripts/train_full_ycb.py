@@ -5,6 +5,8 @@ The time/update budgets are run-management choices, not published paper settings
 Diagnostics sample policy boundaries, with an optional per-substep wrist trace;
 the task always checks wrist angles at every physics substep. Task snapshots support failure replay;
 they do not include the learner/RNN state needed for exact training continuation.
+--resume restores the teacher, Adam and cumulative progress into fresh episodes.
+--iterations is the cumulative update target; --max-hours 0 removes the session time cap.
 """
 
 import argparse
@@ -26,6 +28,7 @@ from boya_blind_grasp.finger_drive import FingerDrive
 from boya_blind_grasp.learning import TeacherPPO
 from boya_blind_grasp.robot import MIMIC_JOINTS, repository_root
 from boya_blind_grasp.task import ObjectBank, load_config
+from boya_blind_grasp.training_resume import load_training_history
 from boya_blind_grasp.warp_task import WarpTask
 
 
@@ -53,10 +56,14 @@ def main():
     parser.add_argument("--prior", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--worlds", type=int, default=4096)
-    parser.add_argument("--iterations", type=int, default=2000)
+    parser.add_argument("--iterations", type=int, default=2000,
+                        help="Cumulative PPO update target, including resumed updates")
+    parser.add_argument("--resume", type=Path,
+                        help="Teacher checkpoint with matching metrics/outcomes in its directory")
     parser.add_argument("--finger-drive-pilot", action="store_true",
                         help="Explicit limited_velocity_v2 engineering pilot; at most four updates")
-    parser.add_argument("--max-hours", type=float, default=4.0)
+    parser.add_argument("--max-hours", type=float, default=4.0,
+                        help="This session wall-time cap in hours; 0 disables the time cap")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--capture-failure-snapshot", action="store_true")
@@ -74,8 +81,11 @@ def main():
     parser.add_argument("--video-seconds", type=float, default=10.)
     parser.add_argument("--video-keep", type=int, default=8)
     args = parser.parse_args()
-    if args.worlds < 1 or args.iterations < 1 or args.max_hours <= 0:
-        parser.error("Positive world count, iterations and time budget required")
+    if (args.worlds < 1 or args.iterations < 1
+            or not np.isfinite(args.max_hours) or args.max_hours < 0):
+        parser.error("Positive worlds/iterations and a nonnegative finite time cap required")
+    if args.resume and args.finger_drive_pilot:
+        parser.error("Formal continuation cannot use the finger drive pilot")
     if args.finger_drive_pilot and args.iterations > 4:
         parser.error("Finger drive pilot permits at most four updates")
     reset_worlds = args.worlds if args.prepared_reset_worlds is None else args.prepared_reset_worlds
@@ -89,7 +99,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     # launcher.json/stdout.log may already have been created by the detached launcher.
     if any((args.output / name).exists() for name in ("protocol.json", "metrics.jsonl")):
-        raise FileExistsError("Use a fresh run directory; this entry point does not resume")
+        raise FileExistsError("Use a fresh run directory, including when passing --resume")
     torch.set_num_threads(2)
     started = time.monotonic()
     stop_requested = False
@@ -99,6 +109,8 @@ def main():
     wrist_trace = None
     recorder = contact_monitor = None
     step_count = 0
+    previous_wall_seconds = 0.
+    history_metrics, history_outcomes = "", None
     status = {"pid": os.getpid(), "stage": "initializing", "worlds": args.worlds}
 
     def set_status(stage, **extra):
@@ -145,7 +157,8 @@ def main():
                 not args.finger_drive_pilot and (not drive.enabled or drive.training_approved)
             ),
             "finger_drive_training_acceptance": drive.training_acceptance or None,
-            "wall_hours_cap": args.max_hours,
+            "wall_hours_cap": args.max_hours or None,
+            "resume_checkpoint": str(args.resume.resolve()) if args.resume else None,
             "budget_provenance": "engineering run budget; paper update count unpublished",
             "seed": args.seed,
             "configuration_path": str(args.config.resolve()) if args.config else None,
@@ -193,6 +206,22 @@ def main():
             env, seed=args.seed,
             finger_drive_pilot_updates=args.iterations if args.finger_drive_pilot else 0,
         )
+        if args.resume:
+            set_status("restoring_teacher_optimizer_and_progress")
+            continuation = trainer.resume(args.resume)
+            history_metrics, history_outcomes, previous_wall_seconds = load_training_history(
+                args.resume, asdict(trainer.progress), bank.variants,
+            )
+            step_count = trainer.progress.transitions // args.worlds
+            protocol["continuation"] = continuation
+            protocol["remaining_updates_at_start"] = args.iterations - trainer.progress.iterations
+            protocol["previous_wall_seconds"] = previous_wall_seconds
+            write_json(args.output / "protocol.json", protocol)
+            write_json(args.output / "resume.json", continuation)
+        if trainer.progress.iterations >= args.iterations:
+            raise ValueError("Cumulative update target must exceed the checkpoint update count")
+        set_status("teacher_ready", progress=asdict(trainer.progress),
+                   remaining_updates=args.iterations - trainer.progress.iterations)
         write_json(args.output / "teacher_initialization.json", trainer.initialization)
         write_json(args.output / "initial_reset_profile.json",
                    env.last_reset_profile or {"implementation": "fixed"})
@@ -255,6 +284,14 @@ def main():
         variant_successes = torch.zeros_like(variant_episodes)
         variant_fallen = torch.zeros_like(variant_episodes)
         variant_unreachable = torch.zeros_like(variant_episodes)
+        if history_outcomes is not None:
+            for counter, key in (
+                (variant_episodes, "episodes"), (variant_successes, "successful_episodes"),
+                (variant_fallen, "fallen_episodes"), (variant_unreachable, "unreachable_episodes"),
+            ):
+                counter.copy_(torch.tensor([row[key] for row in history_outcomes],
+                                           device=env.device, dtype=torch.long))
+            write_json(args.output / "per_variant_training_outcomes.json", history_outcomes)
 
         def monitored_step(action):
             nonlocal step_count, last_action, before_step
@@ -386,7 +423,9 @@ def main():
 
         env.reset = monitored_reset
         with (args.output / "metrics.jsonl").open("w") as log:
-            for iteration in range(args.iterations):
+            log.write(history_metrics)
+            log.flush()
+            for iteration in range(trainer.progress.iterations, args.iterations):
                 diagnostics.clear()
                 contact_diagnostics.clear()
                 substep_diagnostics.clear()
@@ -399,7 +438,8 @@ def main():
                 record = {
                     **asdict(trainer.progress),
                     **training,
-                    "wall_seconds": time.monotonic() - started,
+                    "wall_seconds": previous_wall_seconds + time.monotonic() - started,
+                    "session_wall_seconds": time.monotonic() - started,
                     "iteration_seconds": time.monotonic() - iteration_started,
                     "rollout_reward_mean": float(rollout["reward"].mean()),
                     "boundary_diagnostics_mean": dict(
@@ -467,15 +507,19 @@ def main():
                     progress=asdict(trainer.progress),
                     memory=record["memory"],
                     last_iteration_seconds=record["iteration_seconds"],
+                    remaining_updates=args.iterations - trainer.progress.iterations,
                 )
                 print(json.dumps(record), flush=True)
                 del rollout
-                if stop_requested or time.monotonic() - started >= args.max_hours * 3600:
+                if stop_requested or (args.max_hours
+                        and time.monotonic() - started >= args.max_hours * 3600):
                     break
         set_status(
             "finished",
             progress=asdict(trainer.progress),
-            reason="stop_requested" if stop_requested else "run_budget_reached",
+            reason=("stop_requested" if stop_requested else
+                    "iterations_cap_reached" if trainer.progress.iterations >= args.iterations
+                    else "wall_budget_reached"),
         )
     except BaseException as error:
         failure = {
