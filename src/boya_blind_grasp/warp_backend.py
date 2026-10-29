@@ -1,5 +1,6 @@
 """Batched GPU physics bootstrap; task logic is not yet implemented on device."""
 
+import os
 import time
 
 import mujoco
@@ -29,6 +30,10 @@ class WarpPhysics:
         if worlds < 1:
             raise ValueError("Positive world count required")
         configure_collision_kernels(collision_kernel)
+        if os.environ.get("BOYA_COLLISION_SCRATCH") == "1":
+            from .collision_scratch import install_collision_scratch
+
+            install_collision_scratch()
         self.wp, self.mw = wp, mw
         cache = repository_root() / "runs/warp_cache"
         cache.mkdir(parents=True, exist_ok=True)
@@ -42,6 +47,10 @@ class WarpPhysics:
             self.data = mw.put_data(
                 model, data, nworld=worlds, nconmax=contacts_per_world, njmax=constraints_per_world
             )
+            if os.environ.get("BOYA_COLLISION_SCRATCH") == "1":
+                # Owned by the batch; an equal-size, sequential prepared-reset
+                # source may explicitly share this workspace before any capture.
+                self.data._boya_ccd_scratch = {}
 
     def set_control(self, control):
         control = np.asarray(control, dtype=np.float32)

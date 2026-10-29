@@ -46,7 +46,26 @@ def memory(device):
         "torch_allocated_gib": torch.cuda.memory_allocated(device) / 2**30,
         "torch_reserved_gib": torch.cuda.memory_reserved(device) / 2**30,
         "torch_peak_allocated_gib": torch.cuda.max_memory_allocated(device) / 2**30,
+        "warp_pool_used_gib": wp.get_mempool_used_mem_current(str(device)) / 2**30,
+        "warp_pool_high_gib": wp.get_mempool_used_mem_high(str(device)) / 2**30,
     }
+
+
+def collision_workspace_summary(env):
+    from boya_blind_grasp.collision_scratch import scratch_report
+
+    batches = [env.physics.data]
+    if env._prepared_reset is not None:
+        batches.append(env._prepared_reset.source.physics.data)
+    reports = [scratch_report(data) for data in batches]
+    unique = {array["ptr"]: array["bytes"] for report in reports
+              for array in report["allocations"].values()}
+    return {"enabled": os.environ.get("BOYA_COLLISION_SCRATCH") == "1",
+            "unique_arrays": len(unique), "unique_bytes": sum(unique.values()),
+            "batch_arrays": [report["arrays"] for report in reports],
+            "training_and_prepared_share": (len(batches) == 2 and
+                getattr(batches[0], "_boya_ccd_scratch", None) is not None and
+                batches[0]._boya_ccd_scratch is batches[1]._boya_ccd_scratch)}
 
 
 def main():
@@ -321,8 +340,8 @@ def main():
 
         from boya_blind_grasp.reward_statistics import RewardStatistics
 
-        reward_statistics = RewardStatistics(env.worlds, env.device, env.task,
-                                             discard_initial_partial=bool(args.resume))
+        # This entrypoint resumes networks/Adam into fresh strictly reset episodes.
+        reward_statistics = RewardStatistics(env.worlds, env.device, env.task)
 
         def monitored_step(action):
             nonlocal step_count, last_action, before_step
@@ -474,6 +493,7 @@ def main():
                     "session_wall_seconds": time.monotonic() - started,
                     "iteration_seconds": time.monotonic() - iteration_started,
                     "rollout_reward_mean": float(rollout["reward"].mean()),
+                    "collision_scratch": collision_workspace_summary(env),
                     **reward_statistics.drain(),
                     "boundary_diagnostics_mean": dict(
                         zip(diagnostic_names, sampled.mean(0).tolist())

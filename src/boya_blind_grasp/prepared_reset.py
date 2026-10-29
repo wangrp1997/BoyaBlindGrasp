@@ -42,6 +42,12 @@ class PreparedReset:
             capture_physics=False, capture_reset=env.capture_reset, compact_reset=False,
             prepared_reset_worlds=0,
         )
+        workspace = getattr(env.physics.data, "_boya_ccd_scratch", None)
+        if workspace is not None and worlds == env.worlds:
+            # Refill pauses collection. Both graphs replay on the current Torch
+            # stream; capture setup synchronizes before using another stream.
+            # No simultaneous physics or contact state lives in this workspace.
+            self.source.physics.data._boya_ccd_scratch = workspace
         self.worlds = worlds
         env.prepared_reset_cursor = torch.tensor(worlds, dtype=torch.long, device=env.device)
 
