@@ -1,0 +1,26 @@
+{
+  "checked_local": "2026-10-29T17:21:07.802051+08:00",
+  "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_memory_fixed_20261029_v2",
+  "complete_update_range": [
+    1,
+    27
+  ],
+  "all_updates_present": true,
+  "interactions_per_update": 131072,
+  "gap_example": {
+    "iterations": 18,
+    "completed_episodes": 0,
+    "episode_return_mean": null,
+    "rollout_reward_mean": 4.153237387072295e-05,
+    "transitions": 2359296
+  },
+  "latest_learning_fields_finite": {
+    "policy_loss": true,
+    "value_loss": true,
+    "entropy": true,
+    "gradient_norm": true,
+    "approx_kl": true,
+    "rollout_reward_mean": true
+  },
+  "explanation": "Episode return/success series deliberately leaves null when no episode finished during an update. PPO still trains on actual rollout rewards. Update 18 follows a controlled workspace-repair switch after update 17, with fresh episodes and restored network/Adam/progress; no new failure."
+}

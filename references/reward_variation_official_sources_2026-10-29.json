@@ -1,0 +1,29 @@
+{
+  "checked_local": "2026-10-29T15:57:34.364023+08:00",
+  "sources": [
+    {
+      "name": "sb3_rl_tips",
+      "url": "https://stable-baselines3.readthedocs.io/en/master/guide/rl_tips.html",
+      "bytes": 38552,
+      "sha256": "2df80e58c86789f3a2fa6ef237400674598d1c41cd695edc109c186192082d2c"
+    },
+    {
+      "name": "sb3_vec_normalize",
+      "url": "https://stable-baselines3.readthedocs.io/en/master/_modules/stable_baselines3/common/vec_env/vec_normalize.html",
+      "bytes": 66469,
+      "sha256": "ddb6630ea14e8ba368272175bd1e3b6d68f7c85a00c67ea0708c87d5a70e478a"
+    },
+    {
+      "name": "cleanrl_ppo_details",
+      "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/",
+      "bytes": 268246,
+      "sha256": "0c18cd59828391c068d8fd58df0eb1a9d6e8035e6e9564eb2f8151ab5494d8e5"
+    },
+    {
+      "name": "spinningup_ppo",
+      "url": "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+      "bytes": 44089,
+      "sha256": "b60b15fe9663f95a217a6b6bf9c1389984a1d8520e13bd0690d0f104dd93e97e"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "checked_local": "2026-10-29T17:05:30.419952+08:00",
+  "code_workspace": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029",
+  "branch": "codex/collision-memory-20261029",
+  "launch_source_commit": "9c3871e2cfd057711247d6479478e671263ac52d",
+  "supervisor_pid": 1561282,
+  "supervisor_state": "/home/wangrenpeng/BoyaBlindGrasp/runs/teacher_memory_supervisor_20261029_v1/state.json",
+  "tests": {
+    "full_cpu_cuda": {
+      "passed": 319,
+      "warnings": 24,
+      "seconds": 858.11
+    },
+    "supervisor_policy": {
+      "passed": 5
+    },
+    "shared_reset_scratch": {
+      "passed": 9,
+      "seconds": 114.63
+    }
+  },
+  "runs": [
+    {
+      "name": "single_support_teacher",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_memory_fixed_20261029_v3",
+      "pid": 1561286,
+      "dashboard_pid": 1561287,
+      "port": 8766,
+      "physical_gpu": 1,
+      "starting_progress": {
+        "iterations": 824,
+        "transitions": 108003328,
+        "episodes": 897037,
+        "successful_episodes": 185365,
+        "failed_episodes": 711672,
+        "fallen_episodes": 2039,
+        "unreachable_episodes": 0
+      },
+      "latest_completed_progress": {
+        "iterations": 829,
+        "transitions": 108658688,
+        "episodes": 901133,
+        "successful_episodes": 185885,
+        "failed_episodes": 715248,
+        "fallen_episodes": 2041,
+        "unreachable_episodes": 0
+      },
+      "updates_completed_after_switch": 5,
+      "source_files_verified": 57,
+      "source_mismatches": [],
+      "initial_reset_profile": {
+        "implementation": "prepared_reset_v1",
+        "selected_worlds": 4096,
+        "buffer_worlds": 4096,
+        "buffer_samples_consumed": 4096,
+        "buffer_remaining": 0,
+        "refills": 1,
+        "refill_profiles": [
+          {
+            "seed": 7361108121267848589,
+            "implementation": "cuda_graph_v1",
+            "capture_wall_seconds": 0.39567442100087646,
+            "settling_wall_seconds": 55.89435620899894,
+            "substeps_submitted": 6960,
+            "completion_check_interval": 10,
+            "acceptance_check_interval": 1
+          }
+        ],
+        "capture_wall_seconds": 0.39567442100087646,
+        "reset_wall_seconds": 57.469201693995274,
+        "acceptance_check_interval": 1,
+        "samples_reused": 0
+      },
+      "collision_scratch_reports": [
+        {
+          "iteration": 825,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        },
+        {
+          "iteration": 826,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        },
+        {
+          "iteration": 827,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        },
+        {
+          "iteration": 828,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        },
+        {
+          "iteration": 829,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        }
+      ],
+      "reward_component_sum_max_abs_error": 2.9802322387695312e-08,
+      "wrist_overrun_max_deg_after_switch": 0.0,
+      "first_complete_episode_reward_statistics": {
+        "iterations": 828,
+        "completed_episode_return_count": 4095,
+        "episode_return_mean": 5.131577769305333,
+        "episode_reward_components_mean": {
+          "coverage": 0.5589871970990102,
+          "height": 2.7304922165707293,
+          "hold": 1.8420983069236316
+        }
+      }
+    },
+    {
+      "name": "multistable_teacher",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_memory_fixed_20261029_v2",
+      "pid": 1564675,
+      "dashboard_pid": 1564676,
+      "port": 8767,
+      "physical_gpu": 1,
+      "starting_progress": {
+        "iterations": 17,
+        "transitions": 2228224,
+        "episodes": 16403,
+        "successful_episodes": 0,
+        "failed_episodes": 16403,
+        "fallen_episodes": 165,
+        "unreachable_episodes": 0
+      },
+      "latest_completed_progress": {
+        "iterations": 21,
+        "transitions": 2752512,
+        "episodes": 20499,
+        "successful_episodes": 0,
+        "failed_episodes": 20499,
+        "fallen_episodes": 199,
+        "unreachable_episodes": 0
+      },
+      "updates_completed_after_switch": 4,
+      "source_files_verified": 57,
+      "source_mismatches": [],
+      "initial_reset_profile": {
+        "implementation": "prepared_reset_v1",
+        "selected_worlds": 4096,
+        "buffer_worlds": 4096,
+        "buffer_samples_consumed": 4096,
+        "buffer_remaining": 0,
+        "refills": 1,
+        "refill_profiles": [
+          {
+            "seed": 7361108121267848589,
+            "implementation": "cuda_graph_v1",
+            "capture_wall_seconds": 0.6750216299988097,
+            "settling_wall_seconds": 86.83409504700103,
+            "substeps_submitted": 6670,
+            "completion_check_interval": 10,
+            "acceptance_check_interval": 1,
+            "support_pose_mode": "verified_support_pose_pool_v1",
+            "pose_attempt_rounds": 1,
+            "pose_rejected_proposals": 0,
+            "pose_attempt_profiles": [
+              {
+                "implementation": "cuda_graph_v1",
+                "capture_wall_seconds": 0.6750216299988097,
+                "settling_wall_seconds": 86.83409504700103,
+                "substeps_submitted": 6670,
+                "completion_check_interval": 10,
+                "acceptance_check_interval": 1,
+                "rejected_worlds": 0
+              }
+            ]
+          }
+        ],
+        "capture_wall_seconds": 0.6750216299988097,
+        "reset_wall_seconds": 89.09613864301355,
+        "acceptance_check_interval": 1,
+        "samples_reused": 0
+      },
+      "collision_scratch_reports": [
+        {
+          "iteration": 18,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        },
+        {
+          "iteration": 19,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        },
+        {
+          "iteration": 20,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        },
+        {
+          "iteration": 21,
+          "enabled": true,
+          "unique_arrays": 17,
+          "unique_bytes": 15191769088,
+          "batch_arrays": [
+            17,
+            17
+          ],
+          "training_and_prepared_share": true
+        }
+      ],
+      "reward_component_sum_max_abs_error": 1.4901161193847656e-08,
+      "wrist_overrun_max_deg_after_switch": 0.0,
+      "initial_support_sampling": {
+        "spawn_orientation": "verified_support_pose_pool_v1",
+        "worlds": 4096,
+        "variants_observed": 237,
+        "pose_pairs_observed": 1030,
+        "sample_reuse": false,
+        "retry_rejections": 0
+      },
+      "first_complete_episode_reward_statistics": {
+        "iterations": 21,
+        "completed_episode_return_count": 4072,
+        "episode_return_mean": 0.2126262960700744,
+        "episode_reward_components_mean": {
+          "coverage": 0.1590035974193254,
+          "height": 0.053622694627429975,
+          "hold": 0.0
+        }
+      }
+    }
+  ],
+  "physics_reward_and_ppo_unchanged_by_memory_fix": true,
+  "original_source_archive_match": true,
+  "new_pose_pool": {
+    "objects": 79,
+    "variants": 237,
+    "poses": 1079,
+    "original_pose0_exactly_retained_variants": 237,
+    "validation_randomized_repetitions": 3,
+    "extra_natural_rest_seconds": 2,
+    "all_candidates_passed": true,
+    "catalog_sha256": "8b8750dd4845d2b7b447d39c514d4bc4c57e5c2eac78c3d69a32ffe9d7d0dedb"
+  },
+  "recovery_policy": {
+    "minimum_free_gib": 34,
+    "maximum_launch_attempts_per_job": 32,
+    "memory_failure_backoff_seconds": 60,
+    "only_cuda_allocation_errors": true,
+    "normal_user_stop_respected": true,
+    "target_updates_per_job": 2000,
+    "hours_cap": null,
+    "physical_rnn_rng_exact_resume": false
+  },
+  "gpu_snapshot": "0, GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86, 90084 MiB, 7167 MiB, 100 %\n1, GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a, 74219 MiB, 23032 MiB, 99 %\n",
+  "video_audit": "references/teacher_memory_video_audit_2026-10-29.json",
+  "dashboard_audit": "references/teacher_memory_dashboard_audit_2026-10-29.json"
+}

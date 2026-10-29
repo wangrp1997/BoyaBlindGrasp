@@ -1,0 +1,151 @@
+{
+  "date": "2026-10-28",
+  "status": "running_verified_gpu0_migration",
+  "run": "runs/warp_teacher_lift_reward_resume_gpu0_20261028_v3",
+  "previous_run": "runs/warp_teacher_lift_reward_resume_gpu1_20261028_v2",
+  "request": "Migrate to GPU0 after GPU1 allocation failure and continue teacher training",
+  "source_checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_resume_gpu1_20261028_v2/latest.pt",
+  "source_checkpoint_sha256": "743c591aa04f3c21c9c6bf1831e056cef65fe674b19bfec3da5b8cd0be0d7097",
+  "source_git_commit": "2e1a06f9c12a7cb74cc75bb9fa37e995d4414736",
+  "starting_progress": {
+    "iterations": 141,
+    "transitions": 18481152,
+    "episodes": 151570,
+    "successful_episodes": 670,
+    "failed_episodes": 150900,
+    "fallen_episodes": 1341,
+    "unreachable_episodes": 0
+  },
+  "starting_adam_steps": [
+    36096
+  ],
+  "training_pid": 57587,
+  "dashboard_pid": 58724,
+  "started_local": "2026-10-28T18:24:19.063730+08:00",
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+  "gpu_snapshot_at_launch": [
+    {
+      "index": 0,
+      "uuid": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+      "utilization_pct": 88,
+      "used_mib": 39706,
+      "free_mib": 57545
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a",
+      "utilization_pct": 97,
+      "used_mib": 59566,
+      "free_mib": 37685
+    }
+  ],
+  "exclusive_idle_gpu": false,
+  "worlds": 4096,
+  "objects": 79,
+  "variants": 237,
+  "budget": {
+    "cumulative_updates": 2000,
+    "remaining_updates_at_start": 1859,
+    "wall_hours_cap": null
+  },
+  "source_files_verified": 52,
+  "production_source_changed": false,
+  "history_rows_verified": 141,
+  "source_history_outcomes_verified": true,
+  "failure_evidence": {
+    "failed_local": "2026-10-28T18:21:17.806747+08:00",
+    "error": "Failed to allocate 1629487104 bytes on device cuda:0 (physical GPU1)",
+    "failure_file": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_resume_gpu1_20261028_v2/failure.json",
+    "unsaved_transitions_discarded": 69632,
+    "unsaved_episodes_discarded": 6,
+    "unsaved_fallen_discarded": 4
+  },
+  "preceding_free_gib_by_update": {
+    "137": 56.95,
+    "138": 54.65,
+    "139": 34.67,
+    "140": 15.2,
+    "141": 13.77
+  },
+  "exact_trajectory_continuation": false,
+  "student_started": false,
+  "independent_evaluation_performed": false,
+  "startup_verification_pending": false,
+  "last_updated_local": "2026-10-28T18:27:49.967473+08:00",
+  "startup_verification": {
+    "first_resumed_update": 142,
+    "latest_saved_progress": {
+      "iterations": 142,
+      "transitions": 18612224,
+      "episodes": 151570,
+      "successful_episodes": 670,
+      "failed_episodes": 150900,
+      "fallen_episodes": 1341,
+      "unreachable_episodes": 0
+    },
+    "old_adam_steps": [
+      36096
+    ],
+    "new_adam_steps": [
+      36352
+    ],
+    "model_updated": true,
+    "all_checkpoint_values_finite": true,
+    "configuration_unchanged": true,
+    "strict_reset_worlds": 4096,
+    "strict_reset_seconds": 69.09773011499988,
+    "strict_reset_samples_reused": 0,
+    "first_iteration_seconds": 91.97103564500003,
+    "free_gib_at_first_saved_update": 34.25604248046875,
+    "wrist_overrun_max_deg": 0.0,
+    "dashboard_invalid_metric_rows": 0,
+    "local_summary_sha256": "ab6674ffc1ea9071342db2723aa8ed203d442002862a990dccb19d8941c2f611"
+  },
+  "learning_progress_check": {
+    "checked_local": "2026-10-28T19:57:29.371771+08:00",
+    "saved_progress": {
+      "iterations": 184,
+      "transitions": 24117248,
+      "episodes": 196663,
+      "successful_episodes": 1836,
+      "fallen_episodes": 1539,
+      "unreachable_episodes": 0
+    },
+    "windows": {
+      "4": {
+        "successful_episodes": 177,
+        "episodes": 4117,
+        "rate_percent": 4.299247024532426
+      },
+      "8": {
+        "successful_episodes": 329,
+        "episodes": 8220,
+        "rate_percent": 4.002433090024331
+      },
+      "16": {
+        "successful_episodes": 642,
+        "episodes": 16419,
+        "rate_percent": 3.910104147633839
+      }
+    },
+    "success_clip": {
+      "id": "1793186078272690304_periodic_u000161",
+      "world": 93,
+      "object_id": "072-b_toy_airplane",
+      "scale": 1.0,
+      "success_recorded_video_seconds": [
+        6.5935,
+        6.72
+      ],
+      "maximum_height_above_rest_m": 0.5935314893722534,
+      "criterion": "actual object within 0.10m of elevated target continuously for 2s",
+      "motion_sha256": "6136bf556f7bff6d6c08aafb0b35439b435301e80459ad0e1828e494323308aa"
+    },
+    "latest_cup_clip": "1793188073385927275_periodic_u000181",
+    "latest_cup_clip_success_seen": false,
+    "interpretation": "Occasional autonomous training successes; current training window success approximately 4%; not reliable grasping and not a frozen-policy evaluation",
+    "training_active_at_check": true,
+    "independent_evaluation_performed": false
+  }
+}

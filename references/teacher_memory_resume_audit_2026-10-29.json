@@ -1,0 +1,95 @@
+{
+  "checked_local": "2026-10-29T16:57:12.788549+08:00",
+  "resumes": [
+    {
+      "name": "single_support_teacher",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_memory_fixed_20261029_v3",
+      "checkpoint_source": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_resume_gpu0_20261029_v2/latest.pt",
+      "checkpoint_source_sha256": "e5af3605c8f919c4ef68fe0a59a30d6f82335db37a13548f2a4a27d3345ce440",
+      "resume_progress_and_hash_match_source": true,
+      "source_progress": {
+        "iterations": 824,
+        "transitions": 108003328,
+        "episodes": 897037,
+        "successful_episodes": 185365,
+        "failed_episodes": 711672,
+        "fallen_episodes": 2039,
+        "unreachable_episodes": 0
+      },
+      "latest_progress": {
+        "iterations": 826,
+        "transitions": 108265472,
+        "episodes": 897037,
+        "successful_episodes": 185365,
+        "failed_episodes": 711672,
+        "fallen_episodes": 2039,
+        "unreachable_episodes": 0
+      },
+      "source_adam_steps": [
+        210944.0
+      ],
+      "latest_adam_steps": [
+        211456.0
+      ],
+      "expected_adam_steps_per_update": 256,
+      "finite_teacher": true,
+      "teacher_updated_after_resume": true,
+      "optimizer_moments_present_all_parameters": true,
+      "identical_configuration": true,
+      "source_manifest_files": 57,
+      "source_mismatches": [],
+      "runtime_startup_state_snapshot_saved": false
+    },
+    {
+      "name": "multistable_teacher",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_memory_fixed_20261029_v2",
+      "checkpoint_source": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_gpu1_20261029_v1/latest.pt",
+      "checkpoint_source_sha256": "f67a490a210a53753d60a276baac9699c77a255f7c762cf9b2d60508097f7809",
+      "resume_progress_and_hash_match_source": true,
+      "source_progress": {
+        "iterations": 17,
+        "transitions": 2228224,
+        "episodes": 16403,
+        "successful_episodes": 0,
+        "failed_episodes": 16403,
+        "fallen_episodes": 165,
+        "unreachable_episodes": 0
+      },
+      "latest_progress": {
+        "iterations": 18,
+        "transitions": 2359296,
+        "episodes": 16403,
+        "successful_episodes": 0,
+        "failed_episodes": 16403,
+        "fallen_episodes": 165,
+        "unreachable_episodes": 0
+      },
+      "source_adam_steps": [
+        4352.0
+      ],
+      "latest_adam_steps": [
+        4608.0
+      ],
+      "expected_adam_steps_per_update": 256,
+      "finite_teacher": true,
+      "teacher_updated_after_resume": true,
+      "optimizer_moments_present_all_parameters": true,
+      "identical_configuration": true,
+      "source_manifest_files": 57,
+      "source_mismatches": [],
+      "runtime_startup_state_snapshot_saved": false
+    }
+  ],
+  "new_fresh_initial_progress": {
+    "iterations": 0,
+    "transitions": 0,
+    "episodes": 0,
+    "successful_episodes": 0,
+    "failed_episodes": 0,
+    "fallen_episodes": 0,
+    "unreachable_episodes": 0
+  },
+  "new_initial_adam_states": 0,
+  "exact_trajectory_resume": false,
+  "scope": "Source checkpoint hash/progress, resume metadata, unchanged configuration/source and post-resume Adam step progression. No unrecorded startup state is claimed."
+}

@@ -1,0 +1,700 @@
+{
+  "date": "2026-10-29",
+  "request": "恢复停止的无扰动教师，并只读比较其他后台项目的续训正确性；解释奖励波动和初态随机化。",
+  "run_directory": "runs/warp_teacher_lift_reward_no_disturbance_resume_gpu0_20261029_v2",
+  "launcher": {
+    "pid": 1258878,
+    "started_local": "2026-10-29T14:09:22.898661+08:00",
+    "started_utc": "2026-10-29T06:09:22.898696+00:00",
+    "command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "/home/wangrenpeng/BoyaBlindGrasp/scripts/train_full_ycb.py",
+      "--config",
+      "/home/wangrenpeng/BoyaBlindGrasp/configs/lift_reward_no_disturbance_formal.toml",
+      "--data-root",
+      "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+      "--prior",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+      "--resume",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/latest.pt",
+      "--output",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_resume_gpu0_20261029_v2",
+      "--worlds",
+      "4096",
+      "--iterations",
+      "2000",
+      "--max-hours",
+      "0",
+      "--prepared-reset-worlds",
+      "4096",
+      "--monitor-video",
+      "--video-every-updates",
+      "10",
+      "--video-seconds",
+      "10",
+      "--video-keep",
+      "8"
+    ],
+    "kind": "same_config_teacher_resume_after_cuda_collision_allocation_failure",
+    "physical_gpu": 0,
+    "gpu_uuid": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+    "gpu_selection_snapshot": [
+      {
+        "index": 0,
+        "uuid": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+        "free_mib": 97249,
+        "total_mib": 97887,
+        "utilization_pct": 0
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a",
+        "free_mib": 72412,
+        "total_mib": 97887,
+        "utilization_pct": 95
+      }
+    ],
+    "gpu_selection_reason": "Physical GPU0 currently idle and has much greater free memory; UUID binding.",
+    "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/latest.pt",
+    "checkpoint_sha256": "3492bb485c0ece53e2392b0891055c78e2e70df662a428d2972a2069fbede9b2",
+    "starting_progress": {
+      "iterations": 728,
+      "transitions": 95420416,
+      "episodes": 794633,
+      "successful_episodes": 165907,
+      "failed_episodes": 628726,
+      "fallen_episodes": 1965,
+      "unreachable_episodes": 0
+    },
+    "starting_adam_steps": [
+      186368
+    ],
+    "iterations_cap": 2000,
+    "remaining_updates_at_start": 1272,
+    "hours_cap": null,
+    "configuration_changed": false,
+    "disturbance_probability": 0.0,
+    "worlds": 4096,
+    "prepared_reset_worlds": 4096,
+    "historical_metric_rows_verified": 728,
+    "source_files_verified": 52,
+    "exact_trajectory_continuation": false,
+    "episode_state": "fresh strict reset",
+    "rnn_state": "zero for new episodes, learned recurrent weights restored",
+    "rng_state": "restart from seed0; historical checkpoint did not save RNG",
+    "source_commit": "2e1a06f9c12a7cb74cc75bb9fa37e995d4414736",
+    "selected_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+      "MUJOCO_GL": "egl",
+      "PYOPENGL_PLATFORM": "egl",
+      "OMP_NUM_THREADS": "2"
+    },
+    "dashboard_pid": 1260094,
+    "dashboard_command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "-m",
+      "boya_blind_grasp.training_dashboard",
+      "--run",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_resume_gpu0_20261029_v2",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8766"
+    ],
+    "dashboard_url": "http://127.0.0.1:8766/"
+  },
+  "checkpoint_before_resume": {
+    "checked_local": "2026-10-29T14:06:43.236099+08:00",
+    "checkpoint_sha256": "3492bb485c0ece53e2392b0891055c78e2e70df662a428d2972a2069fbede9b2",
+    "progress": {
+      "iterations": 728,
+      "transitions": 95420416,
+      "episodes": 794633,
+      "successful_episodes": 165907,
+      "failed_episodes": 628726,
+      "fallen_episodes": 1965,
+      "unreachable_episodes": 0
+    },
+    "adam_steps": [
+      186368
+    ],
+    "learning_rate": 0.0003,
+    "metric_rows": 728,
+    "variant_rows": 237,
+    "history_wall_seconds": 61001.651219930005,
+    "source_files_unchanged": 52,
+    "model_adam_finite": true,
+    "physics_rnn_rng_snapshot_in_checkpoint": false,
+    "recent_training": {
+      "8": {
+        "episodes": 8198,
+        "successes": 1692,
+        "rate": 0.20639180287875092
+      },
+      "16": {
+        "episodes": 19541,
+        "successes": 4084,
+        "rate": 0.20899646896269383
+      },
+      "32": {
+        "episodes": 36670,
+        "successes": 7630,
+        "rate": 0.20807199345514044
+      }
+    }
+  },
+  "resume_startup_audit": {
+    "checked_local": "2026-10-29T14:17:06.013566+08:00",
+    "source_checkpoint_sha256": "3492bb485c0ece53e2392b0891055c78e2e70df662a428d2972a2069fbede9b2",
+    "source_progress": {
+      "iterations": 728,
+      "transitions": 95420416,
+      "episodes": 794633,
+      "successful_episodes": 165907,
+      "failed_episodes": 628726,
+      "fallen_episodes": 1965,
+      "unreachable_episodes": 0
+    },
+    "source_adam_steps": [
+      186368
+    ],
+    "saved_checkpoint": "runs/warp_teacher_lift_reward_no_disturbance_resume_gpu0_20261029_v2/resume_startup_checkpoint.pt",
+    "saved_checkpoint_sha256": "44a38766297f20245774dbaf25d3c2fd08d20e8931c03c7e4504368eabde9bda",
+    "saved_progress": {
+      "iterations": 733,
+      "transitions": 96075776,
+      "episodes": 798729,
+      "successful_episodes": 166829,
+      "failed_episodes": 631900,
+      "fallen_episodes": 1968,
+      "unreachable_episodes": 0
+    },
+    "saved_adam_steps": [
+      187648
+    ],
+    "model_tensors_changed": 25,
+    "model_adam_finite": true,
+    "configuration_exact_match": true,
+    "disturbance_probability": 0.0,
+    "resume": {
+      "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/latest.pt",
+      "checkpoint_sha256": "3492bb485c0ece53e2392b0891055c78e2e70df662a428d2972a2069fbede9b2",
+      "starting_progress": {
+        "iterations": 728,
+        "transitions": 95420416,
+        "episodes": 794633,
+        "successful_episodes": 165907,
+        "failed_episodes": 628726,
+        "fallen_episodes": 1965,
+        "unreachable_episodes": 0
+      },
+      "restored": [
+        "teacher",
+        "adam",
+        "progress",
+        "teacher_initialization"
+      ],
+      "episode_state": "fresh_strict_reset",
+      "recurrent_state": "zero_at_episode_start",
+      "rng_state": "restarted_from_seed; historical checkpoint has no RNG state",
+      "exact_trajectory_continuation": false
+    },
+    "first_new_update": {
+      "iterations": 729,
+      "transitions": 95551488,
+      "episodes": 794633,
+      "successful_episodes": 165907,
+      "failed_episodes": 628726,
+      "fallen_episodes": 1965,
+      "unreachable_episodes": 0,
+      "policy_loss": 0.0017390825087204576,
+      "value_loss": 0.1984882354736328,
+      "entropy": 11.759796142578125,
+      "gradient_norm": 1.6098308563232422,
+      "approx_kl": 0.009478814899921417,
+      "wall_seconds": 61127.160786572014,
+      "session_wall_seconds": 125.50956756300002,
+      "iteration_seconds": 50.00410369700694,
+      "rollout_reward_mean": 1.322389016422676e-05,
+      "boundary_diagnostics_mean": {
+        "reward_mean": 1.3223889846508685e-05,
+        "coverage_mean": 0.00116729736328125,
+        "height_mean_m": 1.98124748749251e-05,
+        "hold_fraction": 0.0,
+        "wrist_overrun_max_deg": 0.0,
+        "boundary_wrist_speed_max_rad_s": 0.6704465551301837,
+        "boundary_mimic_error_max_rad": 8.161384525751103e-06,
+        "boundary_constraints_max_per_world": 35.125,
+        "boundary_finger_speed_max_rad_s": 0.2716858575416836,
+        "boundary_finger_overrun_max_deg": 0.13960310384929642,
+        "boundary_finger_speed_over_3p14_fraction": 0.0,
+        "boundary_finger_overrun_over_0p5_fraction": 1.1920928955078125e-05,
+        "score_mean": 0.40932072047144175,
+        "score_high_fraction": 3.814697265625e-05,
+        "engaged_fraction": 0.00792694091796875,
+        "lift_phase_fraction": 1.52587890625e-05,
+        "lift_starts_per_policy_step": 0.0625,
+        "active_palm_goal_error_max_m": 0.3294582078233361,
+        "object_estimate_error_max_m": 0.0037122390004924455,
+        "recovery_free_fraction": 0.9942779541015625,
+        "recovery_contact_fraction": 0.0056304931640625,
+        "recovery_retreat_fraction": 9.1552734375e-05,
+        "recovery_align_fraction": 0.0,
+        "recovery_blocked_fraction": 0.0,
+        "recovery_retries_max": 0.0625,
+        "recovery_retreat_starts": 0.21875,
+        "recovery_reapproaches": 0.0,
+        "recovery_bad_engage_count": 0.0,
+        "recovery_bad_lift_count": 0.0,
+        "recovery_contact_target_delta_max_m": 0.0,
+        "recovery_retreat_xy_delta_max_m": 0.0
+      },
+      "boundary_diagnostics_max": {
+        "reward_mean": 0.00016455602599307895,
+        "coverage_mean": 0.0185546875,
+        "height_mean_m": 0.000206253127544187,
+        "hold_fraction": 0.0,
+        "wrist_overrun_max_deg": 0.0,
+        "boundary_wrist_speed_max_rad_s": 3.0264289379119873,
+        "boundary_mimic_error_max_rad": 9.520351886749268e-05,
+        "boundary_constraints_max_per_world": 65.0,
+        "boundary_finger_speed_max_rad_s": 1.217753291130066,
+        "boundary_finger_overrun_max_deg": 1.802682638168335,
+        "boundary_finger_speed_over_3p14_fraction": 0.0,
+        "boundary_finger_overrun_over_0p5_fraction": 0.000244140625,
+        "score_mean": 0.43491315841674805,
+        "score_high_fraction": 0.0009765625,
+        "engaged_fraction": 0.164306640625,
+        "lift_phase_fraction": 0.00048828125,
+        "lift_starts_per_policy_step": 2.0,
+        "active_palm_goal_error_max_m": 0.5377974510192871,
+        "object_estimate_error_max_m": 0.018105560913681984,
+        "recovery_free_fraction": 1.0,
+        "recovery_contact_fraction": 0.0537109375,
+        "recovery_retreat_fraction": 0.001708984375,
+        "recovery_align_fraction": 0.0,
+        "recovery_blocked_fraction": 0.0,
+        "recovery_retries_max": 1.0,
+        "recovery_retreat_starts": 5.0,
+        "recovery_reapproaches": 0.0,
+        "recovery_bad_engage_count": 0.0,
+        "recovery_bad_lift_count": 0.0,
+        "recovery_contact_target_delta_max_m": 0.0,
+        "recovery_retreat_xy_delta_max_m": 0.0
+      },
+      "memory": {
+        "free_gib": 72.3753662109375,
+        "total_gib": 94.97064208984375,
+        "torch_allocated_gib": 0.5181422233581543,
+        "torch_reserved_gib": 1.185546875,
+        "torch_peak_allocated_gib": 2.2959890365600586
+      },
+      "lift_starts": 2,
+      "reset_calls": 0,
+      "reset_worlds": 0,
+      "reset_wall_seconds": 0,
+      "reset_capture_wall_seconds": 0,
+      "reset_implementations": [],
+      "arm_recovery_totals": {
+        "recovery_retreat_starts": 7,
+        "recovery_reapproaches": 0
+      },
+      "contact_depth_max_mm": {
+        "object_table": 0.07009506225585938,
+        "hand_table": 0.0,
+        "hand_object": 0.14925110340118408,
+        "hand_self": 0.04256628453731537
+      }
+    },
+    "dashboard": {
+      "run": "warp_teacher_lift_reward_no_disturbance_resume_gpu0_20261029_v2",
+      "active": true,
+      "process_alive": true,
+      "renderer_alive": true,
+      "heartbeat_age_seconds": 30.005048990249634,
+      "invalid_metric_rows": 0,
+      "progress": {
+        "iterations": 733,
+        "transitions": 96133120,
+        "episodes": 798730,
+        "successful_episodes": 166829,
+        "failed_episodes": 631901,
+        "fallen_episodes": 1969,
+        "unreachable_episodes": 0
+      }
+    },
+    "initial_reset_profile": {
+      "implementation": "prepared_reset_v1",
+      "selected_worlds": 4096,
+      "buffer_worlds": 4096,
+      "buffer_samples_consumed": 4096,
+      "buffer_remaining": 0,
+      "refills": 1,
+      "refill_profiles": [
+        {
+          "seed": 7361108121267848589,
+          "implementation": "cuda_graph_v1",
+          "capture_wall_seconds": 0.9306316669972148,
+          "settling_wall_seconds": 31.394953580005676,
+          "substeps_submitted": 7330,
+          "completion_check_interval": 10,
+          "acceptance_check_interval": 1
+        }
+      ],
+      "capture_wall_seconds": 0.9306316669972148,
+      "reset_wall_seconds": 33.770331628009444,
+      "acceptance_check_interval": 1,
+      "samples_reused": 0
+    }
+  },
+  "reward_audit": {
+    "checked_local": "2026-10-29T14:17:06.013566+08:00",
+    "raw_point_definition": "Mean reward over 4096 worlds x 32 policy steps, not individual-transition reward or full-episode return.",
+    "smoothing_definition": "Trailing arithmetic mean of last 5 or 15 update points; tooltip retains raw point.",
+    "policy_dt_s": 0.084,
+    "rollout_steps": 32,
+    "simulation_seconds_per_update": 2.688,
+    "actual_policy_steps_per_timeout_episode": 120,
+    "actual_episode_simulation_seconds": 10.08,
+    "timeout_reward_seconds": 10.0,
+    "episode_updates": 3.75,
+    "phase_alignment_period_updates": 15,
+    "last120_min": 0.0037344463635236025,
+    "last120_max": 0.09976653009653091,
+    "last120_mean": 0.045660008969328675,
+    "last120_std": 0.03063913851679227,
+    "last120_lag4_correlation": 0.8902121766904957,
+    "last120_lag15_correlation": 0.9984105961975693,
+    "diagnostic_reward_vs_rollout_max_error": 8.731149137020111e-09,
+    "block_statistics": [
+      {
+        "first_update": 1,
+        "last_update": 64,
+        "mean_reward": 0.0024715554272347617,
+        "episodes": 69632,
+        "successes": 18,
+        "training_success_rate": 0.0002585018382352941,
+        "mean_hold_fraction": 0.0006197690963745117
+      },
+      {
+        "first_update": 65,
+        "last_update": 128,
+        "mean_reward": 0.019701731518580345,
+        "episodes": 69633,
+        "successes": 3052,
+        "training_success_rate": 0.04382979334510936,
+        "mean_hold_fraction": 0.0375971794128418
+      },
+      {
+        "first_update": 193,
+        "last_update": 256,
+        "mean_reward": 0.040663459003553726,
+        "episodes": 69638,
+        "successes": 15563,
+        "training_success_rate": 0.22348430454636836,
+        "mean_hold_fraction": 0.09738850593566895
+      },
+      {
+        "first_update": 449,
+        "last_update": 512,
+        "mean_reward": 0.046113318341667764,
+        "episodes": 69676,
+        "successes": 19851,
+        "training_success_rate": 0.28490441471955913,
+        "mean_hold_fraction": 0.1118544340133667
+      },
+      {
+        "first_update": 601,
+        "last_update": 664,
+        "mean_reward": 0.04587301961510093,
+        "episodes": 69636,
+        "successes": 15491,
+        "training_success_rate": 0.22245677523120225,
+        "mean_hold_fraction": 0.10914170742034912
+      },
+      {
+        "first_update": 665,
+        "last_update": 728,
+        "mean_reward": 0.045327491250645835,
+        "episodes": 69635,
+        "successes": 14085,
+        "training_success_rate": 0.20226897393552093,
+        "mean_hold_fraction": 0.10690748691558838
+      }
+    ],
+    "recent_rows": [
+      {
+        "iterations": 704,
+        "rollout_reward_mean": 0.0559847354888916,
+        "episodes": 766457,
+        "successful_episodes": 160019,
+        "reset_worlds": 445
+      },
+      {
+        "iterations": 705,
+        "rollout_reward_mean": 0.09549573063850403,
+        "episodes": 770050,
+        "successful_episodes": 160763,
+        "reset_worlds": 3593
+      },
+      {
+        "iterations": 706,
+        "rollout_reward_mean": 0.0044006528332829475,
+        "episodes": 770066,
+        "successful_episodes": 160766,
+        "reset_worlds": 16
+      },
+      {
+        "iterations": 707,
+        "rollout_reward_mean": 0.023210614919662476,
+        "episodes": 770157,
+        "successful_episodes": 160790,
+        "reset_worlds": 91
+      },
+      {
+        "iterations": 708,
+        "rollout_reward_mean": 0.06712612509727478,
+        "episodes": 770745,
+        "successful_episodes": 160906,
+        "reset_worlds": 588
+      },
+      {
+        "iterations": 709,
+        "rollout_reward_mean": 0.07839276641607285,
+        "episodes": 774150,
+        "successful_episodes": 161609,
+        "reset_worlds": 3405
+      },
+      {
+        "iterations": 710,
+        "rollout_reward_mean": 0.006820361129939556,
+        "episodes": 774171,
+        "successful_episodes": 161610,
+        "reset_worlds": 21
+      },
+      {
+        "iterations": 711,
+        "rollout_reward_mean": 0.035176895558834076,
+        "episodes": 774351,
+        "successful_episodes": 161657,
+        "reset_worlds": 180
+      },
+      {
+        "iterations": 712,
+        "rollout_reward_mean": 0.08066093921661377,
+        "episodes": 775092,
+        "successful_episodes": 161823,
+        "reset_worlds": 741
+      },
+      {
+        "iterations": 713,
+        "rollout_reward_mean": 0.05344099551439285,
+        "episodes": 778249,
+        "successful_episodes": 162466,
+        "reset_worlds": 3157
+      },
+      {
+        "iterations": 714,
+        "rollout_reward_mean": 0.010000375099480152,
+        "episodes": 778279,
+        "successful_episodes": 162469,
+        "reset_worlds": 30
+      },
+      {
+        "iterations": 715,
+        "rollout_reward_mean": 0.04719378426671028,
+        "episodes": 778588,
+        "successful_episodes": 162549,
+        "reset_worlds": 309
+      },
+      {
+        "iterations": 716,
+        "rollout_reward_mean": 0.09282238036394119,
+        "episodes": 779476,
+        "successful_episodes": 162752,
+        "reset_worlds": 888
+      },
+      {
+        "iterations": 717,
+        "rollout_reward_mean": 0.025793440639972687,
+        "episodes": 782345,
+        "successful_episodes": 163351,
+        "reset_worlds": 2869
+      },
+      {
+        "iterations": 718,
+        "rollout_reward_mean": 0.015493698418140411,
+        "episodes": 782397,
+        "successful_episodes": 163367,
+        "reset_worlds": 52
+      },
+      {
+        "iterations": 719,
+        "rollout_reward_mean": 0.05893154814839363,
+        "episodes": 782843,
+        "successful_episodes": 163455,
+        "reset_worlds": 446
+      },
+      {
+        "iterations": 720,
+        "rollout_reward_mean": 0.09976653009653091,
+        "episodes": 786435,
+        "successful_episodes": 164215,
+        "reset_worlds": 3592
+      },
+      {
+        "iterations": 721,
+        "rollout_reward_mean": 0.004377107135951519,
+        "episodes": 786450,
+        "successful_episodes": 164219,
+        "reset_worlds": 15
+      },
+      {
+        "iterations": 722,
+        "rollout_reward_mean": 0.02333027496933937,
+        "episodes": 786543,
+        "successful_episodes": 164235,
+        "reset_worlds": 93
+      },
+      {
+        "iterations": 723,
+        "rollout_reward_mean": 0.06676721572875977,
+        "episodes": 787133,
+        "successful_episodes": 164350,
+        "reset_worlds": 590
+      },
+      {
+        "iterations": 724,
+        "rollout_reward_mean": 0.07794803380966187,
+        "episodes": 790535,
+        "successful_episodes": 165038,
+        "reset_worlds": 3402
+      },
+      {
+        "iterations": 725,
+        "rollout_reward_mean": 0.0068102371878921986,
+        "episodes": 790555,
+        "successful_episodes": 165044,
+        "reset_worlds": 20
+      },
+      {
+        "iterations": 726,
+        "rollout_reward_mean": 0.034966811537742615,
+        "episodes": 790737,
+        "successful_episodes": 165080,
+        "reset_worlds": 182
+      },
+      {
+        "iterations": 727,
+        "rollout_reward_mean": 0.07936978340148926,
+        "episodes": 791479,
+        "successful_episodes": 165239,
+        "reset_worlds": 742
+      },
+      {
+        "iterations": 728,
+        "rollout_reward_mean": 0.05232521891593933,
+        "episodes": 794633,
+        "successful_episodes": 165907,
+        "reset_worlds": 3154
+      },
+      {
+        "iterations": 729,
+        "rollout_reward_mean": 1.322389016422676e-05,
+        "episodes": 794633,
+        "successful_episodes": 165907,
+        "reset_worlds": 0
+      },
+      {
+        "iterations": 730,
+        "rollout_reward_mean": 0.008727912791073322,
+        "episodes": 794634,
+        "successful_episodes": 165907,
+        "reset_worlds": 1
+      },
+      {
+        "iterations": 731,
+        "rollout_reward_mean": 0.06075051426887512,
+        "episodes": 794634,
+        "successful_episodes": 165907,
+        "reset_worlds": 0
+      },
+      {
+        "iterations": 732,
+        "rollout_reward_mean": 0.105937659740448,
+        "episodes": 798729,
+        "successful_episodes": 166829,
+        "reset_worlds": 4095
+      },
+      {
+        "iterations": 733,
+        "rollout_reward_mean": 0.00020876778580714017,
+        "episodes": 798729,
+        "successful_episodes": 166829,
+        "reset_worlds": 0
+      }
+    ],
+    "interpretation": [
+      "大幅周期波动与同步回合和短rollout相符；相关性不是排除一切其他因素的证明。",
+      "早期奖励和训练成功明显改善；后段奖励近平台，训练成功比例回落，尚无独立冻结评估。",
+      "729更新是新回合的前2.688秒，保持奖励为0；不能与旧回合后段采样直接比较。",
+      "实际奖励按剩余名义时长裁短最后一步dt；不能把未加时间权重的分项均值直接乘0.084重构末步奖励。"
+    ]
+  },
+  "resume_tests": "37 passed in 10.06s",
+  "source_files_unchanged": 52,
+  "configuration_changed": false,
+  "other_projects_read_only": true,
+  "comparison": {
+    "BoyaBlindGrasp": {
+      "restored": [
+        "actor_critic_model_including_GRU_weights",
+        "Adam_moments_step_and_learning_rate",
+        "cumulative_progress",
+        "matching_metrics_and_variant_outcomes"
+      ],
+      "new_episodes": true,
+      "recurrent_hidden": "zero for fresh episodes",
+      "rng": "restart_seed0; absent from historical checkpoint",
+      "normalizer_scheduler": "no running normalizer or adaptive LR scheduler in this learner"
+    },
+    "boya-inhand-wm": {
+      "pid": 23652,
+      "restored": [
+        "actor",
+        "critic",
+        "world_model",
+        "three_optimizers",
+        "curriculum_counters_and_optional_runtime_EMA"
+      ],
+      "new_episodes_replay_and_RSSM": true,
+      "exact_physics_continuation": false,
+      "resume_verified_json": "/home/wangrenpeng/boya-inhand-wm/outputs/server_shared_1024_eval_resume_20261028_01/resume_verified.json"
+    },
+    "tendon-spin": {
+      "pid": 1215706,
+      "restored": [
+        "model",
+        "Adam",
+        "observation_value_normalizers",
+        "LR_scheduler",
+        "progress",
+        "Python_NumPy_Torch_CPU_CUDA_RNG"
+      ],
+      "new_episodes": true,
+      "exact_physics_continuation": false
+    },
+    "other_gpu_pid_1216439": "evaluation, not resumed training"
+  },
+  "comparison_sources": {
+    "/home/wangrenpeng/boya-inhand-wm/scripts/train_wm.py": "18e75df626a49d5b5161820cf4fcf31dd588dd175ff11c1d01d26dd06aebf582",
+    "/home/wangrenpeng/boya-inhand-wm/scripts/wm_resume_state.py": "de1650c8cf696cc8591ff5085e8215e95481e56db88b87943662a49524a73584",
+    "/home/wangrenpeng/boya-inhand-wm/scripts/wm_evaluation.py": "a71062c745b08692d2baf5718c1d085701f93243b7922ee870ab83dbcc9013d5",
+    "/home/wangrenpeng/tendon-spin/tendonspin/rl/checkpoint.py": "48d0bff630e07fded95fb1910bb3fbf12cde8adef0ae12cc5719a4d2203975c2",
+    "/home/wangrenpeng/tendon-spin/scripts/train_boya_spin_progress_no_drop.py": "9d6e34c883cfea99679247cb3eeea507040ed999d056b04cb148b04c5cd563e7"
+  },
+  "failure_reason": "CUDA allocation failure 3258974208 bytes in mujoco_warp convex multiccd temporary arrays; unknown why allocation failed despite prior reported free memory; no evidence proving another task or resume semantics caused it",
+  "previous_failure_time": "2026-10-29T13:55:32+08:00"
+}

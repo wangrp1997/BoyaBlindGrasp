@@ -1,0 +1,55 @@
+{
+  "checked_local": "2026-10-29T17:00:29.942149+08:00",
+  "checks": [
+    {
+      "port": 8766,
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_memory_fixed_20261029_v3",
+      "active": true,
+      "process_alive": true,
+      "progress": {
+        "iterations": 827,
+        "transitions": 108396544,
+        "episodes": 897038,
+        "successful_episodes": 185365,
+        "failed_episodes": 711673,
+        "fallen_episodes": 2040,
+        "unreachable_episodes": 0
+      },
+      "series_count": 827,
+      "invalid_metric_rows": 0,
+      "html_sha256": "18ef834938aa756d31071683f7a9cf1ed135fbd60b509b2f2ba5c9a0d54a7335",
+      "complete_return_selector_present": true,
+      "clips": [
+        {
+          "id": "1793263812699711182_periodic_u000824",
+          "status": "recording"
+        }
+      ]
+    },
+    {
+      "port": 8767,
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_memory_fixed_20261029_v2",
+      "active": true,
+      "process_alive": true,
+      "progress": {
+        "iterations": 19,
+        "transitions": 2576384,
+        "episodes": 16424,
+        "successful_episodes": 0,
+        "failed_episodes": 16424,
+        "fallen_episodes": 186,
+        "unreachable_episodes": 0
+      },
+      "series_count": 19,
+      "invalid_metric_rows": 0,
+      "html_sha256": "18ef834938aa756d31071683f7a9cf1ed135fbd60b509b2f2ba5c9a0d54a7335",
+      "complete_return_selector_present": true,
+      "clips": [
+        {
+          "id": "1793263948925362515_periodic_u000017",
+          "status": "recording"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "date": "2026-10-28",
+  "status": "failed_cuda_allocation",
+  "request": "Find an available GPU and restore teacher training",
+  "run": "runs/warp_teacher_lift_reward_resume_gpu1_20261028_v2",
+  "source_checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_resume_gpu0_20261028_v1/latest.pt",
+  "source_checkpoint_sha256": "3ad533aa78f5b0bc10439433ddfcb9030dc08a4b93585df2497aa71ad01cd704",
+  "starting_progress": {
+    "iterations": 136,
+    "transitions": 17825792,
+    "episodes": 147474,
+    "successful_episodes": 611,
+    "failed_episodes": 146863,
+    "fallen_episodes": 1311,
+    "unreachable_episodes": 0
+  },
+  "source_git_commit": "2e1a06f9c12a7cb74cc75bb9fa37e995d4414736",
+  "physical_gpu": 1,
+  "gpu_uuid": "GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a",
+  "gpu_selection": {
+    "snapshot": [
+      {
+        "index": 0,
+        "uuid": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+        "utilization_pct": 99,
+        "used_mib": 35103,
+        "free_mib": 62148
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a",
+        "utilization_pct": 80,
+        "used_mib": 15239,
+        "free_mib": 82011
+      }
+    ],
+    "reason": "Both GPUs occupied at launch; selected lower memory use and lower sampled utilization with sufficient memory",
+    "exclusive_idle_gpu": false
+  },
+  "started_local": "2026-10-28T18:09:29.259082+08:00",
+  "training_pid": 30389,
+  "dashboard_pid": 30391,
+  "worlds": 4096,
+  "variants": 237,
+  "objects": 79,
+  "budget": {
+    "cumulative_updates": 2000,
+    "remaining_updates_at_start": 1864,
+    "session_wall_hours_cap": null
+  },
+  "source_files_verified": 52,
+  "source_files_unchanged": true,
+  "history_rows_verified": 136,
+  "starting_adam_steps": [
+    34816
+  ],
+  "cpu_checkpoint_tensors": 100,
+  "cpu_checkpoint_values_finite": true,
+  "exact_trajectory_continuation": false,
+  "interruption_evidence": {
+    "old_last_status_local": "2026-10-28T17:43:59.598790+08:00",
+    "new_boot_local": "2026-10-28T17:53:24+08:00",
+    "incomplete_iteration": 137,
+    "unsaved_transitions_discarded": 118784,
+    "unsaved_episodes_discarded": 9
+  },
+  "validation": {
+    "prior_resume_learning_regression_passed": 33,
+    "prior_tests_repeated": false,
+    "reason": "No production source changes; actual strict reset, teacher/Adam resume, and first saved update verified",
+    "dashboard_home_http": 200,
+    "dashboard_api_http": 200
+  },
+  "student_started": false,
+  "independent_evaluation_performed": false,
+  "last_updated_local": "2026-10-28T18:12:56.908470+08:00",
+  "startup_verification": {
+    "first_resumed_update": 137,
+    "latest_saved_progress": {
+      "iterations": 137,
+      "transitions": 17956864,
+      "episodes": 147474,
+      "successful_episodes": 611,
+      "failed_episodes": 146863,
+      "fallen_episodes": 1311,
+      "unreachable_episodes": 0
+    },
+    "old_adam_steps": [
+      34816
+    ],
+    "new_adam_steps": [
+      35072
+    ],
+    "model_updated": true,
+    "all_checkpoint_values_finite": true,
+    "configuration_unchanged": true,
+    "initial_strict_reset_worlds": 4096,
+    "initial_reset_seconds": 37.15837696699987,
+    "initial_reset_samples_reused": 0,
+    "first_iteration_seconds": 57.93298397499984,
+    "wrist_overrun_max_deg": 0.0,
+    "dashboard_invalid_metric_rows": 0,
+    "local_summary_sha256": "c059b329a8b1edafe38c9f9fe6e46df2e4285d8a641b6d8db92bbbb680ea1e1b"
+  },
+  "failed_local": "2026-10-28T18:21:17.806747+08:00",
+  "last_complete_progress": {
+    "iterations": 141,
+    "transitions": 18481152,
+    "episodes": 151570,
+    "successful_episodes": 670,
+    "failed_episodes": 150900,
+    "fallen_episodes": 1341,
+    "unreachable_episodes": 0
+  },
+  "error": "Failed to allocate 1629487104 bytes on device cuda:0 (physical GPU1)",
+  "next_run": "runs/warp_teacher_lift_reward_resume_gpu0_20261028_v3"
+}

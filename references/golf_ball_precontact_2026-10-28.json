@@ -1,0 +1,297 @@
+{
+  "date": "2026-10-28",
+  "timezone": "Asia/Shanghai",
+  "request": "独立取出右上角高尔夫球，测试手靠近但未接触时为何滚走；不重查用户观察。",
+  "conclusion": "单球同初态/RNG对照中，既有无接触门控的随机物体速度扰动足以复现零手球接触下滚动；关闭后远离和接近均基本静止。",
+  "run_directory": "runs/golf_ball_precontact_gpu1_20261028_v1",
+  "physical_gpu": 1,
+  "gpu_uuid": "GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a",
+  "probe_command": "env CUDA_VISIBLE_DEVICES=GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a MUJOCO_GL=egl PYOPENGL_PLATFORM=egl OMP_NUM_THREADS=2 .venv/bin/python -u scripts/probe_golf_ball_motion.py --output runs/golf_ball_precontact_gpu1_20261028_v1",
+  "render_command": "env CUDA_VISIBLE_DEVICES=GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1 PYOPENGL_PLATFORM=egl OMP_NUM_THREADS=2 .venv/bin/python scripts/render_golf_ball_motion.py --run runs/golf_ball_precontact_gpu1_20261028_v1",
+  "original_video_context": {
+    "clip_id": "1793186078272690304_periodic_u000161",
+    "panel": "upper-right",
+    "world": 32,
+    "object": "058_golf_ball",
+    "scale": 1.2,
+    "original_trajectory_replayed_for_test": false
+  },
+  "report": {
+    "scope": "Isolate pre-contact golf-ball motion using paired, single-world Warp runs.\n\nThe four branches share complete initial physics/task/model/RNG state. Only\narm approach versus holding the home command and the existing velocity\nperturbation probability differ. No learning, altered contact physics, object\nstate clipping, or continuous hand-pose constraint is used.\n",
+    "object_id": "058_golf_ball",
+    "scale": 1.2,
+    "backend": "WarpTask",
+    "worlds": 1,
+    "seed": 0,
+    "initial_state": "fresh strict nominal reset, not original recorded-world replay",
+    "same_full_initial_state_rng": true,
+    "physics_configuration_unchanged": true,
+    "source_config": "configs/lift_reward_formal.toml",
+    "source_config_sha256": "d32ad7fdba74a5330f4c9eb8799951fdb66dea59a1dddac289fa224f6d8ae6b2",
+    "initial_hand_object_gap_m": 0.4286314161168599,
+    "normal_probability": 0.02,
+    "normal_velocity_parameter_m_s": 0.1,
+    "physics_dt": 0.0005,
+    "policy_dt": 0.084,
+    "joint_action": "same open-pose target through existing PCA and speed limits, score 0",
+    "branches": {
+      "far_off": {
+        "approach": false,
+        "disturbance_enabled": false,
+        "seconds": 10.08,
+        "wall_seconds": 106.43124321800133,
+        "first_xy_motion_over_1mm_s": null,
+        "first_hand_contact_s": null,
+        "kicks": [],
+        "maximum_xy_drift_mm": 1.4901161193847656e-05,
+        "maximum_pre_contact_xy_drift_mm": 1.4901161193847656e-05,
+        "final_xy_drift_mm": 1.4901161193847656e-05,
+        "max_hand_normal_force_n": 0.0,
+        "max_all_object_normal_force_n": 1.3583180904388428,
+        "hand_contact_rows": 0,
+        "wrist_overrun_deg": 0.0
+      },
+      "approach_off": {
+        "approach": true,
+        "disturbance_enabled": false,
+        "seconds": 10.08,
+        "wall_seconds": 121.01764428100068,
+        "first_xy_motion_over_1mm_s": null,
+        "first_hand_contact_s": null,
+        "kicks": [],
+        "maximum_xy_drift_mm": 0.0,
+        "maximum_pre_contact_xy_drift_mm": 0.0,
+        "final_xy_drift_mm": 0.0,
+        "max_hand_normal_force_n": 0.0,
+        "max_all_object_normal_force_n": 1.3640538454055786,
+        "hand_contact_rows": 0,
+        "wrist_overrun_deg": 0.0
+      },
+      "far_on": {
+        "approach": false,
+        "disturbance_enabled": true,
+        "seconds": 10.08,
+        "wall_seconds": 99.91035055499924,
+        "first_xy_motion_over_1mm_s": 0.0945,
+        "first_hand_contact_s": null,
+        "kicks": [
+          {
+            "time_s": 0.084,
+            "delta_velocity_m_s": [
+              0.03515822812914848,
+              -0.14171409606933594,
+              -0.08348873257637024
+            ],
+            "hand_object_gap_m": 0.42863141706732766,
+            "hand_contact_rows_before_event": 0
+          },
+          {
+            "time_s": 8.568000000000001,
+            "delta_velocity_m_s": [
+              -0.07015803456306458,
+              -0.024653298780322075,
+              0.053602125495672226
+            ],
+            "hand_object_gap_m": 0.44111385666191455,
+            "hand_contact_rows_before_event": 0
+          }
+        ],
+        "maximum_xy_drift_mm": 160.5841522216797,
+        "maximum_pre_contact_xy_drift_mm": 160.5841522216797,
+        "final_xy_drift_mm": 155.26275634765625,
+        "max_hand_normal_force_n": 0.0,
+        "max_all_object_normal_force_n": 16.830692291259766,
+        "hand_contact_rows": 0,
+        "wrist_overrun_deg": 0.0
+      },
+      "approach_on": {
+        "approach": true,
+        "disturbance_enabled": true,
+        "seconds": 10.08,
+        "wall_seconds": 119.98592306399951,
+        "first_xy_motion_over_1mm_s": 0.0945,
+        "first_hand_contact_s": null,
+        "kicks": [
+          {
+            "time_s": 0.084,
+            "delta_velocity_m_s": [
+              0.03515822812914848,
+              -0.14171409606933594,
+              -0.08348873257637024
+            ],
+            "hand_object_gap_m": 0.4185749658924296,
+            "hand_contact_rows_before_event": 0
+          },
+          {
+            "time_s": 8.568000000000001,
+            "delta_velocity_m_s": [
+              -0.07015803456306458,
+              -0.024653298780322075,
+              0.053602125495672226
+            ],
+            "hand_object_gap_m": 0.027659895738067593,
+            "hand_contact_rows_before_event": 0
+          }
+        ],
+        "maximum_xy_drift_mm": 134.6593475341797,
+        "maximum_pre_contact_xy_drift_mm": 134.6593475341797,
+        "final_xy_drift_mm": 132.46290588378906,
+        "max_hand_normal_force_n": 0.0,
+        "max_all_object_normal_force_n": 16.8306941986084,
+        "hand_contact_rows": 0,
+        "wrist_overrun_deg": 0.0
+      }
+    },
+    "wall_seconds": 466.4252283350015
+  },
+  "validation": {
+    "checked_at": "2026-10-28T20:37:52.282086+08:00",
+    "paired_four_branches_completed": true,
+    "branches_same_initial_physics_task_model_rng_snapshot": true,
+    "native_contact_force_api": "mujoco_warp.contact_force, contact-frame normal component",
+    "hand_ball_contacts_all_branches": 0,
+    "hand_ball_normal_force_n_all_branches": 0.0,
+    "object_table_force_positive_control": "max_all_object_normal_force_n > 1.35 in every branch",
+    "per_substep_recording_seconds": 0.0005,
+    "finite_qpos_qvel_before_velocity_and_force_assertions": "passed",
+    "no_disturbance_velocity_overwrite_assertions": "passed",
+    "renderer_uses_recorded_qpos_no_dynamics": true,
+    "render_preview_visually_inspected": true,
+    "mp4_full_decode_command": ".venv/bin/ffmpeg -v error -i runs/golf_ball_precontact_gpu1_20261028_v1/comparison.mp4 -f null -",
+    "mp4_full_decode_exit_code": 0,
+    "ruff_command": ".venv/bin/ruff check scripts/probe_golf_ball_motion.py scripts/render_golf_ball_motion.py",
+    "ruff_exit_code": 0,
+    "git_diff_check_exit_code": 0,
+    "production_config_and_warp_source_unchanged": true,
+    "source_comparison": {
+      "configs/lift_reward_formal.toml": {
+        "run_sha256": "d32ad7fdba74a5330f4c9eb8799951fdb66dea59a1dddac289fa224f6d8ae6b2",
+        "current_sha256": "d32ad7fdba74a5330f4c9eb8799951fdb66dea59a1dddac289fa224f6d8ae6b2"
+      },
+      "scripts/probe_golf_ball_motion.py": {
+        "run_sha256": "5a9705fb8c2d42d113ec8a12fbd2e6069d635978de3884c9fa40c867eff5c953",
+        "current_sha256": "5a9705fb8c2d42d113ec8a12fbd2e6069d635978de3884c9fa40c867eff5c953"
+      },
+      "scripts/render_golf_ball_motion.py": {
+        "run_sha256": "eb4dc08a39643c9e9e41ecd8a9670f539e9345fa81e2cec1ead5efb8498f3aed",
+        "current_sha256": "eb4dc08a39643c9e9e41ecd8a9670f539e9345fa81e2cec1ead5efb8498f3aed"
+      },
+      "src/boya_blind_grasp/warp_task.py": {
+        "run_sha256": "c43d7b3929c6acc1f840a38ca57d1bb3f6b45561a86cfdf4cc509c3d7c668786",
+        "current_sha256": "c43d7b3929c6acc1f840a38ca57d1bb3f6b45561a86cfdf4cc509c3d7c668786"
+      }
+    }
+  },
+  "teacher_during_test": {
+    "checked_at": "2026-10-28T20:35:07.100053+08:00",
+    "run": "warp_teacher_lift_reward_resume_gpu0_20261028_v3",
+    "process_alive": true,
+    "active": true,
+    "pid": 57587,
+    "progress": {
+      "iterations": 199,
+      "transitions": 26189824,
+      "episodes": 213136,
+      "successful_episodes": 2864,
+      "failed_episodes": 210272,
+      "fallen_episodes": 1622,
+      "unreachable_episodes": 0
+    }
+  },
+  "limits": [
+    "仅一个高尔夫球尺度1.2、seed0、全新严格落稳名义初态；不是原录像逐帧因果重放。",
+    "使用相同张手目标/score0以分离物理现象，不是训练策略抓取成功率评估。",
+    "有扰动两条轨迹幅度不同；本轮不把差值归因为已证明的机制。",
+    "正式训练的物理、控制、奖励、扰动、对象分布均未改变。"
+  ],
+  "artifact_manifest": {
+    "runs/golf_ball_precontact_gpu1_20261028_v1/approach_off.npz": {
+      "bytes": 4165473,
+      "sha256": "df8fac83d864319fc547a5195614bfea6bc44c6de9e13713d1e2aa0dc6852ee9"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/approach_off_boundaries.json": {
+      "bytes": 21461,
+      "sha256": "9fe422947b53154607f961f772e4f6578af5c682fa398947bf6f8a9e545f7e29"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/approach_on.npz": {
+      "bytes": 4889484,
+      "sha256": "abd207aa841f2e95e2927307ee71b2e171b398490e547c6d9c834cfefb0e03de"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/approach_on_boundaries.json": {
+      "bytes": 21562,
+      "sha256": "ff00cbfe5a8e219a52da48532cbcaa7086d85084500e08885c10c9396eca453d"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/assets.json": {
+      "bytes": 5148,
+      "sha256": "c51f2c4e1bf3c5a77d73bcfbd55c2004774235d716463673670a1f9b763bf616"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/comparison.jpg": {
+      "bytes": 113685,
+      "sha256": "9fe2b24c3d6480811a0c9e4d79d21c5e61a634ddf32f367b97efd2a142c10a3a"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/comparison.mp4": {
+      "bytes": 199977,
+      "sha256": "ba8808caa17f4c6cbd1f16916647484ef051c439c2316804d742004936827407"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/configuration.json": {
+      "bytes": 5205,
+      "sha256": "69e4856e7d9b49047841771addde91f95880248da061c11b473ba321a77e3847"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/far_off.npz": {
+      "bytes": 4744467,
+      "sha256": "40dabb96d5b1e2fe69477bf4b339f672345698cd3595db33432917a2e458a32a"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/far_off_boundaries.json": {
+      "bytes": 21363,
+      "sha256": "a19c83916d827a00c040d342c1ecbe8675d05aa52a865254338f6fccc6c6e55e"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/far_on.npz": {
+      "bytes": 5050614,
+      "sha256": "0a8feaab70ed9a78196c9c50a744893fcad19a832f0508105f0e0cb97ddd345d"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/far_on_boundaries.json": {
+      "bytes": 21464,
+      "sha256": "2c36d41182257740b4e4e12ecdc122fccf05088498c09873324135ec487013f5"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/initial_snapshot.npz": {
+      "bytes": 185078,
+      "sha256": "51b9df2093d936a46f97303e7fc4731c219e21e81be6496f606e740c4c3d4002"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/render.log": {
+      "bytes": 141,
+      "sha256": "6af97b94dc95c3bbc1867e62d2297cc2c3dce6e76aa0fa2c68b690b0b54f453c"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/report.json": {
+      "bytes": 4547,
+      "sha256": "f8b50a47ab1067390afba54b427c1cdc7eba56cb734e3979125946cb664c1601"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/source_at_run/configs/lift_reward_formal.toml": {
+      "bytes": 7619,
+      "sha256": "d32ad7fdba74a5330f4c9eb8799951fdb66dea59a1dddac289fa224f6d8ae6b2"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/source_at_run/scripts/probe_golf_ball_motion.py": {
+      "bytes": 12966,
+      "sha256": "5a9705fb8c2d42d113ec8a12fbd2e6069d635978de3884c9fa40c867eff5c953"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/source_at_run/scripts/render_golf_ball_motion.py": {
+      "bytes": 6379,
+      "sha256": "eb4dc08a39643c9e9e41ecd8a9670f539e9345fa81e2cec1ead5efb8498f3aed"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/source_at_run/src/boya_blind_grasp/warp_task.py": {
+      "bytes": 51468,
+      "sha256": "c43d7b3929c6acc1f840a38ca57d1bb3f6b45561a86cfdf4cc509c3d7c668786"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/teacher_status_at_test.json": {
+      "bytes": 1053330,
+      "sha256": "64d974fff842eb3e41805cf3665503823cb7105891ceb4e5f85385bfb083c02c"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/test.log": {
+      "bytes": 10069,
+      "sha256": "7d0e6a16dc7ad2f29ef43a47bc808bccef11bd06ba42929dfbd9148b41d73002"
+    },
+    "runs/golf_ball_precontact_gpu1_20261028_v1/validation.json": {
+      "bytes": 2035,
+      "sha256": "3e8b9513a85da34826ade154a320f10cf5acaaa36e1280a75d5fcda93652a622"
+    }
+  }
+}

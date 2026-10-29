@@ -1,0 +1,76 @@
+{
+  "checked_local": "2026-10-29T16:02:50.667558+08:00",
+  "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_resume_gpu0_20261029_v2",
+  "latest_update": 820,
+  "raw_point_definition": "4096 worlds x 32 steps mean, 2.688 simulation seconds, NOT a full episode return",
+  "weights": {
+    "coverage": 0.05,
+    "height": 5.0,
+    "hold": 2.0
+  },
+  "maximum_terms_before_dt": {
+    "coverage": 1.05,
+    "height": 1.0,
+    "hold": 2.0
+  },
+  "reward_formula": "dt * (0.05*coverage + 5*clamp(height_m,0,0.2) + 2*inside_goal_0.1m)",
+  "advantage_normalization": true,
+  "reward_return_normalization": false,
+  "reward_raw_preserved": true,
+  "lag4_correlation_last120": 0.872485540857535,
+  "lag15_correlation_last120": 0.9149280434807474,
+  "raw_reward_last120": {
+    "min": 1.322389016422676e-05,
+    "max": 0.12313959747552872,
+    "mean": 0.044624806989312066,
+    "std": 0.0381850300956776
+  },
+  "windows": [
+    {
+      "first_update": 449,
+      "last_update": 512,
+      "episodes": 69676,
+      "successes": 19851,
+      "training_success_rate": 0.28490441471955913,
+      "reward_mean": 0.046113318341667764
+    },
+    {
+      "first_update": 665,
+      "last_update": 728,
+      "episodes": 69635,
+      "successes": 14085,
+      "training_success_rate": 0.20226897393552093,
+      "reward_mean": 0.045327491250645835
+    },
+    {
+      "first_update": 757,
+      "last_update": 820,
+      "episodes": 69634,
+      "successes": 12782,
+      "training_success_rate": 0.1835597552919551,
+      "reward_mean": 0.04403632185295692
+    },
+    {
+      "first_update": 805,
+      "last_update": 820,
+      "episodes": 16388,
+      "successes": 2721,
+      "training_success_rate": 0.16603612399316572,
+      "reward_mean": 0.041667056086225784
+    }
+  ],
+  "notes": [
+    "Changing policies, training rollouts; these are NOT frozen-policy evaluation rates.",
+    "Temporal synchronization explains raw chart oscillation; it does not prove the objective is optimal.",
+    "Existing history lacks exact full-episode return totals; do not reconstruct and label approximations as exact returns.",
+    "A new isolated run adds exact complete-episode totals and weighted term contributions only; no reward/PPO change."
+  ],
+  "sources_manifest": "/home/wangrenpeng/BoyaBlindGrasp/runs/reward_audit_sources_20261029/sources.json",
+  "same_session_phase_correlation": {
+    "first_update": 729,
+    "last_update": 824,
+    "lag15": 0.9987878242328556,
+    "note": "Exclude the checkpoint-resume reset boundary from phase-correlation comparison."
+  },
+  "reward_success_alignment_note": "Hold term rewards instantaneous target occupancy; success requires 2 continuous seconds at physics substeps. Fragmented occupancy can earn hold reward without success. This is a proxy-objective limitation, not proof of an implementation bug or the sole cause of learning regression."
+}

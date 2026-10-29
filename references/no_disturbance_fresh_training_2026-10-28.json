@@ -1,0 +1,508 @@
+{
+  "date": "2026-10-28",
+  "timezone": "Asia/Shanghai",
+  "request": "用户接受关闭物体随机速度扰动，并建议从头训练；按新网络、新Adam、新计数执行。",
+  "stage": "running_first_update_verified",
+  "run_directory": "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1",
+  "configuration_path": "configs/lift_reward_no_disturbance_formal.toml",
+  "configuration_diff": [
+    {
+      "key": "randomization.disturbance_probability",
+      "old": 0.02,
+      "new": 0.0
+    }
+  ],
+  "configuration_sha256": "85609cbb19299a3fb886f5e16e1086478880359938887daa40e418393b68f830",
+  "launcher": {
+    "pid": 232250,
+    "started_local": "2026-10-28T20:58:47.861223+08:00",
+    "started_utc": "2026-10-28T12:58:47.861249+00:00",
+    "command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "/home/wangrenpeng/BoyaBlindGrasp/scripts/train_full_ycb.py",
+      "--config",
+      "/home/wangrenpeng/BoyaBlindGrasp/configs/lift_reward_no_disturbance_formal.toml",
+      "--data-root",
+      "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+      "--prior",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+      "--output",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1",
+      "--worlds",
+      "4096",
+      "--iterations",
+      "2000",
+      "--max-hours",
+      "0",
+      "--prepared-reset-worlds",
+      "4096",
+      "--monitor-video",
+      "--video-every-updates",
+      "10",
+      "--video-seconds",
+      "10",
+      "--video-keep",
+      "8"
+    ],
+    "kind": "fresh_formal_teacher_without_object_velocity_kicks",
+    "fresh_network": true,
+    "fresh_adam": true,
+    "resume_checkpoint": null,
+    "starting_progress": {
+      "iterations": 0,
+      "transitions": 0,
+      "episodes": 0,
+      "successful_episodes": 0,
+      "failed_episodes": 0,
+      "fallen_episodes": 0,
+      "unreachable_episodes": 0
+    },
+    "physical_gpu": 0,
+    "gpu_uuid": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+    "gpu_selection_snapshot": [
+      {
+        "index": 0,
+        "uuid": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+        "free_mib": 51525,
+        "total_mib": 97887,
+        "utilization_pct": 97
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-a3f9cc58-fe6f-96d3-ab1a-e1dc33b09e7a",
+        "free_mib": 29584,
+        "total_mib": 97887,
+        "utilization_pct": 98
+      }
+    ],
+    "gpu_selection_reason": "Old teacher stopped; GPU0 now has greater free memory than GPU1. Shared GPU, bound by UUID.",
+    "git_commit": "2e1a06f9c12a7cb74cc75bb9fa37e995d4414736",
+    "git_worktree_has_uncommitted_config_and_evidence": true,
+    "source_snapshot_files": 52,
+    "selected_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-4d3badb8-5fb0-b880-f08e-6407f0093e86",
+      "MUJOCO_GL": "egl",
+      "PYOPENGL_PLATFORM": "egl",
+      "OMP_NUM_THREADS": "2"
+    },
+    "worlds": 4096,
+    "prepared_reset_worlds": 4096,
+    "iterations_cap": 2000,
+    "wall_hours_cap": null,
+    "config_diff": [
+      {
+        "key": "randomization.disturbance_probability",
+        "old": 0.02,
+        "new": 0.0
+      }
+    ],
+    "previous_teacher": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_resume_gpu0_20261028_v3",
+    "previous_teacher_preserved": true,
+    "validation_before_launch": {
+      "cpu_learning_dashboard": "59 passed, 19 CUDA-gated skipped, 18.18s",
+      "cuda_physics_and_video": "20 passed, 5 existing Warp warnings, 81.89s",
+      "paired_real_golf_ball_dynamics": "runs/golf_ball_precontact_gpu1_20261028_v1/report.json"
+    },
+    "dashboard_pid": 234382,
+    "dashboard_command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "-m",
+      "boya_blind_grasp.training_dashboard",
+      "--run",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8766"
+    ],
+    "dashboard_url": "http://127.0.0.1:8766/"
+  },
+  "source_snapshot_files": 52,
+  "unchanged_source_files_vs_previous": 51,
+  "teacher_initialization": {
+    "mode": "random_v1"
+  },
+  "initial_reset_profile": {
+    "implementation": "prepared_reset_v1",
+    "selected_worlds": 4096,
+    "buffer_worlds": 4096,
+    "buffer_samples_consumed": 4096,
+    "buffer_remaining": 0,
+    "refills": 1,
+    "refill_profiles": [
+      {
+        "seed": 7361108121267848589,
+        "implementation": "cuda_graph_v1",
+        "capture_wall_seconds": 1.319347028998891,
+        "settling_wall_seconds": 64.6128621959997,
+        "substeps_submitted": 7330,
+        "completion_check_interval": 10,
+        "acceptance_check_interval": 1
+      }
+    ],
+    "capture_wall_seconds": 1.319347028998891,
+    "reset_wall_seconds": 67.34576283199931,
+    "acceptance_check_interval": 1,
+    "samples_reused": 0
+  },
+  "previous_teacher_stop": {
+    "stopped_local": "2026-10-28T20:56:20.626736+08:00",
+    "reason": "user_requested_fresh_training_without_object_velocity_disturbances",
+    "status": {
+      "pid": 57587,
+      "stage": "finished",
+      "worlds": 4096,
+      "wall_seconds": 8830.432273863,
+      "variants": 237,
+      "memory": {
+        "free_gib": 26.5074462890625,
+        "total_gib": 94.97064208984375,
+        "torch_allocated_gib": 0.5181689262390137,
+        "torch_reserved_gib": 2.404296875,
+        "torch_peak_allocated_gib": 2.2959890365600586
+      },
+      "progress": {
+        "iterations": 206,
+        "transitions": 27000832,
+        "episodes": 221223,
+        "successful_episodes": 3554,
+        "failed_episodes": 217669,
+        "fallen_episodes": 1651,
+        "unreachable_episodes": 0
+      },
+      "remaining_updates": 1794,
+      "policy_steps": 6592,
+      "iteration": 206,
+      "latest_boundary_diagnostics": {
+        "reward_mean": 0.004654632415622473,
+        "coverage_mean": 0.44384765625,
+        "height_mean_m": 0.004449039697647095,
+        "hold_fraction": 0.005859375,
+        "wrist_overrun_max_deg": 0.0,
+        "boundary_wrist_speed_max_rad_s": 2.984755516052246,
+        "boundary_mimic_error_max_rad": 0.0004387497901916504,
+        "boundary_constraints_max_per_world": 131.0,
+        "boundary_finger_speed_max_rad_s": 1.101426362991333,
+        "boundary_finger_overrun_max_deg": 6.50273323059082,
+        "boundary_finger_speed_over_3p14_fraction": 0.0,
+        "boundary_finger_overrun_over_0p5_fraction": 0.00067138671875,
+        "score_mean": 0.4356309175491333,
+        "score_high_fraction": 0.010498046875,
+        "engaged_fraction": 0.963623046875,
+        "lift_phase_fraction": 0.02685546875,
+        "lift_starts_per_policy_step": 4.0,
+        "active_palm_goal_error_max_m": 0.6526776552200317,
+        "object_estimate_error_max_m": 0.33792486786842346,
+        "recovery_free_fraction": 0.576904296875,
+        "recovery_contact_fraction": 0.397216796875,
+        "recovery_retreat_fraction": 0.0224609375,
+        "recovery_align_fraction": 0.003173828125,
+        "recovery_blocked_fraction": 0.000244140625,
+        "recovery_retries_max": 1.0,
+        "recovery_retreat_starts": 10.0,
+        "recovery_reapproaches": 0.0,
+        "recovery_bad_engage_count": 0.0,
+        "recovery_bad_lift_count": 0.0,
+        "recovery_contact_target_delta_max_m": 0.0,
+        "recovery_retreat_xy_delta_max_m": 0.0
+      },
+      "last_iteration_seconds": 100.40033404499991,
+      "reason": "stop_requested"
+    },
+    "checkpoint_progress_verified": true,
+    "checkpoint_sha256": "373a73fb907a533f880b7420d44e3e0eab5222c7526fa10132fa72ba23ce4000",
+    "adam_steps": [
+      52736
+    ],
+    "metric_rows": 206,
+    "variant_rows": 237,
+    "checkpoint_and_logs_preserved": true
+  },
+  "previous_artifacts_deleted": false,
+  "validation": {
+    "cpu_learning_dashboard": {
+      "passed": 59,
+      "cuda_gated_skipped": 19,
+      "seconds": 18.18
+    },
+    "cuda_physics_video": {
+      "passed": 20,
+      "existing_warnings": 5,
+      "seconds": 81.89,
+      "collision_kernel": "support_v1"
+    },
+    "paired_golf_ball_no_kick_dynamics": "references/golf_ball_precontact_2026-10-28.json",
+    "config_exactly_one_semantic_difference": true,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "checkpoint_new_adam_step": 256,
+    "actual_checkpoint_disturbance_probability": 0.0,
+    "model_optimizer_finite": true,
+    "dashboard_http": "200, new run, zero invalid rows, starts at iteration1"
+  },
+  "no_student_started": true,
+  "no_future_disturbance_schedule_automatically_enabled": true,
+  "source_manifest": {
+    "assets/dashboard/training.html": "62a71832586b81a7aac642b6822be6941c5e360f87d68f16e70d36d2c250923b",
+    "configs/lift_reward_no_disturbance_formal.toml": "85609cbb19299a3fb886f5e16e1086478880359938887daa40e418393b68f830",
+    "references/ycb_reference_normal_support_poses_2026-10-26.json": "8d1a597acee09b0dc5d8bb0e32b1d8cbbb7ab96514c71baa673756eecd89000f",
+    "scripts/train_full_ycb.py": "6db859681000baf9eac0b594ce6364946fe0a8a0ac50ec6383c6218c06e9bf20",
+    "src/boya_blind_grasp/__init__.py": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+    "src/boya_blind_grasp/arm_reaching.py": "3845e94701bc3b18056168c3b2079ee392fa8dfe0684585b600fd652490f426f",
+    "src/boya_blind_grasp/arm_recovery.py": "4dbdd5ff4e0f7f0bc222e4dc26c9e656fc78e2209b9c12fe02ba3993436acb63",
+    "src/boya_blind_grasp/cli.py": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+    "src/boya_blind_grasp/collision_proxies.py": "7581d3d9bff8ac94a18eba327c4ae7c22dfd7c0322210e66020d804ad8e79372",
+    "src/boya_blind_grasp/compact_reset.py": "fe0e3a4f2ee48c356aea442aa0492c3f97ea14f1a9ce7760644e0716ffca55e6",
+    "src/boya_blind_grasp/contact_model.py": "e3a952ff41c4038891ced570be9b46b03c2578d877767c0112cac0d380c9c728",
+    "src/boya_blind_grasp/control.py": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+    "src/boya_blind_grasp/datasets.py": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+    "src/boya_blind_grasp/device_contacts.py": "95999c20ed5839a1f1b7d5470c3b4a9ab64fec3c9bf286bcfc1a3725bc4d6772",
+    "src/boya_blind_grasp/diagnostics.py": "ecab6f130d5f8c9f944eea1cad7bbb8c42b804c6cafa7b0bdf61c7e5c58f5e97",
+    "src/boya_blind_grasp/env.py": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+    "src/boya_blind_grasp/episode_failure.py": "2ff3439df34aecb1d5612d9115515e7b51d000fd30ba8e02c06fc04bb5447902",
+    "src/boya_blind_grasp/episode_failure_device.py": "208225c9328333913543fc065aa90452d3091d20c6e0ef8a8dbc468db7f628b3",
+    "src/boya_blind_grasp/finger_drive.py": "2ae3e6e1c3a6282aa16764f9657c3891f304d6be0378c0d37dd518fdbe84c40f",
+    "src/boya_blind_grasp/finger_drive_device.py": "8e4fcae8807a40d26e8552615971e3a52de0ae6567939abcf35e1179ec05549c",
+    "src/boya_blind_grasp/gesture_initialization.py": "651eff8a77edc008f9967d21b7d69d81950fb72b82ff9cd394c55d8b2ab16d2e",
+    "src/boya_blind_grasp/grasp_planning.py": "c7a6b5e2f956eea2a06fe95f21510a69ac4fc74222ba9c001b3a09b6d858443d",
+    "src/boya_blind_grasp/grasp_recovery.py": "e03be168b2cbefc1728dbf1cefd35e25b33fe78afe129ec036bed49ad63e7aa8",
+    "src/boya_blind_grasp/graspxl.py": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+    "src/boya_blind_grasp/landmarks.py": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+    "src/boya_blind_grasp/learning.py": "93388a26ee6ace6620d8188fb556669c675ffd917f8b6c60c72383f36d2f7d41",
+    "src/boya_blind_grasp/mesh_audit.py": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+    "src/boya_blind_grasp/mesh_normals.py": "1ab19f472436eb4134ae054be9ef9b06f48d23e6fee9a376805c63d977af3500",
+    "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+    "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+    "src/boya_blind_grasp/prepared_reset.py": "c040fc806dcc6f966a3d3cb924989fd06140e3c11d829b234ca3ca8cbe08541b",
+    "src/boya_blind_grasp/prior.py": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+    "src/boya_blind_grasp/reset_graph.py": "47588d7a1b31fbba3240b21b0026c20e0d5ef74018a01f1352fa7e18e8b93416",
+    "src/boya_blind_grasp/retargeting.py": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+    "src/boya_blind_grasp/retargeting_refinement.py": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+    "src/boya_blind_grasp/reward_audit.py": "13ad9e696a445b562c83a2f159e4cc568c9778ee65574ddc2bc11b17dd9d9a9d",
+    "src/boya_blind_grasp/robot.py": "23ad2bb5030b172ddb9f286e1b1a81f32499ed52b50230e6372ec2bceffc1eae",
+    "src/boya_blind_grasp/settling.py": "45de9ab0321a624555c1d05c62a1d1f8527e20b324c90c813098178f15eff74e",
+    "src/boya_blind_grasp/support_poses.py": "297680cfef8a13891ea8f0d5d6db13c83e915e3457b2ac4264abc81e1319bbf7",
+    "src/boya_blind_grasp/surfaces.py": "bdcf910fcdc57448987d6fdeff9db76f35a12731ea5239e254715ffb3306d855",
+    "src/boya_blind_grasp/task.py": "4790262f61bbf5fb5f0143bfbc6d2e9a913c67ac965cdbb8fc64b2d905596497",
+    "src/boya_blind_grasp/tensor_math.py": "a791f60fc51eb48ed1ef36b864ab25ebd4f91ab439f86485bcaf74fb4b531347",
+    "src/boya_blind_grasp/train.py": "57e262eac7b1f20476c083a3c8b7c088eea996f8f7a9b4cc91c7fbafefca6405",
+    "src/boya_blind_grasp/training_capture.py": "4f3922381e55383d05687063861595cffdcb3c466eb7b89d89171e8d42b4443d",
+    "src/boya_blind_grasp/training_dashboard.py": "f3c8f1c5b66b598ca470cda533dcc769859e6558cc58d8bd707f7110ec45d68c",
+    "src/boya_blind_grasp/training_resume.py": "a8ef5874cf52a438aa7b214d1e0ee49047da07fcc5029fde2e260075ad3b66f5",
+    "src/boya_blind_grasp/training_video.py": "ead3ad7d99cdf14157b2e440a22d2ec041e14a316dbe3b81cd10aa9023bd5f6a",
+    "src/boya_blind_grasp/video.py": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+    "src/boya_blind_grasp/visualization.py": "a11edd8196a12d0e02d9995750422522f14f323b41b9632e22543882b0130763",
+    "src/boya_blind_grasp/warp_backend.py": "b79892de1e7fff64646b122e48765028b6c3536d9a7264bdffb7d2cdd967e63e",
+    "src/boya_blind_grasp/warp_collision.py": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+    "src/boya_blind_grasp/warp_task.py": "c43d7b3929c6acc1f840a38ca57d1bb3f6b45561a86cfdf4cc509c3d7c668786"
+  },
+  "startup_checkpoint_audit": {
+    "checked_at": "2026-10-28T21:04:48.044222+08:00",
+    "checkpoint": "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/startup_checkpoint.pt",
+    "sha256": "f27555cde7ca5818f45cfaff55ada916e6315a2f2960859b17695b2826075c3c",
+    "progress": {
+      "iterations": 1,
+      "transitions": 131072,
+      "episodes": 0,
+      "successful_episodes": 0,
+      "failed_episodes": 0,
+      "fallen_episodes": 0,
+      "unreachable_episodes": 0
+    },
+    "adam_steps": [
+      256
+    ],
+    "random_initialization": {
+      "mode": "random_v1"
+    },
+    "resume_checkpoint": null,
+    "initial_ready_progress": {
+      "iterations": 0,
+      "transitions": 0,
+      "episodes": 0,
+      "successful_episodes": 0,
+      "failed_episodes": 0,
+      "fallen_episodes": 0,
+      "unreachable_episodes": 0
+    },
+    "disturbance_probability": 0.0,
+    "model_optimizer_finite": true,
+    "first_metric": {
+      "iterations": 1,
+      "transitions": 131072,
+      "episodes": 0,
+      "successful_episodes": 0,
+      "failed_episodes": 0,
+      "fallen_episodes": 0,
+      "unreachable_episodes": 0,
+      "policy_loss": -0.0006222663214430213,
+      "value_loss": 1.2208962289150804e-05,
+      "entropy": 15.644283294677734,
+      "gradient_norm": 0.23912584781646729,
+      "approx_kl": 0.003663689363747835,
+      "wall_seconds": 196.58264353400045,
+      "session_wall_seconds": 196.58264546700048,
+      "iteration_seconds": 91.39034149500003,
+      "rollout_reward_mean": 1.3532928278436884e-05,
+      "boundary_diagnostics_mean": {
+        "reward_mean": 1.3532928347704393e-05,
+        "coverage_mean": 0.0012359619140625,
+        "height_mean_m": 1.9861638065776788e-05,
+        "hold_fraction": 0.0,
+        "wrist_overrun_max_deg": 0.0,
+        "boundary_wrist_speed_max_rad_s": 0.818189111771062,
+        "boundary_mimic_error_max_rad": 9.281236758695854e-06,
+        "boundary_constraints_max_per_world": 33.125,
+        "boundary_finger_speed_max_rad_s": 0.28870299857806003,
+        "boundary_finger_overrun_max_deg": 0.13957513065655291,
+        "boundary_finger_speed_over_3p14_fraction": 0.0,
+        "boundary_finger_overrun_over_0p5_fraction": 1.1920928955078125e-05,
+        "score_mean": 0.4862122079357505,
+        "score_high_fraction": 0.02745819091796875,
+        "engaged_fraction": 0.00792694091796875,
+        "lift_phase_fraction": 9.1552734375e-05,
+        "lift_starts_per_policy_step": 0.375,
+        "active_palm_goal_error_max_m": 0.3422141959890723,
+        "object_estimate_error_max_m": 0.003823386828656794,
+        "recovery_free_fraction": 0.994293212890625,
+        "recovery_contact_fraction": 0.005615234375,
+        "recovery_retreat_fraction": 9.1552734375e-05,
+        "recovery_align_fraction": 0.0,
+        "recovery_blocked_fraction": 0.0,
+        "recovery_retries_max": 0.0625,
+        "recovery_retreat_starts": 0.21875,
+        "recovery_reapproaches": 0.0,
+        "recovery_bad_engage_count": 0.0,
+        "recovery_bad_lift_count": 0.0,
+        "recovery_contact_target_delta_max_m": 0.0,
+        "recovery_retreat_xy_delta_max_m": 0.0
+      },
+      "boundary_diagnostics_max": {
+        "reward_mean": 0.00016788789071142673,
+        "coverage_mean": 0.019287109375,
+        "height_mean_m": 0.00020686197967734188,
+        "hold_fraction": 0.0,
+        "wrist_overrun_max_deg": 0.0,
+        "boundary_wrist_speed_max_rad_s": 8.308685302734375,
+        "boundary_mimic_error_max_rad": 0.00011771917343139648,
+        "boundary_constraints_max_per_world": 65.0,
+        "boundary_finger_speed_max_rad_s": 1.4632155895233154,
+        "boundary_finger_overrun_max_deg": 1.805937647819519,
+        "boundary_finger_speed_over_3p14_fraction": 0.0,
+        "boundary_finger_overrun_over_0p5_fraction": 0.000244140625,
+        "score_mean": 0.4899405241012573,
+        "score_high_fraction": 0.031982421875,
+        "engaged_fraction": 0.1640625,
+        "lift_phase_fraction": 0.002685546875,
+        "lift_starts_per_policy_step": 11.0,
+        "active_palm_goal_error_max_m": 0.5486224889755249,
+        "object_estimate_error_max_m": 0.024875961244106293,
+        "recovery_free_fraction": 1.0,
+        "recovery_contact_fraction": 0.05322265625,
+        "recovery_retreat_fraction": 0.001708984375,
+        "recovery_align_fraction": 0.0,
+        "recovery_blocked_fraction": 0.0,
+        "recovery_retries_max": 1.0,
+        "recovery_retreat_starts": 5.0,
+        "recovery_reapproaches": 0.0,
+        "recovery_bad_engage_count": 0.0,
+        "recovery_bad_lift_count": 0.0,
+        "recovery_contact_target_delta_max_m": 0.0,
+        "recovery_retreat_xy_delta_max_m": 0.0
+      },
+      "memory": {
+        "free_gib": 27.73016357421875,
+        "total_gib": 94.97064208984375,
+        "torch_allocated_gib": 0.5181303024291992,
+        "torch_reserved_gib": 1.181640625,
+        "torch_peak_allocated_gib": 2.2959890365600586
+      },
+      "lift_starts": 12,
+      "reset_calls": 0,
+      "reset_worlds": 0,
+      "reset_wall_seconds": 0,
+      "reset_capture_wall_seconds": 0,
+      "reset_implementations": [],
+      "arm_recovery_totals": {
+        "recovery_retreat_starts": 7,
+        "recovery_reapproaches": 0
+      },
+      "contact_depth_max_mm": {
+        "object_table": 0.07027387619018555,
+        "hand_table": 0.0,
+        "hand_object": 0.0724482610821724,
+        "hand_self": 0.04251741245388985
+      }
+    },
+    "dashboard": {
+      "active": true,
+      "process_alive": true,
+      "renderer_alive": true,
+      "invalid_metric_rows": 0,
+      "series_points": 1,
+      "first_series_iteration": 1,
+      "progress": {
+        "iterations": 1,
+        "transitions": 225280,
+        "episodes": 1,
+        "successful_episodes": 0,
+        "failed_episodes": 1,
+        "fallen_episodes": 1,
+        "unreachable_episodes": 0
+      }
+    },
+    "failure_file_present": false
+  },
+  "fixed_artifacts": {
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/launcher.json": {
+      "bytes": 3235,
+      "sha256": "f7df342386d14caf12dd1d26f431d1ce9addd59850a79bd34bd8aafbcb19339b"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/configuration.json": {
+      "bytes": 5204,
+      "sha256": "e8cd56a8b4846b6d29e9cbc874b0478699b815da43a126bbb9dfffd5a913b469"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/configuration_diff.json": {
+      "bytes": 96,
+      "sha256": "77536e563c77bf2268169796b1fc2f1b292ec3ade9d29213db2a5b9b6a0971a4"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/source_manifest.json": {
+      "bytes": 5716,
+      "sha256": "c13bdc891e6de1e865f480b8ef7e9e8771eb079cbc92555afe2aab3ec3535d9f"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/teacher_initialization.json": {
+      "bytes": 26,
+      "sha256": "bb8f1d6c22366adbbcc8db3107fb3d67f23a62a3172cb84747396ecf563144a1"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/initial_reset_profile.json": {
+      "bytes": 641,
+      "sha256": "8a4494df89a06bf74e2a0c83b5b9518838b4c22f1ae7c86025de790d304a9ce4"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/startup_checkpoint.pt": {
+      "bytes": 8205713,
+      "sha256": "f27555cde7ca5818f45cfaff55ada916e6315a2f2960859b17695b2826075c3c"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/startup_checkpoint_audit.json": {
+      "bytes": 5562,
+      "sha256": "7d8a1fd5807d572a5270fb9d3481b3d224824c0b98cfa14c7b642b7ba33ed7fc"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/previous_teacher_stop.json": {
+      "bytes": 2683,
+      "sha256": "656af38492e8d67a559241208fdad07727d067a5a99882f1cfa12988d30a57b4"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/regression_cpu_learning_dashboard.log": {
+      "bytes": 192,
+      "sha256": "d34843ac516734b79acb414a1e14a4715e1c2f052a725b3af3e2113ea94d84aa"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/regression_cuda.log": {
+      "bytes": 942,
+      "sha256": "75f700372888cfd7f834a4449737836f4b75d83966baa83d1e8b28f8e8db4980"
+    },
+    "runs/warp_teacher_lift_reward_no_disturbance_gpu0_20261028_v1/protocol.json": {
+      "bytes": 9738,
+      "sha256": "3b693ccd41fc464b1c3d0da243f9e2b4e9a13417c97cab16f6d3d02f0cc1bb43"
+    }
+  }
+}

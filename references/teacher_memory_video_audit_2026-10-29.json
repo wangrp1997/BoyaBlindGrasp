@@ -1,0 +1,25 @@
+{
+  "checked_local": "2026-10-29T17:04:14.530383+08:00",
+  "checks": [
+    {
+      "job": "single_support_teacher",
+      "clip": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_memory_fixed_20261029_v3/monitor/clips/1793263812699711182_periodic_u000824",
+      "status": "ready",
+      "http_status": 200,
+      "sha256": "60c9b4d9dad0a5643a8e484904d77bcb97b5f70b2d6eb40bb91b31fbc1bc5954",
+      "decoded": true,
+      "decode_error": "",
+      "duration": 10.083333333333334
+    },
+    {
+      "job": "multistable_teacher",
+      "clip": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_memory_fixed_20261029_v2/monitor/clips/1793263948925362515_periodic_u000017",
+      "status": "ready",
+      "http_status": 200,
+      "sha256": "144bcc92b9f6b729c487743ba9adaba6007e45bea0b154f57938920b118bd9e3",
+      "decoded": true,
+      "decode_error": "",
+      "duration": 10.083333333333334
+    }
+  ]
+}

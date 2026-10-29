@@ -1,0 +1,577 @@
+{
+  "date": "2026-10-29T15:06:01.243654+08:00",
+  "scope": "All-object initial survey and proposal; no training behavior change or new training launch.",
+  "recommendation": "Per-object/per-scale verified support-mode pool, online uniform mode selection, independent uniform yaw, existing xy randomization, then strict physical settling.",
+  "roll_pitch_jitter": "Optional later ablation starting at +/-3 degrees, not an extra persistent degree of freedom after settling; begin with zero jitter.",
+  "scan": {
+    "seed": 42,
+    "trials_so3_requested": 8,
+    "baseline_trial_included": true,
+    "axis_proposals_included": true,
+    "worlds": 237,
+    "models": 79,
+    "physics_dt": 0.0005,
+    "strict_window_s": 2.0,
+    "position_tolerance_m": 0.0005,
+    "rotation_tolerance_rad": 0.008726646259971648,
+    "preparation_minimum_seconds": 4.0,
+    "preparation_maximum_seconds": 12.0,
+    "cluster_degrees": 10.0,
+    "trial_stats": [
+      {
+        "trial": 0,
+        "proposal": "baseline",
+        "accepted": 237,
+        "failed": 0,
+        "support_clusters": 237,
+        "wall_seconds": 38.17954983000527
+      },
+      {
+        "trial": 1,
+        "proposal": "flip_x_180",
+        "accepted": 232,
+        "failed": 5,
+        "support_clusters": 466,
+        "wall_seconds": 131.10599730999093
+      },
+      {
+        "trial": 2,
+        "proposal": "tilt_x_90",
+        "accepted": 224,
+        "failed": 13,
+        "support_clusters": 620,
+        "wall_seconds": 132.77713386600954
+      },
+      {
+        "trial": 3,
+        "proposal": "tilt_x_minus90",
+        "accepted": 225,
+        "failed": 12,
+        "support_clusters": 776,
+        "wall_seconds": 130.9842377580062
+      },
+      {
+        "trial": 4,
+        "proposal": "tilt_y_90",
+        "accepted": 222,
+        "failed": 15,
+        "support_clusters": 903,
+        "wall_seconds": 130.55947893401026
+      },
+      {
+        "trial": 5,
+        "proposal": "tilt_y_minus90",
+        "accepted": 222,
+        "failed": 15,
+        "support_clusters": 1026,
+        "wall_seconds": 132.1078570170066
+      },
+      {
+        "trial": 6,
+        "proposal": "uniform_SO3",
+        "accepted": 223,
+        "failed": 14,
+        "support_clusters": 1079,
+        "wall_seconds": 130.24404936599603
+      }
+    ],
+    "accepted_proposals": 1585,
+    "failed_proposals": 74,
+    "variants_with_multiple_clusters": 237,
+    "variants_without_any_cluster": 0,
+    "wall_seconds": 856.058035530994
+  },
+  "scan_scope": {
+    "status": "initial_screen_complete",
+    "completed_trials": 7,
+    "requested_random_trials": 8,
+    "completed_random_trials": 1,
+    "reason": "Survey of every object/scale complete: reference, five flips, one full SO3 proposal. Further random proposals are deferred to production-library validation.",
+    "production_training_changed": false,
+    "full_pose_library_accepted_for_training": false
+  },
+  "scan_run": "runs/multistable_pose_all237_gpu1_20261029_v1",
+  "catalog_sha256": "ae10f53b8c8066f9d21be9a2f3bb3d15741cac17c50cc01b56132d501aff128a",
+  "report_sha256": "c3905bd7da74d306b79c7b21e1167e28985f1fa610325b6d2ede7a1c8b77d84b",
+  "generator_sha256": "2f82a84e29c8de65207aad6a0629a43bed4162546e73cc9a9bc30f3d3009915d",
+  "cluster_count_histogram": {
+    "2": 42,
+    "3": 24,
+    "4": 48,
+    "5": 36,
+    "6": 58,
+    "7": 29
+  },
+  "object_candidate_direction_counts_by_scale": {
+    "002_master_chef_can": {
+      "0.8": 7,
+      "1.0": 6,
+      "1.2": 5
+    },
+    "003_cracker_box": {
+      "0.8": 4,
+      "1.0": 5,
+      "1.2": 4
+    },
+    "004_sugar_box": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "005_tomato_soup_can": {
+      "0.8": 6,
+      "1.0": 5,
+      "1.2": 4
+    },
+    "006_mustard_bottle": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 6
+    },
+    "007_tuna_fish_can": {
+      "0.8": 6,
+      "1.0": 7,
+      "1.2": 7
+    },
+    "008_pudding_box": {
+      "0.8": 4,
+      "1.0": 5,
+      "1.2": 6
+    },
+    "009_gelatin_box": {
+      "0.8": 4,
+      "1.0": 5,
+      "1.2": 5
+    },
+    "010_potted_meat_can": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "011_banana": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "012_strawberry": {
+      "0.8": 5,
+      "1.0": 4,
+      "1.2": 5
+    },
+    "013_apple": {
+      "0.8": 6,
+      "1.0": 5,
+      "1.2": 4
+    },
+    "014_lemon": {
+      "0.8": 5,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "015_peach": {
+      "0.8": 3,
+      "1.0": 5,
+      "1.2": 3
+    },
+    "016_pear": {
+      "0.8": 3,
+      "1.0": 4,
+      "1.2": 3
+    },
+    "017_orange": {
+      "0.8": 5,
+      "1.0": 6,
+      "1.2": 5
+    },
+    "018_plum": {
+      "0.8": 5,
+      "1.0": 6,
+      "1.2": 5
+    },
+    "019_pitcher_base": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 3
+    },
+    "021_bleach_cleanser": {
+      "0.8": 5,
+      "1.0": 3,
+      "1.2": 2
+    },
+    "022_windex_bottle": {
+      "0.8": 3,
+      "1.0": 3,
+      "1.2": 3
+    },
+    "024_bowl": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "025_mug": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "026_sponge": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "027_skillet": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "028_skillet_lid": {
+      "0.8": 3,
+      "1.0": 4,
+      "1.2": 2
+    },
+    "029_plate": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "030_fork": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "031_spoon": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "032_knife": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 3
+    },
+    "033_spatula": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "035_power_drill": {
+      "0.8": 3,
+      "1.0": 4,
+      "1.2": 3
+    },
+    "036_wood_block": {
+      "0.8": 4,
+      "1.0": 5,
+      "1.2": 4
+    },
+    "037_scissors": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "038_padlock": {
+      "0.8": 5,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "040_large_marker": {
+      "0.8": 5,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "042_adjustable_wrench": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "043_phillips_screwdriver": {
+      "0.8": 6,
+      "1.0": 5,
+      "1.2": 6
+    },
+    "044_flat_screwdriver": {
+      "0.8": 7,
+      "1.0": 5,
+      "1.2": 5
+    },
+    "048_hammer": {
+      "0.8": 4,
+      "1.0": 3,
+      "1.2": 3
+    },
+    "050_medium_clamp": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "051_large_clamp": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 3
+    },
+    "052_extra_large_clamp": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "053_mini_soccer_ball": {
+      "0.8": 5,
+      "1.0": 3,
+      "1.2": 3
+    },
+    "054_softball": {
+      "0.8": 5,
+      "1.0": 7,
+      "1.2": 5
+    },
+    "055_baseball": {
+      "0.8": 6,
+      "1.0": 7,
+      "1.2": 7
+    },
+    "056_tennis_ball": {
+      "0.8": 7,
+      "1.0": 7,
+      "1.2": 7
+    },
+    "057_racquetball": {
+      "0.8": 7,
+      "1.0": 7,
+      "1.2": 5
+    },
+    "058_golf_ball": {
+      "0.8": 7,
+      "1.0": 7,
+      "1.2": 7
+    },
+    "059_chain": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "061_foam_brick": {
+      "0.8": 4,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "062_dice": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "063-a_marbles": {
+      "0.8": 3,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "063-b_marbles": {
+      "0.8": 7,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "065-a_cups": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "065-b_cups": {
+      "0.8": 6,
+      "1.0": 7,
+      "1.2": 7
+    },
+    "065-c_cups": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 4
+    },
+    "065-d_cups": {
+      "0.8": 6,
+      "1.0": 5,
+      "1.2": 6
+    },
+    "065-e_cups": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 5
+    },
+    "065-f_cups": {
+      "0.8": 3,
+      "1.0": 6,
+      "1.2": 5
+    },
+    "065-g_cups": {
+      "0.8": 7,
+      "1.0": 6,
+      "1.2": 7
+    },
+    "065-h_cups": {
+      "0.8": 7,
+      "1.0": 7,
+      "1.2": 7
+    },
+    "065-i_cups": {
+      "0.8": 7,
+      "1.0": 7,
+      "1.2": 7
+    },
+    "065-j_cups": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 5
+    },
+    "070-a_colored_wood_blocks": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "070-b_colored_wood_blocks": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "071_nine_hole_peg_test": {
+      "0.8": 6,
+      "1.0": 5,
+      "1.2": 6
+    },
+    "072-a_toy_airplane": {
+      "0.8": 5,
+      "1.0": 5,
+      "1.2": 4
+    },
+    "072-b_toy_airplane": {
+      "0.8": 2,
+      "1.0": 2,
+      "1.2": 2
+    },
+    "072-c_toy_airplane": {
+      "0.8": 7,
+      "1.0": 7,
+      "1.2": 5
+    },
+    "072-d_toy_airplane": {
+      "0.8": 6,
+      "1.0": 7,
+      "1.2": 6
+    },
+    "072-e_toy_airplane": {
+      "0.8": 4,
+      "1.0": 3,
+      "1.2": 5
+    },
+    "073-a_lego_duplo": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "073-b_lego_duplo": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "073-c_lego_duplo": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "073-d_lego_duplo": {
+      "0.8": 6,
+      "1.0": 5,
+      "1.2": 6
+    },
+    "073-e_lego_duplo": {
+      "0.8": 4,
+      "1.0": 4,
+      "1.2": 4
+    },
+    "073-f_lego_duplo": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 6
+    },
+    "073-g_lego_duplo": {
+      "0.8": 3,
+      "1.0": 3,
+      "1.2": 3
+    },
+    "077_rubiks_cube": {
+      "0.8": 6,
+      "1.0": 6,
+      "1.2": 6
+    }
+  },
+  "sources": [
+    {
+      "title": "See to Reach, Feel to Grasp: Learning A Blind Grasp Reflex for Anthropomorphic Robotic Hands",
+      "identifier": "arXiv:2609.31323v1",
+      "url": "https://arxiv.org/abs/2609.31323",
+      "source_file": "downloads/papers/2609.31323v1.pdf",
+      "sha256": "87d802ff1e95e39a6b589eb04e0ffd4139f69c2cf9e75671491744164830dbd5",
+      "location": "IV-A: Experimental Setup, Simulation and training; Table I settled reference height",
+      "finding": "Specifies object pose domain randomization, but does not fully specify reset pose distribution, stable-pose library, or roll/pitch ranges."
+    },
+    {
+      "title": "UniDexGrasp++: Improving Dexterous Grasping Policy Learning via Geometry-Aware Curriculum and Iterative Generalist-Specialist Learning",
+      "identifier": "ICCV 2023; arXiv:2304.00464",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Wan_UniDexGrasp_Improving_Dexterous_Grasping_Policy_Learning_via_Geometry-Aware_Curriculum_and_ICCV_2023_paper.html",
+      "source_file": "runs/multistable_pose_paper_sources_20261029/unidexgrasp_pp.pdf",
+      "sha256": "a0dd0a77075a13cbaf84a20d314bc154f5d80e19ae18bec5c934a0e872891d3c",
+      "location": "Section 3: Problem Formulation; official reset code lines 830-845 and 875-878",
+      "finding": "Paper constructs poses by falling onto a table. Author code samples a per-object/per-scale record of object_euler_xy, then independently draws yaw in [-3.14,3.14]. The records are not demonstrated to be deduplicated support modes.",
+      "author_code": {
+        "url": "https://api.github.com/repos/PKU-EPIC/UniDexGrasp2/contents/dexgrasp/tasks/shadow_hand_grasp.py?ref=6c9e710b04769bf5d9765e3233820101cb3d718f",
+        "commit": "6c9e710b04769bf5d9765e3233820101cb3d718f",
+        "blob": "fc518cdbafbf18e4a002c964e5b080d1fe8a0b17",
+        "sha256": "f13c4236d9e82c5eb60b5ed4de443a22a0884736dcf01ea67854bb82fc0043ab",
+        "same_as_tree_download": true
+      },
+      "code_url": "https://github.com/PKU-EPIC/UniDexGrasp2/blob/6c9e710b04769bf5d9765e3233820101cb3d718f/dexgrasp/tasks/shadow_hand_grasp.py#L830",
+      "implementation_difference": "Author reset writes root velocity to zero. Boya will retain its existing physical settling acceptance and will not zero measured velocity to pass the test."
+    },
+    {
+      "title": "UniDexGrasp: Universal Robotic Dexterous Grasping via Learning Diverse Proposal Generation and Goal-Conditioned Policy",
+      "identifier": "CVPR 2023; arXiv:2303.00938",
+      "url": "https://arxiv.org/abs/2303.00938",
+      "source_file": "runs/multistable_pose_paper_sources_20261029/unidexgrasp.pdf",
+      "sha256": "29cf96b2743c418c533c57104b11361dc025cd87fd4f721a7a696b5155c365cd",
+      "location": "Supplement: Grasp Generation",
+      "finding": "Randomly rotates an object, lets it fall onto a plane, then constructs and saves grasp data. This passage concerns grasp dataset generation, not proof that every policy episode repeats free fall."
+    },
+    {
+      "title": "Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics",
+      "identifier": "RSS 2017; arXiv:1703.09312",
+      "url": "https://arxiv.org/abs/1703.09312",
+      "source_file": "runs/multistable_pose_paper_sources_20261029/dexnet2.pdf",
+      "sha256": "d61ceb68e54cf8496eed5c8bb76b783b59774d8a4e5ee914ff8db60f1f85f1a3",
+      "location": "Figure 2; Figure 3; Table I; dataset generation Objects subsection",
+      "finding": "Computes stable poses and samples planar placement on the table for synthetic data. It studies a parallel-jaw gripper, so only its object initialization idea is relevant here."
+    }
+  ],
+  "limitations": [
+    "Seven proposals per variant are an initial survey, not an exhaustive support-mode enumeration.",
+    "Candidate direction clustering uses a 10 degree threshold and ignores world yaw and quaternion sign. It does not remove geometric symmetries or identify actual graspability.",
+    "Curved or spherical objects may have continuous or geometry-equivalent resting orientations; multiple direction clusters are not a count of distinct flat support faces.",
+    "Nominal properties only. Preparation minimum 4s and maximum 12s differ from production minimum 0.2s / maximum 5s. The strict 2s / 0.5mm / 0.5deg window and 0.5ms physics step are unchanged.",
+    "All candidates require production-time-limit validation with randomized yaw, mass and other existing domain parameters, plus natural rest checks, before admission.",
+    "The candidate catalog is deliberately marked production_compatible=false and cannot be loaded by the current training loader.",
+    "Zero learning success is not established to be caused solely by initial support pose."
+  ],
+  "current_training": {
+    "run": "runs/warp_teacher_lift_reward_no_disturbance_resume_gpu0_20261029_v2",
+    "pid": 1258878,
+    "stage_at_record": "settling_reset",
+    "progress_at_record": {
+      "iterations": 774,
+      "transitions": 101539840,
+      "episodes": 843786,
+      "successful_episodes": 175809,
+      "failed_episodes": 667977,
+      "fallen_episodes": 1993,
+      "unreachable_episodes": 0
+    },
+    "spawn_orientation": "verified_support_pose_v1",
+    "production_code_changed": false,
+    "new_training_launched": false,
+    "runtime_source_manifest_checked_files": 52,
+    "runtime_source_manifest_changed_files": []
+  }
+}
