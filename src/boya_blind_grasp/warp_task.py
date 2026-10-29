@@ -17,6 +17,7 @@ from .episode_failure import FailureEnd, FailureRegion
 from .episode_failure_device import hand_object_contacts, object_floor_contacts
 from .robot import HOME
 from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
+from .support_poses import reset_pose_attempts
 from .task import BODY_FIELDS, GEOM_FIELDS, PaperTaskEnv
 from .tensor_math import (
     bound_norm,
@@ -162,6 +163,18 @@ class WarpTask:
         self.support_quaternions = (
             None if bank.support_quaternions is None else self.tensor(bank.support_quaternions)
         )
+        self.support_pose_counts = (
+            self.tensor(bank.support_pose_counts, dtype=torch.long)
+            if bank.support_pose_counts is not None else None
+        )
+        self.support_pose_index = (
+            torch.zeros(worlds, dtype=torch.long, device=self.device)
+            if self.support_pose_counts is not None else None
+        )
+        self.support_pose_rejections = (
+            torch.zeros(worlds, dtype=torch.long, device=self.device)
+            if self.support_pose_counts is not None else None
+        )
         support_vertices = (bank.proxies.support_vertices if bank.proxies
                             else [v.vertices for v in bank.variants])
         vertex_count = max(len(v) for v in support_vertices)
@@ -302,8 +315,39 @@ class WarpTask:
         condition = mask.reshape((self.worlds,) + (1,) * (destination.ndim - 1))
         destination.copy_(torch.where(condition, values, destination))
 
+    def _place_reset_object(self, mask, choices, xy, euler, support_pose):
+        if self.support_pose_counts is not None:
+            counts = self.support_pose_counts[choices]
+            if support_pose is None:
+                indices = (self.uniform((self.worlds,)) * counts).long()
+            else:
+                indices = torch.as_tensor(
+                    support_pose, device=self.device).long().expand(self.worlds)
+                if bool((mask & ((indices < 0) | (indices >= counts))).any()):
+                    raise ValueError("Support pose index outside this variant's pool")
+                indices = torch.where(mask, indices, 0)
+            self.support_pose_index.copy_(torch.where(mask, indices, self.support_pose_index))
+            quat = yaw_support_quat(euler[:, 2], self.support_quaternions[choices, indices])
+        else:
+            quat = (
+                euler_xyz_quat(euler) if self.support_quaternions is None
+                else yaw_support_quat(euler[:, 2], self.support_quaternions[choices])
+            )
+        rotation = quat_to_matrix(quat)
+        vertex_z = (self.vertices[choices] * rotation[:, None, 2, :]).sum(-1)
+        bottom = vertex_z.masked_fill(~self.vertex_valid[choices], torch.inf).min(-1).values
+        table = self.reference.model.geom("table").id
+        table_top = (
+            self.reference.model.geom_pos[table, 2] + self.reference.model.geom_size[table, 2]
+        )
+        position = torch.cat((xy, (table_top - bottom + spawn_clearance(self.task))[:, None]), -1)
+        address = self.index.object_qpos
+        self.qpos[:, address : address + 7] = torch.where(
+            mask[:, None], torch.cat((position, quat), -1), self.qpos[:, address : address + 7]
+        )
+
     @torch.no_grad()
-    def reset(self, mask=None, *, randomize=True, variant=None):
+    def reset(self, mask=None, *, randomize=True, variant=None, support_pose=None):
         mask = (
             torch.ones(self.worlds, dtype=torch.bool, device=self.device)
             if mask is None
@@ -313,8 +357,10 @@ class WarpTask:
             raise ValueError("Reset mask must have one entry per world")
         if not bool(mask.any()):
             return self.observations()
-        if (self._prepared_reset is not None and variant is None and randomize
-                and not self.evaluation):
+        if support_pose is not None and self.support_pose_counts is None:
+            raise ValueError("Explicit support pose requires the multi-pose mode")
+        if (self._prepared_reset is not None and variant is None and support_pose is None
+                and randomize and not self.evaluation):
             return self._prepared_reset.run(mask)
         self.last_reset_profile = None
         if self.reset_ready is not None:
@@ -410,21 +456,10 @@ class WarpTask:
             euler[:, 2] = (self.uniform((self.worlds,)) * 2 - 1) * self.randomization[
                 "object_yaw_halfwidth"
             ]
-        quat = (
-            euler_xyz_quat(euler) if self.support_quaternions is None
-            else yaw_support_quat(euler[:, 2], self.support_quaternions[choices])
-        )
-        rotation = quat_to_matrix(quat)
-        vertex_z = (self.vertices[choices] * rotation[:, None, 2, :]).sum(-1)
-        bottom = vertex_z.masked_fill(~self.vertex_valid[choices], torch.inf).min(-1).values
+        self._place_reset_object(mask, choices, xy, euler, support_pose)
         table = self.reference.model.geom("table").id
         table_top = (
             self.reference.model.geom_pos[table, 2] + self.reference.model.geom_size[table, 2]
-        )
-        position = torch.cat((xy, (table_top - bottom + spawn_clearance(self.task))[:, None]), -1)
-        address = self.index.object_qpos
-        self.qpos[:, address : address + 7] = torch.where(
-            mask[:, None], torch.cat((position, quat), -1), self.qpos[:, address : address + 7]
         )
         self.physics.mw.forward(self.physics.model, d)
         settings = Settling.from_task(self.task)
@@ -434,7 +469,52 @@ class WarpTask:
                 for _ in range(round(settings.minimum / self.task["physics_dt"])):
                     self.physics.step()
             else:
-                self._settle_reset(mask, preserved, table, table_top, settings)
+                remaining = mask.clone()
+                profiles = []
+                attempts = reset_pose_attempts(self.task, support_pose)
+                if self.support_pose_rejections is not None:
+                    self.support_pose_rejections.masked_fill_(mask, 0)
+                for attempt in range(attempts):
+                    if attempt:
+                        # Retry only a rejected initial orientation. Object,
+                        # location, mass, gains and speed multipliers are retained.
+                        self.physics.mw.reset_data(self.physics.model, d, wp.from_torch(remaining))
+                        self.qpos.copy_(torch.where(
+                            remaining[:, None], self.initial_qpos, self.qpos))
+                        self.ctrl.copy_(torch.where(
+                            remaining[:, None], self.initial_ctrl, self.ctrl))
+                        if randomized:
+                            euler[:, 2] = ((self.uniform((self.worlds,)) * 2 - 1)
+                                           * self.randomization["object_yaw_halfwidth"])
+                        self._place_reset_object(remaining, choices, xy, euler, None)
+                        self.physics.mw.forward(self.physics.model, d)
+                    try:
+                        self._settle_reset(remaining, preserved, table, table_top, settings)
+                    except ResetNotSettledError as error:
+                        rejected = remaining & ~self.reset_ready
+                        if self.support_pose_rejections is not None:
+                            self.support_pose_rejections.add_(rejected.long())
+                        profiles.append({**(self.last_reset_profile or {}),
+                                         "rejected_worlds": int(rejected.sum()),
+                                         "first_failures": (error.failures or [])[:8]})
+                        remaining = rejected
+                        if attempt + 1 == attempts:
+                            raise
+                    else:
+                        profiles.append({**(self.last_reset_profile or {}), "rejected_worlds": 0})
+                        break
+                if self.support_pose_counts is not None:
+                    self.last_reset_profile = {
+                        **(self.last_reset_profile or {}),
+                        "support_pose_mode": self.task["spawn_orientation"],
+                        "pose_attempt_rounds": len(profiles),
+                        "pose_rejected_proposals": int(self.support_pose_rejections[mask].sum()),
+                        "pose_attempt_profiles": profiles,
+                        "capture_wall_seconds": sum(row.get("capture_wall_seconds", 0.)
+                                                    for row in profiles),
+                        "settling_wall_seconds": sum(row.get("settling_wall_seconds", 0.)
+                                                     for row in profiles),
+                    }
             completed = True
         finally:
             # Even a failed partial reset must preserve the other episodes.

@@ -38,7 +38,7 @@ from .robot import (
     repository_root,
 )
 from .settling import ResetNotSettledError, Settling, spawn_clearance, within_pose_window
-from .support_poses import load_support_poses, spawn_orientation
+from .support_poses import load_support_poses, reset_pose_attempts, spawn_orientation
 from .surfaces import InnerSurfaces, coverage_contact_mode
 
 
@@ -294,6 +294,10 @@ class ObjectBank:
         self.support_quaternions, support_metadata = load_support_poses(
             self.config["task"], self.variants, self.proxies.digest if self.proxies else None
         )
+        self.support_pose_counts = (
+            np.asarray(support_metadata["support_pose_counts"], dtype=int)
+            if support_metadata and "support_pose_counts" in support_metadata else None
+        )
         contact_mode = coverage_contact_mode(self.config["task"])
         reach_metadata = arm_reach_metadata(self.config["task"])
         failure_metadata = FailureEnd.from_task(self.config["task"]).metadata()
@@ -419,7 +423,7 @@ class PaperTaskEnv:
         self.base_gain = self.model.actuator_gainprm.copy()
         self.base_bias = self.model.actuator_biasprm.copy()
         self.finger_drive = FingerDrive.from_config(self.config)
-        self.reset()
+        self.reset(support_pose=0) if bank.support_pose_counts is not None else self.reset()
         self.surfaces = InnerSurfaces(
             self.model,
             self.data,
@@ -434,8 +438,51 @@ class PaperTaskEnv:
     def policy_dt(self):
         return self.task["physics_dt"] * self.task["policy_steps"]
 
-    def reset(self, *, seed=None, variant=None, randomize=True):
+    def _settle_initial_object(self, item, address, table_top, settings):
+        table = self.model.geom("table").id
+        dt = self.task["physics_dt"]
+        minimum = round(settings.minimum / dt)
+        maximum = round(settings.maximum / dt)
+        required = max(1, int(np.ceil(settings.hold / dt)))
+        consecutive = 0
+        pose_reference = self.data.qpos[address:address + 7].copy()
+        self.settling_steps = 0
+        for step in range(maximum):
+            mujoco.mj_step(self.model, self.data)
+            self.settling_steps = step + 1
+            if settings.mode == "fixed":
+                continue
+            velocity = self.data.qvel[self.index.object_dof:self.index.object_dof + 6]
+            linear, angular = np.linalg.norm(velocity[:3]), np.linalg.norm(velocity[3:])
+            position = self.data.qpos[address:address + 3]
+            on_table = (
+                position[2] >= table_top
+                and np.all(abs(position[:2] - self.model.geom_pos[table, :2])
+                           <= self.model.geom_size[table, :2])
+            )
+            if settings.mode == "pose_window_v1":
+                stable = bool(within_pose_window(
+                    self.data.qpos[address:address + 7], pose_reference, settings
+                ))
+                if not stable or not on_table:
+                    pose_reference[:] = self.data.qpos[address:address + 7]
+            else:
+                stable = linear <= settings.linear_speed and angular <= settings.angular_speed
+            consecutive = consecutive + 1 if stable and on_table else 0
+            if self.settling_steps >= minimum and consecutive >= required:
+                break
+        else:
+            if settings.mode != "fixed":
+                raise ResetNotSettledError(
+                    f"Object did not settle: {item.object_id} scale={item.scale}, "
+                    f"linear={linear:.6g} m/s, angular={angular:.6g} rad/s, "
+                    f"wait={settings.maximum:g} s"
+                )
+
+    def reset(self, *, seed=None, variant=None, randomize=True, support_pose=None):
         self.reset_ready = False
+        if support_pose is not None and self.bank.support_pose_counts is None:
+            raise ValueError("Explicit support pose requires the multi-pose mode")
         if seed is not None:
             self.rng = np.random.default_rng(seed)
         self.variant_index = (
@@ -488,65 +535,53 @@ class PaperTaskEnv:
         if randomized:
             euler[:2] = self.rng.uniform(-1, 1, 2) * self.randomization["roll_pitch_halfwidth"]
             euler[2] = self.rng.uniform(-1, 1) * self.randomization["object_yaw_halfwidth"]
-        quat, rotation = np.empty(4), np.empty(9)
-        if self.bank.support_quaternions is None:
-            mujoco.mju_euler2Quat(quat, euler, "xyz")
-        else:
-            yaw = np.array([np.cos(euler[2] / 2), 0., 0., np.sin(euler[2] / 2)])
-            mujoco.mju_mulQuat(quat, yaw, self.bank.support_quaternions[self.variant_index])
-        mujoco.mju_quat2Mat(rotation, quat)
+        settings = Settling.from_task(self.task)
+        initial_qpos, initial_ctrl = self.data.qpos.copy(), self.data.ctrl.copy()
+        self.support_pose_index = -1
+        self.support_pose_rejections = 0
+        attempts = reset_pose_attempts(self.task, support_pose)
         table = self.model.geom("table").id
         table_top = self.model.geom_pos[table, 2] + self.model.geom_size[table, 2]
+        address = self.index.object_qpos
         support_vertices = (self.bank.proxies.support_vertices[self.variant_index]
                             if self.bank.proxies else item.vertices)
-        bottom = float(np.min((support_vertices @ rotation.reshape(3, 3).T)[:, 2]))
-        address = self.index.object_qpos
-        self.data.qpos[address : address + 3] = [
-            *xy, table_top - bottom + spawn_clearance(self.task)
-        ]
-        self.data.qpos[address + 3 : address + 7] = quat
-        mujoco.mj_forward(self.model, self.data)
-        # Accept a physically settled state, then establish the episode's estimate
-        # and clock. Never zero measured velocity to make this check pass.
-        settings = Settling.from_task(self.task)
-        dt = self.task["physics_dt"]
-        minimum = round(settings.minimum / dt)
-        maximum = round(settings.maximum / dt)
-        required = max(1, int(np.ceil(settings.hold / dt)))
-        consecutive = 0
-        pose_reference = self.data.qpos[address:address + 7].copy()
-        self.settling_steps = 0
-        for step in range(maximum):
-            mujoco.mj_step(self.model, self.data)
-            self.settling_steps = step + 1
-            if settings.mode == "fixed":
-                continue
-            velocity = self.data.qvel[self.index.object_dof:self.index.object_dof + 6]
-            linear, angular = np.linalg.norm(velocity[:3]), np.linalg.norm(velocity[3:])
-            position = self.data.qpos[address:address + 3]
-            on_table = (
-                position[2] >= table_top
-                and np.all(abs(position[:2] - self.model.geom_pos[table, :2])
-                           <= self.model.geom_size[table, :2])
-            )
-            if settings.mode == "pose_window_v1":
-                stable = bool(within_pose_window(
-                    self.data.qpos[address:address + 7], pose_reference, settings
-                ))
-                if not stable or not on_table:
-                    pose_reference[:] = self.data.qpos[address:address + 7]
+        for attempt in range(attempts):
+            if attempt:
+                # A rejected initialization starts a fresh proposal of the same
+                # object/domain parameters. Never clip an accepted physical state.
+                mujoco.mj_resetData(self.model, self.data)
+                self.data.qpos[:] = initial_qpos
+                self.data.ctrl[:] = initial_ctrl
+                if randomized:
+                    euler[2] = self.rng.uniform(-1, 1) * self.randomization[
+                        "object_yaw_halfwidth"]
+            quat, rotation = np.empty(4), np.empty(9)
+            if self.bank.support_quaternions is None:
+                mujoco.mju_euler2Quat(quat, euler, "xyz")
             else:
-                stable = linear <= settings.linear_speed and angular <= settings.angular_speed
-            consecutive = consecutive + 1 if stable and on_table else 0
-            if self.settling_steps >= minimum and consecutive >= required:
+                template = self.bank.support_quaternions[self.variant_index]
+                if self.bank.support_pose_counts is not None:
+                    count = self.bank.support_pose_counts[self.variant_index]
+                    index = int(self.rng.integers(count)) if support_pose is None else support_pose
+                    if type(index) is not int or not 0 <= index < count:
+                        raise ValueError("Support pose index outside this variant's pool")
+                    self.support_pose_index = index
+                    template = template[index]
+                yaw = np.array([np.cos(euler[2] / 2), 0., 0., np.sin(euler[2] / 2)])
+                mujoco.mju_mulQuat(quat, yaw, template)
+            mujoco.mju_quat2Mat(rotation, quat)
+            bottom = float(np.min((support_vertices @ rotation.reshape(3, 3).T)[:, 2]))
+            self.data.qpos[address:address + 7] = [
+                *xy, table_top - bottom + spawn_clearance(self.task), *quat]
+            mujoco.mj_forward(self.model, self.data)
+            try:
+                self._settle_initial_object(item, address, table_top, settings)
+            except ResetNotSettledError:
+                self.support_pose_rejections += 1
+                if attempt + 1 == attempts:
+                    raise
+            else:
                 break
-        else:
-            if settings.mode != "fixed":
-                raise ResetNotSettledError(
-                    f"Object did not settle: {item.object_id} scale={item.scale}, "
-                    f"linear={linear:.6g} m/s, angular={angular:.6g} rad/s, "
-                    f"wait={settings.maximum:g} s"
-                )
         mujoco.mj_forward(self.model, self.data)
         self.data.time = 0
         self.elapsed = self.hold_time = 0.0

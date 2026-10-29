@@ -19,7 +19,7 @@
 </div>
 <div class="section-head"><div><h2>训练曲线</h2><div class="small">每次更新写入 · 页面每 5 秒刷新 · 鼠标移到曲线上查看原始值</div></div><div class="controls"><label>横轴 <select id="xaxis"><option value="transitions">环境交互</option><option value="iterations">PPO 更新</option><option value="wall_seconds">运行时间</option></select></label><label>显示 <select id="smooth"><option value="1">原始值</option><option value="5">5 点均值</option><option value="15">15 点均值</option></select></label></div></div>
 <div class="grid">
-<section class="panel"><h2>平均单步奖励</h2><div class="small">所有并行环境与采样步的均值；不等于整回合回报</div><div class="plot" data-chart="reward"><canvas></canvas><div class="tooltip"></div></div></section>
+<section class="panel"><div class="chart-title"><h2>奖励与完整回合回报</h2><select id="reward-metric"><option value="episode_return_mean">完整回合总回报</option><option value="coverage">完整回合覆盖回报</option><option value="height">完整回合抬升回报</option><option value="hold">完整回合保持回报</option><option value="rollout_reward_mean">采样窗口平均单步奖励</option></select></div><div class="small">完整回合按实际结束回合统计，无回合时留空；采样窗口仅2.688秒，会随回合阶段波动</div><div class="plot" data-chart="reward"><canvas></canvas><div class="tooltip"></div></div></section>
 <section class="panel"><h2>训练回合成功率</h2><div class="small">按本次更新完成的回合计数；无完整回合时留空</div><div class="plot" data-chart="success"><canvas></canvas><div class="tooltip"></div></div></section>
 <section class="panel"><div class="chart-title"><h2>抓取过程</h2><select id="task-metric"><option value="height_mean_m">平均计奖抬升 / mm</option><option value="coverage_mean">平均有效覆盖权重</option><option value="hold_fraction">目标范围内占比 / %</option></select></div><div class="small">整批训练轨迹，保留失败和未接触的环境</div><div class="plot" data-chart="task"><canvas></canvas><div class="tooltip"></div></div></section>
 <section class="panel"><div class="chart-title"><h2>PPO 学习指标</h2><select id="loss-metric"><option value="value_loss">Value loss</option><option value="policy_loss">Policy loss</option><option value="approx_kl">Approx. KL</option><option value="entropy">策略熵</option><option value="gradient_norm">梯度范数</option></select></div><div class="small">用于检查学习变化；损失下降本身不代表学会抓取</div><div class="plot" data-chart="loss"><canvas></canvas><div class="tooltip"></div></div></section>
@@ -43,7 +43,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const duration=s=>s>=3600?`${num(s/3600,2)} 小时`:`${num(s/60,1)} 分钟`;
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,6500)}
 function value(point,kind){
-  if(kind==='reward')return point.rollout_reward_mean;
+  if(kind==='reward'){const key=$('reward-metric').value;return key==='episode_return_mean'||key==='rollout_reward_mean'?point[key]:point.episode_reward_components_mean?.[key]}
   if(kind==='success')return point.success_rate===null?null:100*point.success_rate;
   if(kind==='task'){const key=$('task-metric').value,v=point.boundary_diagnostics_mean[key];return v==null?null:v*(key==='height_mean_m'?1000:key==='hold_fraction'?100:1)}
   if(kind==='loss')return point[$('loss-metric').value];
@@ -133,9 +133,9 @@ function render(){
 async function refresh(){if(fetching)return;fetching=true;try{const response=await fetch('/api/status',{cache:'no-store'});if(!response.ok)throw Error(response.status);state=await response.json();render()}catch(error){$('connection').textContent='连接中断';$('connection').classList.add('error');$('banner').hidden=false;$('banner').textContent='读取失败，保留上一份数据：'+error.message}finally{fetching=false}}
 $('record').onclick=async()=>{const button=$('record');button.disabled=true;try{const response=await fetch('/api/record',{method:'POST',headers:{'X-Boya-Request':'record-video'}});const result=await response.json();if(!response.ok)throw Error(result.error||response.status);toast('录制请求已排队，将保存接下来的训练片段。');await refresh()}catch(error){toast(error.message);button.disabled=!state?.can_record}};
 $('refresh').onclick=refresh;
-for(const id of ['xaxis','smooth','task-metric','loss-metric','physics-metric'])$(id).onchange=updateCharts;
+for(const id of ['xaxis','smooth','reward-metric','task-metric','loss-metric','physics-metric'])$(id).onchange=updateCharts;
 $('filter').oninput=updateObjects;
-$('download').onclick=()=>{if(!state?.series.length){toast('尚无曲线可导出');return}const keys=['iterations','transitions','wall_seconds','rollout_reward_mean','success_rate','completed_episodes','policy_loss','value_loss','entropy','approx_kl','transitions_per_second'];const csv=[keys.join(','),...state.series.map(p=>keys.map(k=>p[k]??'').join(','))].join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=state.run+'_metrics.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('download').onclick=()=>{if(!state?.series.length){toast('尚无曲线可导出');return}const keys=['iterations','transitions','wall_seconds','rollout_reward_mean','episode_return_mean','episode_return_std','completed_episode_return_count','success_rate','completed_episodes','policy_loss','value_loss','entropy','approx_kl','transitions_per_second'];const csv=[keys.join(','),...state.series.map(p=>keys.map(k=>p[k]??'').join(','))].join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=state.run+'_metrics.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 window.addEventListener('resize',updateCharts);refresh();setInterval(refresh,5000);
 </script>
 </body></html>

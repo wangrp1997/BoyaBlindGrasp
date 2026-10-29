@@ -225,6 +225,32 @@ def main():
         write_json(args.output / "teacher_initialization.json", trainer.initialization)
         write_json(args.output / "initial_reset_profile.json",
                    env.last_reset_profile or {"implementation": "fixed"})
+        if env.support_pose_index is not None:
+            # Read-only evidence of actual online draws and a fresh optimizer.
+            width = env.support_quaternions.shape[1]
+            draws = torch.bincount(
+                env.variant_index * width + env.support_pose_index,
+                minlength=len(bank.variants) * width).reshape(len(bank.variants), width)
+            write_json(args.output / "initial_support_sampling.json", {
+                "spawn_orientation": bank.metadata["spawn_orientation"],
+                "worlds": env.worlds,
+                "variants_observed": int((draws.sum(-1) > 0).sum()),
+                "pose_pairs_observed": int((draws > 0).sum()),
+                "sample_reuse": False,
+                "retry_rejections": int(env.support_pose_rejections.sum()),
+                "draws": [{"object_id": v.object_id, "scale": v.scale,
+                           "pose_counts": counts[:int(bank.support_pose_counts[i])]}
+                          for i, (v, counts) in enumerate(zip(
+                              bank.variants, draws.cpu().tolist(), strict=True))],
+            })
+            torch.save({"variants": env.variant_index.cpu(),
+                        "pose_indices": env.support_pose_index.cpu(),
+                        "object_pose": env.qpos[:, env.index.object_qpos:
+                                                env.index.object_qpos + 7].cpu(),
+                        "mass_multiplier": env.mass_multiplier.cpu()},
+                       args.output / "initial_support_sampling.pt")
+            if not args.resume:
+                trainer.save(args.output / "initial_teacher.pt")
         if args.monitor_video:
             from boya_blind_grasp.training_capture import ContactMonitor, TrainingRecorder
 
@@ -293,6 +319,11 @@ def main():
                                            device=env.device, dtype=torch.long))
             write_json(args.output / "per_variant_training_outcomes.json", history_outcomes)
 
+        from boya_blind_grasp.reward_statistics import RewardStatistics
+
+        reward_statistics = RewardStatistics(env.worlds, env.device, env.task,
+                                             discard_initial_partial=bool(args.resume))
+
         def monitored_step(action):
             nonlocal step_count, last_action, before_step
             if args.capture_failure_snapshot:
@@ -311,6 +342,7 @@ def main():
                 contact_diagnostics.append(contact_monitor.sample())
             _, reward, terminated, truncated, info = result
             done = terminated | truncated
+            reward_statistics.observe(reward, info, env.physics_steps, done)
             variant_episodes.add_(
                 torch.bincount(env.variant_index[done], minlength=len(bank.variants))
             )
@@ -442,6 +474,7 @@ def main():
                     "session_wall_seconds": time.monotonic() - started,
                     "iteration_seconds": time.monotonic() - iteration_started,
                     "rollout_reward_mean": float(rollout["reward"].mean()),
+                    **reward_statistics.drain(),
                     "boundary_diagnostics_mean": dict(
                         zip(diagnostic_names, sampled.mean(0).tolist())
                     ),

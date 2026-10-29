@@ -84,8 +84,6 @@ class CompactReset:
                 raise RuntimeError("Compact reset contact capacity exceeded")
             if bool((wp.to_torch(physics.data.nefc) > physics.data.njmax).any()):
                 raise RuntimeError("Compact reset constraint capacity exceeded")
-            for name, destination in accepted_state.items():
-                destination[selected] = self.accepted[name][:count]
         except ResetNotSettledError as error:
             failures = [{**item, "world": int(selected[item["world"]])}
                         for item in error.failures]
@@ -93,6 +91,10 @@ class CompactReset:
                 f"{len(failures)} objects did not settle within {self.graph.settings.maximum:g}s; "
                 f"first failures: {failures[:8]}", failures=failures) from error
         finally:
+            # The graph preserves accepted snapshots even when another world
+            # fails; retries must retain those accepted states as well.
+            for name, destination in accepted_state.items():
+                destination[selected] = self.accepted[name][:count]
             env.reset_ready[selected] = batch.reset_ready[:count]
             env.settling_steps[selected] = batch.settling_steps[:count]
             env.last_reset_profile = {

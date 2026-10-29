@@ -56,6 +56,8 @@ def curve_points(records):
         point = {key: finite(row.get(key)) for key in (
             "iterations", "transitions", "wall_seconds", "rollout_reward_mean", "policy_loss",
             "value_loss", "entropy", "approx_kl", "gradient_norm", "episodes",
+            "episode_return_mean", "episode_return_std", "episode_return_min",
+            "episode_return_max", "completed_episode_return_count",
         )}
         point.update(
             success_rate=successes / episodes if episodes > 0 else None,
@@ -68,7 +70,8 @@ def curve_points(records):
             ),
         )
         for group in ("boundary_diagnostics_mean", "boundary_diagnostics_max",
-                      "contact_depth_max_mm", "substep_diagnostics_max"):
+                      "contact_depth_max_mm", "substep_diagnostics_max",
+                      "episode_reward_components_mean", "rollout_reward_components_mean"):
             point[group] = {key: finite(value) for key, value in row.get(group, {}).items()}
         points.append(point)
         previous = row

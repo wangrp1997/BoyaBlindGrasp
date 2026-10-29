@@ -18,6 +18,7 @@ INTEGRATION_FIELDS = (
     "xfrc_applied", "eq_active", "mocap_pos", "mocap_quat",
 )
 RESET_FIELDS = (
+    "support_pose_index", "support_pose_rejections",
     "elapsed", "hold_time", "physics_steps", "hold_steps", "wrist_violation", "attempts",
     "phase", "engaged", "success", "variant_index", "mass_multiplier", "gain_multiplier",
     "speed_multiplier", "history_q", "history_error", "home_rotation", "reach_position",
@@ -50,7 +51,8 @@ class PreparedReset:
         source.generator.manual_seed(seed)
         source.reset()
         source._check_state_and_capacity()
-        # Failed strict settling raises instead of dropping/resampling a sample.
+        # Only the explicit pose-pool mode can retry orientations of the same draw.
+        # Exhausted retries raise; no object or domain-parameter draw is discarded.
         if source.reset_ready is not None and not bool(source.reset_ready.all()):
             raise RuntimeError("Prepared reset contains an unaccepted initial state")
         env.prepared_reset_cursor.zero_()

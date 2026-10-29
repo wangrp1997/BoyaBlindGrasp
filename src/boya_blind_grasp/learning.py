@@ -108,6 +108,10 @@ class Progress:
 
 class TeacherPPO:
     def __init__(self, env, *, allow_no_prior=False, seed=0, finger_drive_pilot_updates=0):
+        if (env.config.get("task", {}).get("spawn_orientation")
+                == "verified_support_pose_pool_v1"
+                and not env.bank.metadata.get("support_pose_production_compatible")):
+            raise ValueError("Support pose pool is diagnostic only; production validation required")
         drive = FingerDrive.from_config(env.config)
         if type(finger_drive_pilot_updates) is not int or not 0 <= finger_drive_pilot_updates <= 4:
             raise ValueError("Finger drive pilot permits at most four updates")
@@ -564,6 +568,10 @@ def load_checkpoint(path, env, *, require_same_assets=True):
     current_pose = env.bank.metadata.get("spawn_orientation", "mesh_frame")
     if previous_pose != current_pose:
         raise ValueError("Checkpoint object spawn orientation differs from current task")
+    if current_pose == "verified_support_pose_pool_v1":
+        for key in ("support_pose_sampling", "support_pose_max_attempts"):
+            if checkpoint["assets"].get(key) != env.bank.metadata.get(key):
+                raise ValueError("Checkpoint support pose sampling/retry policy differs")
     if (require_same_assets and current_pose != "mesh_frame"
             and checkpoint["assets"].get("support_pose_catalog_sha256")
             != env.bank.metadata.get("support_pose_catalog_sha256")):
