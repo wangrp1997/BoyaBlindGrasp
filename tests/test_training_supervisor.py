@@ -1,5 +1,8 @@
 import importlib.util
+import subprocess
 from pathlib import Path
+
+import pytest
 
 spec = importlib.util.spec_from_file_location(
     'supervise_teachers', Path(__file__).parents[1] / 'scripts/supervise_teachers.py')
@@ -70,3 +73,53 @@ def test_oom_recovery_respects_total_attempt_budget(tmp_path, monkeypatch):
     monkeypatch.setattr(supervisor, 'alive', lambda _: False)
     supervisor.tick(cfg, [dict(index=0, free_mib=90 * 1024)])
     assert job['state'] == 'error'
+
+
+@pytest.mark.parametrize('error', [
+    subprocess.TimeoutExpired(['nvidia-smi'], 15),
+    subprocess.CalledProcessError(1, ['nvidia-smi']),
+    OSError('temporary GPU query failure'),
+    ValueError('invalid transient query response'),
+])
+def test_transient_gpu_query_failure_preserves_jobs_and_skips_admission(monkeypatch, error):
+    job = dict(name='teacher', state='running', pid=42)
+    cfg = dict(jobs=[job], gpu_snapshot=[dict(index=1, free_mib=90000)])
+    calls = []
+
+    def unavailable():
+        raise error
+
+    monkeypatch.setattr(supervisor, 'gpu_rows', unavailable)
+    monkeypatch.setattr(supervisor, 'tick', lambda *args: calls.append(args))
+    supervisor.poll(cfg)
+    assert not calls  # Never launch from stale telemetry.
+    assert job == dict(name='teacher', state='running', pid=42)
+    assert cfg['gpu_query_status'] == 'unavailable'
+    assert cfg['gpu_query_failures_total'] == 1
+    supervisor.poll(cfg)
+    assert cfg['gpu_query_failures_total'] == 2
+
+
+def test_recovered_query_limits_admission_to_explicit_gpu_and_keeps_full_snapshot(monkeypatch):
+    rows = [dict(index=0, free_mib=50000), dict(index=1, free_mib=90000)]
+    cfg = dict(jobs=[], allowed_gpu_indices=[0], gpu_query_status='unavailable',
+               gpu_query_failures_total=3)
+    calls = []
+    monkeypatch.setattr(supervisor, 'gpu_rows', lambda: rows)
+    monkeypatch.setattr(supervisor, 'tick', lambda cfg, selected: calls.append(selected))
+    supervisor.poll(cfg)
+    assert calls == [[rows[0]]]
+    assert cfg['gpu_snapshot'] == rows
+    assert cfg['gpu_query_status'] == 'ok'
+    assert cfg['gpu_query_failures_total'] == 3
+
+
+def test_query_resilience_does_not_hide_source_or_training_errors(monkeypatch):
+    monkeypatch.setattr(supervisor, 'gpu_rows', lambda: [])
+
+    def source_changed(*args):
+        raise RuntimeError('Supervised source changed')
+
+    monkeypatch.setattr(supervisor, 'tick', source_changed)
+    with pytest.raises(RuntimeError, match='Supervised source changed'):
+        supervisor.poll(dict(jobs=[]))

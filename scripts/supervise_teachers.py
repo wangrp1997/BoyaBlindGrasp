@@ -168,6 +168,25 @@ def tick(cfg, gpus):
         break
 
 
+def poll(cfg):
+    """Skip admission on unavailable GPU telemetry; keep existing jobs supervised."""
+    try:
+        rows = gpu_rows()
+    except (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError, ValueError) as error:
+        cfg.update(
+            updated_local=now(), gpu_query_status='unavailable',
+            gpu_query_last_error=repr(error), gpu_query_last_error_local=now(),
+            gpu_query_failures_total=cfg.get('gpu_query_failures_total', 0) + 1,
+        )
+        print(json.dumps({'event': 'gpu_query_unavailable',
+                          'error': repr(error), 'local': now()}), flush=True)
+        return
+    allowed = cfg.get('allowed_gpu_indices')
+    admitted = rows if allowed is None else [row for row in rows if row['index'] in allowed]
+    tick(cfg, admitted)
+    cfg.update(updated_local=now(), gpu_snapshot=rows, gpu_query_status='ok')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--state', type=Path, required=True)
@@ -176,9 +195,7 @@ def main():
     cfg['supervisor_pid'] = os.getpid()
     while True:
         try:
-            rows = gpu_rows()
-            tick(cfg, rows)
-            cfg.update(updated_local=now(), gpu_snapshot=rows)
+            poll(cfg)
         except Exception as error:
             cfg.update(supervisor_error=repr(error), error_local=now())
             write(args.state, cfg)
