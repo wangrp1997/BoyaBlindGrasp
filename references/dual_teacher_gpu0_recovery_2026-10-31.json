@@ -1,0 +1,171 @@
+{
+  "checked_local": "2026-10-31T10:40:22.089127+08:00",
+  "supervisor_pid": 549166,
+  "allowed_gpu_indices": [
+    0
+  ],
+  "source_commit": "a83822f4e0a29cd136c99095dad4f8e610a430fe",
+  "jobs": [
+    {
+      "name": "single_support_teacher",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_gpu0_20261031_v4_auto01",
+      "pid": 549169,
+      "dashboard_pid": 549170,
+      "port": 8766,
+      "physical_gpu": 0,
+      "source_checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_memory_fixed_20261029_v3/latest.pt",
+      "source_sha256": "a3b975b97a056362f75751a23f06f6a038bf746968f18cf124284c3fe61afc37",
+      "starting_update": 1614,
+      "verified_saved_update": 1616,
+      "verified_progress": {
+        "iterations": 1616,
+        "transitions": 211812352,
+        "episodes": 1757495,
+        "successful_episodes": 352624,
+        "failed_episodes": 1404871,
+        "fallen_episodes": 3222,
+        "unreachable_episodes": 0
+      },
+      "adam_steps_before": [
+        413184
+      ],
+      "adam_steps_after": [
+        413696
+      ],
+      "model_tensors_changed": 25,
+      "model_and_adam_finite": true,
+      "configuration_identical": true,
+      "history_prefix_preserved": true,
+      "source_archive_files": 57,
+      "source_mismatches": [],
+      "initial_strict_reset": {
+        "implementation": "prepared_reset_v1",
+        "selected_worlds": 4096,
+        "buffer_worlds": 4096,
+        "buffer_samples_consumed": 4096,
+        "buffer_remaining": 0,
+        "refills": 1,
+        "refill_profiles": [
+          {
+            "seed": 7361108121267848589,
+            "implementation": "cuda_graph_v1",
+            "capture_wall_seconds": 0.3031374260026496,
+            "settling_wall_seconds": 31.854136098001618,
+            "substeps_submitted": 7350,
+            "completion_check_interval": 10,
+            "acceptance_check_interval": 1
+          }
+        ],
+        "capture_wall_seconds": 0.3031374260026496,
+        "reset_wall_seconds": 33.8117344470229,
+        "acceptance_check_interval": 1,
+        "samples_reused": 0
+      },
+      "first_update_metrics": {
+        "iterations": 1615,
+        "transitions": 211681280,
+        "iteration_seconds": 37.69600289600203,
+        "policy_loss": 0.0017830145079642534,
+        "value_loss": 0.2659742534160614,
+        "gradient_norm": 3.7993295192718506,
+        "approx_kl": 0.011537419632077217
+      },
+      "first_update_wrist_overrun_deg": 0,
+      "dashboard_active": true,
+      "dashboard_history_rows": 1616,
+      "dashboard_invalid_metric_rows": 0,
+      "failure_file_exists": false,
+      "exact_trajectory_continuation": false
+    },
+    {
+      "name": "multistable_teacher",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_gpu0_20261031_v3_auto01",
+      "pid": 552316,
+      "dashboard_pid": 552317,
+      "port": 8767,
+      "physical_gpu": 0,
+      "source_checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_memory_fixed_20261029_v2/latest.pt",
+      "source_sha256": "b440c2e9925bdc98937527cd5e5d37e63f08762438d145c50fc79b9d997492b6",
+      "starting_update": 785,
+      "verified_saved_update": 786,
+      "verified_progress": {
+        "iterations": 786,
+        "transitions": 103022592,
+        "episodes": 853669,
+        "successful_episodes": 161963,
+        "failed_episodes": 691706,
+        "fallen_episodes": 3608,
+        "unreachable_episodes": 0
+      },
+      "adam_steps_before": [
+        200960
+      ],
+      "adam_steps_after": [
+        201216
+      ],
+      "model_tensors_changed": 25,
+      "model_and_adam_finite": true,
+      "configuration_identical": true,
+      "history_prefix_preserved": true,
+      "source_archive_files": 57,
+      "source_mismatches": [],
+      "initial_strict_reset": {
+        "implementation": "prepared_reset_v1",
+        "selected_worlds": 4096,
+        "buffer_worlds": 4096,
+        "buffer_samples_consumed": 4096,
+        "buffer_remaining": 0,
+        "refills": 1,
+        "refill_profiles": [
+          {
+            "seed": 7361108121267848589,
+            "implementation": "cuda_graph_v1",
+            "capture_wall_seconds": 0.46069996600272134,
+            "settling_wall_seconds": 64.27981124000507,
+            "substeps_submitted": 6940,
+            "completion_check_interval": 10,
+            "acceptance_check_interval": 1,
+            "support_pose_mode": "verified_support_pose_pool_v1",
+            "pose_attempt_rounds": 1,
+            "pose_rejected_proposals": 0,
+            "pose_attempt_profiles": [
+              {
+                "implementation": "cuda_graph_v1",
+                "capture_wall_seconds": 0.46069996600272134,
+                "settling_wall_seconds": 64.27981124000507,
+                "substeps_submitted": 6940,
+                "completion_check_interval": 10,
+                "acceptance_check_interval": 1,
+                "rejected_worlds": 0
+              }
+            ]
+          }
+        ],
+        "capture_wall_seconds": 0.46069996600272134,
+        "reset_wall_seconds": 66.76184476801427,
+        "acceptance_check_interval": 1,
+        "samples_reused": 0
+      },
+      "first_update_metrics": {
+        "iterations": 786,
+        "transitions": 103022592,
+        "iteration_seconds": 77.46378120299778,
+        "policy_loss": 0.0024794824421405792,
+        "value_loss": 0.3883199691772461,
+        "gradient_norm": 2.0603811740875244,
+        "approx_kl": 0.011685460805892944
+      },
+      "first_update_wrist_overrun_deg": 0,
+      "dashboard_active": true,
+      "dashboard_history_rows": 786,
+      "dashboard_invalid_metric_rows": 0,
+      "failure_file_exists": false,
+      "exact_trajectory_continuation": false
+    }
+  ],
+  "supervisor_tests": {
+    "passed": 11,
+    "log": "/home/wangrenpeng/BoyaBlindGrasp/runs/dual_teacher_gpu0_recovery_audit_20261031_v1/supervisor_tests.log"
+  },
+  "interpretation": "Both networks and complete Adam continued; fresh strictly settled episodes and zero RNN/restarted RNG, not exact trajectory replay. An unfinished multistable update 786 was discarded and resampled. No reward, PPO, physics, world count or sampling config changed. No guarantee that all possible future allocation failures are eliminated."
+}
