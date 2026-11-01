@@ -1,0 +1,616 @@
+{
+  "stage": "both_evaluations_complete_and_audited",
+  "recorded_local": "2026-11-01T23:16:44+08:00",
+  "target_checkpoint_sha256": "863d1ec7e5eca9900ecf0f9ed2f17ad31b9609e8d59bfa2743adcba1f1a390c6",
+  "reference_checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+  "comparison": {
+    "ycb": {
+      "run": "runs/multistable_ycb_frozen_teacher_2000_20261101_v1",
+      "finished_local": "2026-11-01 22:57:31",
+      "audit_passed_local": "2026-11-01 22:57:50",
+      "planned": 1185,
+      "valid": 1185,
+      "errors": 0,
+      "single_support_successes": 902,
+      "multistable_successes": 848,
+      "single_support_rate": 0.7611814345991561,
+      "multistable_rate": 0.7156118143459915,
+      "change_percentage_points": -4.556962025316456,
+      "confirmed_success_fraction_of_full_list": 0.7156118143459915,
+      "paired_outcomes": {
+        "both_success": 795,
+        "both_failure": 230,
+        "single_support_only_success": 107,
+        "multistable_only_success": 53
+      },
+      "groups": [
+        {
+          "group": 0.8,
+          "valid": 395,
+          "single_support_successes": 319,
+          "multistable_successes": 302
+        },
+        {
+          "group": 1.0,
+          "valid": 395,
+          "single_support_successes": 298,
+          "multistable_successes": 281
+        },
+        {
+          "group": 1.2,
+          "valid": 395,
+          "single_support_successes": 285,
+          "multistable_successes": 265
+        }
+      ],
+      "per_object": {
+        "002_master_chef_can": {
+          "trials": 15,
+          "single_support_successes": 10,
+          "multistable_successes": 9
+        },
+        "003_cracker_box": {
+          "trials": 15,
+          "single_support_successes": 11,
+          "multistable_successes": 9
+        },
+        "004_sugar_box": {
+          "trials": 15,
+          "single_support_successes": 12,
+          "multistable_successes": 10
+        },
+        "005_tomato_soup_can": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "006_mustard_bottle": {
+          "trials": 15,
+          "single_support_successes": 8,
+          "multistable_successes": 9
+        },
+        "007_tuna_fish_can": {
+          "trials": 15,
+          "single_support_successes": 13,
+          "multistable_successes": 14
+        },
+        "008_pudding_box": {
+          "trials": 15,
+          "single_support_successes": 13,
+          "multistable_successes": 11
+        },
+        "009_gelatin_box": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 10
+        },
+        "010_potted_meat_can": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "011_banana": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 14
+        },
+        "012_strawberry": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "013_apple": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "014_lemon": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "015_peach": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "016_pear": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 14
+        },
+        "017_orange": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "018_plum": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "019_pitcher_base": {
+          "trials": 15,
+          "single_support_successes": 4,
+          "multistable_successes": 4
+        },
+        "021_bleach_cleanser": {
+          "trials": 15,
+          "single_support_successes": 12,
+          "multistable_successes": 5
+        },
+        "022_windex_bottle": {
+          "trials": 15,
+          "single_support_successes": 10,
+          "multistable_successes": 12
+        },
+        "024_bowl": {
+          "trials": 15,
+          "single_support_successes": 0,
+          "multistable_successes": 0
+        },
+        "025_mug": {
+          "trials": 15,
+          "single_support_successes": 13,
+          "multistable_successes": 14
+        },
+        "026_sponge": {
+          "trials": 15,
+          "single_support_successes": 5,
+          "multistable_successes": 3
+        },
+        "027_skillet": {
+          "trials": 15,
+          "single_support_successes": 12,
+          "multistable_successes": 13
+        },
+        "028_skillet_lid": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 13
+        },
+        "029_plate": {
+          "trials": 15,
+          "single_support_successes": 0,
+          "multistable_successes": 0
+        },
+        "030_fork": {
+          "trials": 15,
+          "single_support_successes": 3,
+          "multistable_successes": 2
+        },
+        "031_spoon": {
+          "trials": 15,
+          "single_support_successes": 5,
+          "multistable_successes": 12
+        },
+        "032_knife": {
+          "trials": 15,
+          "single_support_successes": 0,
+          "multistable_successes": 1
+        },
+        "033_spatula": {
+          "trials": 15,
+          "single_support_successes": 10,
+          "multistable_successes": 11
+        },
+        "035_power_drill": {
+          "trials": 15,
+          "single_support_successes": 9,
+          "multistable_successes": 6
+        },
+        "036_wood_block": {
+          "trials": 15,
+          "single_support_successes": 10,
+          "multistable_successes": 8
+        },
+        "037_scissors": {
+          "trials": 15,
+          "single_support_successes": 2,
+          "multistable_successes": 0
+        },
+        "038_padlock": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 14
+        },
+        "040_large_marker": {
+          "trials": 15,
+          "single_support_successes": 12,
+          "multistable_successes": 11
+        },
+        "042_adjustable_wrench": {
+          "trials": 15,
+          "single_support_successes": 0,
+          "multistable_successes": 0
+        },
+        "043_phillips_screwdriver": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "044_flat_screwdriver": {
+          "trials": 15,
+          "single_support_successes": 13,
+          "multistable_successes": 14
+        },
+        "048_hammer": {
+          "trials": 15,
+          "single_support_successes": 10,
+          "multistable_successes": 9
+        },
+        "050_medium_clamp": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 13
+        },
+        "051_large_clamp": {
+          "trials": 15,
+          "single_support_successes": 12,
+          "multistable_successes": 9
+        },
+        "052_extra_large_clamp": {
+          "trials": 15,
+          "single_support_successes": 7,
+          "multistable_successes": 6
+        },
+        "053_mini_soccer_ball": {
+          "trials": 15,
+          "single_support_successes": 3,
+          "multistable_successes": 3
+        },
+        "054_softball": {
+          "trials": 15,
+          "single_support_successes": 11,
+          "multistable_successes": 10
+        },
+        "055_baseball": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "056_tennis_ball": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "057_racquetball": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "058_golf_ball": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "059_chain": {
+          "trials": 15,
+          "single_support_successes": 4,
+          "multistable_successes": 1
+        },
+        "061_foam_brick": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "062_dice": {
+          "trials": 15,
+          "single_support_successes": 10,
+          "multistable_successes": 7
+        },
+        "063-a_marbles": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 13
+        },
+        "063-b_marbles": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 15
+        },
+        "065-a_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "065-b_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "065-c_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "065-d_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "065-e_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "065-f_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "065-g_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "065-h_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "065-i_cups": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "065-j_cups": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 14
+        },
+        "070-a_colored_wood_blocks": {
+          "trials": 15,
+          "single_support_successes": 3,
+          "multistable_successes": 1
+        },
+        "070-b_colored_wood_blocks": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "071_nine_hole_peg_test": {
+          "trials": 15,
+          "single_support_successes": 6,
+          "multistable_successes": 0
+        },
+        "072-a_toy_airplane": {
+          "trials": 15,
+          "single_support_successes": 2,
+          "multistable_successes": 1
+        },
+        "072-b_toy_airplane": {
+          "trials": 15,
+          "single_support_successes": 10,
+          "multistable_successes": 10
+        },
+        "072-c_toy_airplane": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 15
+        },
+        "072-d_toy_airplane": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 10
+        },
+        "072-e_toy_airplane": {
+          "trials": 15,
+          "single_support_successes": 13,
+          "multistable_successes": 12
+        },
+        "073-a_lego_duplo": {
+          "trials": 15,
+          "single_support_successes": 14,
+          "multistable_successes": 15
+        },
+        "073-b_lego_duplo": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "073-c_lego_duplo": {
+          "trials": 15,
+          "single_support_successes": 13,
+          "multistable_successes": 14
+        },
+        "073-d_lego_duplo": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "073-e_lego_duplo": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 14
+        },
+        "073-f_lego_duplo": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        },
+        "073-g_lego_duplo": {
+          "trials": 15,
+          "single_support_successes": 7,
+          "multistable_successes": 1
+        },
+        "077_rubiks_cube": {
+          "trials": 15,
+          "single_support_successes": 15,
+          "multistable_successes": 15
+        }
+      },
+      "all_initial_metadata_equal": true,
+      "all_result_copies_equal": true,
+      "final_audit": {
+        "path": "runs/multistable_ycb_frozen_teacher_2000_20261101_v1/final_trajectory_audit.json",
+        "sha256": "5e0802c444a445806234f249d745ba32177aa78d32064f37ec81757d773c3927",
+        "valid_traces_replayed": 1185,
+        "paired_initial_poses_equal": 1185,
+        "model_unchanged": true,
+        "actor_max_error": 0.0,
+        "action_decode_max_error": 2.384185791015625e-07,
+        "valid_assets_checked": null
+      },
+      "receipt_recoveries": [
+        {
+          "path": "runs/multistable_ycb_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_230220/report.json",
+          "sha256": "a3d7703fb8529df7306ca738c12cd947b689940c61997769556dc6f1855ac395",
+          "records": [
+            {
+              "trial_id": "r01_o062_s1.2",
+              "success": true,
+              "original_backup": "receipt_recovery_20261101_230220/r01_o062_s1.2.receipt.all_zero.bin",
+              "damaged_sha256": "4dc6d285ee666ca20d3136d1b4aa91f2124e7b39f81ea3a221f693d8b30f74ec",
+              "restored_and_source_sha256": "d606960226a6ac2c1ddcce11dab2bd616536ece68b493c034c247077f7366006",
+              "trajectory_sha256": "f6bf78d301c033a7ed3b3f3e47995d638b3bc91154c4711cafecfc31f1a97400"
+            },
+            {
+              "trial_id": "r02_o029_s1",
+              "success": true,
+              "original_backup": "receipt_recovery_20261101_230220/r02_o029_s1.receipt.all_zero.bin",
+              "damaged_sha256": "7835d5a19a672632e268edfa370b398545b03880eb689aa56b4a095333908b63",
+              "restored_and_source_sha256": "a1173141abf22b55fe7e88c96b32fa0fdd1a311a89a9c660356b235724449ff9",
+              "trajectory_sha256": "6a26cf5d6b8980e9e22c597d63c46520e64836f7a9ae5a6df05b0ae10cc6ac42"
+            }
+          ],
+          "audit_sha256": "627dd1cfc2ae010bb28f48b10a5912fa0c526f0fdcbf50824b1c12a03b07d5bc"
+        }
+      ]
+    },
+    "graspxl": {
+      "run": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1",
+      "finished_local": "2026-11-01 23:11:34",
+      "audit_passed_local": "2026-11-01 23:16:44",
+      "planned": 3028,
+      "valid": 3005,
+      "errors": 23,
+      "single_support_successes": 2106,
+      "multistable_successes": 1922,
+      "single_support_rate": 0.7008319467554076,
+      "multistable_rate": 0.6396006655574044,
+      "change_percentage_points": -6.123128119800333,
+      "confirmed_success_fraction_of_full_list": 0.6347424042272127,
+      "paired_outcomes": {
+        "both_success": 1716,
+        "both_failure": 693,
+        "single_support_only_success": 390,
+        "multistable_only_success": 206
+      },
+      "groups": [
+        {
+          "group": "small",
+          "valid": 537,
+          "single_support_successes": 360,
+          "multistable_successes": 326
+        },
+        {
+          "group": "medium",
+          "valid": 1170,
+          "single_support_successes": 853,
+          "multistable_successes": 775
+        },
+        {
+          "group": "large",
+          "valid": 1298,
+          "single_support_successes": 893,
+          "multistable_successes": 821
+        }
+      ],
+      "per_object": {},
+      "all_initial_metadata_equal": true,
+      "all_result_copies_equal": true,
+      "final_audit": {
+        "path": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1/final_trajectory_audit.json",
+        "sha256": "646f18893843ba49e75ad760d9d26607702fc68b6eeec7d3254549b237d0e8bf",
+        "valid_traces_replayed": 3005,
+        "paired_initial_poses_equal": 3005,
+        "model_unchanged": true,
+        "actor_max_error": 0.0,
+        "action_decode_max_error": 2.384185791015625e-07,
+        "valid_assets_checked": 3005
+      },
+      "receipt_recoveries": [
+        {
+          "path": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1/duplicate_recovery_20261101_230625/report.json",
+          "sha256": "37568047044c22202fbe9bac0714c712154d21e26f8508fba3791080fb755b82",
+          "records": [
+            {
+              "trial_id": "r00_o1397_s1",
+              "success": true,
+              "recovered_path": "episodes/r00_o1397_s1/result.json",
+              "original_backup": "duplicate_recovery_20261101_230625/r00_o1397_s1.r00_o1397_s1.all_zero.bin",
+              "damaged_sha256": "ed0ea186d374249cc334857c03f656c2eb00bcaf7f8ab9532fc8234fef88f079",
+              "restored_and_source_sha256": "dba6867cef5bc6ed9cdbf2ec2ca46ceb3ad335d9608bd84659bb6f67a1a152e3",
+              "trajectory_sha256": "49956f164c7469826386e5fb63b3c077a8d0983100965cdad8519748e7900bd4"
+            },
+            {
+              "trial_id": "r00_o1947_s1",
+              "success": true,
+              "recovered_path": "episodes/r00_o1947_s1/result.json",
+              "original_backup": "duplicate_recovery_20261101_230625/r00_o1947_s1.r00_o1947_s1.all_zero.bin",
+              "damaged_sha256": "f8d0d83c202baea33a6a246d13f7ca251ca9423610e4a48d663df349c6ccc47c",
+              "restored_and_source_sha256": "aa523b9f98fb8c668bce5978213ebc8bdd1d3e0eb21d88e3cc681d97212c9362",
+              "trajectory_sha256": "1022df01b0c4ddfc1d15159a5ff1a395751ace6f1f50d64a44c92c31e5f9d848"
+            },
+            {
+              "trial_id": "r00_o2025_s1",
+              "success": true,
+              "recovered_path": "episodes/r00_o2025_s1/result.json",
+              "original_backup": "duplicate_recovery_20261101_230625/r00_o2025_s1.r00_o2025_s1.all_zero.bin",
+              "damaged_sha256": "0a49de4431dba492c30b5ea79fcc7f2654b4dae72f7764ec68a8043c77db47a7",
+              "restored_and_source_sha256": "521b1e47d31ec5c521a7fd95d546d761b6c364d214734f45b9ba30a0d99fb129",
+              "trajectory_sha256": "91627802f11bade10fbfb701652970e87e23cc52345456d2b9b4d4411f817b01"
+            }
+          ],
+          "audit_sha256": "dfb0a1a5ada96cf8d0007b3988e454e1277ca016c9ab4ab1a31abd7665ea9083"
+        },
+        {
+          "path": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1/duplicate_recovery_20261101_231309/report.json",
+          "sha256": "3ee73808a8d6b63f4b657c165323823159574ee430607f8e1b2702bdcef0ada9",
+          "records": [
+            {
+              "trial_id": "r00_o2831_s1",
+              "success": true,
+              "recovered_path": "episodes/r00_o2831_s1/result.json",
+              "original_backup": "duplicate_recovery_20261101_231309/r00_o2831_s1.r00_o2831_s1.all_zero.bin",
+              "damaged_sha256": "0a49de4431dba492c30b5ea79fcc7f2654b4dae72f7764ec68a8043c77db47a7",
+              "restored_and_source_sha256": "7e13d36a7fc56977b8ee613333d337f13894be6313ab9d7c43453d61d96c7e76",
+              "trajectory_sha256": "9a0208ac235a6ae3097846fa5177c8e3cfe233bc2c8db4884a251ae0dbafc02c"
+            }
+          ],
+          "audit_sha256": "db5c6d9a175494312d82939d086c4c93c4985e15320934d86560f9ef3c9f56d4"
+        },
+        {
+          "path": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_230222/report.json",
+          "sha256": "5691e49f39d4f5e2ce47c8928278924278b0fea4f66552f15dc7b40eede48500",
+          "records": [
+            {
+              "trial_id": "r00_o621_s1",
+              "success": true,
+              "original_backup": "receipt_recovery_20261101_230222/r00_o621_s1.receipt.all_zero.bin",
+              "damaged_sha256": "ec5e098511f8ba7b974422f9bfa76e3f1fe350ccb70401174671c5eb5e50b74e",
+              "restored_and_source_sha256": "1176a8e73717ac7c8ed4f5bc9b5d836e6737ab025865fbc11b0318216b36b28b",
+              "trajectory_sha256": "a6281d3b568748283311a5f3c0bfe522efeb17adf08fd400c29d6990cebe398f"
+            }
+          ],
+          "audit_sha256": "f3f25446db45998fcdf6bd4c29fb4722742c55995602686213cb533951232970"
+        }
+      ]
+    }
+  },
+  "conclusion": "Multistable teacher is worse on both identical fixed single-support benchmarks; this does not establish performance on an untested multi-support benchmark.",
+  "runtime_sources_unchanged": 57,
+  "record_recovery": {
+    "total_copies": 7,
+    "root_cause": "unknown; persisted despite durable atomic writes",
+    "simulation_rerun": false,
+    "success_counts_changed": false
+  },
+  "limitations": [
+    "Identical fixed-support CPU teacher evaluation, not full multi-support robustness, blind student, or exact original-paper reproduction.",
+    "Only one training seed/run for each teacher; no isolated cause or promise that more updates will fix the regression.",
+    "GraspXL same23asseterror slots remain untested; valid-scene rates and confirmed-full-list fractions are distinct."
+  ],
+  "actions": "Both training and evaluation runs complete; retain both teachers and dashboards; no new training, physics/reward/controller change or automatic student launch."
+}

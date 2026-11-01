@@ -1,5 +1,5 @@
 {
-  "stage": "both_full_evaluations_running",
+  "stage": "both_full_evaluations_complete_and_audited",
   "recorded_local": "2026-11-01T22:39:20+08:00",
   "training": {
     "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_gpu0_20261031_v3_auto01",
@@ -249,5 +249,26 @@
     "source_commit": "3730994",
     "branch": "codex/collision-memory-20261029",
     "large_files_not_committed": true
+  },
+  "final_reference": "references/multistable_paired_final_evaluation_2026-11-01.json",
+  "final_summary": {
+    "ycb": {
+      "valid": 1185,
+      "errors": 0,
+      "single_support_successes": 902,
+      "multistable_successes": 848,
+      "single_support_rate": 0.7611814345991561,
+      "multistable_rate": 0.7156118143459915,
+      "change_percentage_points": -4.556962025316456
+    },
+    "graspxl": {
+      "valid": 3005,
+      "errors": 23,
+      "single_support_successes": 2106,
+      "multistable_successes": 1922,
+      "single_support_rate": 0.7008319467554076,
+      "multistable_rate": 0.6396006655574044,
+      "change_percentage_points": -6.123128119800333
+    }
   }
 }
