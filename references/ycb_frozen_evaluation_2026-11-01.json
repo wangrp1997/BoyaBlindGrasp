@@ -1,0 +1,130 @@
+{
+  "stage": "prelaunch_acceptance",
+  "dataset_preflight": {
+    "ycb": {
+      "manifest_sha256": "e5781137062828ae6d38c86c897c08b1c3b115b8d1568ad72251b2d5690c593e",
+      "usable": 79,
+      "all_mesh_hashes_checked": true,
+      "bad_meshes": [],
+      "unusable": [
+        "076_timer"
+      ],
+      "selection": null
+    },
+    "graspxl": {
+      "manifest_sha256": "089f31ce5e9edc9a00cb16e8c6e47013e245189379bc6a9f70b801058ed3f255",
+      "usable": 3028,
+      "all_mesh_hashes_checked": true,
+      "bad_meshes": [],
+      "unusable": [],
+      "selection": {
+        "count": 3028,
+        "seed": 0,
+        "group": "all"
+      }
+    },
+    "runtime": {
+      "checked": 57,
+      "mismatches": []
+    },
+    "wall_seconds": 25.98226997803431
+  },
+  "pilot": {
+    "root": "/home/wangrenpeng/BoyaBlindGrasp/runs/ycb_frozen_eval_pilot_20261101_v2",
+    "protocol_sha256": "d102ed5047ba149846caf433756822e1b5c6af7f30fa29324a9d2fd5471c9d5b",
+    "valid": 6,
+    "errors": 0,
+    "successful_nominal_positive_controls": 2,
+    "successful_randomized_sugar_trials": 2,
+    "bowl_time_limit_failures": 2,
+    "all_online_actor_replays_max_error": 0.0,
+    "controls_trajectories_bitwise_equal": true,
+    "randomized_poses_differ": true,
+    "nominal_mass_gain_speed": true,
+    "checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+    "results": [
+      {
+        "trial_id": "control_sugar_0",
+        "object_id": "004_sugar_box",
+        "success": true,
+        "end_reason": "success",
+        "simulated_seconds": 9.575999999999977,
+        "maximum_hold_seconds": 2.0025,
+        "wall_seconds": 19.741978309990373
+      },
+      {
+        "trial_id": "control_sugar_1",
+        "object_id": "004_sugar_box",
+        "success": true,
+        "end_reason": "success",
+        "simulated_seconds": 9.575999999999977,
+        "maximum_hold_seconds": 2.0025,
+        "wall_seconds": 18.163597353966907
+      },
+      {
+        "trial_id": "r00_o000_s1",
+        "object_id": "004_sugar_box",
+        "success": true,
+        "end_reason": "success",
+        "simulated_seconds": 10.247999999999974,
+        "maximum_hold_seconds": 2.081,
+        "wall_seconds": 20.94547491299454
+      },
+      {
+        "trial_id": "r00_o001_s1",
+        "object_id": "024_bowl",
+        "success": false,
+        "end_reason": "time_limit",
+        "simulated_seconds": 30.07199999999989,
+        "maximum_hold_seconds": 0.0,
+        "wall_seconds": 29.449864160036668
+      },
+      {
+        "trial_id": "r01_o000_s1",
+        "object_id": "004_sugar_box",
+        "success": true,
+        "end_reason": "success",
+        "simulated_seconds": 9.911999999999976,
+        "maximum_hold_seconds": 2.0055,
+        "wall_seconds": 18.109539447003044
+      },
+      {
+        "trial_id": "r01_o001_s1",
+        "object_id": "024_bowl",
+        "success": false,
+        "end_reason": "time_limit",
+        "simulated_seconds": 30.07199999999989,
+        "maximum_hold_seconds": 0.0,
+        "wall_seconds": 28.40124500298407
+      }
+    ]
+  },
+  "formal_plan": {
+    "objects": 79,
+    "scales": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "repeats": 5,
+    "trials": 1185,
+    "workers": 24,
+    "evaluation_seconds": 30,
+    "hold_seconds": 2,
+    "goal_tolerance_m": 0.1,
+    "backend": "CPU MuJoCo reference",
+    "policy": "deterministic online frozen single-support teacher, update 2000",
+    "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/ycb_frozen_teacher_2000_20261101_v1"
+  },
+  "graspxl": {
+    "hash_verified_meshes": 3028,
+    "evaluation_started": false,
+    "requires": "independent stable-pose catalog and collision-geometry preparation; YCB catalogs do not apply"
+  },
+  "validation": {
+    "tests": 16,
+    "ruff": "pass",
+    "runtime_files_checked": 57,
+    "runtime_mismatches": 0
+  }
+}
