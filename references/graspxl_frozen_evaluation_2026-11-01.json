@@ -1,5 +1,5 @@
 {
-  "stage": "accepted_before_formal_launch",
+  "stage": "formal_evaluation_running",
   "checkpoint": "single support teacher, update 2000",
   "checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
   "dataset_manifest_sha256": "089f31ce5e9edc9a00cb16e8c6e47013e245189379bc6a9f70b801058ed3f255",
@@ -81,5 +81,64 @@
     "Frozen teacher CPU reference, not distilled blind student",
     "Collision assets reconstructed using original CoACD representation and parameters",
     "Initialization errors are separate from valid grasp failures"
-  ]
+  ],
+  "formal_launch": {
+    "launched_local": "2026-11-01 13:07:25",
+    "driver_pid": 3520870,
+    "dashboard_pid": 3520871,
+    "port": 8769,
+    "source_commit": "fb6fe37",
+    "driver_sha256": "d92da5e1ae5b51079e9f844b27bc17c3d105e499d3507fdffec9472d147aaf10",
+    "automatic_final_trajectory_audit": true,
+    "geometry_caches_from_pilot": 7,
+    "evaluation_pid": 3520872,
+    "protocol_sha256": "59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae",
+    "trial_schedule_sha256": "86db941d5267f3f2b6b43f45d16726123e364feb7e08bb347a5f8ebdc7cec0be",
+    "status_snapshot": {
+      "updated_local": "2026-11-01 13:09:47",
+      "state": "running",
+      "completed": 26,
+      "planned": 3028,
+      "valid": 26,
+      "successes": 19,
+      "errors": 0,
+      "phase_counts": {
+        "collision": 17,
+        "complete": 26,
+        "evaluation": 6,
+        "reset": 1
+      },
+      "wall_seconds": 140.4082895439933
+    },
+    "startup_audit": {
+      "valid_traces_replayed": 17,
+      "valid_assets_checked": 17,
+      "model_unchanged": true,
+      "maximum_actor_logit_error": 0.0,
+      "maximum_action_decode_error": 2.384185791015625e-07,
+      "artifact_sha256": "b906be9e6036e3dbcd62311c7f3d7d3b277f4a22329400ea732c4b83ea1f257d"
+    },
+    "http_checks": {
+      "/": 200,
+      "/status.json": 200,
+      "/protocol.json": 200,
+      "/per_object_scale.csv": 200,
+      "/teacher.pt": 404,
+      "/../teacher.pt": 404
+    },
+    "training_preserved": {
+      "pid": 552316,
+      "progress": {
+        "iterations": 1579,
+        "transitions": 207093760,
+        "episodes": 1722051,
+        "successful_episodes": 408523,
+        "failed_episodes": 1313528,
+        "fallen_episodes": 5473,
+        "unreachable_episodes": 0
+      },
+      "runtime_files_checked": 57,
+      "runtime_mismatches": []
+    }
+  }
 }

@@ -53,7 +53,7 @@ v2用独立native工具子进程重跑6个缓存几何并新生成1个对象，�
 物理稳定正例、持续移动拒绝且不裁速度、固定配额/错误分母、工具/数据/种子来源保护等测试与
 已有YCB评估测试合计23 passed，Ruff通过；本轮不修改任务核心，不重跑未变的全套物理回归。
 
-正式目录计划：`runs/graspxl_frozen_teacher_2000_20261101_v1`；网页使用独立8769，8768继续保留YCB结果。
+正式目录：`runs/graspxl_frozen_teacher_2000_20261101_v1`；网页使用独立8769，8768继续保留YCB结果。
 冻结权重SHA256仍为`14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4`。
 几何缓存可从同工具/同源哈希的pilot复用；正式初态与策略轨迹重新生成，不混用pilot统计。
 执行完成后自动逐步复核全部有效轨迹和所有有效对象的资产收据。
@@ -61,3 +61,12 @@ v2用独立native工具子进程重跑6个缓存几何并新生成1个对象，�
 入口：`scripts/evaluate_graspxl_frozen.py`、`scripts/decompose_graspxl_object.py`、
 `scripts/audit_graspxl_frozen.py`、`scripts/serve_graspxl_evaluation.py`。
 证据：`references/graspxl_frozen_evaluation_2026-11-01.json`及两个pilot目录的independent_audit.json。
+
+## 实际启动
+
+13:07:25启动，driver PID3520870、实际执行PID3520872、网页PID3520871/8769，
+代码fb6fe37先push。协议SHA256 `59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae`。
+截至2026-11-01 13:09:47已完成26/3028，其中有效26、成功19、错误0；尚非全库结果。
+正式首17段actor逐步重放误差0，独立动作解码及对应资产哈希/支撑实测审计通过，参数未变。
+HTTP首页/JSON/CSV200，权重与越界路径404。8768的YCB结果保留；原多姿态训练快照
+1579/2000/PID552316继续，57份运行文件再次核对一致。
