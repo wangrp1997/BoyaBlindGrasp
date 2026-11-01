@@ -1,0 +1,253 @@
+{
+  "stage": "both_full_evaluations_running",
+  "recorded_local": "2026-11-01T22:39:20+08:00",
+  "training": {
+    "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_gpu0_20261031_v3_auto01",
+    "state": "complete",
+    "stopped_local": "2026-11-01T22:12:38.860148+08:00",
+    "progress": {
+      "iterations": 2000,
+      "transitions": 262144000,
+      "episodes": 2180828,
+      "successful_episodes": 551829,
+      "failed_episodes": 1628999,
+      "fallen_episodes": 6489,
+      "unreachable_episodes": 0
+    },
+    "checkpoint_sha256": "863d1ec7e5eca9900ecf0f9ed2f17ad31b9609e8d59bfa2743adcba1f1a390c6"
+  },
+  "datasets": {
+    "ycb": {
+      "run": "runs/multistable_ycb_frozen_teacher_2000_20261101_v1",
+      "dashboard_port": 8770,
+      "protocol_sha256": "a3689009b51e0e30964f77abd32fd0251383061d21ba426567265927c5e4a5e4",
+      "reference_protocol_sha256": "a30edb07134f160f13e8f53c894b21652632a3e44b86784ffeb0e02d012f9d02",
+      "checkpoint_sha256": "863d1ec7e5eca9900ecf0f9ed2f17ad31b9609e8d59bfa2743adcba1f1a390c6",
+      "trial_schedule_byte_identical": true,
+      "configuration_byte_identical": true,
+      "pca_file_byte_identical": true,
+      "preflight": {
+        "trials": 1185,
+        "reused_valid_assets": 0,
+        "reused_asset_errors": 0,
+        "compatibility": {
+          "only_training_spawn_distribution_may_differ": true,
+          "production_loader_unchanged": true,
+          "target_checkpoint_metadata_unchanged": true,
+          "policy_interface_and_physics_equal": true,
+          "pca_arrays_equal": true
+        },
+        "trials_byte_identical": true,
+        "target_checkpoint_sha256": "863d1ec7e5eca9900ecf0f9ed2f17ad31b9609e8d59bfa2743adcba1f1a390c6"
+      },
+      "launch": {
+        "launched_local": "2026-11-01T22:34:29.422286+08:00",
+        "dataset": "ycb",
+        "driver_pid": 1221837,
+        "dashboard_pid": 1221838,
+        "dashboard_port": 8770,
+        "source_commit": "3730994",
+        "automatic_final_trajectory_audit": true,
+        "commands": {
+          "driver": [
+            "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+            "-u",
+            "-m",
+            "scripts.evaluate_paired_teacher",
+            "driver",
+            "--output",
+            "/home/wangrenpeng/BoyaBlindGrasp/runs/multistable_ycb_frozen_teacher_2000_20261101_v1"
+          ],
+          "serve": [
+            "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+            "-u",
+            "-m",
+            "scripts.evaluate_paired_teacher",
+            "serve",
+            "--output",
+            "/home/wangrenpeng/BoyaBlindGrasp/runs/multistable_ycb_frozen_teacher_2000_20261101_v1",
+            "--port",
+            "8770"
+          ]
+        },
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONPATH": "/home/wangrenpeng/BoyaBlindGrasp/runs/multistable_ycb_frozen_teacher_2000_20261101_v1/run_source:/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/src",
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "status_snapshot": {
+        "state": "running",
+        "pid": 1221874,
+        "updated_local": "2026-11-01 22:39:20",
+        "planned": 1185,
+        "completed": 249,
+        "valid": 249,
+        "successes": 179,
+        "errors": 0,
+        "wall_seconds": 288.68008395301877,
+        "fatal_error": null
+      },
+      "startup_audit": {
+        "path": "runs/multistable_ycb_frozen_teacher_2000_20261101_v1/startup_trajectory_audit.json",
+        "sha256": "dd15236fb644f7e3833c8aef85d0f118637bb74e62c08de3ee4866a3fcaa830e",
+        "valid_traces_replayed": 20,
+        "paired_initial_pose_and_goal_equal": 20,
+        "model_unchanged": true,
+        "maximum_actor_error": 0.0,
+        "maximum_action_decode_error": 2.384185791015625e-07,
+        "valid_assets_checked": null
+      },
+      "pilot": {
+        "run": "runs/multistable_ycb_paired_pilot_20261101_v1",
+        "status": "complete",
+        "audit_sha256": "6a3b3b1df0877bfe7b2f6abe28e2e1493d78dde5c4092ee8f4ffeab6a00d28a1",
+        "valid_traces_replayed": 4,
+        "paired_initial_poses_equal": 4,
+        "actor_max_error": 0.0
+      },
+      "frozen_input_sha256": {
+        "teacher.pt": "863d1ec7e5eca9900ecf0f9ed2f17ad31b9609e8d59bfa2743adcba1f1a390c6",
+        "reference_teacher.pt": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+        "trials.json": "eb3d2025744a37781f58eb65f6bf5ef67209ceff934505928943e0cd178e2235",
+        "configuration.toml": "85609cbb19299a3fb886f5e16e1086478880359938887daa40e418393b68f830",
+        "position_prior.npz": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1",
+        "reference_results.json": "65ed36268f5b80e1bb3f92e0af86e0c32e94cdb4688c66770b8c111d41b03231"
+      }
+    },
+    "graspxl": {
+      "run": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1",
+      "dashboard_port": 8771,
+      "protocol_sha256": "ee74f7618fe14244f6b2ebe4f2f4b4f9f821d120a2bc711622bda20ab275c8c5",
+      "reference_protocol_sha256": "59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae",
+      "checkpoint_sha256": "863d1ec7e5eca9900ecf0f9ed2f17ad31b9609e8d59bfa2743adcba1f1a390c6",
+      "trial_schedule_byte_identical": true,
+      "configuration_byte_identical": true,
+      "pca_file_byte_identical": true,
+      "preflight": {
+        "trials": 3028,
+        "reused_valid_assets": 3005,
+        "reused_asset_errors": 23,
+        "compatibility": {
+          "only_training_spawn_distribution_may_differ": true,
+          "production_loader_unchanged": true,
+          "target_checkpoint_metadata_unchanged": true,
+          "policy_interface_and_physics_equal": true,
+          "pca_arrays_equal": true
+        },
+        "trials_byte_identical": true,
+        "target_checkpoint_sha256": "863d1ec7e5eca9900ecf0f9ed2f17ad31b9609e8d59bfa2743adcba1f1a390c6"
+      },
+      "launch": {
+        "launched_local": "2026-11-01T22:34:29.429005+08:00",
+        "dataset": "graspxl",
+        "driver_pid": 1221839,
+        "dashboard_pid": 1221840,
+        "dashboard_port": 8771,
+        "source_commit": "3730994",
+        "automatic_final_trajectory_audit": true,
+        "commands": {
+          "driver": [
+            "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+            "-u",
+            "-m",
+            "scripts.evaluate_paired_teacher",
+            "driver",
+            "--output",
+            "/home/wangrenpeng/BoyaBlindGrasp/runs/multistable_graspxl_frozen_teacher_2000_20261101_v1"
+          ],
+          "serve": [
+            "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+            "-u",
+            "-m",
+            "scripts.evaluate_paired_teacher",
+            "serve",
+            "--output",
+            "/home/wangrenpeng/BoyaBlindGrasp/runs/multistable_graspxl_frozen_teacher_2000_20261101_v1",
+            "--port",
+            "8771"
+          ]
+        },
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONPATH": "/home/wangrenpeng/BoyaBlindGrasp/runs/multistable_graspxl_frozen_teacher_2000_20261101_v1/run_source:/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/src",
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "status_snapshot": {
+        "state": "running",
+        "pid": 1221871,
+        "updated_local": "2026-11-01 22:39:17",
+        "planned": 3028,
+        "completed": 383,
+        "valid": 360,
+        "successes": 220,
+        "errors": 23,
+        "wall_seconds": 285.62881630903576,
+        "fatal_error": null
+      },
+      "startup_audit": {
+        "path": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1/startup_trajectory_audit.json",
+        "sha256": "6593e5e360635dcfe3c24c2745675bfd6448b26603cf91ce256a6c3304cbbd44",
+        "valid_traces_replayed": 20,
+        "paired_initial_pose_and_goal_equal": 20,
+        "model_unchanged": true,
+        "maximum_actor_error": 0.0,
+        "maximum_action_decode_error": 2.384185791015625e-07,
+        "valid_assets_checked": 20
+      },
+      "pilot": {
+        "run": "runs/multistable_graspxl_paired_pilot_20261101_v1",
+        "status": "complete",
+        "audit_sha256": "bf55e623011442d76407c73570df9be2b8d9cf968d36e6a75628da823d833d21",
+        "valid_traces_replayed": 3,
+        "paired_initial_poses_equal": 3,
+        "actor_max_error": 0.0
+      },
+      "frozen_input_sha256": {
+        "teacher.pt": "863d1ec7e5eca9900ecf0f9ed2f17ad31b9609e8d59bfa2743adcba1f1a390c6",
+        "reference_teacher.pt": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+        "trials.json": "8b3a0a56b6d727ee059cc530f0808a97cc8cecbbc8c1e895da26831d40ff7e16",
+        "configuration.toml": "85609cbb19299a3fb886f5e16e1086478880359938887daa40e418393b68f830",
+        "position_prior.npz": "a0f9ac83b997a452a52f988bd72c9279fbae4e11725d006b982c1446ed7d5ee1",
+        "reference_results.json": "5e52a117034ab3d267eb6e60d867d63a4f3ecc19f3d0422e5bf9fe276f3a1ad2"
+      }
+    }
+  },
+  "verification": {
+    "tests_passed": 38,
+    "ruff": "passed",
+    "source_runtime_files_checked": 57,
+    "runtime_mismatches": [],
+    "official_load_checkpoint_unchanged": true
+  },
+  "comparison": {
+    "single_support_ycb_rate": 0.7611814345991561,
+    "single_support_graspxl_valid_rate": 0.7008319467554076,
+    "scenes": "identical fixed single-support benchmark scene distribution for both teachers",
+    "policy": "deterministic online frozen target teacher, zero initial GRU",
+    "criterion": "30s window, original elevated goal, distance<0.10m continuously for2s",
+    "physical_randomization": "nominal mass/gain/speed, fixed palm offset, same xy/yaw seeds",
+    "actions": "target model only; no scripted fingers/score/engage/lift",
+    "graspxl_invalid_slots": "same 23 source preprocessing errors carried explicitly; no new policy attempt for these slots",
+    "graspxl_geometry": "same3005verifiedcollision/supportassets reused, with original receipt provenance",
+    "no_new_multistable_pose_benchmark": true
+  },
+  "limitations": [
+    "Partial progress is not final performance; sorted object order and completion time bias interim rates.",
+    "Tests use the single-support evaluation distribution to compare learned weights; they do not measure robustness across every training support mode.",
+    "Frozen teacher CPU reference, not blind student or exact original-paper split/physics.",
+    "fsync+atomic replacement improves durability but does not establish the previous all-NUL copy corruption root cause."
+  ],
+  "git": {
+    "source_commit": "3730994",
+    "branch": "codex/collision-memory-20261029",
+    "large_files_not_committed": true
+  }
+}
