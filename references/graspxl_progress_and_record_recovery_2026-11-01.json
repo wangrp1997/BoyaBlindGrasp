@@ -1,0 +1,398 @@
+{
+  "time_local": "2026-11-01 15:41:57",
+  "protocol_sha256": "59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae",
+  "evaluation_snapshot": {
+    "planned": 3028,
+    "completed": 2428,
+    "valid": 2411,
+    "successes": 1709,
+    "errors": 17,
+    "window_success_rate": 0.708834508502696,
+    "window_wilson_95": [
+      0.6903797577749763,
+      0.7266248436334227
+    ],
+    "equal_variant_macro_success_rate": null,
+    "ever_grasped_objects": 1709,
+    "total_objects": 3028,
+    "ever_grasped_is_not_single_window_object_fraction": true,
+    "state": "running",
+    "pid": 3520872,
+    "updated_local": "2026-11-01 15:41:46",
+    "checkpoint_updates": 2000,
+    "wall_seconds": 9259.380538155034,
+    "backend": "CPU MuJoCo reference",
+    "protocol_sha256": "59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae",
+    "dataset": "graspxl",
+    "phase_counts": {
+      "complete": 2411,
+      "collision": 18,
+      "asset_error": 17,
+      "evaluation": 4,
+      "support": 2
+    },
+    "error_types": {
+      "asset_error": 17
+    },
+    "confirmed_success_fraction_of_predeclared_list": 0.5643989431968296,
+    "per_size_group": [
+      {
+        "size_group": "small",
+        "planned": 542,
+        "completed": 0,
+        "valid": 0,
+        "errors": 0,
+        "successes": 0
+      },
+      {
+        "size_group": "medium",
+        "planned": 1180,
+        "completed": 1122,
+        "valid": 1113,
+        "errors": 9,
+        "successes": 816
+      },
+      {
+        "size_group": "large",
+        "planned": 1306,
+        "completed": 1306,
+        "valid": 1298,
+        "errors": 8,
+        "successes": 893
+      }
+    ]
+  },
+  "asset_error_causes": {
+    "tiny_volume": 14,
+    "timeout": 1,
+    "coplanar_hull": 1,
+    "native_crash": 1
+  },
+  "asset_errors": [
+    {
+      "trial_id": "r00_o080_s1",
+      "object_id": "large_0e069807af1c4acc9184d3b0a70bfabc",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_85 . Try setting inertia to shell\nElement name 'proxy_0_85', id 135, line 59"
+    },
+    {
+      "trial_id": "r00_o1006_s1",
+      "object_id": "large_c517658da48f4925876a1b10d683db64",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_96 . Try setting inertia to shell\nElement name 'proxy_0_96', id 146, line 59"
+    },
+    {
+      "trial_id": "r00_o1040_s1",
+      "object_id": "large_cb4b61f01b1a45f3b548d3243675ee3c",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_10 . Try setting inertia to shell\nElement name 'proxy_0_10', id 60, line 59"
+    },
+    {
+      "trial_id": "r00_o119_s1",
+      "object_id": "large_151abd92dd164eac8cb68e14382ad577",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_119 . Try setting inertia to shell\nElement name 'proxy_0_119', id 169, line 59"
+    },
+    {
+      "trial_id": "r00_o1200_s1",
+      "object_id": "large_eaa285cc189847b88622c49fd80543a8",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_63 . Try setting inertia to shell\nElement name 'proxy_0_63', id 113, line 59"
+    },
+    {
+      "trial_id": "r00_o1539_s1",
+      "object_id": "medium_34a9c8f7d4a4492481cfbbbf265221b7",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "RuntimeError: Native CoACD asset preparation exceeded 900s"
+    },
+    {
+      "trial_id": "r00_o1748_s1",
+      "object_id": "medium_5f72960a07164c44a705de1a6338376f",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_26 . Try setting inertia to shell\nElement name 'proxy_0_26', id 76, line 59"
+    },
+    {
+      "trial_id": "r00_o1751_s1",
+      "object_id": "medium_6036727deb22423fbec9b70d5bf14517",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_55 . Try setting inertia to shell\nElement name 'proxy_0_55', id 105, line 59"
+    },
+    {
+      "trial_id": "r00_o1756_s1",
+      "object_id": "medium_61394e4c10ee45f89c73499a556ba45e",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_78 . Try setting inertia to shell\nElement name 'proxy_0_78', id 128, line 59"
+    },
+    {
+      "trial_id": "r00_o1805_s1",
+      "object_id": "medium_6bad3fbe5e3a416fb935b1d72adcb8b1",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_42 . Try setting inertia to shell\nElement name 'proxy_0_42', id 92, line 59"
+    },
+    {
+      "trial_id": "r00_o1872_s1",
+      "object_id": "medium_7adf3880aa124477a2369db8854da053",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_458 . Try setting inertia to shell\nElement name 'proxy_0_458', id 508, line 59"
+    },
+    {
+      "trial_id": "r00_o2062_s1",
+      "object_id": "medium_a482caefd1ef45d7a9dc3559a2d6f303",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh 'proxy_0_55' has coplanar vertices, cannot compute convex hull. Consider using a primitive geom type (plane or thin box) instead\nElement name 'proxy_0_55', id 105, line 59"
+    },
+    {
+      "trial_id": "r00_o2095_s1",
+      "object_id": "medium_ac766b9224ff4eb998551b214636987e",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_203 . Try setting inertia to shell\nElement name 'proxy_0_203', id 253, line 59"
+    },
+    {
+      "trial_id": "r00_o2360_s1",
+      "object_id": "medium_e73a9cffd4504783974881bd00e66ae7",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_33 . Try setting inertia to shell\nElement name 'proxy_0_33', id 83, line 59"
+    },
+    {
+      "trial_id": "r00_o617_s1",
+      "object_id": "large_784169d36471496f8df249ce3844d0dd",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_201 . Try setting inertia to shell\nElement name 'proxy_0_201', id 251, line 59"
+    },
+    {
+      "trial_id": "r00_o627_s1",
+      "object_id": "large_7b75298744d24d8397e511ff11f2a277",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "RuntimeError: Native CoACD exited -11; see decomposition.log"
+    },
+    {
+      "trial_id": "r00_o837_s1",
+      "object_id": "large_a413af6c7c7742118de3b107df8ac257",
+      "status": "asset_error",
+      "error_stage": "collision_or_support_preparation",
+      "error": "ValueError: Error: mesh volume is too small: proxy_0_45 . Try setting inertia to shell\nElement name 'proxy_0_45', id 95, line 59"
+    }
+  ],
+  "record_copy_recovery": {
+    "completion_receipts_restored": 6,
+    "episode_results_restored": 5,
+    "recovery_reports": [
+      {
+        "time_local": "2026-11-01 15:34:41",
+        "protocol_sha256": "59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae",
+        "restored": 6,
+        "records": [
+          {
+            "trial_id": "r00_o1042_s1",
+            "success": true,
+            "original_all_zero_bytes": 2714,
+            "original_sha256": "06042dce813ef7300f8147419b82c8c92a2603540edbdd140029f81c0c009e40",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episodes/r00_o1042_s1/result.json",
+            "restored_sha256": "302e875adc286eec888d64f21630e7ffed94e5887b7310edabc987f25de2d8fa",
+            "trajectory_sha256": "2f691c6589dd66366380cc38d25cb1ac8c387fed2adb6b57bf635056343cb512",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_153440/r00_o1042_s1.json.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o1565_s1",
+            "success": true,
+            "original_all_zero_bytes": 2720,
+            "original_sha256": "1ecbf5e79cd2d355ea8e6eb354db483a88990465d7dfb051ee8be339ffe5a038",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episodes/r00_o1565_s1/result.json",
+            "restored_sha256": "04e3d0c6507610dfc35228655f0c48d7b79071b51f1fc9abb4b9b30c0582d9ac",
+            "trajectory_sha256": "03751ea24d8bdf10352246a097e0d138e9637de5737a060c309ab2646ce48796",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_153440/r00_o1565_s1.json.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o1754_s1",
+            "success": false,
+            "original_all_zero_bytes": 2723,
+            "original_sha256": "fe1ebb9eba305292d6f9fc67a542f06b9950efed25e55a366f2754b630f3fbd6",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episodes/r00_o1754_s1/result.json",
+            "restored_sha256": "588c2aef5050c496c7dba34a99cb33adb19d2b399770d20085af147b05cad9c1",
+            "trajectory_sha256": "bd5b34e76d0a187638f37d891a366c6dfe2ff7308e6baebf9f1adf4ded477de1",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_153440/r00_o1754_s1.json.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o341_s1",
+            "success": false,
+            "original_all_zero_bytes": 2716,
+            "original_sha256": "e983d55d238d751eff0e22d435e346f8767d88aea6db0d5ba52ba8f3fe74408c",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episodes/r00_o341_s1/result.json",
+            "restored_sha256": "a901dfc7b4abb2d0a419c60ce315f46052d7fcfdbbc6a2653c961052240fb84f",
+            "trajectory_sha256": "4754d7d47157cf420601b98bf8d5081739c2c04172553754046214d450a3c675",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_153440/r00_o341_s1.json.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o516_s1",
+            "success": true,
+            "original_all_zero_bytes": 2736,
+            "original_sha256": "ac601d468fbaf1af4a768dcb12893119c5ef3ef16cdb3cc28136986c2bdd6e7b",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episodes/r00_o516_s1/result.json",
+            "restored_sha256": "546b29dcb3360bbd504a99495146e12d35976312d938bf18f4462e6cac3eaf69",
+            "trajectory_sha256": "24477387914a7d007947428ecdcab0e70bfc805c8fb01ee8b1b29c5f3f1d4fb0",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_153440/r00_o516_s1.json.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o953_s1",
+            "success": true,
+            "original_all_zero_bytes": 2732,
+            "original_sha256": "85c1ba9fb4439f4b52342b7d89e6f3018ec3752463c838486a24b790a050db0b",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episodes/r00_o953_s1/result.json",
+            "restored_sha256": "0370d87de3a670f1b1d91b9ff71d52d9793862b329ed4f5f71fa60230657ebd5",
+            "trajectory_sha256": "cd740b7cd1c9147d598f758423f7007f617ad40935fea2c1ae907e7412508f6b",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_153440/r00_o953_s1.json.all_zero.bin"
+          }
+        ],
+        "recovery_method": "Verbatim copy of matching independent episode result after actor replay, action decoding and asset/trace validation",
+        "original_null_files_preserved": true,
+        "policy_weights_unchanged": true,
+        "evaluation_or_training_restarted": false,
+        "root_cause": "Unknown; six all-zero completion receipt copies, independent episode JSON and traces intact"
+      },
+      {
+        "time_local": "2026-11-01 15:37:28",
+        "protocol_sha256": "59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae",
+        "restored": 5,
+        "records": [
+          {
+            "trial_id": "r00_o013_s1",
+            "success": true,
+            "original_all_zero_bytes": 2715,
+            "original_sha256": "dace09bafc2af82993606458af684aae5b533627c7463b55cdb8021294bd2dcd",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/completed/r00_o013_s1.json",
+            "restored_sha256": "e30f63caa5052fc5d1e7056c395fa7df84601e82d290672352d0c542eb0fa516",
+            "trajectory_sha256": "30a183199973d285e597185aeb6ab8a3f22d134b901fe3837e2fe53c9bb6281e",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episode_recovery_20261101_153728/r00_o013_s1.episode.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o1558_s1",
+            "success": true,
+            "original_all_zero_bytes": 2720,
+            "original_sha256": "1ecbf5e79cd2d355ea8e6eb354db483a88990465d7dfb051ee8be339ffe5a038",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/completed/r00_o1558_s1.json",
+            "restored_sha256": "c951f0edc26856dc7545c1a27442acf1cd36566ebd8e427bf0c50ddb4ca23442",
+            "trajectory_sha256": "7e018ba67356a43bbd88fab973d06bf5d82ab9a77860db6db4c6840bcdcd5248",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episode_recovery_20261101_153728/r00_o1558_s1.episode.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o1840_s1",
+            "success": true,
+            "original_all_zero_bytes": 2733,
+            "original_sha256": "06b87f924f5f0474e6c783944e3b683e0ab1e3edd75137d49bb6236d127762c2",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/completed/r00_o1840_s1.json",
+            "restored_sha256": "81e6df722e3f6abdb10992d193449243658902af38f2e9ae749d8237abbfddbe",
+            "trajectory_sha256": "81cb49872ef71aa2e49a2043d4a832d8a258e6a5c5879e4d99458d3f4aa7437a",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episode_recovery_20261101_153728/r00_o1840_s1.episode.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o715_s1",
+            "success": false,
+            "original_all_zero_bytes": 2722,
+            "original_sha256": "c107390b5138a28a2153104fb17ea9b5b886c24bccc0513c28f8b3badbc13d89",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/completed/r00_o715_s1.json",
+            "restored_sha256": "786b98d2ce1942c79ad885ddf4e4c988ced268dc1347a676e59d495746473874",
+            "trajectory_sha256": "3debdbf41e7268886039fda275276d7185629f27a20266a023f7dcf3409f081e",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 2.384185791015625e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episode_recovery_20261101_153728/r00_o715_s1.episode.all_zero.bin"
+          },
+          {
+            "trial_id": "r00_o826_s1",
+            "success": true,
+            "original_all_zero_bytes": 2718,
+            "original_sha256": "9ed20fdeed3593e635ab737e65de02fd56b2877a58b6b09c2646e5577b99fd6e",
+            "restored_from": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/completed/r00_o826_s1.json",
+            "restored_sha256": "838e04f296f39174908baab4c6279b77cba351e752e966455924632fab1fa01b",
+            "trajectory_sha256": "3b65cdd2134b43df548bd44909cd301fab43c6c688b1c07297a7cbf80a7bb5d1",
+            "actor_replay_max_error": 0.0,
+            "action_decode_max_error": 1.1920928955078125e-07,
+            "asset_receipt_verified": true,
+            "backup": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/episode_recovery_20261101_153728/r00_o826_s1.episode.all_zero.bin"
+          }
+        ],
+        "recovery_method": "Verbatim copy of matching independent completion receipt after actor replay, action decoding and asset/trace validation",
+        "original_null_files_preserved": true,
+        "policy_weights_unchanged": true,
+        "evaluation_or_training_restarted": false,
+        "root_cause": "Unknown; five all-zero episode result copies, independent completion JSON and trajectories intact"
+      }
+    ],
+    "corrupt_original_bytes_preserved": true,
+    "new_policy_trials_run_for_recovery": 0,
+    "result_counts_recomputed_or_changed": false,
+    "write_method": "verbatim surviving copy, fsync then atomic replace, read-back verified",
+    "root_cause": "Not established; corrupted copies contained only zero bytes; independent counterpart and trajectory intact",
+    "current_completed_pairs_checked": 2430,
+    "current_unparseable": [],
+    "current_pair_mismatches": []
+  },
+  "progress_audit": {
+    "snapshot_directory": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1/audit_snapshots/progress_20261101_153847",
+    "completed": 2361,
+    "valid_trajectories": 2345,
+    "valid_assets": 2345,
+    "actor_max_error": 0.0,
+    "action_decode_max_error": 2.384185791015625e-07,
+    "weights_unchanged": true,
+    "audit_sha256": "9b98293845bbed5201b489bd8697b28eb158b2e33a069fd544a181e6018a6da7"
+  },
+  "training": {
+    "pid": 552316,
+    "progress": {
+      "iterations": 1697,
+      "transitions": 222552064,
+      "episodes": 1849313,
+      "successful_episodes": 447761,
+      "failed_episodes": 1401552,
+      "fallen_episodes": 5751,
+      "unreachable_episodes": 0
+    },
+    "mid_training_evaluation_started": false,
+    "runtime_files_checked": 57,
+    "runtime_mismatches": []
+  }
+}

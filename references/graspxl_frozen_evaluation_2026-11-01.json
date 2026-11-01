@@ -140,5 +140,69 @@
       "runtime_files_checked": 57,
       "runtime_mismatches": []
     }
-  }
+  },
+  "latest_progress_reference": "references/graspxl_progress_and_record_recovery_2026-11-01.json",
+  "latest_progress_snapshot": {
+    "planned": 3028,
+    "completed": 2428,
+    "valid": 2411,
+    "successes": 1709,
+    "errors": 17,
+    "window_success_rate": 0.708834508502696,
+    "window_wilson_95": [
+      0.6903797577749763,
+      0.7266248436334227
+    ],
+    "equal_variant_macro_success_rate": null,
+    "ever_grasped_objects": 1709,
+    "total_objects": 3028,
+    "ever_grasped_is_not_single_window_object_fraction": true,
+    "state": "running",
+    "pid": 3520872,
+    "updated_local": "2026-11-01 15:41:46",
+    "checkpoint_updates": 2000,
+    "wall_seconds": 9259.380538155034,
+    "backend": "CPU MuJoCo reference",
+    "protocol_sha256": "59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae",
+    "dataset": "graspxl",
+    "phase_counts": {
+      "complete": 2411,
+      "collision": 18,
+      "asset_error": 17,
+      "evaluation": 4,
+      "support": 2
+    },
+    "error_types": {
+      "asset_error": 17
+    },
+    "confirmed_success_fraction_of_predeclared_list": 0.5643989431968296,
+    "per_size_group": [
+      {
+        "size_group": "small",
+        "planned": 542,
+        "completed": 0,
+        "valid": 0,
+        "errors": 0,
+        "successes": 0
+      },
+      {
+        "size_group": "medium",
+        "planned": 1180,
+        "completed": 1122,
+        "valid": 1113,
+        "errors": 9,
+        "successes": 816
+      },
+      {
+        "size_group": "large",
+        "planned": 1306,
+        "completed": 1306,
+        "valid": 1298,
+        "errors": 8,
+        "successes": 893
+      }
+    ]
+  },
+  "record_copy_recoveries": 11,
+  "latest_audited_valid_traces": 2345
 }
