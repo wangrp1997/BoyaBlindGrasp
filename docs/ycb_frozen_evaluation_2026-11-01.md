@@ -47,9 +47,9 @@ public数据只读全量核对：79个YCB及3028个GraspXL网格均与manifest�
 同目录恢复只接纳相同协议/权重/试验ID/对象/尺度/种子的完整结果，不默许混用。
 未知工作进程异常停止并记录failed，已完成结果保留；没有自动改配置或重抽样。
 
-独立进度页计划使用8768，原8766/8767继续保留。网页只读公开汇总与协议，不开放权重下载或目录遍历。
+独立进度页已使用8768，原8766/8767继续保留。网页只读公开汇总与协议，不开放权重下载或目录遍历。
 代码入口：`scripts/evaluate_ycb_frozen.py`；轨迹复核：`scripts/audit_ycb_frozen_evaluation.py`；
-网页：`scripts/serve_frozen_evaluation.py`。本文件启动记录与references JSON会在实际启动后补齐。
+网页：`scripts/serve_frozen_evaluation.py`。
 
 ## GraspXL 后续
 
@@ -61,3 +61,15 @@ public数据只读全量核对：79个YCB及3028个GraspXL网格均与manifest�
 
 证据：`references/ycb_frozen_evaluation_2026-11-01.json`、pilot目录的
 `independent_audit.json`、`runs/ycb_evaluation_preflight_20261101.json`。
+
+## 实际启动
+
+11:58:12后台启动：driver PID3300390，实际评估PID3300465，网页PID3300391/8768。
+启动代码1b616a0已先push至`codex/collision-memory-20261029`，只包含代码、测试、文档与小审计JSON。
+协议SHA256 `a30edb07134f160f13e8f53c894b21652632a3e44b86784ffeb0e02d012f9d02`。截至2026-11-01 11:59:33已有
+45/1185场落盘，其中有效45、成功38、错误0；这是部分进度，不能当全库率。
+HTTP首页、JSON及CSV均200，权重与越界路径均404。正式执行结束后driver自动运行独立逐步actor/动作轨迹复核，
+输出`final_trajectory_audit.json`，并在status.json记录trajectory_audit结果。
+原多姿态训练PID552316仍运行，进度快照1525，57份运行文件重新核对完全一致。
+
+启动后另外逐步重放正式评估已完成的51段轨迹，actor logits误差0，独立解码全部通过，参数未变。

@@ -1,5 +1,5 @@
 {
-  "stage": "prelaunch_acceptance",
+  "stage": "formal_evaluation_running",
   "dataset_preflight": {
     "ycb": {
       "manifest_sha256": "e5781137062828ae6d38c86c897c08b1c3b115b8d1568ad72251b2d5690c593e",
@@ -126,5 +126,56 @@
     "ruff": "pass",
     "runtime_files_checked": 57,
     "runtime_mismatches": 0
+  },
+  "formal_launch": {
+    "launched_local": "2026-11-01 11:58:12",
+    "driver_pid": 3300390,
+    "dashboard_pid": 3300391,
+    "dashboard_port": 8768,
+    "code_commit": "1b616a0",
+    "driver_sha256": "4271fb112a1d83aa08d56d8809c737545a09dae10abf816054ec2978d6510f6c",
+    "automatic_final_trajectory_audit": true,
+    "evaluation_pid": 3300465,
+    "protocol_sha256": "a30edb07134f160f13e8f53c894b21652632a3e44b86784ffeb0e02d012f9d02",
+    "status_snapshot": {
+      "updated_local": "2026-11-01 11:59:33",
+      "state": "running",
+      "completed": 45,
+      "planned": 1185,
+      "valid": 45,
+      "successes": 38,
+      "errors": 0,
+      "wall_seconds": 80.0784403050202
+    },
+    "training_preserved": {
+      "pid": 552316,
+      "progress_snapshot": {
+        "iterations": 1525,
+        "transitions": 199901184,
+        "episodes": 1660771,
+        "successful_episodes": 388721,
+        "failed_episodes": 1272050,
+        "fallen_episodes": 5340,
+        "unreachable_episodes": 0
+      },
+      "runtime_files_checked": 57,
+      "runtime_mismatches": 0
+    },
+    "http_checks": {
+      "/": 200,
+      "/status.json": 200,
+      "/protocol.json": 200,
+      "/per_object_scale.csv": 200,
+      "/teacher.pt": 404,
+      "/../teacher.pt": 404
+    },
+    "code_commit_full": "1b616a045bfbf832c2a58043849537b8c708b5c9",
+    "startup_trajectory_audit": {
+      "valid_traces": 51,
+      "model_unchanged": true,
+      "maximum_online_actor_logit_error": 0.0,
+      "maximum_independent_action_decode_error": 2.384185791015625e-07,
+      "artifact_sha256": "cb630ab248048aa176a650d629ede3860bd1fddd096eff26c4e4ac1cb3a2cd76"
+    }
   }
 }
