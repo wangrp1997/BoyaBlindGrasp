@@ -1,10 +1,24 @@
 # BoyaBlindGrasp 当前交接
 
-更新：2026-11-02。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/collision-memory-20261029`，
+更新：2026-11-02。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/student-force-20261102`，
 远端 <https://github.com/wangrp1997/BoyaBlindGrasp>。本文件替代之前累积的交接说明；
 `docs/status.md` 为当前状态摘要，带日期的实验文档和 JSON 为历史证据。
 
 ## 目标与当前结论
+
+<!-- PAIRED_STUDENTS_RUNNING_20261102 -->
+**2026-11-02：按用户要求，两组学生已在GPU0正式启动，首批检查点与曲线均已核对；尚无独立学生成功率。**
+A纯关节H5，160入17出；B加五指局部三维力H5，235入17出；同冻结单姿态2000教师SHA14d5fb01…、同原环境/先验/控制。
+在线DAgger学生自己执行、教师给完整动作标签；同seed0、4096世界＋4096一次性严格落稳缓冲，每组累计2000更新/262144000交互、无4小时截断。
+隐藏层相同，共同初始权重一致且新增力输入列为0；B比A多19200参数。本轮力为原生仿真distal全接触合力、指尖局部xyz/10N，不二值化，不称硬件已标定。
+两组各4096世界四更新短跑正常结束/524288交互/4096回合/成功0/掉落15/不可达0，全237变体覆盖；这是运行验收。
+CPU/CUDA相关59 passed/22.81s，Ruff/JS/diff及两段10.08秒实录解码通过；录像漏字段问题已修正，保留原错误及修复证据。
+正式代码c0bc982先push；监督PID1809646，A训练1809658/网页1809659/8772，B训练1813945/网页1813946/8773。
+本次快照A3、B2更新，Adam/回放已保存，学生参数已更新、教师未变、腕越限0°；64份运行来源和原教师57份哈希一致。
+检查点有SHA与已验证前驱，保存学生/Adam/回放/采样RNG；恢复重新严格复位物理/教师GRU，不称精确轨迹恢复。守护最多8次启动，故障类别/显存准入受限。
+来源工作区`runs/student_distillation_workspace_20261102`、分支`codex/student-force-20261102`；实时以`runs/paired_students_single_teacher_20261102_v1/state.json`为准。
+详见`docs/paired_student_design_2026-11-02.md`与`references/paired_student_training_2026-11-02.json`；原教师及8768–8771评测页保留。
+<!-- END_PAIRED_STUDENTS_RUNNING_20261102 -->
 
 <!-- STUDENT_DISTILLATION_PAPER_AUDIT_20261102 -->
 **2026-11-02：按用户要求核对原论文学生蒸馏；优先考虑已评测较好的单姿态教师，尚未启动学生。**
