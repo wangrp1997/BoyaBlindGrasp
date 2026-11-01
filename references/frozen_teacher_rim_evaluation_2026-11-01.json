@@ -1,0 +1,3729 @@
+{
+  "created_local": "2026-11-01T10:54:02.048223",
+  "correction": "Previous 15.6cm/3.96s bowl result used scripted fingers, forced hand activation and a 15cm relative goal. It was not a frozen teacher result.",
+  "completed_backend": "CPU MuJoCo reference, not an exact Warp trajectory reproduction",
+  "scope": "Nominal scale 1.0, original support faces for single-support model; both support faces for multistable model. Mean and one fixed-noise draw per case; original/rim arms paired.",
+  "strict_production_goal_and_30s_2s_success_retained": true,
+  "completed_episodes": 44,
+  "hard_object_results": {
+    "successes": 0,
+    "episodes": 36
+  },
+  "sugar_control_results": {
+    "successes": 8,
+    "episodes": 8
+  },
+  "checkpoint_snapshots": {
+    "created": "2026-11-01T10:25:41.370304",
+    "checkpoints": [
+      {
+        "name": "single_support_teacher",
+        "source": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_gpu0_20261031_v4_auto01/latest.pt",
+        "snapshot": "runs/frozen_teacher_rim_20261101_v1/single_support_teacher.pt",
+        "sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+        "config": "configs/lift_reward_no_disturbance_formal.toml"
+      },
+      {
+        "name": "multistable_teacher",
+        "source": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_gpu0_20261031_v3_auto01/latest.pt",
+        "snapshot": "runs/frozen_teacher_rim_20261101_v1/multistable_teacher.pt",
+        "sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+        "config": "configs/lift_reward_multistable_formal.toml"
+      }
+    ]
+  },
+  "cpu_reports": {
+    "backend": "CPU MuJoCo reference",
+    "reports": [
+      {
+        "case": {
+          "name": "single_support",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_no_disturbance_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/single_support_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "030_fork",
+          "support_pose": 0,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/single_support_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 3
+        },
+        "results": [
+          {
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 12.782831964996188,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 633.3078568659837,
+            "score_range": [
+              0.10317864269018173,
+              0.9216281771659851
+            ],
+            "engaged_fraction": 0.4245810055865922,
+            "lift_phase_fraction": 0.0782122905027933,
+            "episode_return": 0.010140421246457353,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.6707152892725388,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.0094813506355,
+            "score_range": [
+              0.20364463329315186,
+              0.8178434371948242
+            ],
+            "engaged_fraction": 0.8994413407821229,
+            "lift_phase_fraction": 0.019553072625698324,
+            "episode_return": 0.0016632102471194911,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 15.313908119793496,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 642.8099277619497,
+            "score_range": [
+              0.11492228507995605,
+              0.9368345737457275
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.22905027932960895,
+            "episode_return": 0.03609700489756485,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.680212717591111,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.0094813506355,
+            "score_range": [
+              0.13461413979530334,
+              0.8301696181297302
+            ],
+            "engaged_fraction": 0.8994413407821229,
+            "lift_phase_fraction": 0.05307262569832402,
+            "episode_return": 0.0010655264197697027,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 2000,
+          "transitions": 262144000,
+          "episodes": 2175694,
+          "successful_episodes": 446830,
+          "failed_episodes": 1728864,
+          "fallen_episodes": 3777,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+        "candidate": {
+          "name": "handle_yaw90",
+          "palm_rotation": [
+            [
+              0.9999996829318336,
+              -4.09941078153303e-10,
+              0.0007963267134415419
+            ],
+            [
+              -0.0007962574874117445,
+              0.013184925338505848,
+              0.9999127580533385
+            ],
+            [
+              -1.0499918167039546e-05,
+              -0.9999130750939406,
+              0.01318492115765929
+            ]
+          ],
+          "object_in_palm": [
+            0.022415828263740573,
+            0.08417294986939482,
+            0.14955751989217544
+          ],
+          "geometric_candidate": true
+        },
+        "frozen_network_hash_before": "464876605a34dc392d823a747769bc6f809f17ab94c02d7fc2ad7070d970327c",
+        "frozen_network_hash_after": "464876605a34dc392d823a747769bc6f809f17ab94c02d7fc2ad7070d970327c",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 104.73841626400826,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "multistable",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_multistable_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "024_bowl",
+          "support_pose": 1,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 2
+        },
+        "results": [
+          {
+            "object_id": "024_bowl",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 7.6225506706391055,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 637.065725818513,
+            "score_range": [
+              0.1662977784872055,
+              0.7851426601409912
+            ],
+            "engaged_fraction": 0.8435754189944135,
+            "lift_phase_fraction": 0.5837988826815642,
+            "episode_return": 0.15181837506809556,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 6.227919147061556e-05,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.4785343205724,
+            "score_range": [
+              0.4300256669521332,
+              0.5180460214614868
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 4.1966430330830915e-16,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 10.586315302854032,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 635.5766497978523,
+            "score_range": [
+              0.160501629114151,
+              0.8375891447067261
+            ],
+            "engaged_fraction": 0.840782122905028,
+            "lift_phase_fraction": 0.6033519553072626,
+            "episode_return": 0.1926128543727891,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 6.227919147061556e-05,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.4785343205724,
+            "score_range": [
+              0.2839081585407257,
+              0.6655691266059875
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 4.1966430330830915e-16,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 1457,
+          "transitions": 190971904,
+          "episodes": 1586899,
+          "successful_episodes": 365974,
+          "failed_episodes": 1220925,
+          "fallen_episodes": 5183,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+        "candidate": {
+          "name": "rim_yaw-60",
+          "palm_rotation": [
+            [
+              -0.8664232579390574,
+              0.006592463024271054,
+              0.49926673986311737
+            ],
+            [
+              -0.4993102622538654,
+              -0.011418480085175918,
+              -0.8663480133990746
+            ],
+            [
+              -1.0499918166317901e-05,
+              -0.9999130750939405,
+              0.013184921157658014
+            ]
+          ],
+          "object_in_palm": [
+            -0.02754183151745797,
+            0.10455269534338826,
+            0.19503964237100682
+          ],
+          "geometric_candidate": true
+        },
+        "frozen_network_hash_before": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "frozen_network_hash_after": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 108.41594643198187,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "single_support",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_no_disturbance_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/single_support_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "029_plate",
+          "support_pose": 0,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/single_support_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 2
+        },
+        "results": [
+          {
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.44435033177803174,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.4614087965984,
+            "score_range": [
+              0.09889885783195496,
+              0.9248530864715576
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.6089385474860335,
+            "episode_return": 0.0027377179255010757,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 3.3306690738754696e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.3222966669857,
+            "score_range": [
+              0.18731370568275452,
+              0.7850914001464844
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 1.538769112130467e-15,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.5468512562993855,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.460975010678,
+            "score_range": [
+              0.06572522222995758,
+              0.9836185574531555
+            ],
+            "engaged_fraction": 0.770949720670391,
+            "lift_phase_fraction": 0.1452513966480447,
+            "episode_return": 0.006651796080254642,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 3.3306690738754696e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.3222966669857,
+            "score_range": [
+              0.1446477472782135,
+              0.8544725179672241
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 1.538769112130467e-15,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 2000,
+          "transitions": 262144000,
+          "episodes": 2175694,
+          "successful_episodes": 446830,
+          "failed_episodes": 1728864,
+          "fallen_episodes": 3777,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+        "candidate": {
+          "name": "rim_yaw0",
+          "palm_rotation": [
+            [
+              -0.0007962574874115225,
+              0.013184925338505182,
+              0.9999127580533385
+            ],
+            [
+              -0.9999996829318336,
+              4.099408590363396e-10,
+              -0.0007963267134413199
+            ],
+            [
+              -1.0499918166817501e-05,
+              -0.9999130750939406,
+              0.013184921157658624
+            ]
+          ],
+          "object_in_palm": [
+            -0.011756492816939981,
+            0.0823365270492002,
+            0.24525720982728375
+          ],
+          "geometric_candidate": true
+        },
+        "frozen_network_hash_before": "464876605a34dc392d823a747769bc6f809f17ab94c02d7fc2ad7070d970327c",
+        "frozen_network_hash_after": "464876605a34dc392d823a747769bc6f809f17ab94c02d7fc2ad7070d970327c",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 113.35761154798092,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "multistable",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_multistable_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "029_plate",
+          "support_pose": 0,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 3
+        },
+        "results": [
+          {
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.28181241485414343,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 649.2265317877986,
+            "score_range": [
+              0.20676013827323914,
+              0.8238555788993835
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.04748603351955307,
+            "episode_return": 0.0014555936537286956,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 3.3306690738754696e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.3222966669857,
+            "score_range": [
+              0.4235779047012329,
+              0.5178521275520325
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 1.538769112130467e-15,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.3275691746071896,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.4076947889855,
+            "score_range": [
+              0.20197372138500214,
+              0.865490198135376
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.0335195530726257,
+            "episode_return": 0.0023905531610447653,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 3.3306690738754696e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.3222966669857,
+            "score_range": [
+              0.33099669218063354,
+              0.6345251798629761
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 1.538769112130467e-15,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 1457,
+          "transitions": 190971904,
+          "episodes": 1586899,
+          "successful_episodes": 365974,
+          "failed_episodes": 1220925,
+          "fallen_episodes": 5183,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+        "candidate": {
+          "name": "rim_yaw0",
+          "palm_rotation": [
+            [
+              -0.0007962574874115225,
+              0.013184925338505182,
+              0.9999127580533385
+            ],
+            [
+              -0.9999996829318336,
+              4.099408590363396e-10,
+              -0.0007963267134413199
+            ],
+            [
+              -1.0499918166817501e-05,
+              -0.9999130750939406,
+              0.013184921157658624
+            ]
+          ],
+          "object_in_palm": [
+            -0.011756492816939981,
+            0.0823365270492002,
+            0.24525720982728375
+          ],
+          "geometric_candidate": true
+        },
+        "frozen_network_hash_before": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "frozen_network_hash_after": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 113.84961635898799,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "single_support",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_no_disturbance_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/single_support_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "024_bowl",
+          "support_pose": 0,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/single_support_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 1
+        },
+        "results": [
+          {
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.15419174927866486,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 606.3034470349317,
+            "score_range": [
+              0.15623915195465088,
+              0.9587713479995728
+            ],
+            "engaged_fraction": 0.7569832402234636,
+            "lift_phase_fraction": 0.2877094972067039,
+            "episode_return": 0.15574389531566057,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.17118469913413037,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.475509086921,
+            "score_range": [
+              0.10953919589519501,
+              0.7867942452430725
+            ],
+            "engaged_fraction": 0.18435754189944134,
+            "lift_phase_fraction": 0.00558659217877095,
+            "episode_return": 0.16043183207295988,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 1.1767330814502763,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 590.2557684143411,
+            "score_range": [
+              0.06380865722894669,
+              0.9710735082626343
+            ],
+            "engaged_fraction": 0.4860335195530726,
+            "lift_phase_fraction": 0.10335195530726257,
+            "episode_return": 0.29081344319556185,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.1760588631833926,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.475509086921,
+            "score_range": [
+              0.06914232671260834,
+              0.9304919242858887
+            ],
+            "engaged_fraction": 0.20949720670391062,
+            "lift_phase_fraction": 0.008379888268156424,
+            "episode_return": 0.206976916692782,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 2000,
+          "transitions": 262144000,
+          "episodes": 2175694,
+          "successful_episodes": 446830,
+          "failed_episodes": 1728864,
+          "fallen_episodes": 3777,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+        "candidate": {
+          "name": "rim_yaw-60",
+          "palm_rotation": [
+            [
+              -0.8664232579390574,
+              0.006592463024271054,
+              0.49926673986311737
+            ],
+            [
+              -0.4993102622538654,
+              -0.011418480085175918,
+              -0.8663480133990746
+            ],
+            [
+              -1.0499918166317901e-05,
+              -0.9999130750939405,
+              0.013184921157658014
+            ]
+          ],
+          "object_in_palm": [
+            -0.020161702933796006,
+            0.06881112614154213,
+            0.19649631847855017
+          ],
+          "geometric_candidate": false
+        },
+        "frozen_network_hash_before": "464876605a34dc392d823a747769bc6f809f17ab94c02d7fc2ad7070d970327c",
+        "frozen_network_hash_after": "464876605a34dc392d823a747769bc6f809f17ab94c02d7fc2ad7070d970327c",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 121.92547010199632,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "multistable",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_multistable_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "024_bowl",
+          "support_pose": 0,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 1
+        },
+        "results": [
+          {
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.09775016620106047,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 610.3139027955029,
+            "score_range": [
+              0.20447812974452972,
+              0.8371197581291199
+            ],
+            "engaged_fraction": 0.3128491620111732,
+            "lift_phase_fraction": 0.008379888268156424,
+            "episode_return": 0.37400465723925275,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.26927048827063427,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.475509086921,
+            "score_range": [
+              0.24128781259059906,
+              0.7577841281890869
+            ],
+            "engaged_fraction": 0.16201117318435754,
+            "lift_phase_fraction": 0.00558659217877095,
+            "episode_return": 0.050728624044354104,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.0761483692084397,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 611.35851425062,
+            "score_range": [
+              0.26952147483825684,
+              0.7781257629394531
+            ],
+            "engaged_fraction": 0.30726256983240224,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 0.26907903186107524,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.10752077719955455,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.475509086921,
+            "score_range": [
+              0.20957247912883759,
+              0.7591047286987305
+            ],
+            "engaged_fraction": 0.11452513966480447,
+            "lift_phase_fraction": 0.0111731843575419,
+            "episode_return": 0.0632722150586625,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 1457,
+          "transitions": 190971904,
+          "episodes": 1586899,
+          "successful_episodes": 365974,
+          "failed_episodes": 1220925,
+          "fallen_episodes": 5183,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+        "candidate": {
+          "name": "rim_yaw-60",
+          "palm_rotation": [
+            [
+              -0.8664232579390574,
+              0.006592463024271054,
+              0.49926673986311737
+            ],
+            [
+              -0.4993102622538654,
+              -0.011418480085175918,
+              -0.8663480133990746
+            ],
+            [
+              -1.0499918166317901e-05,
+              -0.9999130750939405,
+              0.013184921157658014
+            ]
+          ],
+          "object_in_palm": [
+            -0.020161702933796006,
+            0.06881112614154213,
+            0.19649631847855017
+          ],
+          "geometric_candidate": false
+        },
+        "frozen_network_hash_before": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "frozen_network_hash_after": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 124.42977602704195,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "multistable",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_multistable_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "030_fork",
+          "support_pose": 1,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 6
+        },
+        "results": [
+          {
+            "object_id": "030_fork",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.6682772787240943,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 619.7660609281342,
+            "score_range": [
+              0.19851942360401154,
+              0.8051867485046387
+            ],
+            "engaged_fraction": 0.2849162011173184,
+            "lift_phase_fraction": 0.01675977653631285,
+            "episode_return": 0.0036084602817405905,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 1.2964216158547481,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.588108765038,
+            "score_range": [
+              0.2313852161169052,
+              0.8226830959320068
+            ],
+            "engaged_fraction": 0.24581005586592178,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 0.00823239838103393,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.873641080207932,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 619.6180546203661,
+            "score_range": [
+              0.1686619371175766,
+              0.84067302942276
+            ],
+            "engaged_fraction": 0.7821229050279329,
+            "lift_phase_fraction": 0.0335195530726257,
+            "episode_return": 0.004563468523400215,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 160.57151199569685,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 486.19102855770154,
+            "score_range": [
+              0.20997998118400574,
+              0.8201601505279541
+            ],
+            "engaged_fraction": 0.2122905027932961,
+            "lift_phase_fraction": 0.036312849162011177,
+            "episode_return": 0.8501813606051564,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 1457,
+          "transitions": 190971904,
+          "episodes": 1586899,
+          "successful_episodes": 365974,
+          "failed_episodes": 1220925,
+          "fallen_episodes": 5183,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+        "candidate": {
+          "name": "handle_yaw0",
+          "palm_rotation": [
+            [
+              -0.0007962574874111894,
+              0.013184925338504572,
+              0.9999127580533385
+            ],
+            [
+              -0.9999996829318336,
+              4.099403594359785e-10,
+              -0.0007963267134409868
+            ],
+            [
+              -1.0499918166317901e-05,
+              -0.9999130750939405,
+              0.013184921157658014
+            ]
+          ],
+          "object_in_palm": [
+            0.002421157120943768,
+            0.0824757175236508,
+            0.17677330981105285
+          ],
+          "geometric_candidate": true
+        },
+        "frozen_network_hash_before": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "frozen_network_hash_after": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 110.4208465940319,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "multistable",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_multistable_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "029_plate",
+          "support_pose": 1,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 4
+        },
+        "results": [
+          {
+            "object_id": "029_plate",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.7954664740037476,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 642.8665577706709,
+            "score_range": [
+              0.2890808880329132,
+              0.6815003156661987
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 0.0012640141246746037,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 8.881784197001252e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 655.4065705138224,
+            "score_range": [
+              0.43045565485954285,
+              0.5204588770866394
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 3.5971225997855223e-14,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.18649575942342178,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 632.7404395614096,
+            "score_range": [
+              0.18420100212097168,
+              0.7610947489738464
+            ],
+            "engaged_fraction": 0.8379888268156425,
+            "lift_phase_fraction": 0.002793296089385475,
+            "episode_return": 0.009972861042212434,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "029_plate",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 8.881784197001252e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 655.4065705138224,
+            "score_range": [
+              0.3115878105163574,
+              0.6231205463409424
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 3.5971225997855223e-14,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 1457,
+          "transitions": 190971904,
+          "episodes": 1586899,
+          "successful_episodes": 365974,
+          "failed_episodes": 1220925,
+          "fallen_episodes": 5183,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+        "candidate": {
+          "name": "rim_yaw0",
+          "palm_rotation": [
+            [
+              -0.0007962574874111894,
+              0.013184925338504572,
+              0.9999127580533385
+            ],
+            [
+              -0.9999996829318336,
+              4.099403594359785e-10,
+              -0.0007963267134409868
+            ],
+            [
+              -1.0499918166317901e-05,
+              -0.9999130750939405,
+              0.013184921157658014
+            ]
+          ],
+          "object_in_palm": [
+            -0.028939860367195074,
+            0.10597421546959397,
+            0.251364489114708
+          ],
+          "geometric_candidate": true
+        },
+        "frozen_network_hash_before": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "frozen_network_hash_after": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 119.8091838809778,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "multistable",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_multistable_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "030_fork",
+          "support_pose": 0,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 5
+        },
+        "results": [
+          {
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 2.3615843428831385,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.0946613918153,
+            "score_range": [
+              0.1640464961528778,
+              0.8040895462036133
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.002793296089385475,
+            "episode_return": 0.007795900851828246,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.663009523585667,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.0094813506355,
+            "score_range": [
+              0.19616347551345825,
+              0.7370638847351074
+            ],
+            "engaged_fraction": 0.8994413407821229,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 0.002812407332925353,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 4.952497495224306,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 636.1040707856934,
+            "score_range": [
+              0.1752248853445053,
+              0.8558571934700012
+            ],
+            "engaged_fraction": 0.835195530726257,
+            "lift_phase_fraction": 0.013966480446927373,
+            "episode_return": 0.03504029064964328,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 1.6635585724206203,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.0094813506355,
+            "score_range": [
+              0.13571615517139435,
+              0.7818373441696167
+            ],
+            "engaged_fraction": 0.8994413407821229,
+            "lift_phase_fraction": 0.002793296089385475,
+            "episode_return": 0.001827512867436036,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 1457,
+          "transitions": 190971904,
+          "episodes": 1586899,
+          "successful_episodes": 365974,
+          "failed_episodes": 1220925,
+          "fallen_episodes": 5183,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+        "candidate": {
+          "name": "handle_yaw90",
+          "palm_rotation": [
+            [
+              0.9999996829318336,
+              -4.09941078153303e-10,
+              0.0007963267134415419
+            ],
+            [
+              -0.0007962574874117445,
+              0.013184925338505848,
+              0.9999127580533385
+            ],
+            [
+              -1.0499918167039546e-05,
+              -0.9999130750939406,
+              0.01318492115765929
+            ]
+          ],
+          "object_in_palm": [
+            0.022415828263740573,
+            0.08417294986939482,
+            0.14955751989217544
+          ],
+          "geometric_candidate": true
+        },
+        "frozen_network_hash_before": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "frozen_network_hash_after": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 118.07194223598344,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "multistable",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_multistable_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "004_sugar_box",
+          "support_pose": 0,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/multistable_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 0
+        },
+        "results": [
+          {
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 550.799673142703,
+            "maximum_hold_seconds": 22.54,
+            "minimum_goal_distance_mm": 13.56297171822214,
+            "score_range": [
+              0.43342313170433044,
+              0.8374583125114441
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8715083798882681,
+            "episode_return": 71.63880738083294,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 550.799673142703,
+            "maximum_hold_seconds": 22.54,
+            "minimum_goal_distance_mm": 13.56297171822214,
+            "score_range": [
+              0.43342313170433044,
+              0.8374583125114441
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8715083798882681,
+            "episode_return": 71.63880738083294,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 562.9503266908098,
+            "maximum_hold_seconds": 22.419,
+            "minimum_goal_distance_mm": 14.562979009361491,
+            "score_range": [
+              0.3744281530380249,
+              0.8596410155296326
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8659217877094972,
+            "episode_return": 71.7355571070347,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 562.9503266908098,
+            "maximum_hold_seconds": 22.419,
+            "minimum_goal_distance_mm": 14.562979009361491,
+            "score_range": [
+              0.3744281530380249,
+              0.8596410155296326
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8659217877094972,
+            "episode_return": 71.7355571070347,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 1457,
+          "transitions": 190971904,
+          "episodes": 1586899,
+          "successful_episodes": 365974,
+          "failed_episodes": 1220925,
+          "fallen_episodes": 5183,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+        "candidate": null,
+        "frozen_network_hash_before": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "frozen_network_hash_after": "a18ef106bbeabb64528ced51e9ea8b50cfc764496aedd81cce318469e1d98b48",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 282.76899833400967,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      },
+      {
+        "case": {
+          "name": "single_support",
+          "config": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/configs/lift_reward_no_disturbance_formal.toml",
+          "checkpoint": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/single_support_teacher.pt",
+          "prior": "/home/wangrenpeng/BoyaBlindGrasp/runs/prior_coverage_20261023/position_rank6.npz",
+          "data": "/home/wangrenpeng/BoyaBlindGrasp/datasets",
+          "object_id": "004_sugar_box",
+          "support_pose": 0,
+          "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_teacher_rim_20261101_v1/single_support_cpu",
+          "candidate_root": "/home/wangrenpeng/BoyaBlindGrasp/runs/rim_pinch_validation_20261101_v1/objects",
+          "case_index": 0
+        },
+        "results": [
+          {
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 561.9491402215468,
+            "maximum_hold_seconds": 22.4265,
+            "minimum_goal_distance_mm": 45.01816908338186,
+            "score_range": [
+              0.29320716857910156,
+              0.9127264618873596
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8687150837988827,
+            "episode_return": 70.80349054637865,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 561.9491402215468,
+            "maximum_hold_seconds": 22.4265,
+            "minimum_goal_distance_mm": 45.01816908338186,
+            "score_range": [
+              0.29320716857910156,
+              0.9127264618873596
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8687150837988827,
+            "episode_return": 70.80349054637865,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 563.5349916439787,
+            "maximum_hold_seconds": 22.2835,
+            "minimum_goal_distance_mm": 42.56166852094503,
+            "score_range": [
+              0.27790597081184387,
+              0.9716141819953918
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8631284916201117,
+            "episode_return": 70.5145144883984,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 563.5349916439787,
+            "maximum_hold_seconds": 22.2835,
+            "minimum_goal_distance_mm": 42.56166852094503,
+            "score_range": [
+              0.27790597081184387,
+              0.9716141819953918
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8631284916201117,
+            "episode_return": 70.5145144883984,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ],
+        "checkpoint_progress": {
+          "iterations": 2000,
+          "transitions": 262144000,
+          "episodes": 2175694,
+          "successful_episodes": 446830,
+          "failed_episodes": 1728864,
+          "fallen_episodes": 3777,
+          "unreachable_episodes": 0
+        },
+        "checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+        "candidate": null,
+        "frozen_network_hash_before": "464876605a34dc392d823a747769bc6f809f17ab94c02d7fc2ad7070d970327c",
+        "frozen_network_hash_after": "464876605a34dc392d823a747769bc6f809f17ab94c02d7fc2ad7070d970327c",
+        "driver": "limited_velocity_v2",
+        "pca_rank": 6,
+        "pca_beta": 0.5,
+        "policy_actions": 17,
+        "fixed_goal_retained": true,
+        "evaluation_seconds": 30.0,
+        "continuous_hold_seconds": 2.0,
+        "goal_tolerance_m": 0.1,
+        "wall_seconds": 321.16424741299124,
+        "backend": "CPU MuJoCo reference; not a Warp throughput/performance claim"
+      }
+    ]
+  },
+  "output_replay_audit": {
+    "cases": 11,
+    "episodes": 44,
+    "paired_initial_state_hashes_match": true,
+    "original_fixed_goals_preserved": true,
+    "sugar_negative_control_trajectories_bitwise_equal": true,
+    "audits": [
+      {
+        "group": "single_support",
+        "object_id": "004_sugar_box",
+        "support_pose": 0,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.86102294921875e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 561.9491402215468,
+            "maximum_hold_seconds": 22.4265,
+            "minimum_goal_distance_mm": 45.01816908338186,
+            "score_range": [
+              0.29320716857910156,
+              0.9127264618873596
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8687150837988827,
+            "episode_return": 70.80349054637865,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.86102294921875e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 561.9491402215468,
+            "maximum_hold_seconds": 22.4265,
+            "minimum_goal_distance_mm": 45.01816908338186,
+            "score_range": [
+              0.29320716857910156,
+              0.9127264618873596
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8687150837988827,
+            "episode_return": 70.80349054637865,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.384185791015625e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 563.5349916439787,
+            "maximum_hold_seconds": 22.2835,
+            "minimum_goal_distance_mm": 42.56166852094503,
+            "score_range": [
+              0.27790597081184387,
+              0.9716141819953918
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8631284916201117,
+            "episode_return": 70.5145144883984,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.384185791015625e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 563.5349916439787,
+            "maximum_hold_seconds": 22.2835,
+            "minimum_goal_distance_mm": 42.56166852094503,
+            "score_range": [
+              0.27790597081184387,
+              0.9716141819953918
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8631284916201117,
+            "episode_return": 70.5145144883984,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "single_support",
+        "object_id": "024_bowl",
+        "support_pose": 0,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 0.814528226852417,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.15419174927866486,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 606.3034470349317,
+            "score_range": [
+              0.15623915195465088,
+              0.9587713479995728
+            ],
+            "engaged_fraction": 0.7569832402234636,
+            "lift_phase_fraction": 0.2877094972067039,
+            "episode_return": 0.15574389531566057,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.8420820236206055,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.17118469913413037,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.475509086921,
+            "score_range": [
+              0.10953919589519501,
+              0.7867942452430725
+            ],
+            "engaged_fraction": 0.18435754189944134,
+            "lift_phase_fraction": 0.00558659217877095,
+            "episode_return": 0.16043183207295988,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.4400124549865723,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 1.1767330814502763,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 590.2557684143411,
+            "score_range": [
+              0.06380865722894669,
+              0.9710735082626343
+            ],
+            "engaged_fraction": 0.4860335195530726,
+            "lift_phase_fraction": 0.10335195530726257,
+            "episode_return": 0.29081344319556185,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.217306137084961,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.1760588631833926,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.475509086921,
+            "score_range": [
+              0.06914232671260834,
+              0.9304919242858887
+            ],
+            "engaged_fraction": 0.20949720670391062,
+            "lift_phase_fraction": 0.008379888268156424,
+            "episode_return": 0.206976916692782,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "single_support",
+        "object_id": "029_plate",
+        "support_pose": 0,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 0.05812761187553406,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.44435033177803174,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.4614087965984,
+            "score_range": [
+              0.09889885783195496,
+              0.9248530864715576
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.6089385474860335,
+            "episode_return": 0.0027377179255010757,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 3.347071409225464,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 3.3306690738754696e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.3222966669857,
+            "score_range": [
+              0.18731370568275452,
+              0.7850914001464844
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 1.538769112130467e-15,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 3.233802318572998,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.5468512562993855,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.460975010678,
+            "score_range": [
+              0.06572522222995758,
+              0.9836185574531555
+            ],
+            "engaged_fraction": 0.770949720670391,
+            "lift_phase_fraction": 0.1452513966480447,
+            "episode_return": 0.006651796080254642,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 3.347071409225464,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 3.3306690738754696e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.3222966669857,
+            "score_range": [
+              0.1446477472782135,
+              0.8544725179672241
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 1.538769112130467e-15,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "single_support",
+        "object_id": "030_fork",
+        "support_pose": 0,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.334606409072876,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 12.782831964996188,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 633.3078568659837,
+            "score_range": [
+              0.10317864269018173,
+              0.9216281771659851
+            ],
+            "engaged_fraction": 0.4245810055865922,
+            "lift_phase_fraction": 0.0782122905027933,
+            "episode_return": 0.010140421246457353,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.6702880859375e-05,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.6707152892725388,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.0094813506355,
+            "score_range": [
+              0.20364463329315186,
+              0.8178434371948242
+            ],
+            "engaged_fraction": 0.8994413407821229,
+            "lift_phase_fraction": 0.019553072625698324,
+            "episode_return": 0.0016632102471194911,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.1026859283447266e-05,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 15.313908119793496,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 642.8099277619497,
+            "score_range": [
+              0.11492228507995605,
+              0.9368345737457275
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.22905027932960895,
+            "episode_return": 0.03609700489756485,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.092123031616211e-05,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.680212717591111,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.0094813506355,
+            "score_range": [
+              0.13461413979530334,
+              0.8301696181297302
+            ],
+            "engaged_fraction": 0.8994413407821229,
+            "lift_phase_fraction": 0.05307262569832402,
+            "episode_return": 0.0010655264197697027,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "multistable",
+        "object_id": "004_sugar_box",
+        "support_pose": 0,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 3.814697265625e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 550.799673142703,
+            "maximum_hold_seconds": 22.54,
+            "minimum_goal_distance_mm": 13.56297171822214,
+            "score_range": [
+              0.43342313170433044,
+              0.8374583125114441
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8715083798882681,
+            "episode_return": 71.63880738083294,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 3.814697265625e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 550.799673142703,
+            "maximum_hold_seconds": 22.54,
+            "minimum_goal_distance_mm": 13.56297171822214,
+            "score_range": [
+              0.43342313170433044,
+              0.8374583125114441
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8715083798882681,
+            "episode_return": 71.63880738083294,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.8014183044433594e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 562.9503266908098,
+            "maximum_hold_seconds": 22.419,
+            "minimum_goal_distance_mm": 14.562979009361491,
+            "score_range": [
+              0.3744281530380249,
+              0.8596410155296326
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8659217877094972,
+            "episode_return": 71.7355571070347,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.8014183044433594e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "004_sugar_box",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": true,
+            "failure": null,
+            "maximum_object_lift_mm": 562.9503266908098,
+            "maximum_hold_seconds": 22.419,
+            "minimum_goal_distance_mm": 14.562979009361491,
+            "score_range": [
+              0.3744281530380249,
+              0.8596410155296326
+            ],
+            "engaged_fraction": 0.9134078212290503,
+            "lift_phase_fraction": 0.8659217877094972,
+            "episode_return": 71.7355571070347,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "multistable",
+        "object_id": "024_bowl",
+        "support_pose": 0,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 0.482641339302063,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.09775016620106047,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 610.3139027955029,
+            "score_range": [
+              0.20447812974452972,
+              0.8371197581291199
+            ],
+            "engaged_fraction": 0.3128491620111732,
+            "lift_phase_fraction": 0.008379888268156424,
+            "episode_return": 0.37400465723925275,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.239776611328125e-05,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.26927048827063427,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.475509086921,
+            "score_range": [
+              0.24128781259059906,
+              0.7577841281890869
+            ],
+            "engaged_fraction": 0.16201117318435754,
+            "lift_phase_fraction": 0.00558659217877095,
+            "episode_return": 0.050728624044354104,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 3.267214059829712,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.0761483692084397,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 611.35851425062,
+            "score_range": [
+              0.26952147483825684,
+              0.7781257629394531
+            ],
+            "engaged_fraction": 0.30726256983240224,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 0.26907903186107524,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 3.516674041748047e-05,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.10752077719955455,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.475509086921,
+            "score_range": [
+              0.20957247912883759,
+              0.7591047286987305
+            ],
+            "engaged_fraction": 0.11452513966480447,
+            "lift_phase_fraction": 0.0111731843575419,
+            "episode_return": 0.0632722150586625,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "multistable",
+        "object_id": "024_bowl",
+        "support_pose": 1,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 4.291534423828125e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 7.6225506706391055,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 637.065725818513,
+            "score_range": [
+              0.1662977784872055,
+              0.7851426601409912
+            ],
+            "engaged_fraction": 0.8435754189944135,
+            "lift_phase_fraction": 0.5837988826815642,
+            "episode_return": 0.15181837506809556,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.175569534301758e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 6.227919147061556e-05,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.4785343205724,
+            "score_range": [
+              0.4300256669521332,
+              0.5180460214614868
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 4.1966430330830915e-16,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.2755393981933594e-05,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 10.586315302854032,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 635.5766497978523,
+            "score_range": [
+              0.160501629114151,
+              0.8375891447067261
+            ],
+            "engaged_fraction": 0.840782122905028,
+            "lift_phase_fraction": 0.6033519553072626,
+            "episode_return": 0.1926128543727891,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.175569534301758e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "024_bowl",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 6.227919147061556e-05,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 644.4785343205724,
+            "score_range": [
+              0.2839081585407257,
+              0.6655691266059875
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 4.1966430330830915e-16,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "multistable",
+        "object_id": "029_plate",
+        "support_pose": 0,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 7.957220077514648e-06,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.28181241485414343,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 649.2265317877986,
+            "score_range": [
+              0.20676013827323914,
+              0.8238555788993835
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.04748603351955307,
+            "episode_return": 0.0014555936537286956,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.519918441772461e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 3.3306690738754696e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.3222966669857,
+            "score_range": [
+              0.4235779047012329,
+              0.5178521275520325
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 1.538769112130467e-15,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.1026859283447266e-05,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.3275691746071896,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.4076947889855,
+            "score_range": [
+              0.20197372138500214,
+              0.865490198135376
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.0335195530726257,
+            "episode_return": 0.0023905531610447653,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.519918441772461e-06,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 3.3306690738754696e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.3222966669857,
+            "score_range": [
+              0.33099669218063354,
+              0.6345251798629761
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 1.538769112130467e-15,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+            "fixed_production_object_goal": [
+              0.028657037256060516,
+              -0.02452830319976593,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "multistable",
+        "object_id": "029_plate",
+        "support_pose": 1,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.0967254638671875e-05,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.7954664740037476,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 642.8665577706709,
+            "score_range": [
+              0.2890808880329132,
+              0.6815003156661987
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 0.0012640141246746037,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.384185791015625e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 8.881784197001252e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 655.4065705138224,
+            "score_range": [
+              0.43045565485954285,
+              0.5204588770866394
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 3.5971225997855223e-14,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 4.947185516357422e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.18649575942342178,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 632.7404395614096,
+            "score_range": [
+              0.18420100212097168,
+              0.7610947489738464
+            ],
+            "engaged_fraction": 0.8379888268156425,
+            "lift_phase_fraction": 0.002793296089385475,
+            "episode_return": 0.009972861042212434,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 2.384185791015625e-06,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "029_plate",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 8.881784197001252e-13,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 655.4065705138224,
+            "score_range": [
+              0.3115878105163574,
+              0.6231205463409424
+            ],
+            "engaged_fraction": 0.0,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 3.5971225997855223e-14,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "multistable",
+        "object_id": "030_fork",
+        "support_pose": 0,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 8.210539817810059e-06,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 2.3615843428831385,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 656.0946613918153,
+            "score_range": [
+              0.1640464961528778,
+              0.8040895462036133
+            ],
+            "engaged_fraction": 0.9050279329608939,
+            "lift_phase_fraction": 0.002793296089385475,
+            "episode_return": 0.007795900851828246,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 8.0108642578125e-05,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.663009523585667,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.0094813506355,
+            "score_range": [
+              0.19616347551345825,
+              0.7370638847351074
+            ],
+            "engaged_fraction": 0.8994413407821229,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 0.002812407332925353,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.099705696105957e-05,
+            "independently_decoded_action_max_error": 2.384185791015625e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 4.952497495224306,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 636.1040707856934,
+            "score_range": [
+              0.1752248853445053,
+              0.8558571934700012
+            ],
+            "engaged_fraction": 0.835195530726257,
+            "lift_phase_fraction": 0.013966480446927373,
+            "episode_return": 0.03504029064964328,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 1.1324882507324219e-05,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 0,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 1.6635585724206203,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.0094813506355,
+            "score_range": [
+              0.13571615517139435,
+              0.7818373441696167
+            ],
+            "engaged_fraction": 0.8994413407821229,
+            "lift_phase_fraction": 0.002793296089385475,
+            "episode_return": 0.001827512867436036,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+            "fixed_production_object_goal": [
+              0.0286570372560606,
+              -0.024528303199765865,
+              1.206714665339119
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      },
+      {
+        "group": "multistable",
+        "object_id": "030_fork",
+        "support_pose": 1,
+        "rows": [
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 3.4332275390625e-05,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.6682772787240943,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 619.7660609281342,
+            "score_range": [
+              0.19851942360401154,
+              0.8051867485046387
+            ],
+            "engaged_fraction": 0.2849162011173184,
+            "lift_phase_fraction": 0.01675977653631285,
+            "episode_return": 0.0036084602817405905,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "mean",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 0.00028461217880249023,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 1,
+            "action_mode": "mean",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 1.2964216158547481,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 663.588108765038,
+            "score_range": [
+              0.2313852161169052,
+              0.8226830959320068
+            ],
+            "engaged_fraction": 0.24581005586592178,
+            "lift_phase_fraction": 0.0,
+            "episode_return": 0.00823239838103393,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 0.0010340213775634766,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "original",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 0.873641080207932,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 619.6180546203661,
+            "score_range": [
+              0.1686619371175766,
+              0.84067302942276
+            ],
+            "engaged_fraction": 0.7821229050279329,
+            "lift_phase_fraction": 0.0335195530726257,
+            "episode_return": 0.004563468523400215,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          },
+          {
+            "mode": "sample",
+            "replayed_frozen_actor_max_logit_error": 0.0,
+            "bulk_sequence_vs_online_max_logit_error": 6.4849853515625e-05,
+            "independently_decoded_action_max_error": 1.1920928955078125e-07,
+            "finite": true,
+            "original_success_trace_matches_report": true,
+            "object_id": "030_fork",
+            "support_pose": 1,
+            "action_mode": "sample",
+            "branch": "rim",
+            "success": false,
+            "failure": null,
+            "maximum_object_lift_mm": 160.57151199569685,
+            "maximum_hold_seconds": 0.0,
+            "minimum_goal_distance_mm": 486.19102855770154,
+            "score_range": [
+              0.20997998118400574,
+              0.8201601505279541
+            ],
+            "engaged_fraction": 0.2122905027932961,
+            "lift_phase_fraction": 0.036312849162011177,
+            "episode_return": 0.8501813606051564,
+            "simulated_seconds": 30.07199999999989,
+            "failure_reason": 0,
+            "maximum_wrist_overrun_deg": 0.0,
+            "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f",
+            "fixed_production_object_goal": [
+              0.028657037256060544,
+              -0.024528303199765695,
+              1.2067146653391192
+            ],
+            "fingers_and_score_from_frozen_teacher": true,
+            "engagement_or_lift_timing_overridden": false
+          }
+        ]
+      }
+    ]
+  },
+  "source_cleanup_audit": {
+    "run_case_and_main_ast_unchanged": true,
+    "sha_and_model_hash_helpers_copied_unchanged_from_executed_dependency": true,
+    "original_cpu_source_sha256": "ef99f68e7c4cec67e80af6e7c509339d563d58976fd97490fd339ac7eb88bc47",
+    "committed_cpu_source_sha256": "554aaca3e59d6a8b331e898352fb482b8c715e724bc920d860b72e5ed42d7ef8"
+  },
+  "incomplete_gpu_probe_note": {
+    "time": "2026-11-01T10:39:45.503578",
+    "stopped_own_evaluation_pids": [
+      3097636,
+      3106627
+    ],
+    "reason": "Small-batch shared GPU throughput too low; complete the specified frozen model tests in independent parallel CPU reference environments. Partial GPU trajectories are excluded from completed evaluation statistics.",
+    "training_pids_signaled": []
+  },
+  "videos": [
+    {
+      "case": "runs/frozen_teacher_rim_20261101_v1/multistable_cpu/024_bowl_pose1",
+      "mode": "mean",
+      "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+      "saved_states_replayed": true,
+      "dynamics_resimulated": false,
+      "duration_seconds": 30.07199999999989,
+      "sha256": "17a260f317979a732418d8fc4eff2dbf21d8223105dd5402829d74625224abab",
+      "path": "runs/frozen_teacher_rim_20261101_v1/frozen_multistable_bowl_mean.mp4",
+      "full_decode_passed": true
+    },
+    {
+      "case": "runs/frozen_teacher_rim_20261101_v1/multistable_cpu/004_sugar_box_pose0",
+      "mode": "mean",
+      "checkpoint_sha256": "3af45b03bb1b3f141af8128759102bdf226628acf87e1797373a93486894c3c1",
+      "saved_states_replayed": true,
+      "dynamics_resimulated": false,
+      "duration_seconds": 30.07199999999989,
+      "sha256": "6d80fff3b6d00e2e7ecf50e31d17185223bb3a8f65d7d99c9afa1aa32a297f6f",
+      "path": "runs/frozen_teacher_rim_20261101_v1/frozen_multistable_sugar_mean.mp4",
+      "full_decode_passed": true
+    }
+  ],
+  "evidence_image": "references/frozen_teacher_bowl_2026-11-01.jpg",
+  "training_at_completion": [
+    {
+      "name": "single_support_teacher",
+      "state": "complete",
+      "pid": 549169,
+      "pid_alive": false,
+      "progress": {
+        "iterations": 2000,
+        "transitions": 262144000,
+        "episodes": 2175694,
+        "successful_episodes": 446830,
+        "failed_episodes": 1728864,
+        "fallen_episodes": 3777,
+        "unreachable_episodes": 0
+      }
+    },
+    {
+      "name": "multistable_teacher",
+      "state": "running",
+      "pid": 552316,
+      "pid_alive": true,
+      "progress": {
+        "iterations": 1472,
+        "transitions": 193036288,
+        "episodes": 1603438,
+        "successful_episodes": 370767,
+        "failed_episodes": 1232671,
+        "fallen_episodes": 5214,
+        "unreachable_episodes": 0
+      }
+    }
+  ],
+  "training_source_checks": {
+    "src/boya_blind_grasp/networks.py": true,
+    "src/boya_blind_grasp/device_contacts.py": true,
+    "src/boya_blind_grasp/robot.py": true,
+    "src/boya_blind_grasp/mesh_audit.py": true,
+    "src/boya_blind_grasp/grasp_recovery.py": true,
+    "src/boya_blind_grasp/visualization.py": true,
+    "src/boya_blind_grasp/collision_proxies.py": true,
+    "src/boya_blind_grasp/cli.py": true,
+    "src/boya_blind_grasp/gesture_initialization.py": true,
+    "src/boya_blind_grasp/compact_reset.py": true,
+    "src/boya_blind_grasp/video.py": true,
+    "src/boya_blind_grasp/training_capture.py": true,
+    "src/boya_blind_grasp/settling.py": true,
+    "src/boya_blind_grasp/warp_task.py": true,
+    "src/boya_blind_grasp/reward_statistics.py": true,
+    "src/boya_blind_grasp/tensor_math.py": true,
+    "src/boya_blind_grasp/diagnostics.py": true,
+    "src/boya_blind_grasp/retargeting.py": true,
+    "src/boya_blind_grasp/__init__.py": true,
+    "src/boya_blind_grasp/prior.py": true,
+    "src/boya_blind_grasp/training_video.py": true,
+    "src/boya_blind_grasp/support_poses.py": true,
+    "src/boya_blind_grasp/surfaces.py": true,
+    "src/boya_blind_grasp/retargeting_refinement.py": true,
+    "src/boya_blind_grasp/contact_model.py": true,
+    "src/boya_blind_grasp/graspxl.py": true,
+    "src/boya_blind_grasp/control.py": true,
+    "src/boya_blind_grasp/episode_failure.py": true,
+    "src/boya_blind_grasp/learning.py": true,
+    "src/boya_blind_grasp/warp_backend.py": true,
+    "src/boya_blind_grasp/finger_drive_device.py": true,
+    "src/boya_blind_grasp/train.py": true,
+    "src/boya_blind_grasp/env.py": true,
+    "src/boya_blind_grasp/grasp_planning.py": true,
+    "src/boya_blind_grasp/reward_audit.py": true,
+    "src/boya_blind_grasp/mesh_normals.py": true,
+    "src/boya_blind_grasp/episode_failure_device.py": true,
+    "src/boya_blind_grasp/landmarks.py": true,
+    "src/boya_blind_grasp/finger_drive.py": true,
+    "src/boya_blind_grasp/datasets.py": true,
+    "src/boya_blind_grasp/prepared_reset.py": true,
+    "src/boya_blind_grasp/collision_scratch.py": true,
+    "src/boya_blind_grasp/arm_reaching.py": true,
+    "src/boya_blind_grasp/arm_recovery.py": true,
+    "src/boya_blind_grasp/warp_collision.py": true,
+    "src/boya_blind_grasp/reset_graph.py": true,
+    "src/boya_blind_grasp/training_resume.py": true,
+    "src/boya_blind_grasp/task.py": true,
+    "src/boya_blind_grasp/observations.py": true,
+    "src/boya_blind_grasp/training_dashboard.py": true,
+    "scripts/train_full_ycb.py": true,
+    "scripts/supervise_teachers.py": true,
+    "configs/lift_reward_no_disturbance_formal.toml": true,
+    "configs/lift_reward_multistable_formal.toml": true,
+    "references/ycb_reference_normal_support_poses_2026-10-26.json": true,
+    "references/ycb_multistable_support_poses_2026-10-29.json": true,
+    "assets/dashboard/training.html": true
+  },
+  "training_runtime_source_count": 57,
+  "all_training_runtime_sources_unchanged": true
+}
