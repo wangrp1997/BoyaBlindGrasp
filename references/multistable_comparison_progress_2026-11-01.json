@@ -1,0 +1,710 @@
+{
+  "recorded_local": "2026-11-01T23:07:50+08:00",
+  "stage": "ycb_complete_audited_graspxl_running",
+  "comparison": {
+    "ycb": {
+      "state": "complete",
+      "status_updated_local": "2026-11-01 22:57:31",
+      "committed_records_in_fixed_snapshot": 1185,
+      "paired_valid_trials": 1185,
+      "original_successes": 902,
+      "multistable_successes": 848,
+      "original_rate": 0.7611814345991561,
+      "multistable_rate": 0.7156118143459915,
+      "difference_percentage_points": -4.556962025316456,
+      "paired_outcomes": {
+        "both_success": 795,
+        "both_failure": 230,
+        "original_only_success": 107,
+        "multistable_only_success": 53
+      },
+      "all_recorded_initial_metadata_equal": true,
+      "all_committed_result_copies_identical": true,
+      "errors": 0,
+      "per_object": {
+        "002_master_chef_can": {
+          "old_successes": 10,
+          "new_successes": 9,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "003_cracker_box": {
+          "old_successes": 11,
+          "new_successes": 9,
+          "trials": 15,
+          "net_success_change": -2
+        },
+        "004_sugar_box": {
+          "old_successes": 12,
+          "new_successes": 10,
+          "trials": 15,
+          "net_success_change": -2
+        },
+        "005_tomato_soup_can": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "006_mustard_bottle": {
+          "old_successes": 8,
+          "new_successes": 9,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "007_tuna_fish_can": {
+          "old_successes": 13,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "008_pudding_box": {
+          "old_successes": 13,
+          "new_successes": 11,
+          "trials": 15,
+          "net_success_change": -2
+        },
+        "009_gelatin_box": {
+          "old_successes": 14,
+          "new_successes": 10,
+          "trials": 15,
+          "net_success_change": -4
+        },
+        "010_potted_meat_can": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "011_banana": {
+          "old_successes": 14,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "012_strawberry": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "013_apple": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "014_lemon": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "015_peach": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "016_pear": {
+          "old_successes": 14,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "017_orange": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "018_plum": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "019_pitcher_base": {
+          "old_successes": 4,
+          "new_successes": 4,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "021_bleach_cleanser": {
+          "old_successes": 12,
+          "new_successes": 5,
+          "trials": 15,
+          "net_success_change": -7
+        },
+        "022_windex_bottle": {
+          "old_successes": 10,
+          "new_successes": 12,
+          "trials": 15,
+          "net_success_change": 2
+        },
+        "024_bowl": {
+          "old_successes": 0,
+          "new_successes": 0,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "025_mug": {
+          "old_successes": 13,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "026_sponge": {
+          "old_successes": 5,
+          "new_successes": 3,
+          "trials": 15,
+          "net_success_change": -2
+        },
+        "027_skillet": {
+          "old_successes": 12,
+          "new_successes": 13,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "028_skillet_lid": {
+          "old_successes": 14,
+          "new_successes": 13,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "029_plate": {
+          "old_successes": 0,
+          "new_successes": 0,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "030_fork": {
+          "old_successes": 3,
+          "new_successes": 2,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "031_spoon": {
+          "old_successes": 5,
+          "new_successes": 12,
+          "trials": 15,
+          "net_success_change": 7
+        },
+        "032_knife": {
+          "old_successes": 0,
+          "new_successes": 1,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "033_spatula": {
+          "old_successes": 10,
+          "new_successes": 11,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "035_power_drill": {
+          "old_successes": 9,
+          "new_successes": 6,
+          "trials": 15,
+          "net_success_change": -3
+        },
+        "036_wood_block": {
+          "old_successes": 10,
+          "new_successes": 8,
+          "trials": 15,
+          "net_success_change": -2
+        },
+        "037_scissors": {
+          "old_successes": 2,
+          "new_successes": 0,
+          "trials": 15,
+          "net_success_change": -2
+        },
+        "038_padlock": {
+          "old_successes": 14,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "040_large_marker": {
+          "old_successes": 12,
+          "new_successes": 11,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "042_adjustable_wrench": {
+          "old_successes": 0,
+          "new_successes": 0,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "043_phillips_screwdriver": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "044_flat_screwdriver": {
+          "old_successes": 13,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "048_hammer": {
+          "old_successes": 10,
+          "new_successes": 9,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "050_medium_clamp": {
+          "old_successes": 14,
+          "new_successes": 13,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "051_large_clamp": {
+          "old_successes": 12,
+          "new_successes": 9,
+          "trials": 15,
+          "net_success_change": -3
+        },
+        "052_extra_large_clamp": {
+          "old_successes": 7,
+          "new_successes": 6,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "053_mini_soccer_ball": {
+          "old_successes": 3,
+          "new_successes": 3,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "054_softball": {
+          "old_successes": 11,
+          "new_successes": 10,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "055_baseball": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "056_tennis_ball": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "057_racquetball": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "058_golf_ball": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "059_chain": {
+          "old_successes": 4,
+          "new_successes": 1,
+          "trials": 15,
+          "net_success_change": -3
+        },
+        "061_foam_brick": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "062_dice": {
+          "old_successes": 10,
+          "new_successes": 7,
+          "trials": 15,
+          "net_success_change": -3
+        },
+        "063-a_marbles": {
+          "old_successes": 15,
+          "new_successes": 13,
+          "trials": 15,
+          "net_success_change": -2
+        },
+        "063-b_marbles": {
+          "old_successes": 14,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "065-a_cups": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "065-b_cups": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "065-c_cups": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "065-d_cups": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "065-e_cups": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "065-f_cups": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "065-g_cups": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "065-h_cups": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "065-i_cups": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "065-j_cups": {
+          "old_successes": 14,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "070-a_colored_wood_blocks": {
+          "old_successes": 3,
+          "new_successes": 1,
+          "trials": 15,
+          "net_success_change": -2
+        },
+        "070-b_colored_wood_blocks": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "071_nine_hole_peg_test": {
+          "old_successes": 6,
+          "new_successes": 0,
+          "trials": 15,
+          "net_success_change": -6
+        },
+        "072-a_toy_airplane": {
+          "old_successes": 2,
+          "new_successes": 1,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "072-b_toy_airplane": {
+          "old_successes": 10,
+          "new_successes": 10,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "072-c_toy_airplane": {
+          "old_successes": 14,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "072-d_toy_airplane": {
+          "old_successes": 14,
+          "new_successes": 10,
+          "trials": 15,
+          "net_success_change": -4
+        },
+        "072-e_toy_airplane": {
+          "old_successes": 13,
+          "new_successes": 12,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "073-a_lego_duplo": {
+          "old_successes": 14,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "073-b_lego_duplo": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "073-c_lego_duplo": {
+          "old_successes": 13,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": 1
+        },
+        "073-d_lego_duplo": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "073-e_lego_duplo": {
+          "old_successes": 15,
+          "new_successes": 14,
+          "trials": 15,
+          "net_success_change": -1
+        },
+        "073-f_lego_duplo": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        },
+        "073-g_lego_duplo": {
+          "old_successes": 7,
+          "new_successes": 1,
+          "trials": 15,
+          "net_success_change": -6
+        },
+        "077_rubiks_cube": {
+          "old_successes": 15,
+          "new_successes": 15,
+          "trials": 15,
+          "net_success_change": 0
+        }
+      },
+      "new_zero_objects": [
+        "024_bowl",
+        "029_plate",
+        "037_scissors",
+        "042_adjustable_wrench",
+        "071_nine_hole_peg_test"
+      ],
+      "per_scale": [
+        {
+          "scale": 0.8,
+          "trials": 395,
+          "old_successes": 319,
+          "new_successes": 302
+        },
+        {
+          "scale": 1.0,
+          "trials": 395,
+          "old_successes": 298,
+          "new_successes": 281
+        },
+        {
+          "scale": 1.2,
+          "trials": 395,
+          "old_successes": 285,
+          "new_successes": 265
+        }
+      ],
+      "final_audit": {
+        "path": "runs/multistable_ycb_frozen_teacher_2000_20261101_v1/final_trajectory_audit.json",
+        "sha256": "5e0802c444a445806234f249d745ba32177aa78d32064f37ec81757d773c3927",
+        "valid_traces_replayed": 1185,
+        "paired_initial_poses_equal": 1185,
+        "model_unchanged": true,
+        "completed_local": "2026-11-01 22:57:31",
+        "passed_local": "2026-11-01 22:57:50"
+      },
+      "receipt_copy_recoveries": [
+        {
+          "path": "runs/multistable_ycb_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_230220/report.json",
+          "sha256": "a3d7703fb8529df7306ca738c12cd947b689940c61997769556dc6f1855ac395",
+          "report": {
+            "recovered_local": "2026-11-01T23:02:22.051233+08:00",
+            "records": [
+              {
+                "trial_id": "r01_o062_s1.2",
+                "success": true,
+                "original_backup": "receipt_recovery_20261101_230220/r01_o062_s1.2.receipt.all_zero.bin",
+                "damaged_sha256": "4dc6d285ee666ca20d3136d1b4aa91f2124e7b39f81ea3a221f693d8b30f74ec",
+                "restored_and_source_sha256": "d606960226a6ac2c1ddcce11dab2bd616536ece68b493c034c247077f7366006",
+                "trajectory_sha256": "f6bf78d301c033a7ed3b3f3e47995d638b3bc91154c4711cafecfc31f1a97400"
+              },
+              {
+                "trial_id": "r02_o029_s1",
+                "success": true,
+                "original_backup": "receipt_recovery_20261101_230220/r02_o029_s1.receipt.all_zero.bin",
+                "damaged_sha256": "7835d5a19a672632e268edfa370b398545b03880eb689aa56b4a095333908b63",
+                "restored_and_source_sha256": "a1173141abf22b55fe7e88c96b32fa0fdd1a311a89a9c660356b235724449ff9",
+                "trajectory_sha256": "6a26cf5d6b8980e9e22c597d63c46520e64836f7a9ae5a6df05b0ae10cc6ac42"
+              }
+            ],
+            "audit_path": "receipt_recovery_20261101_230220/verified_copy_audit.json",
+            "audit_sha256": "627dd1cfc2ae010bb28f48b10a5912fa0c526f0fdcbf50824b1c12a03b07d5bc",
+            "all_replayed_exactly": true,
+            "initial_poses_equal": true,
+            "model_unchanged": true,
+            "simulation_rerun": false,
+            "counts_changed": false,
+            "root_cause": "unknown; corruption recurred despite fsync+atomic replacement"
+          }
+        }
+      ]
+    },
+    "graspxl": {
+      "state": "running",
+      "status_updated_local": "2026-11-01 23:07:42",
+      "committed_records_in_fixed_snapshot": 2708,
+      "paired_valid_trials": 2685,
+      "original_successes": 1886,
+      "multistable_successes": 1732,
+      "original_rate": 0.7024208566108008,
+      "multistable_rate": 0.6450651769087523,
+      "difference_percentage_points": -5.735567970204841,
+      "paired_outcomes": {
+        "both_success": 1545,
+        "both_failure": 612,
+        "original_only_success": 341,
+        "multistable_only_success": 187
+      },
+      "all_recorded_initial_metadata_equal": true,
+      "all_committed_result_copies_identical": true,
+      "errors": 23,
+      "per_size_group": [
+        {
+          "size_group": "large",
+          "paired_valid": 1298,
+          "baseline_valid": 1298,
+          "all_valid_cases_complete": true,
+          "old_successes": 893,
+          "new_successes": 821,
+          "old_rate": 0.6879815100154083,
+          "new_rate": 0.6325115562403698
+        },
+        {
+          "size_group": "medium",
+          "paired_valid": 1170,
+          "baseline_valid": 1170,
+          "all_valid_cases_complete": true,
+          "old_successes": 853,
+          "new_successes": 775,
+          "old_rate": 0.729059829059829,
+          "new_rate": 0.6623931623931624
+        },
+        {
+          "size_group": "small",
+          "paired_valid": 217,
+          "baseline_valid": 537,
+          "all_valid_cases_complete": false,
+          "old_successes": 140,
+          "new_successes": 136,
+          "old_rate": 0.6451612903225806,
+          "new_rate": 0.6267281105990783
+        }
+      ],
+      "receipt_copy_recoveries": [
+        {
+          "path": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1/duplicate_recovery_20261101_230625/report.json",
+          "sha256": "37568047044c22202fbe9bac0714c712154d21e26f8508fba3791080fb755b82",
+          "report": {
+            "recovered_local": "2026-11-01T23:06:27.283366+08:00",
+            "records": [
+              {
+                "trial_id": "r00_o1397_s1",
+                "success": true,
+                "recovered_path": "episodes/r00_o1397_s1/result.json",
+                "original_backup": "duplicate_recovery_20261101_230625/r00_o1397_s1.r00_o1397_s1.all_zero.bin",
+                "damaged_sha256": "ed0ea186d374249cc334857c03f656c2eb00bcaf7f8ab9532fc8234fef88f079",
+                "restored_and_source_sha256": "dba6867cef5bc6ed9cdbf2ec2ca46ceb3ad335d9608bd84659bb6f67a1a152e3",
+                "trajectory_sha256": "49956f164c7469826386e5fb63b3c077a8d0983100965cdad8519748e7900bd4"
+              },
+              {
+                "trial_id": "r00_o1947_s1",
+                "success": true,
+                "recovered_path": "episodes/r00_o1947_s1/result.json",
+                "original_backup": "duplicate_recovery_20261101_230625/r00_o1947_s1.r00_o1947_s1.all_zero.bin",
+                "damaged_sha256": "f8d0d83c202baea33a6a246d13f7ca251ca9423610e4a48d663df349c6ccc47c",
+                "restored_and_source_sha256": "aa523b9f98fb8c668bce5978213ebc8bdd1d3e0eb21d88e3cc681d97212c9362",
+                "trajectory_sha256": "1022df01b0c4ddfc1d15159a5ff1a395751ace6f1f50d64a44c92c31e5f9d848"
+              },
+              {
+                "trial_id": "r00_o2025_s1",
+                "success": true,
+                "recovered_path": "episodes/r00_o2025_s1/result.json",
+                "original_backup": "duplicate_recovery_20261101_230625/r00_o2025_s1.r00_o2025_s1.all_zero.bin",
+                "damaged_sha256": "0a49de4431dba492c30b5ea79fcc7f2654b4dae72f7764ec68a8043c77db47a7",
+                "restored_and_source_sha256": "521b1e47d31ec5c521a7fd95d546d761b6c364d214734f45b9ba30a0d99fb129",
+                "trajectory_sha256": "91627802f11bade10fbfb701652970e87e23cc52345456d2b9b4d4411f817b01"
+              }
+            ],
+            "audit_path": "duplicate_recovery_20261101_230625/verified_copy_audit.json",
+            "audit_sha256": "dfb0a1a5ada96cf8d0007b3988e454e1277ca016c9ab4ab1a31abd7665ea9083",
+            "all_replayed_exactly": true,
+            "initial_poses_equal": true,
+            "model_unchanged": true,
+            "simulation_rerun": false,
+            "counts_changed": false,
+            "root_cause": "unknown; corruption recurred despite fsync+atomic replacement"
+          }
+        },
+        {
+          "path": "runs/multistable_graspxl_frozen_teacher_2000_20261101_v1/receipt_recovery_20261101_230222/report.json",
+          "sha256": "5691e49f39d4f5e2ce47c8928278924278b0fea4f66552f15dc7b40eede48500",
+          "report": {
+            "recovered_local": "2026-11-01T23:02:23.922429+08:00",
+            "records": [
+              {
+                "trial_id": "r00_o621_s1",
+                "success": true,
+                "original_backup": "receipt_recovery_20261101_230222/r00_o621_s1.receipt.all_zero.bin",
+                "damaged_sha256": "ec5e098511f8ba7b974422f9bfa76e3f1fe350ccb70401174671c5eb5e50b74e",
+                "restored_and_source_sha256": "1176a8e73717ac7c8ed4f5bc9b5d836e6737ab025865fbc11b0318216b36b28b",
+                "trajectory_sha256": "a6281d3b568748283311a5f3c0bfe522efeb17adf08fd400c29d6990cebe398f"
+              }
+            ],
+            "audit_path": "receipt_recovery_20261101_230222/verified_copy_audit.json",
+            "audit_sha256": "f3f25446db45998fcdf6bd4c29fb4722742c55995602686213cb533951232970",
+            "all_replayed_exactly": true,
+            "initial_poses_equal": true,
+            "model_unchanged": true,
+            "simulation_rerun": false,
+            "counts_changed": false,
+            "root_cause": "unknown; corruption recurred despite fsync+atomic replacement"
+          }
+        }
+      ]
+    }
+  },
+  "scope": "same fixed single-support evaluation scenes; not an all-pose robustness test",
+  "conclusions": [
+    "Multistable teacher underperforms the single-support teacher on the complete paired YCB benchmark.",
+    "Completed GraspXL large group also underperforms; overall GraspXL result remains pending.",
+    "No evidence yet isolates one training or control root cause; broader spawn distribution under the same update budget is a hypothesis.",
+    "Bowl/plate/wrench remain failures; pose randomization does not select a different arm approach."
+  ],
+  "verification": {
+    "runtime_files_unchanged": 57,
+    "record_copy_damage_cause": "unknown; recurred despite fsync atomic writes",
+    "simulation_rerun": false,
+    "counts_changed": false
+  },
+  "next_step": "Keep running already authorized GraspXL benchmark; preserve both teachers; do not change physics/controller or start new training."
+}
