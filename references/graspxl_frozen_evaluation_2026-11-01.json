@@ -1,5 +1,5 @@
 {
-  "stage": "formal_evaluation_running",
+  "stage": "formal_evaluation_complete",
   "checkpoint": "single support teacher, update 2000",
   "checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
   "dataset_manifest_sha256": "089f31ce5e9edc9a00cb16e8c6e47013e245189379bc6a9f70b801058ed3f255",
@@ -204,5 +204,66 @@
     ]
   },
   "record_copy_recoveries": 11,
-  "latest_audited_valid_traces": 2345
+  "latest_audited_valid_traces": 3005,
+  "final_evaluation_reference": "references/graspxl_final_evaluation_2026-11-01.json",
+  "final_results": {
+    "state": "complete",
+    "updated_local": "2026-11-01 16:08:46",
+    "planned": 3028,
+    "completed": 3028,
+    "valid": 3005,
+    "successes": 2106,
+    "errors": 23,
+    "window_success_rate": 0.7008319467554076,
+    "window_wilson_95": [
+      0.68421241227213,
+      0.7169386674770435
+    ],
+    "confirmed_success_fraction_of_predeclared_list": 0.6955085865257595,
+    "per_size_group": [
+      {
+        "size_group": "small",
+        "planned": 542,
+        "completed": 542,
+        "valid": 537,
+        "errors": 5,
+        "successes": 360,
+        "conditional_valid_success_rate": 0.6703910614525139
+      },
+      {
+        "size_group": "medium",
+        "planned": 1180,
+        "completed": 1180,
+        "valid": 1170,
+        "errors": 10,
+        "successes": 853,
+        "conditional_valid_success_rate": 0.729059829059829
+      },
+      {
+        "size_group": "large",
+        "planned": 1306,
+        "completed": 1306,
+        "valid": 1298,
+        "errors": 8,
+        "successes": 893,
+        "conditional_valid_success_rate": 0.6879815100154083
+      }
+    ],
+    "wall_seconds": 10879.446254955023,
+    "backend": "CPU MuJoCo reference",
+    "protocol_sha256": "59469cbb16f776b0cb500116e21d16d1f7e21d445b2d77d7a2335279dfaaa3ae",
+    "trajectory_audit": "passed",
+    "trajectory_audit_local": "2026-11-01 16:25:51"
+  },
+  "final_trajectory_audit": {
+    "path": "runs/graspxl_frozen_teacher_2000_20261101_v1/final_trajectory_audit.json",
+    "sha256": "ca7383012f852f218d12b85d85630ef7c5884e8f79567b1531a76104f9db0b26",
+    "completed": 3028,
+    "valid_traces_replayed": 3005,
+    "valid_assets_checked": 3005,
+    "model_unchanged": true,
+    "maximum_online_actor_error": 0.0,
+    "maximum_independently_decoded_action_error": 2.384185791015625e-07
+  },
+  "total_recovered_record_copies": 13
 }
