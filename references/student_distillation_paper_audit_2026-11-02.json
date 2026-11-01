@@ -1,0 +1,108 @@
+{
+  "stage": "paper_review_and_implementation_readiness_only",
+  "recorded_local": "2026-11-02T00:09:36+08:00",
+  "source_commit_before_record": "0c432f2caef609795008fac2a5cefeb28d8e822c",
+  "paper": {
+    "title": "See to Reach, Feel to Grasp: Learning A Blind Grasp Reflex for Anthropomorphic Robotic Hands",
+    "version": "arXiv:2609.31323v1",
+    "primary_html": "https://arxiv.org/html/2609.31323v1",
+    "local_pdf": "downloads/papers/2609.31323v1.pdf",
+    "pdf_sha256": "87d802ff1e95e39a6b589eb04e0ffd4139f69c2cf9e75671491744164830dbd5",
+    "reviewed_locations": [
+      "III-A.2, Eq. (3), PDF page 3",
+      "III-E Student, PDF page 5",
+      "IV-A Simulation and training, PDF page 5"
+    ],
+    "procedure": {
+      "algorithm": "DAgger",
+      "teacher_frozen": true,
+      "environment_actor": "student",
+      "labels": "teacher full action at student-visited states",
+      "student_input": "H=5 measured joint-position frames plus measured-minus-commanded joint-position-error frames; no privileged observations",
+      "student_hidden_widths": [
+        256,
+        128,
+        64
+      ],
+      "paper_input_dimension": 200,
+      "paper_action_dimension": 21,
+      "paper_hand_joints": 20,
+      "loss": "mean squared error over all joint targets and grasp score",
+      "pca_beta": 0.5,
+      "parallel_worlds": 4096,
+      "policy_period_seconds": 0.084,
+      "training_episode_seconds": 10,
+      "training_objects": "full YCB at multiple uniform scale factors",
+      "reported_compute": "approximately four GPU-hours for teacher plus student together on one NVIDIA L40S; separate distillation budget not stated"
+    },
+    "not_specified_in_reviewed_paper": [
+      "student learning rate, optimizer settings and training iteration count",
+      "DAgger replay capacity, minibatch size, updates per rollout and sampling schedule",
+      "separate student compute budget or stopping criterion",
+      "teacher-label deterministic/sample convention and recurrent-state bookkeeping",
+      "whether action MSE is before or after PCA projection and detailed per-dimension scaling"
+    ]
+  },
+  "local_implementation": {
+    "student_input_dimension": 160,
+    "student_action_dimension": 17,
+    "active_finger_joints": 16,
+    "history_frames": 5,
+    "input_layout": "all five measured q frames, then all five q-minus-final-qcmd frames, oldest to newest",
+    "student_hidden_widths": [
+      256,
+      128,
+      64
+    ],
+    "teacher_frozen_and_student_drives_rollout": true,
+    "labels_include_grasp_score": true,
+    "label_space": "decoded bounded physical finger targets and sigmoid grasp score before task PCA projection",
+    "environment_handles_prior_and_command_rate_limit": true,
+    "proposed_first_teacher": "runs/ycb_frozen_teacher_2000_20261101_v1/teacher.pt",
+    "teacher_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+    "selection_scope": "preferred of the two completed teachers on the existing identical fixed-support benchmarks, not all untested initial poses",
+    "current_dagger_defaults_not_author_published": {
+      "learning_rate": 0.0003,
+      "buffer_capacity": 262144,
+      "batch_size": 1024,
+      "updates_per_rollout": 16,
+      "rollout_steps": 32
+    },
+    "remaining_before_formal_student_training": [
+      "student-specific large-world run acceptance and measured throughput",
+      "student continuation of optimizer/progress and explicit replay/RNG/reset semantics; current resume method and supervisor target teachers",
+      "durable checkpoint verification, source-teacher/PCA/config provenance and student progress monitoring",
+      "student-capable fixed-schedule YCB/GraspXL evaluation and trace audit; current completed benchmark scripts construct Teacher explicitly"
+    ],
+    "source_sha256": {
+      "src/boya_blind_grasp/learning.py": "8ad119e7af1e3dcc98df552b125ffe67532bf08137a7df4121efb149f65875c1",
+      "src/boya_blind_grasp/networks.py": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+      "src/boya_blind_grasp/observations.py": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+      "src/boya_blind_grasp/train.py": "57e262eac7b1f20476c083a3c8b7c088eea996f8f7a9b4cc91c7fbafefca6405",
+      "scripts/train_full_ycb.py": "8782c40f32ac925cc566c790651fa9e3272cbab6fb82b5eaa59e20a1f545499b",
+      "scripts/supervise_teachers.py": "079d6841fd2478125d2fa48efdde2d7aa8acca84771e1e6bdfce67cbcff2ff46",
+      "scripts/evaluate_ycb_frozen.py": "bb41235798a3bae289b4c89d8d59d603d3dec40422475cc8f218ed41231ebd90",
+      "scripts/audit_ycb_frozen_evaluation.py": "a2af7a6d95593dd266c27a293c8d09658efe878acc09760a94f562b8f28f9f93",
+      "configs/lift_reward_no_disturbance_formal.toml": "85609cbb19299a3fb886f5e16e1086478880359938887daa40e418393b68f830"
+    }
+  },
+  "validation": {
+    "command": "PYTHONPATH=/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/src OMP_NUM_THREADS=2 .venv/bin/python -m pytest -q -o pythonpath=/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029/src tests/test_networks.py tests/test_learning.py::test_ppo_updates_and_online_dagger_executes_student_and_resets_teacher tests/test_episode_failure.py::test_ppo_and_dagger_clear_only_failed_world_memory_and_count_failure",
+    "passed": 4,
+    "seconds": 3.48,
+    "scope": "existing CPU network/score supervision, student-driven rollout, frozen teacher and episode-memory reset tests; not full-scale student convergence acceptance",
+    "frozen_runtime_source_files_checked": 57,
+    "frozen_runtime_source_mismatches": []
+  },
+  "final_teacher_comparison_reference": {
+    "path": "references/multistable_paired_final_evaluation_2026-11-01.json",
+    "sha256": "21fe1b1b84c26182dca75f3b13f99614fd97e5409f90018de66390a523750aa3"
+  },
+  "actions": {
+    "new_training_started": false,
+    "student_checkpoint_created": false,
+    "production_or_evaluation_source_changed": false,
+    "teacher_checkpoints_unchanged": true,
+    "large_artifacts_stay_local": true
+  }
+}

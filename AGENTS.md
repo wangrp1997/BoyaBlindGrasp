@@ -1,10 +1,21 @@
 # BoyaBlindGrasp 当前交接
 
-更新：2026-11-01。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/collision-memory-20261029`，
+更新：2026-11-02。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/collision-memory-20261029`，
 远端 <https://github.com/wangrp1997/BoyaBlindGrasp>。本文件替代之前累积的交接说明；
 `docs/status.md` 为当前状态摘要，带日期的实验文档和 JSON 为历史证据。
 
 ## 目标与当前结论
+
+<!-- STUDENT_DISTILLATION_PAPER_AUDIT_20261102 -->
+**2026-11-02：按用户要求核对原论文学生蒸馏；优先考虑已评测较好的单姿态教师，尚未启动学生。**
+原文III-A.2/III-E/IV-A明确：冻结PPO教师、学生自己执行、教师在学生访问状态给标签，在线DAgger用全动作MSE监督关节目标及score。
+学生H=5的q与q−qcmd，前馈MLP(256,128,64)；作者20关节200入21出，Boya16主动关节160入17出，学生不读取臂/物体/接触。
+原文4096世界/84ms/10s，教师学生合计约4 L40S GPU小时；单独蒸馏预算、学习率/缓存/批量等未公布，不能把本地默认当作者值。
+本地在线DAgger核心对应，4项CPU回归通过/3.48s；57份运行来源哈希一致，未改生产或评测代码/教师权重。
+拟以单姿态2000权重SHA14d5fb01…蒸馏；正式运行前需学生大世界短跑、续训/保存/监控以及固定双数据集学生评测通路。
+蒸馏目标先衡量保留教师能力，尚无学生成功率；不能承诺模仿自动解决碗碟边缘接近。当前无新训练/学生启动。
+原最终评测记录0c432f2已核对远端；详见`docs/student_distillation_paper_audit_2026-11-02.md`及同名references JSON。
+<!-- END_STUDENT_DISTILLATION_PAPER_AUDIT_20261102 -->
 
 <!-- MULTISTABLE_PAIRED_FINAL_20261101 -->
 **2026-11-01最新：多姿态两套相同场景评估均结束、全量审计通过；两项均低于单姿态。**
