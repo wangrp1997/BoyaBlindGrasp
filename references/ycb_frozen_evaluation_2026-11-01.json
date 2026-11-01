@@ -1,5 +1,5 @@
 {
-  "stage": "formal_evaluation_running",
+  "stage": "formal_evaluation_complete_and_audited",
   "dataset_preflight": {
     "ycb": {
       "manifest_sha256": "e5781137062828ae6d38c86c897c08b1c3b115b8d1568ad72251b2d5690c593e",
@@ -177,5 +177,857 @@
       "maximum_independent_action_decode_error": 2.384185791015625e-07,
       "artifact_sha256": "cb630ab248048aa176a650d629ede3860bd1fddd096eff26c4e4ac1cb3a2cd76"
     }
+  },
+  "formal_result": {
+    "completed_local": "2026-11-01 12:27:09",
+    "audit_local": "2026-11-01 12:27:28",
+    "trials": 1185,
+    "successes": 902,
+    "errors": 0,
+    "success_rate": 0.7611814345991561,
+    "wilson_95": [
+      0.7360866146013677,
+      0.7845883630479101
+    ],
+    "per_scale": [
+      {
+        "scale": 0.8,
+        "successes": 319,
+        "total": 395
+      },
+      {
+        "scale": 1.0,
+        "successes": 298,
+        "total": 395
+      },
+      {
+        "scale": 1.2,
+        "successes": 285,
+        "total": 395
+      }
+    ],
+    "ever_successful_objects": 75,
+    "all_15_successful_objects": 30,
+    "zero_objects": [
+      "024_bowl",
+      "029_plate",
+      "032_knife",
+      "042_adjustable_wrench"
+    ],
+    "per_object": [
+      {
+        "object_id": "002_master_chef_can",
+        "successes": 10,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "003_cracker_box",
+        "successes": 11,
+        "total": 15,
+        "by_scale": {
+          "0.8": 3,
+          "1.0": 3,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "004_sugar_box",
+        "successes": 12,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 5,
+          "1.2": 3
+        }
+      },
+      {
+        "object_id": "005_tomato_soup_can",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "006_mustard_bottle",
+        "successes": 8,
+        "total": 15,
+        "by_scale": {
+          "0.8": 2,
+          "1.0": 5,
+          "1.2": 1
+        }
+      },
+      {
+        "object_id": "007_tuna_fish_can",
+        "successes": 13,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 3
+        }
+      },
+      {
+        "object_id": "008_pudding_box",
+        "successes": 13,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 4,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "009_gelatin_box",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "010_potted_meat_can",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "011_banana",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 4,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "012_strawberry",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "013_apple",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "014_lemon",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "015_peach",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "016_pear",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "017_orange",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "018_plum",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "019_pitcher_base",
+        "successes": 4,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 0,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "021_bleach_cleanser",
+        "successes": 12,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 2
+        }
+      },
+      {
+        "object_id": "022_windex_bottle",
+        "successes": 10,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 3,
+          "1.2": 2
+        }
+      },
+      {
+        "object_id": "024_bowl",
+        "successes": 0,
+        "total": 15,
+        "by_scale": {
+          "0.8": 0,
+          "1.0": 0,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "025_mug",
+        "successes": 13,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 3
+        }
+      },
+      {
+        "object_id": "026_sponge",
+        "successes": 5,
+        "total": 15,
+        "by_scale": {
+          "0.8": 1,
+          "1.0": 2,
+          "1.2": 2
+        }
+      },
+      {
+        "object_id": "027_skillet",
+        "successes": 12,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 2
+        }
+      },
+      {
+        "object_id": "028_skillet_lid",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "029_plate",
+        "successes": 0,
+        "total": 15,
+        "by_scale": {
+          "0.8": 0,
+          "1.0": 0,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "030_fork",
+        "successes": 3,
+        "total": 15,
+        "by_scale": {
+          "0.8": 0,
+          "1.0": 0,
+          "1.2": 3
+        }
+      },
+      {
+        "object_id": "031_spoon",
+        "successes": 5,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 1,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "032_knife",
+        "successes": 0,
+        "total": 15,
+        "by_scale": {
+          "0.8": 0,
+          "1.0": 0,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "033_spatula",
+        "successes": 10,
+        "total": 15,
+        "by_scale": {
+          "0.8": 3,
+          "1.0": 3,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "035_power_drill",
+        "successes": 9,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 3,
+          "1.2": 1
+        }
+      },
+      {
+        "object_id": "036_wood_block",
+        "successes": 10,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 4,
+          "1.2": 1
+        }
+      },
+      {
+        "object_id": "037_scissors",
+        "successes": 2,
+        "total": 15,
+        "by_scale": {
+          "0.8": 1,
+          "1.0": 0,
+          "1.2": 1
+        }
+      },
+      {
+        "object_id": "038_padlock",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 4,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "040_large_marker",
+        "successes": 12,
+        "total": 15,
+        "by_scale": {
+          "0.8": 3,
+          "1.0": 5,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "042_adjustable_wrench",
+        "successes": 0,
+        "total": 15,
+        "by_scale": {
+          "0.8": 0,
+          "1.0": 0,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "043_phillips_screwdriver",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "044_flat_screwdriver",
+        "successes": 13,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 5,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "048_hammer",
+        "successes": 10,
+        "total": 15,
+        "by_scale": {
+          "0.8": 3,
+          "1.0": 2,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "050_medium_clamp",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 4,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "051_large_clamp",
+        "successes": 12,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 3,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "052_extra_large_clamp",
+        "successes": 7,
+        "total": 15,
+        "by_scale": {
+          "0.8": 1,
+          "1.0": 3,
+          "1.2": 3
+        }
+      },
+      {
+        "object_id": "053_mini_soccer_ball",
+        "successes": 3,
+        "total": 15,
+        "by_scale": {
+          "0.8": 3,
+          "1.0": 0,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "054_softball",
+        "successes": 11,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 1
+        }
+      },
+      {
+        "object_id": "055_baseball",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "056_tennis_ball",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "057_racquetball",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "058_golf_ball",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "059_chain",
+        "successes": 4,
+        "total": 15,
+        "by_scale": {
+          "0.8": 0,
+          "1.0": 1,
+          "1.2": 3
+        }
+      },
+      {
+        "object_id": "061_foam_brick",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "062_dice",
+        "successes": 10,
+        "total": 15,
+        "by_scale": {
+          "0.8": 3,
+          "1.0": 2,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "063-a_marbles",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "063-b_marbles",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-a_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-b_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-c_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-d_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-e_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-f_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-g_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-h_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-i_cups",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "065-j_cups",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "070-a_colored_wood_blocks",
+        "successes": 3,
+        "total": 15,
+        "by_scale": {
+          "0.8": 3,
+          "1.0": 0,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "070-b_colored_wood_blocks",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "071_nine_hole_peg_test",
+        "successes": 6,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 1,
+          "1.2": 1
+        }
+      },
+      {
+        "object_id": "072-a_toy_airplane",
+        "successes": 2,
+        "total": 15,
+        "by_scale": {
+          "0.8": 1,
+          "1.0": 1,
+          "1.2": 0
+        }
+      },
+      {
+        "object_id": "072-b_toy_airplane",
+        "successes": 10,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 1,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "072-c_toy_airplane",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 4,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "072-d_toy_airplane",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "072-e_toy_airplane",
+        "successes": 13,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 3,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "073-a_lego_duplo",
+        "successes": 14,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "073-b_lego_duplo",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "073-c_lego_duplo",
+        "successes": 13,
+        "total": 15,
+        "by_scale": {
+          "0.8": 4,
+          "1.0": 5,
+          "1.2": 4
+        }
+      },
+      {
+        "object_id": "073-d_lego_duplo",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "073-e_lego_duplo",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "073-f_lego_duplo",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      },
+      {
+        "object_id": "073-g_lego_duplo",
+        "successes": 7,
+        "total": 15,
+        "by_scale": {
+          "0.8": 3,
+          "1.0": 2,
+          "1.2": 2
+        }
+      },
+      {
+        "object_id": "077_rubiks_cube",
+        "successes": 15,
+        "total": 15,
+        "by_scale": {
+          "0.8": 5,
+          "1.0": 5,
+          "1.2": 5
+        }
+      }
+    ],
+    "end_reasons": {
+      "success": 902,
+      "time_limit": 278,
+      "fallen": 5
+    },
+    "audit": {
+      "traces_replayed": 1185,
+      "maximum_online_actor_logit_error": 0.0,
+      "maximum_independent_action_decode_error": 2.384185791015625e-07,
+      "frozen_parameters_unchanged": true
+    },
+    "artifact_sha256": {
+      "status.json": "7645f461552081d964115755395108c3a1a71f9d2280165bc899cb68298dbb49",
+      "protocol.json": "9125bb0f8fd04dbe4c12a68a12a9049f6c718dee9a6f26fbcea213ce10c414ad",
+      "per_object_scale.csv": "92ba9861dd7f0d576a35228306f21ead65616c8e03265350cf8983e6c1188cbb",
+      "final_trajectory_audit.json": "16b5ba4c6283e0553b1bccec1850670acc55a01c4663c50a851e5de2bfae46ba"
+    },
+    "limitations": [
+      "CPU reference teacher, not final blind student or an exact Warp trajectory reproduction",
+      "Original support face plus online xy/yaw sampling; five trials per scale",
+      "Ever-successful coverage across fifteen scenes is not single-scene success rate",
+      "GraspXL policy evaluation has not started"
+    ]
   }
 }
