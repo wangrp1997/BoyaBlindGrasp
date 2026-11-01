@@ -1,0 +1,2701 @@
+{
+  "created_local": "2026-11-01T10:10:43.783286+08:00",
+  "scope": "Independent CPU MuJoCo scripted physical feasibility; not teacher evaluation, not production arm change.",
+  "original_paper_goal_used": false,
+  "diagnostic_success_definition": {
+    "lift_above_own_initial_m": 0.1,
+    "goal_offset_from_own_initial_m": [
+      0,
+      0,
+      0.15
+    ],
+    "goal_tolerance_m": 0.1,
+    "continuous_positive_hand_contact_seconds": 2.0,
+    "positive_object_table_contact_allowed": false
+  },
+  "cases": "Nominal scale 1.0 only; both catalog support faces; catalog yaw retained; no additional pose/domain randomization.",
+  "paired_comparison": "Same complete accepted integration state/RNG/controller and same scripted raw finger targets within each pair; only scripted palm position/orientation differs.",
+  "scripted_activation": true,
+  "pca_retained": true,
+  "driver_mode": "limited_velocity_v2",
+  "actual_production_step_used": true,
+  "physical_rollouts": 22,
+  "pairs": 11,
+  "candidate_counts": {
+    "objects": {
+      "024_bowl_pose0": 4,
+      "024_bowl_pose1": 4,
+      "029_plate_pose0": 4,
+      "029_plate_pose1": 4,
+      "030_fork_pose0": 4,
+      "030_fork_pose1": 4
+    },
+    "tilted": {
+      "029_plate_pose0": 8,
+      "029_plate_pose1": 8,
+      "030_fork_pose0": 12,
+      "030_fork_pose1": 12
+    }
+  },
+  "training_runtime_sources_unchanged": {
+    "count": 57,
+    "all_match": true,
+    "checks": [
+      {
+        "path": "src/boya_blind_grasp/networks.py",
+        "sha256": "140153d6af2fdfa57bc0793e10ef223af197dcd2d65cf372d420e539fb6fc497",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/device_contacts.py",
+        "sha256": "95999c20ed5839a1f1b7d5470c3b4a9ab64fec3c9bf286bcfc1a3725bc4d6772",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/robot.py",
+        "sha256": "23ad2bb5030b172ddb9f286e1b1a81f32499ed52b50230e6372ec2bceffc1eae",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/mesh_audit.py",
+        "sha256": "2fcf90054da781ebc8735b037bade31ba6023f90a8c4ec973ab90804e565d867",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/grasp_recovery.py",
+        "sha256": "e03be168b2cbefc1728dbf1cefd35e25b33fe78afe129ec036bed49ad63e7aa8",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/visualization.py",
+        "sha256": "a11edd8196a12d0e02d9995750422522f14f323b41b9632e22543882b0130763",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/collision_proxies.py",
+        "sha256": "7581d3d9bff8ac94a18eba327c4ae7c22dfd7c0322210e66020d804ad8e79372",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/cli.py",
+        "sha256": "5d571fa7b9ea26c53580909252bb16a4e45aac166f5029edf6c4901699be094b",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/gesture_initialization.py",
+        "sha256": "651eff8a77edc008f9967d21b7d69d81950fb72b82ff9cd394c55d8b2ab16d2e",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/compact_reset.py",
+        "sha256": "a8e11139e7bd55c8f6ecfd44cb69d94d8ba02aa4be42ae18b5ff4dd85beffff4",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/video.py",
+        "sha256": "a3da7ecfd0f6cd247e1502ade170ac4f60e8ad7f65a52b73158ba6bb9469afb9",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/training_capture.py",
+        "sha256": "4f3922381e55383d05687063861595cffdcb3c466eb7b89d89171e8d42b4443d",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/settling.py",
+        "sha256": "45de9ab0321a624555c1d05c62a1d1f8527e20b324c90c813098178f15eff74e",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/warp_task.py",
+        "sha256": "56dcfe7c58c5e99870c2720dcd219d63f41a4bfb1575ad087c4249e6f5e995ed",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/reward_statistics.py",
+        "sha256": "5f3df3648e7538837e16c1c9a8f5da5c9f0d046851f0eb23d2d67441f2abd275",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/tensor_math.py",
+        "sha256": "a791f60fc51eb48ed1ef36b864ab25ebd4f91ab439f86485bcaf74fb4b531347",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/diagnostics.py",
+        "sha256": "ecab6f130d5f8c9f944eea1cad7bbb8c42b804c6cafa7b0bdf61c7e5c58f5e97",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/retargeting.py",
+        "sha256": "5cecbaa5c21be128b4204b23ae14c587f14fd6a50816dd58482c5571a63d8842",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/__init__.py",
+        "sha256": "2483d9684a87d627f2bbb2c798431f9771ad7dd3c44544ceb89fe4ce5e9bf847",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/prior.py",
+        "sha256": "bc322f7a0c38dd2ccb40cfea14b49dd02d2d3ee9d8a69e42babaede132e4a35e",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/training_video.py",
+        "sha256": "ead3ad7d99cdf14157b2e440a22d2ec041e14a316dbe3b81cd10aa9023bd5f6a",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/support_poses.py",
+        "sha256": "2e9bf35449c85e8056b8fb83317d9a3223ad9952404f26d16d3ef6259ae3b460",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/surfaces.py",
+        "sha256": "bdcf910fcdc57448987d6fdeff9db76f35a12731ea5239e254715ffb3306d855",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/retargeting_refinement.py",
+        "sha256": "547d9c566a2c6810877c1329db326086471a3c88ad39434acfa697b96e2e0d6c",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/contact_model.py",
+        "sha256": "e3a952ff41c4038891ced570be9b46b03c2578d877767c0112cac0d380c9c728",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/graspxl.py",
+        "sha256": "e600b8baba509e656441092d5e1d86774df458fd0365ab766566f0d0004ed1c7",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/control.py",
+        "sha256": "1846e9ee75f77dae88b9d1d68838980c5db73cda732f2de322d4a3b8a8612daf",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/episode_failure.py",
+        "sha256": "2ff3439df34aecb1d5612d9115515e7b51d000fd30ba8e02c06fc04bb5447902",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/learning.py",
+        "sha256": "8ad119e7af1e3dcc98df552b125ffe67532bf08137a7df4121efb149f65875c1",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/warp_backend.py",
+        "sha256": "05de9e6fbfccda5384ecf70536bfbdb9803788cf71f2dac32d779626880817c5",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/finger_drive_device.py",
+        "sha256": "8e4fcae8807a40d26e8552615971e3a52de0ae6567939abcf35e1179ec05549c",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/train.py",
+        "sha256": "57e262eac7b1f20476c083a3c8b7c088eea996f8f7a9b4cc91c7fbafefca6405",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/env.py",
+        "sha256": "d174417b35842c419ebfa0c7371b574cc4a100effcd03aba609cbd1532e2ab80",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/grasp_planning.py",
+        "sha256": "c7a6b5e2f956eea2a06fe95f21510a69ac4fc74222ba9c001b3a09b6d858443d",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/reward_audit.py",
+        "sha256": "13ad9e696a445b562c83a2f159e4cc568c9778ee65574ddc2bc11b17dd9d9a9d",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/mesh_normals.py",
+        "sha256": "1ab19f472436eb4134ae054be9ef9b06f48d23e6fee9a376805c63d977af3500",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/episode_failure_device.py",
+        "sha256": "208225c9328333913543fc065aa90452d3091d20c6e0ef8a8dbc468db7f628b3",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/landmarks.py",
+        "sha256": "39bbf8f55bcf3b9cbd2d558d919ccd3283a320390975e00dc7af65b00db1054e",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/finger_drive.py",
+        "sha256": "2ae3e6e1c3a6282aa16764f9657c3891f304d6be0378c0d37dd518fdbe84c40f",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/datasets.py",
+        "sha256": "34f83c1886f44280cc3ac21b06d1db44c36b20185cfc80420ddefc3680496794",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/prepared_reset.py",
+        "sha256": "3f0f000efca384970d1d500ba7fa04244a86aec335e0d4115c2e6f8e1f76c775",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/collision_scratch.py",
+        "sha256": "c8ccd5b74c20876c1a1e941a0f69e8493f59971351d468aef6a955bc5f81054a",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/arm_reaching.py",
+        "sha256": "3845e94701bc3b18056168c3b2079ee392fa8dfe0684585b600fd652490f426f",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/arm_recovery.py",
+        "sha256": "4dbdd5ff4e0f7f0bc222e4dc26c9e656fc78e2209b9c12fe02ba3993436acb63",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/warp_collision.py",
+        "sha256": "3af2d4a43943bc1956599b610813e25208b917071509f440bcf16f10fae61d36",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/reset_graph.py",
+        "sha256": "47588d7a1b31fbba3240b21b0026c20e0d5ef74018a01f1352fa7e18e8b93416",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/training_resume.py",
+        "sha256": "a8ef5874cf52a438aa7b214d1e0ee49047da07fcc5029fde2e260075ad3b66f5",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/task.py",
+        "sha256": "ba0f233f1bee1d55c94faff47b8b4c17a9851a2a79ed7404b5d3d8ddc3175b90",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/observations.py",
+        "sha256": "808a91a747e6c8dc5dfa599fd5fd50c691ed7adda482b3b8cbe30e816b22deb3",
+        "matches": true
+      },
+      {
+        "path": "src/boya_blind_grasp/training_dashboard.py",
+        "sha256": "f3dee6bebbf797c666aae81ee4f04d1f326d82ba1cb459c6519f95d7e6338f7c",
+        "matches": true
+      },
+      {
+        "path": "scripts/train_full_ycb.py",
+        "sha256": "8782c40f32ac925cc566c790651fa9e3272cbab6fb82b5eaa59e20a1f545499b",
+        "matches": true
+      },
+      {
+        "path": "scripts/supervise_teachers.py",
+        "sha256": "079d6841fd2478125d2fa48efdde2d7aa8acca84771e1e6bdfce67cbcff2ff46",
+        "matches": true
+      },
+      {
+        "path": "configs/lift_reward_no_disturbance_formal.toml",
+        "sha256": "85609cbb19299a3fb886f5e16e1086478880359938887daa40e418393b68f830",
+        "matches": true
+      },
+      {
+        "path": "configs/lift_reward_multistable_formal.toml",
+        "sha256": "c30e0c9fbb5a5dc564b115ac4337edbe66b22810f7acef742e7a0e9882504b81",
+        "matches": true
+      },
+      {
+        "path": "references/ycb_reference_normal_support_poses_2026-10-26.json",
+        "sha256": "8d1a597acee09b0dc5d8bb0e32b1d8cbbb7ab96514c71baa673756eecd89000f",
+        "matches": true
+      },
+      {
+        "path": "references/ycb_multistable_support_poses_2026-10-29.json",
+        "sha256": "8b8750dd4845d2b7b447d39c514d4bc4c57e5c2eac78c3d69a32ffe9d7d0dedb",
+        "matches": true
+      },
+      {
+        "path": "assets/dashboard/training.html",
+        "sha256": "18ef834938aa756d31071683f7a9cf1ed135fbd60b509b2f2ba5c9a0d54a7335",
+        "matches": true
+      }
+    ]
+  },
+  "source_format_audit": [
+    {
+      "name": "validate_rim_pinch.py",
+      "executed_sha256": "9a6694fc047661f97d123833d1cc574e0f3cb92a76e993aff7a458bc3a01e9be",
+      "formatted_sha256": "5f9c695af96e41aa1091d157ffc78902ee0aca0fece5749c24c8e758458bf59b",
+      "non_import_ast_identical": true,
+      "same_imports_only_reordered": true
+    },
+    {
+      "name": "search_rim_pinch_tilts.py",
+      "executed_sha256": "2356025ff2d066455df9b63f61102337880017a8b2ca122dc844fd6e084336d7",
+      "formatted_sha256": "ff03d4c7820a877af849ff411d48c2aa547585b1b340464aa86df65f4553b0d5",
+      "non_import_ast_identical": true,
+      "same_imports_only_reordered": true
+    },
+    {
+      "name": "validate_rim_preshape.py",
+      "executed_sha256": "eb1f697d9a9289845058e9fde2134f1887a9051b3ebcb7bf46b3ef89f9c4938b",
+      "formatted_sha256": "5b3dd2e162b3419555df444fa24770f7c1b5439d166b779340764954333b5cc8",
+      "non_import_ast_identical": true,
+      "same_imports_only_reordered": true
+    }
+  ],
+  "rows": [
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/004_sugar_box_pose0/center_wrap/fitted",
+      "branch": "fitted",
+      "case": "004_sugar_box_pose0",
+      "group": "control",
+      "success": true,
+      "failure": null,
+      "maximum_object_lift_mm": 148.4895037730306,
+      "longest_valid_hold_seconds": 3.884,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.5073214694542568,
+      "maximum_hand_object_proxy_overlap_mm": 0.02294187670350608,
+      "maximum_hand_object_normal_force_n": 17.000154735330277,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "lfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 11.160384223074587,
+          "rotation_error_deg": 0.03536102593940639,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 0.8846577991424548,
+          "rotation_error_deg": 0.007972131248273538,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 9.085875835141717,
+          "rotation_error_deg": 0.05250411025082288,
+          "object_lift_mm": -6.661338147750939e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 1.3723210463096511,
+          "rotation_error_deg": 0.022680360657889406,
+          "object_lift_mm": 1.1102230246251565e-13
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 0.283230255947971,
+          "rotation_error_deg": 0.45926250517914585,
+          "object_lift_mm": 1.3287975266984553
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 0.8062405736357282,
+          "rotation_error_deg": 0.2485457077830184,
+          "object_lift_mm": 2.449649788708985
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.977823932041154,
+          "rotation_error_deg": 0.6285790859768026,
+          "object_lift_mm": 141.5686222421213
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.5410738347752432,
+          "rotation_error_deg": 0.663667958300286,
+          "object_lift_mm": 148.1455362899372
+        }
+      ],
+      "final_horizontal_displacement_mm": 7.142730912289354,
+      "wall_seconds": 22.455189122993033,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/004_sugar_box_pose0/center_wrap/fixed",
+      "branch": "fixed",
+      "case": "004_sugar_box_pose0",
+      "group": "control",
+      "success": true,
+      "failure": null,
+      "maximum_object_lift_mm": 146.01244535463775,
+      "longest_valid_hold_seconds": 3.841,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.6806292641947548,
+      "maximum_hand_object_proxy_overlap_mm": 0.04223144791617767,
+      "maximum_hand_object_normal_force_n": 46.70265254474524,
+      "maximum_hand_table_contact_force_n": 20.78422849798828,
+      "contacted_links": [
+        "ffdistal",
+        "lfdistal",
+        "lfproximal",
+        "rfdistal",
+        "thdistal",
+        "thmiddle"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 11.741987270911299,
+          "rotation_error_deg": 0.04164259435914944,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 0.9641252995305134,
+          "rotation_error_deg": 0.01095891658005256,
+          "object_lift_mm": -3.3306690738754696e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 9.634856061160287,
+          "rotation_error_deg": 0.023767034941444665,
+          "object_lift_mm": -6.661338147750939e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 7.865026533641486,
+          "rotation_error_deg": 0.6072841697427924,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 2.4062499870414857,
+          "rotation_error_deg": 1.0335929158874892,
+          "object_lift_mm": 0.5146657367020024
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 2.19327609151253,
+          "rotation_error_deg": 0.6398537358513438,
+          "object_lift_mm": 0.6749165527345502
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.908214207792665,
+          "rotation_error_deg": 0.5464813091893436,
+          "object_lift_mm": 138.8037047152887
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.48304400582565066,
+          "rotation_error_deg": 0.5760918668125374,
+          "object_lift_mm": 145.9052281551566
+        }
+      ],
+      "final_horizontal_displacement_mm": 29.20927073780066,
+      "wall_seconds": 25.400122839026153,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "34d7edb67cb2f83071f575092fad2ac8ae3c0dd4ced1d144b62cfe1a53894ec1"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/024_bowl_pose0/rim_yaw-60/fitted",
+      "branch": "fitted",
+      "case": "024_bowl_pose0",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.10612624648909108,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.8537932479914198,
+      "maximum_hand_object_proxy_overlap_mm": 0.05792876508905608,
+      "maximum_hand_object_normal_force_n": 52.37241332518789,
+      "maximum_hand_table_contact_force_n": 19.894220605291263,
+      "contacted_links": [
+        "ffdistal",
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 29.101970816125647,
+          "rotation_error_deg": 1.925413649750261,
+          "object_lift_mm": 7.771561172376096e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 2.2894656381806047,
+          "rotation_error_deg": 0.1232450711263715,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 10.559041657593742,
+          "rotation_error_deg": 2.7886620471379064,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 4.814947331309257,
+          "rotation_error_deg": 5.289458997765658,
+          "object_lift_mm": 7.771561172376096e-13
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 11.990658235128725,
+          "rotation_error_deg": 13.449198381924798,
+          "object_lift_mm": 0.0328929581352444
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 11.85411907893892,
+          "rotation_error_deg": 13.318730858380599,
+          "object_lift_mm": -0.03687001709296034
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.283961394641584,
+          "rotation_error_deg": 0.03372933187073033,
+          "object_lift_mm": 4.440892098500626e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.8700261697754564,
+          "rotation_error_deg": 0.026626001493483993,
+          "object_lift_mm": 6.661338147750939e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 20.247243140786324,
+      "wall_seconds": 19.330687009962276,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/024_bowl_pose0/rim_yaw-60/fixed",
+      "branch": "fixed",
+      "case": "024_bowl_pose0",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.03138888573073206,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.604349312715242,
+      "maximum_hand_object_proxy_overlap_mm": 0.06304351606145173,
+      "maximum_hand_object_normal_force_n": 78.5638185283895,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "lfdistal",
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.195137695178289,
+          "rotation_error_deg": 0.0454132104967801,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0262530272944148,
+          "rotation_error_deg": 0.013007618870411736,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 43.571075150353735,
+          "rotation_error_deg": 6.412198077060405,
+          "object_lift_mm": -0.043021831638068164
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 35.87814432146217,
+          "rotation_error_deg": 4.840643528380291,
+          "object_lift_mm": -0.04097465797714417
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 43.41196185744525,
+          "rotation_error_deg": 4.148253753060388,
+          "object_lift_mm": -0.04263539760529511
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 44.88722766937336,
+          "rotation_error_deg": 4.290639177545534,
+          "object_lift_mm": -0.043063187219805066
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.301350818797813,
+          "rotation_error_deg": 0.01608955790380043,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.32234888686683927,
+          "rotation_error_deg": 0.007902363497842482,
+          "object_lift_mm": 3.3306690738754696e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 3.1082991963851287,
+      "wall_seconds": 22.188213951012585,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "53081f70b7b06e583c161bc285fb07797f54ad404aafccddea2ef73a7b7d270c"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/024_bowl_pose1/rim_yaw-60/fitted",
+      "branch": "fitted",
+      "case": "024_bowl_pose1",
+      "group": "objects",
+      "success": true,
+      "failure": null,
+      "maximum_object_lift_mm": 155.99594963555586,
+      "longest_valid_hold_seconds": 3.963,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.4993859901193024,
+      "maximum_hand_object_proxy_overlap_mm": 0.059977283489211046,
+      "maximum_hand_object_normal_force_n": 27.94431911968968,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "lfdistal",
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 38.42278818981477,
+          "rotation_error_deg": 2.4734736381519826,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 4.847223378548224,
+          "rotation_error_deg": 0.26488481526875446,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 8.586831292506384,
+          "rotation_error_deg": 0.1308845665963647,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 2.6542428388706245,
+          "rotation_error_deg": 0.13146898751049835,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 2.6751630258000496,
+          "rotation_error_deg": 0.14435878115973927,
+          "object_lift_mm": 9.504685307980875
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 2.5925004862685577,
+          "rotation_error_deg": 0.9460477822531331,
+          "object_lift_mm": 7.040645923970912
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 8.757891151729265,
+          "rotation_error_deg": 1.0263745993777833,
+          "object_lift_mm": 148.3791029527791
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 2.7946055675818817,
+          "rotation_error_deg": 1.0373808088813472,
+          "object_lift_mm": 155.64049842678506
+        }
+      ],
+      "final_horizontal_displacement_mm": 10.804374869835975,
+      "wall_seconds": 23.602864512009546,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/024_bowl_pose1/rim_yaw-60/fixed",
+      "branch": "fixed",
+      "case": "024_bowl_pose1",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 10.732519782870265,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 1.5857398264109812,
+      "maximum_hand_object_proxy_overlap_mm": 0.09919249967920915,
+      "maximum_hand_object_normal_force_n": 369.68895656228324,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "lfdistal",
+        "mfdistal",
+        "rfdistal",
+        "thdistal",
+        "thmiddle",
+        "thproximal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.195249376263169,
+          "rotation_error_deg": 0.045469214770780225,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0263601771731674,
+          "rotation_error_deg": 0.013015173485112204,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 25.476529158506718,
+          "rotation_error_deg": 1.7366737904412182,
+          "object_lift_mm": 4.002610731499656
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 21.9034211858773,
+          "rotation_error_deg": 2.0312004012081872,
+          "object_lift_mm": 6.5112474263441245
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 9.68503655076884,
+          "rotation_error_deg": 0.8622827811688181,
+          "object_lift_mm": 3.894611668662118
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 7.8834282082472384,
+          "rotation_error_deg": 0.6755543874982165,
+          "object_lift_mm": 4.593201981337058
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.301338677833459,
+          "rotation_error_deg": 0.016034774517916777,
+          "object_lift_mm": -3.475530940821869e-05
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.3223492264059693,
+          "rotation_error_deg": 0.007907058792121112,
+          "object_lift_mm": -3.475530940821869e-05
+        }
+      ],
+      "final_horizontal_displacement_mm": 20.248960298623885,
+      "wall_seconds": 21.80048415501369,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "8c0b543ea848fe3c8f3d9e3b41edbb2a445bbfb6cdd75ab5892456c6bccfdd85"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/029_plate_pose0/rim_yaw0/fitted",
+      "branch": "fitted",
+      "case": "029_plate_pose0",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.20269209331424953,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.62435674666905,
+      "maximum_hand_object_proxy_overlap_mm": 0.05664662955993557,
+      "maximum_hand_object_normal_force_n": 35.11771520761615,
+      "maximum_hand_table_contact_force_n": 43.14799576370659,
+      "contacted_links": [
+        "ffdistal",
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 10.942058631205015,
+          "rotation_error_deg": 0.05950423828348908,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.1918587399900515,
+          "rotation_error_deg": 0.020415006717548232,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 19.836121033966155,
+          "rotation_error_deg": 2.084346799728145,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 16.149217057899012,
+          "rotation_error_deg": 3.9824108655619055,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 15.899323132797894,
+          "rotation_error_deg": 1.5821467489518883,
+          "object_lift_mm": 0.011156296263248322
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 4.037700416861128,
+          "rotation_error_deg": 0.8926749249645933,
+          "object_lift_mm": 0.19664461244039977
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.434054009272516,
+          "rotation_error_deg": 0.016236482245648415,
+          "object_lift_mm": -3.3306690738754696e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.4298413425095175,
+          "rotation_error_deg": 0.00965849945862281,
+          "object_lift_mm": -1.1102230246251565e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 11.511037947796009,
+      "wall_seconds": 19.356190104968846,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/029_plate_pose0/rim_yaw0/fixed",
+      "branch": "fixed",
+      "case": "029_plate_pose0",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.006881760850507845,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.5038703043347279,
+      "maximum_hand_object_proxy_overlap_mm": 0.06616959411429425,
+      "maximum_hand_object_normal_force_n": 84.57235743735558,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "lfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.528415287878854,
+          "rotation_error_deg": 0.04832193691272886,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0725924001037679,
+          "rotation_error_deg": 0.01448498355454713,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 45.19692265827933,
+          "rotation_error_deg": 7.651753417131109,
+          "object_lift_mm": -0.01886782229321149
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 35.50548230597086,
+          "rotation_error_deg": 6.046915845964537,
+          "object_lift_mm": -0.019585224943163837
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 31.40867527128593,
+          "rotation_error_deg": 2.9653073289103644,
+          "object_lift_mm": -0.035591757632458254
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 31.128001901106522,
+          "rotation_error_deg": 2.9415279247839523,
+          "object_lift_mm": -0.035213198707140236
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.2909409757953805,
+          "rotation_error_deg": 0.01520922768218449,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.38307848188856897,
+          "rotation_error_deg": 0.0074045451189889535,
+          "object_lift_mm": 0.0
+        }
+      ],
+      "final_horizontal_displacement_mm": 10.233302046242327,
+      "wall_seconds": 18.331162474991288,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/029_plate_pose1/rim_yaw0/fitted",
+      "branch": "fitted",
+      "case": "029_plate_pose1",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.3673620513832132,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.5000016358767491,
+      "maximum_hand_object_proxy_overlap_mm": 0.021378123173455863,
+      "maximum_hand_object_normal_force_n": 4.308796775822005,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 9.765715423626117,
+          "rotation_error_deg": 0.04879437721963745,
+          "object_lift_mm": 1.1102230246251565e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 0.9960161363628188,
+          "rotation_error_deg": 0.015746116576220655,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 10.086566807998903,
+          "rotation_error_deg": 0.0751004715984237,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 2.025605374686832,
+          "rotation_error_deg": 0.03927729497246339,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 1.2061996960663315,
+          "rotation_error_deg": 0.03250095459057902,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 1.47490234049211,
+          "rotation_error_deg": 0.12370774619613073,
+          "object_lift_mm": 0.3024822962578444
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.436052371555767,
+          "rotation_error_deg": 0.017206910883797208,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.27975678756330713,
+          "rotation_error_deg": 0.01024476915856768,
+          "object_lift_mm": 1.1102230246251565e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 0.6655592946913502,
+      "wall_seconds": 18.06219903199235,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/029_plate_pose1/rim_yaw0/fixed",
+      "branch": "fixed",
+      "case": "029_plate_pose1",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.12657946132244025,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.4999913759901775,
+      "maximum_hand_object_proxy_overlap_mm": 0.053333507212916284,
+      "maximum_hand_object_normal_force_n": 80.78198876519892,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.498181087027094,
+          "rotation_error_deg": 0.048066826874548406,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.06831148883552,
+          "rotation_error_deg": 0.01435383278088991,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 37.245774423777426,
+          "rotation_error_deg": 3.023789612843572,
+          "object_lift_mm": -0.03613634914989561
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 28.850180334968933,
+          "rotation_error_deg": 2.6475793679517903,
+          "object_lift_mm": -0.033871928509232596
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 16.942909686962413,
+          "rotation_error_deg": 2.5655890509039523,
+          "object_lift_mm": -0.022018712055649203
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 17.679077257115903,
+          "rotation_error_deg": 2.6987176219941533,
+          "object_lift_mm": -0.015024942818797626
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.291818142855391,
+          "rotation_error_deg": 0.015507874819531399,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.3778469939504954,
+          "rotation_error_deg": 0.007124019699881262,
+          "object_lift_mm": 0.0
+        }
+      ],
+      "final_horizontal_displacement_mm": 7.41750766336659,
+      "wall_seconds": 21.129649423994124,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/030_fork_pose0/handle_yaw90/fitted",
+      "branch": "fitted",
+      "case": "030_fork_pose0",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 19.81988908918131,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.47813317645241893,
+      "maximum_hand_object_proxy_overlap_mm": 0.02676054647033172,
+      "maximum_hand_object_normal_force_n": 22.82897595604859,
+      "maximum_hand_table_contact_force_n": 29.904697571510425,
+      "contacted_links": [
+        "ffdistal",
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 16.401394248937386,
+          "rotation_error_deg": 2.8461942345162683,
+          "object_lift_mm": -3.3306690738754696e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 4.361442620034926,
+          "rotation_error_deg": 0.2244076537444081,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 14.66909627504952,
+          "rotation_error_deg": 5.5389916198445475,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 11.40698089270393,
+          "rotation_error_deg": 6.5898721211016245,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 2.8488816343126664,
+          "rotation_error_deg": 1.4247834604273057,
+          "object_lift_mm": -0.0037263367145268234
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 2.8020407717783056,
+          "rotation_error_deg": 0.31043543003219254,
+          "object_lift_mm": 0.01631010119729215
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 8.370032939340392,
+          "rotation_error_deg": 0.09584343840076266,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 3.473915371050799,
+          "rotation_error_deg": 0.08472175972825095,
+          "object_lift_mm": 1.1102230246251565e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 8.18184475121494,
+      "wall_seconds": 18.8498448440223,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/030_fork_pose0/handle_yaw90/fixed",
+      "branch": "fixed",
+      "case": "030_fork_pose0",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.10949792993564245,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.5798334953399849,
+      "maximum_hand_object_proxy_overlap_mm": 0.059450899655927904,
+      "maximum_hand_object_normal_force_n": 66.43545904626617,
+      "maximum_hand_table_contact_force_n": 56.062492092797804,
+      "contacted_links": [
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.717287807707585,
+          "rotation_error_deg": 0.04982554603640326,
+          "object_lift_mm": 4.440892098500626e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0985609444311488,
+          "rotation_error_deg": 0.015296861355443527,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 34.55240449983772,
+          "rotation_error_deg": 5.044506193648496,
+          "object_lift_mm": -3.3306690738754696e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 28.186086471513097,
+          "rotation_error_deg": 5.9517739340693705,
+          "object_lift_mm": 6.261460860912393e-05
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 17.21097459881213,
+          "rotation_error_deg": 1.5922412108760167,
+          "object_lift_mm": -0.028009573453502412
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 18.506140705591797,
+          "rotation_error_deg": 1.7224026105817412,
+          "object_lift_mm": -0.03151004501578125
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.285394189259805,
+          "rotation_error_deg": 0.014396370725943342,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.4093694987013957,
+          "rotation_error_deg": 0.008660222370873603,
+          "object_lift_mm": -2.220446049250313e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 11.01717335691983,
+      "wall_seconds": 21.200123203045223,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/030_fork_pose1/handle_yaw0/fitted",
+      "branch": "fitted",
+      "case": "030_fork_pose1",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 1.107516959860111,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.49672453759542123,
+      "maximum_hand_object_proxy_overlap_mm": 0.04811851332490059,
+      "maximum_hand_object_normal_force_n": 17.895149790312672,
+      "maximum_hand_table_contact_force_n": 42.82267882743701,
+      "contacted_links": [
+        "mfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 11.776408063407684,
+          "rotation_error_deg": 0.05187335599842512,
+          "object_lift_mm": 4.440892098500626e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0968008585163467,
+          "rotation_error_deg": 0.016895595961461955,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 20.76965100111364,
+          "rotation_error_deg": 1.8249744398585814,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 16.493033627213936,
+          "rotation_error_deg": 3.031630335490982,
+          "object_lift_mm": 7.771561172376096e-13
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 8.662363277873046,
+          "rotation_error_deg": 0.7771867420991383,
+          "object_lift_mm": 0.45690287348720826
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 8.62228534018043,
+          "rotation_error_deg": 0.7701364338691433,
+          "object_lift_mm": 0.6319477328915468
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.339951936807386,
+          "rotation_error_deg": 0.014715117459639953,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.4021665167087415,
+          "rotation_error_deg": 0.008846120278664533,
+          "object_lift_mm": 5.551115123125783e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 31.04837651822557,
+      "wall_seconds": 17.99580470798537,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/objects/030_fork_pose1/handle_yaw0/fixed",
+      "branch": "fixed",
+      "case": "030_fork_pose1",
+      "group": "objects",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 1.2902876354160542,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.6669517916924383,
+      "maximum_hand_object_proxy_overlap_mm": 0.049247729576971835,
+      "maximum_hand_object_normal_force_n": 54.1983937683012,
+      "maximum_hand_table_contact_force_n": 60.93091844422037,
+      "contacted_links": [
+        "ffdistal",
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.734354152947734,
+          "rotation_error_deg": 0.049952421913867194,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.100833328232213,
+          "rotation_error_deg": 0.015366095096635413,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 31.763682332540267,
+          "rotation_error_deg": 3.817248611915937,
+          "object_lift_mm": 0.14582360050841014
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 25.31139886179494,
+          "rotation_error_deg": 4.501359054010961,
+          "object_lift_mm": 0.14696074527065228
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 16.207510078297464,
+          "rotation_error_deg": 1.498186325181112,
+          "object_lift_mm": -0.032034244338841056
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 13.849385284080677,
+          "rotation_error_deg": 1.4057497438872744,
+          "object_lift_mm": 0.13889069821348965
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.284893142609104,
+          "rotation_error_deg": 0.014317792181280521,
+          "object_lift_mm": 6.661338147750939e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.41135511074073894,
+          "rotation_error_deg": 0.008753600821834757,
+          "object_lift_mm": 4.440892098500626e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 13.3850016769361,
+      "wall_seconds": 19.271512107981835,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3,
+      "initial_integration_sha256": "3a8047c380dfcfa4b7594aa8aa1fa7421f529c7bb5148ec3a22ff6307e207d3f"
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/preshape/029_plate_pose0/rim_yaw0/fitted",
+      "branch": "fitted",
+      "case": "029_plate_pose0",
+      "group": "preshape",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 3.3306690738754696e-13,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.5001714746161967,
+      "maximum_hand_object_proxy_overlap_mm": 0.0,
+      "maximum_hand_object_normal_force_n": 0.0,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 10.940871043834505,
+          "rotation_error_deg": 0.06361545790452394,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.1918897056485025,
+          "rotation_error_deg": 0.020341742082935363,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 10.323529644524076,
+          "rotation_error_deg": 0.08667502467923732,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 2.2476960505760566,
+          "rotation_error_deg": 0.04571495228703221,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 1.4353072410188439,
+          "rotation_error_deg": 0.03770386760744691,
+          "object_lift_mm": -3.3306690738754696e-13
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 1.4349241789682883,
+          "rotation_error_deg": 0.03794759658381539,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.434052787038459,
+          "rotation_error_deg": 0.016240501757351186,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.429841453712091,
+          "rotation_error_deg": 0.00965822782260377,
+          "object_lift_mm": -1.1102230246251565e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 0.30611614875827187,
+      "wall_seconds": 20.120096156955697,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+      "scripted_preshape_before_descent": true,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/preshape/029_plate_pose0/rim_yaw0/fixed",
+      "branch": "fixed",
+      "case": "029_plate_pose0",
+      "group": "preshape",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.0070185912282028085,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.5002110328144029,
+      "maximum_hand_object_proxy_overlap_mm": 0.06441952174097584,
+      "maximum_hand_object_normal_force_n": 60.9257211252988,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.528239332890275,
+          "rotation_error_deg": 0.04988481990516522,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0726349837158953,
+          "rotation_error_deg": 0.014384652808561804,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 34.53839693859996,
+          "rotation_error_deg": 2.575717089108903,
+          "object_lift_mm": -0.03621141574527975
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 32.297976581786145,
+          "rotation_error_deg": 3.1269008463802437,
+          "object_lift_mm": -0.0367387702960853
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 31.228866350459278,
+          "rotation_error_deg": 3.0335963863684645,
+          "object_lift_mm": -0.03627347940049486
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 30.996864513251168,
+          "rotation_error_deg": 3.0320442573950053,
+          "object_lift_mm": -0.036254602785668055
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.290928241685174,
+          "rotation_error_deg": 0.015218954740239755,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.38307887508545185,
+          "rotation_error_deg": 0.007404415612806648,
+          "object_lift_mm": -1.1102230246251565e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 6.113957110975655,
+      "wall_seconds": 19.842572891968302,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "initial_integration_sha256": "9aeef4d366e3c80f5ef92ec39c48425edf3fd933eb6fe2633c3743f17b0dd22b",
+      "scripted_preshape_before_descent": true,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/preshape/030_fork_pose0/handle_yaw90/fitted",
+      "branch": "fitted",
+      "case": "030_fork_pose0",
+      "group": "preshape",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 18.24235675173402,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.5066474811570947,
+      "maximum_hand_object_proxy_overlap_mm": 0.02602218590625228,
+      "maximum_hand_object_normal_force_n": 23.113386047139816,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "mfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 16.401287937928977,
+          "rotation_error_deg": 2.8470324896058465,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 4.361435896086344,
+          "rotation_error_deg": 0.22442257906485286,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 8.754865997296479,
+          "rotation_error_deg": 0.06471230595445711,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 3.022786918153063,
+          "rotation_error_deg": 0.1459706152165469,
+          "object_lift_mm": -0.0003435321146438852
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 2.879244536744032,
+          "rotation_error_deg": 0.07377329081180747,
+          "object_lift_mm": -9.693594793525051e-05
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 2.8004862774020314,
+          "rotation_error_deg": 0.3205915469232154,
+          "object_lift_mm": 0.0016365075993229894
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 8.370034993031963,
+          "rotation_error_deg": 0.09583952521237396,
+          "object_lift_mm": 1.1102230246251565e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 3.473915321601009,
+          "rotation_error_deg": 0.08472191725337845,
+          "object_lift_mm": -1.1102230246251565e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 7.914328035622906,
+      "wall_seconds": 18.425368750002235,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+      "scripted_preshape_before_descent": true,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/preshape/030_fork_pose0/handle_yaw90/fixed",
+      "branch": "fixed",
+      "case": "030_fork_pose0",
+      "group": "preshape",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.006205499353040267,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.5066713421763286,
+      "maximum_hand_object_proxy_overlap_mm": 0.04524641699719755,
+      "maximum_hand_object_normal_force_n": 48.251582774670574,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.717255785466744,
+          "rotation_error_deg": 0.05098319026522748,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0986018960836113,
+          "rotation_error_deg": 0.01520117373568529,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 22.773505646939718,
+          "rotation_error_deg": 1.3196145649392776,
+          "object_lift_mm": -0.03423391620038796
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 21.15371807505328,
+          "rotation_error_deg": 1.9537910631843383,
+          "object_lift_mm": -0.03556384662584122
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 20.417760685762065,
+          "rotation_error_deg": 2.3327878968187203,
+          "object_lift_mm": -0.034969907826476465
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 20.441542437559594,
+          "rotation_error_deg": 2.4979677439743018,
+          "object_lift_mm": -0.033444235325474914
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.285392014688016,
+          "rotation_error_deg": 0.014404285829135385,
+          "object_lift_mm": -2.220446049250313e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.4093694961632426,
+          "rotation_error_deg": 0.00866022253570088,
+          "object_lift_mm": 1.1102230246251565e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 4.080053444870411,
+      "wall_seconds": 24.224632191995624,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+      "scripted_preshape_before_descent": true,
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/tilted/029_plate_pose1/rim_yaw0_pitch30_roll0_thumb-0.85/fitted",
+      "branch": "fitted",
+      "case": "029_plate_pose1",
+      "group": "tilted",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.05729529686016033,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.4968222737466326,
+      "maximum_hand_object_proxy_overlap_mm": 0.004433939506549766,
+      "maximum_hand_object_normal_force_n": 1.3412549154140934,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "mfdistal",
+        "rfdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 8.73737338274239,
+          "rotation_error_deg": 0.9012206092815448,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 0.6290291177701267,
+          "rotation_error_deg": 0.04576206974606162,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 8.354350915342398,
+          "rotation_error_deg": 0.030198927126747856,
+          "object_lift_mm": 5.551115123125783e-13
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 0.87043094896276,
+          "rotation_error_deg": 0.003921220442600045,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 0.2806476281130497,
+          "rotation_error_deg": 0.0026263829528214047,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 0.32589492169759665,
+          "rotation_error_deg": 0.11944044286255824,
+          "object_lift_mm": 0.05580645106195714
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.521000437227324,
+          "rotation_error_deg": 0.030393568875347405,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.21527886377609096,
+          "rotation_error_deg": 0.0034347681016399616,
+          "object_lift_mm": 2.220446049250313e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 0.0229574013316255,
+      "wall_seconds": 18.08556119998684,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/tilted/029_plate_pose1/rim_yaw0_pitch30_roll0_thumb-0.85/fixed",
+      "branch": "fixed",
+      "case": "029_plate_pose1",
+      "group": "tilted",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.008402080186931116,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.4967544484811726,
+      "maximum_hand_object_proxy_overlap_mm": 0.05356001389634755,
+      "maximum_hand_object_normal_force_n": 55.72150750247875,
+      "maximum_hand_table_contact_force_n": 0.0,
+      "contacted_links": [
+        "ffdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.49812017418391,
+          "rotation_error_deg": 0.04812226108069329,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0683088519195474,
+          "rotation_error_deg": 0.014357914218738678,
+          "object_lift_mm": 4.440892098500626e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 30.15191386964121,
+          "rotation_error_deg": 2.026607052677403,
+          "object_lift_mm": -0.03234598465506888
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 22.45867209021356,
+          "rotation_error_deg": 2.0357861753102475,
+          "object_lift_mm": -0.02805258319737991
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 14.057094180284166,
+          "rotation_error_deg": 3.5423688892379803,
+          "object_lift_mm": -0.02217691409300837
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 12.926503341649227,
+          "rotation_error_deg": 3.415061974708451,
+          "object_lift_mm": -0.02117525612832516
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.2918785408928,
+          "rotation_error_deg": 0.014908163123171819,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.3778446866409033,
+          "rotation_error_deg": 0.007132689609483282,
+          "object_lift_mm": 2.220446049250313e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 8.70697480099454,
+      "wall_seconds": 17.73146436503157,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "initial_integration_sha256": "643457cc39d362e526bcf5555d1b3a24b8c20e28e88f50555cf658351c5c99df",
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/tilted/030_fork_pose0/handle_yaw0_pitch45_roll60_thumb-0.85/fitted",
+      "branch": "fitted",
+      "case": "030_fork_pose0",
+      "group": "tilted",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.004618349862428595,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.7124754093113866,
+      "maximum_hand_object_proxy_overlap_mm": 0.010202056279019675,
+      "maximum_hand_object_normal_force_n": 3.799853495801252,
+      "maximum_hand_table_contact_force_n": 26.502281921434925,
+      "contacted_links": [
+        "ffdistal",
+        "mfdistal",
+        "rfdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 10.40568275354622,
+          "rotation_error_deg": 2.258216075794127,
+          "object_lift_mm": 1.1102230246251565e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 0.9430371781634274,
+          "rotation_error_deg": 0.12656956466981573,
+          "object_lift_mm": 2.220446049250313e-13
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 17.990856513365195,
+          "rotation_error_deg": 9.34745288907087,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 11.5480027168534,
+          "rotation_error_deg": 11.191289979535071,
+          "object_lift_mm": -1.1102230246251565e-13
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 0.7717153109924642,
+          "rotation_error_deg": 0.5683963206238655,
+          "object_lift_mm": 1.1102230246251565e-13
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 0.4979065756152793,
+          "rotation_error_deg": 0.2511527234756164,
+          "object_lift_mm": 0.00011190685134110367
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.897727740035937,
+          "rotation_error_deg": 0.04772230250179983,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.5877216839023716,
+          "rotation_error_deg": 0.020356124769401195,
+          "object_lift_mm": 2.220446049250313e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 1.4539268972543993,
+      "wall_seconds": 22.445600332983304,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3
+    },
+    {
+      "path": "runs/rim_pinch_validation_20261101_v1/tilted/030_fork_pose0/handle_yaw0_pitch45_roll60_thumb-0.85/fixed",
+      "branch": "fixed",
+      "case": "030_fork_pose0",
+      "group": "tilted",
+      "success": false,
+      "failure": null,
+      "maximum_object_lift_mm": 0.2214353012939263,
+      "longest_valid_hold_seconds": 0.0,
+      "maximum_wrist_overrun_deg": 0.0,
+      "maximum_actual_finger_speed_rad_s": 0.6341565028578912,
+      "maximum_hand_object_proxy_overlap_mm": 0.05649924515836648,
+      "maximum_hand_object_normal_force_n": 61.7669174439466,
+      "maximum_hand_table_contact_force_n": 45.80762194268191,
+      "contacted_links": [
+        "ffdistal",
+        "mfdistal",
+        "rfdistal",
+        "thdistal"
+      ],
+      "stages": [
+        {
+          "stage": "approach_above",
+          "time": 4.032,
+          "palm_error_mm": 12.717157773116233,
+          "rotation_error_deg": 0.049932647233248945,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "align_above",
+          "time": 5.04,
+          "palm_error_mm": 1.0985542157556398,
+          "rotation_error_deg": 0.015305135875604134,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "descend",
+          "time": 7.5600000000000005,
+          "palm_error_mm": 28.853123512869374,
+          "rotation_error_deg": 1.8789609086534511,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "align_grasp",
+          "time": 8.4,
+          "palm_error_mm": 20.54558603294021,
+          "rotation_error_deg": 1.8436043347077533,
+          "object_lift_mm": 0.0
+        },
+        {
+          "stage": "close",
+          "time": 11.424,
+          "palm_error_mm": 25.522560466777993,
+          "rotation_error_deg": 3.3558622781302963,
+          "object_lift_mm": -0.029486370640596782
+        },
+        {
+          "stage": "squeeze",
+          "time": 12.264000000000001,
+          "palm_error_mm": 27.492775940491132,
+          "rotation_error_deg": 3.385128124873804,
+          "object_lift_mm": -0.03437122861682518
+        },
+        {
+          "stage": "lift",
+          "time": 15.288,
+          "palm_error_mm": 7.285287414689127,
+          "rotation_error_deg": 0.015296597358634936,
+          "object_lift_mm": 3.3306690738754696e-13
+        },
+        {
+          "stage": "hold",
+          "time": 18.312,
+          "palm_error_mm": 0.40936929158222946,
+          "rotation_error_deg": 0.00866020925738119,
+          "object_lift_mm": 4.440892098500626e-13
+        }
+      ],
+      "final_horizontal_displacement_mm": 25.574433581631634,
+      "wall_seconds": 24.508613821002655,
+      "learned_policy": false,
+      "scripted_hand_activation": true,
+      "production_step_and_pca_retained": true,
+      "object_forces_or_pose_writes_after_reset": false,
+      "initial_integration_sha256": "6a488edf5ee1a1c5cdf54f48609ea3b074b9eca9bd1b6a3481d0bd6f169ca603",
+      "trajectory_finite": true,
+      "trajectory_time_increasing": true,
+      "saved_simulation_seconds": 18.3
+    }
+  ],
+  "closure_geometry_audit": [
+    {
+      "case": "024_bowl_pose0",
+      "candidate": "rim_yaw-60",
+      "closure_path": [
+        {
+          "fraction": 0.0,
+          "minimum_table_clearance_mm": -15.782254964600394,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.25,
+          "minimum_table_clearance_mm": -12.224018041829376,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.5,
+          "minimum_table_clearance_mm": -7.955846969955993,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.75,
+          "minimum_table_clearance_mm": -3.1525373802021583,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 1.0,
+          "minimum_table_clearance_mm": 1.1731889796594563,
+          "lowest_link": "mfdistal"
+        }
+      ],
+      "body_z_axis_world_z": -0.9999504690708495
+    },
+    {
+      "case": "024_bowl_pose1",
+      "candidate": "rim_yaw-60",
+      "closure_path": [
+        {
+          "fraction": 0.0,
+          "minimum_table_clearance_mm": 12.77199257781103,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.25,
+          "minimum_table_clearance_mm": 16.74600815100702,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.5,
+          "minimum_table_clearance_mm": 21.490336378501063,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.75,
+          "minimum_table_clearance_mm": 26.84545422185969,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 1.0,
+          "minimum_table_clearance_mm": 32.658586665741616,
+          "lowest_link": "thdistal"
+        }
+      ],
+      "body_z_axis_world_z": 0.9999988069782604
+    },
+    {
+      "case": "029_plate_pose0",
+      "candidate": "rim_yaw0",
+      "closure_path": [
+        {
+          "fraction": 0.0,
+          "minimum_table_clearance_mm": -22.46741587567247,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.25,
+          "minimum_table_clearance_mm": -18.026733162332608,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.5,
+          "minimum_table_clearance_mm": -12.521304162832148,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.75,
+          "minimum_table_clearance_mm": -6.197827132234268,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 1.0,
+          "minimum_table_clearance_mm": 0.5738128505257123,
+          "lowest_link": "thdistal"
+        }
+      ],
+      "body_z_axis_world_z": -0.9999907816239426
+    },
+    {
+      "case": "029_plate_pose1",
+      "candidate": "rim_yaw0",
+      "closure_path": [
+        {
+          "fraction": 0.0,
+          "minimum_table_clearance_mm": 1.7392021617604891,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.25,
+          "minimum_table_clearance_mm": 4.514679342991212,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.5,
+          "minimum_table_clearance_mm": 8.006809953233773,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.75,
+          "minimum_table_clearance_mm": 11.911071752802037,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 1.0,
+          "minimum_table_clearance_mm": 16.165601385374153,
+          "lowest_link": "thdistal"
+        }
+      ],
+      "body_z_axis_world_z": 0.9999988607932322
+    },
+    {
+      "case": "030_fork_pose0",
+      "candidate": "handle_yaw90",
+      "closure_path": [
+        {
+          "fraction": 0.0,
+          "minimum_table_clearance_mm": -24.557046924074676,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.25,
+          "minimum_table_clearance_mm": -19.434816820825706,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.5,
+          "minimum_table_clearance_mm": -13.247570690347988,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.75,
+          "minimum_table_clearance_mm": -6.314604215281738,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 1.0,
+          "minimum_table_clearance_mm": 0.9564590301009979,
+          "lowest_link": "thdistal"
+        }
+      ],
+      "body_z_axis_world_z": 0.9962565931402647
+    },
+    {
+      "case": "030_fork_pose1",
+      "candidate": "handle_yaw0",
+      "closure_path": [
+        {
+          "fraction": 0.0,
+          "minimum_table_clearance_mm": -24.710517272607202,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.25,
+          "minimum_table_clearance_mm": -19.361386990798923,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.5,
+          "minimum_table_clearance_mm": -12.869691564309615,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 0.75,
+          "minimum_table_clearance_mm": -5.5930472920527885,
+          "lowest_link": "thdistal"
+        },
+        {
+          "fraction": 1.0,
+          "minimum_table_clearance_mm": 1.500178396322327,
+          "lowest_link": "rfdistal"
+        }
+      ],
+      "body_z_axis_world_z": -0.9889979919369769
+    }
+  ],
+  "training_at_completion": [
+    {
+      "name": "single_support_teacher",
+      "supervisor_state": "complete",
+      "pid": 549169,
+      "pid_alive": false,
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_gpu0_20261031_v4_auto01",
+      "status": {
+        "pid": 549169,
+        "stage": "finished",
+        "worlds": 4096,
+        "wall_seconds": 59325.33636403497,
+        "variants": 237,
+        "memory": {
+          "free_gib": 44.1094970703125,
+          "total_gib": 94.97064208984375,
+          "torch_allocated_gib": 0.518348217010498,
+          "torch_reserved_gib": 2.412109375,
+          "torch_peak_allocated_gib": 2.0943479537963867,
+          "warp_pool_used_gib": 20.232743033207953,
+          "warp_pool_high_gib": 20.461910975165665
+        },
+        "progress": {
+          "iterations": 2000,
+          "transitions": 262144000,
+          "episodes": 2175694,
+          "successful_episodes": 446830,
+          "failed_episodes": 1728864,
+          "fallen_episodes": 3777,
+          "unreachable_episodes": 0
+        },
+        "remaining_updates": 0,
+        "policy_steps": 64000,
+        "iteration": 2000,
+        "latest_boundary_diagnostics": {
+          "reward_mean": 0.14602071046829224,
+          "coverage_mean": 2.107177734375,
+          "height_mean_m": 0.11736492067575455,
+          "hold_fraction": 0.525146484375,
+          "wrist_overrun_max_deg": 0.0,
+          "boundary_wrist_speed_max_rad_s": 1.7208335399627686,
+          "boundary_mimic_error_max_rad": 0.0006597638130187988,
+          "boundary_constraints_max_per_world": 163.0,
+          "boundary_finger_speed_max_rad_s": 2.574350118637085,
+          "boundary_finger_overrun_max_deg": 16.288915634155273,
+          "boundary_finger_speed_over_3p14_fraction": 0.0,
+          "boundary_finger_overrun_over_0p5_fraction": 0.028045654296875,
+          "score_mean": 0.6875489950180054,
+          "score_high_fraction": 0.531982421875,
+          "engaged_fraction": 0.82861328125,
+          "lift_phase_fraction": 0.640869140625,
+          "lift_starts_per_policy_step": 57.0,
+          "active_palm_goal_error_max_m": 0.689619243144989,
+          "object_estimate_error_max_m": 0.222377747297287,
+          "recovery_free_fraction": 0.13720703125,
+          "recovery_contact_fraction": 0.762939453125,
+          "recovery_retreat_fraction": 0.04296875,
+          "recovery_align_fraction": 0.05615234375,
+          "recovery_blocked_fraction": 0.000732421875,
+          "recovery_retries_max": 2.0,
+          "recovery_retreat_starts": 17.0,
+          "recovery_reapproaches": 17.0,
+          "recovery_bad_engage_count": 0.0,
+          "recovery_bad_lift_count": 0.0,
+          "recovery_contact_target_delta_max_m": 0.0,
+          "recovery_retreat_xy_delta_max_m": 0.0
+        },
+        "last_iteration_seconds": 174.7024734430015,
+        "reason": "iterations_cap_reached"
+      }
+    },
+    {
+      "name": "multistable_teacher",
+      "supervisor_state": "running",
+      "pid": 552316,
+      "pid_alive": true,
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_gpu0_20261031_v3_auto01",
+      "status": {
+        "pid": 552316,
+        "stage": "updating_PPO",
+        "worlds": 4096,
+        "wall_seconds": 84877.07056300598,
+        "variants": 237,
+        "memory": {
+          "free_gib": 67.06256103515625,
+          "total_gib": 94.97064208984375,
+          "torch_allocated_gib": 0.5398626327514648,
+          "torch_reserved_gib": 2.41015625,
+          "torch_peak_allocated_gib": 2.094515800476074,
+          "warp_pool_used_gib": 20.232743033207953,
+          "warp_pool_high_gib": 20.461910975165665
+        },
+        "progress": {
+          "iterations": 1444,
+          "transitions": 189399040,
+          "episodes": 1574585,
+          "successful_episodes": 362335,
+          "failed_episodes": 1212250,
+          "fallen_episodes": 5151,
+          "unreachable_episodes": 0
+        },
+        "remaining_updates": 556,
+        "policy_steps": 46240,
+        "iteration": 1445,
+        "latest_boundary_diagnostics": {
+          "reward_mean": 0.008841958828270435,
+          "coverage_mean": 1.480224609375,
+          "height_mean_m": 0.09034795314073563,
+          "hold_fraction": 0.390625,
+          "wrist_overrun_max_deg": 0.0,
+          "boundary_wrist_speed_max_rad_s": 1.5314565896987915,
+          "boundary_mimic_error_max_rad": 0.0007312297821044922,
+          "boundary_constraints_max_per_world": 166.0,
+          "boundary_finger_speed_max_rad_s": 1.968827724456787,
+          "boundary_finger_overrun_max_deg": 19.110767364501953,
+          "boundary_finger_speed_over_3p14_fraction": 0.0,
+          "boundary_finger_overrun_over_0p5_fraction": 0.02471923828125,
+          "score_mean": 0.606985330581665,
+          "score_high_fraction": 0.220703125,
+          "engaged_fraction": 0.681640625,
+          "lift_phase_fraction": 0.4892578125,
+          "lift_starts_per_policy_step": 23.0,
+          "active_palm_goal_error_max_m": 0.721601128578186,
+          "object_estimate_error_max_m": 0.1424250304698944,
+          "recovery_free_fraction": 0.2548828125,
+          "recovery_contact_fraction": 0.63232421875,
+          "recovery_retreat_fraction": 0.05517578125,
+          "recovery_align_fraction": 0.054931640625,
+          "recovery_blocked_fraction": 0.002685546875,
+          "recovery_retries_max": 2.0,
+          "recovery_retreat_starts": 22.0,
+          "recovery_reapproaches": 9.0,
+          "recovery_bad_engage_count": 0.0,
+          "recovery_bad_lift_count": 0.0,
+          "recovery_contact_target_delta_max_m": 0.0,
+          "recovery_retreat_xy_delta_max_m": 0.0
+        },
+        "last_iteration_seconds": 78.51565903500887
+      }
+    }
+  ],
+  "limitations": [
+    "This tests object-specific privileged scripted actions, not the trained teacher or blind policy.",
+    "The 15cm object-relative lift goal differs from the production fixed elevated goal.",
+    "Finite candidates and one nominal state per support face cannot establish impossibility, general success rates or a policy learning cause.",
+    "Candidate geometry checks are not force-closure certificates; open descent can intersect the table even when the terminal closed pose is clear.",
+    "Changing to a new palm approach in training would require a separate CPU/Warp integration and controlled evaluation."
+  ],
+  "artifacts": [
+    {
+      "scope": "Replay actual CPU diagnostic states side by side; no physics resimulation.\n\nThis is a scripted physical diagnostic, not PPO training or a learned grasp.\n",
+      "case": "runs/rim_pinch_validation_20261101_v1/objects/024_bowl_pose1/rim_yaw-60",
+      "modes": [
+        "fixed",
+        "fitted"
+      ],
+      "frames": 440,
+      "fps": 24,
+      "duration_s": 18.333333333333332,
+      "sha256": "e1d37d3d747181ddb73d29e15416f7758abd5f6198b9523f7c9fee37db00738c",
+      "bytes": 293581,
+      "script_sha256": "a497b183237b2ed5b1c7c796841c8f942cb7d1aa20c55b3e4fb45eab9aea42f9",
+      "path": "runs/rim_pinch_validation_20261101_v1/bowl_pose1_comparison.mp4",
+      "full_video_decode_passed": true
+    },
+    {
+      "scope": "Replay actual CPU diagnostic states side by side; no physics resimulation.\n\nThis is a scripted physical diagnostic, not PPO training or a learned grasp.\n",
+      "case": "runs/rim_pinch_validation_20261101_v1/objects/029_plate_pose0/rim_yaw0",
+      "modes": [
+        "fixed",
+        "fitted"
+      ],
+      "frames": 440,
+      "fps": 24,
+      "duration_s": 18.333333333333332,
+      "sha256": "6e055c1ab8b00ec2f22cb023ee3a63238b940d92f9ab8cbe4d0ed770124446c9",
+      "bytes": 287280,
+      "script_sha256": "a497b183237b2ed5b1c7c796841c8f942cb7d1aa20c55b3e4fb45eab9aea42f9",
+      "path": "runs/rim_pinch_validation_20261101_v1/plate_pose0_comparison.mp4",
+      "full_video_decode_passed": true
+    },
+    {
+      "scope": "Replay actual CPU diagnostic states side by side; no physics resimulation.\n\nThis is a scripted physical diagnostic, not PPO training or a learned grasp.\n",
+      "case": "runs/rim_pinch_validation_20261101_v1/objects/030_fork_pose0/handle_yaw90",
+      "modes": [
+        "fixed",
+        "fitted"
+      ],
+      "frames": 440,
+      "fps": 24,
+      "duration_s": 18.333333333333332,
+      "sha256": "ecd817d7451d9732adbdb0c969ea46c0db86227aee35457098c42cfb70875bc3",
+      "bytes": 299218,
+      "script_sha256": "a497b183237b2ed5b1c7c796841c8f942cb7d1aa20c55b3e4fb45eab9aea42f9",
+      "path": "runs/rim_pinch_validation_20261101_v1/fork_pose0_comparison.mp4",
+      "full_video_decode_passed": true
+    }
+  ],
+  "evidence_image": {
+    "path": "references/bowl_rim_validation_2026-11-01.jpg",
+    "video_time_seconds": 17.0,
+    "sha256": "15b9cae5f5ab87d7f316231bc29d64012bd46a3de11e54720118b31e17955f8b"
+  }
+}
