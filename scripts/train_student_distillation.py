@@ -7,6 +7,7 @@ No reward, physics, hand/arm control or teacher checkpoint is modified.
 
 import argparse
 import copy
+import fcntl
 import json
 import os
 import shutil
@@ -101,6 +102,8 @@ def main():
     if args.worlds < 1 or args.iterations < 1:
         parser.error("Positive worlds and cumulative iteration count required")
     args.output.mkdir(parents=True, exist_ok=True)
+    run_lock = (args.output / "training.lock").open("w")
+    fcntl.flock(run_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     if not args.resume and any((args.output / name).exists() for name in
                                ("protocol.json", "metrics.jsonl", "latest.pt")):
         raise FileExistsError("Use an empty student output directory")
@@ -157,6 +160,7 @@ def main():
                 "teacher_path": str(args.teacher.resolve()),
                 "teacher_sha256": file_sha256(args.teacher),
                 "teacher_progress": teacher["progress"],
+                "data_root": str(args.data_root.resolve()),
                 "prior_path": str(args.prior.resolve()), "prior_sha256": file_sha256(args.prior),
                 "objects": 79, "object_variants": 237, "scales": config["objects"]["scales"],
                 "physics_dt": config["task"]["physics_dt"],

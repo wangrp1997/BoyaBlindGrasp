@@ -5,6 +5,7 @@ import json
 import os
 import time
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 
 from .robot import repository_root
 from .student_distillation import durable_json
@@ -36,7 +37,7 @@ class StudentDashboard(Dashboard):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", type=__import__("pathlib").Path, required=True)
+    parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args()

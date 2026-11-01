@@ -1,0 +1,139 @@
+{
+  "stage": "both_4096_world_pilots_complete",
+  "pilots": {
+    "proprio": {
+      "run": "runs/student_proprio_4096_pilot_gpu0_20261102_v1",
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0,
+        "failed_episodes": 4096,
+        "fallen_episodes": 15,
+        "unreachable_episodes": 0
+      },
+      "contract": {
+        "version": 1,
+        "mode": "proprio",
+        "input_size": 160,
+        "history_frames": 5,
+        "finger_joints": 16,
+        "actions": 17,
+        "layout": "q_history[5,16], q_minus_qcmd_history[5,16]",
+        "force": null
+      },
+      "parameters": 83473,
+      "last_mse": 0.11481130123138428,
+      "last_score_mse": 0.04029940813779831,
+      "force_abs_max_n": 0.0,
+      "adam_step": 64,
+      "replay_samples": 262144,
+      "all_237_variants_completed": true,
+      "wrist_angle_overrun_substep_max_deg": 0,
+      "teacher_unchanged": true,
+      "checkpoint_sha256": "a4eeea2fe3e91e527f73e1dad62b1b2ced74ab17fc2e6eb73493196c987e181c",
+      "clips": [
+        {
+          "path": "runs/student_proprio_4096_pilot_gpu0_20261102_v1/monitor/clips/1793551642414370574_periodic_u000000/video.mp4",
+          "sha256": "6055d5c31ba650835c2adf29924dc4823f22965350787e36efcf8960c0e5266e",
+          "duration_s": 10.08
+        }
+      ],
+      "video_metadata_fix": {
+        "change": {
+          "data_root": "/mnt/public/datasets/BoyaBlindGrasp"
+        },
+        "original_protocol_sha256": "746fb076544f59b13663c33cd1d3d1e862dc058b8a1f0b2bc99df554d407a29f",
+        "training_config_or_checkpoint_changed": false
+      }
+    },
+    "fingertip_force": {
+      "run": "runs/student_fingertip_force_4096_pilot_gpu0_20261102_v1",
+      "progress": {
+        "iterations": 4,
+        "transitions": 524288,
+        "episodes": 4096,
+        "successful_episodes": 0,
+        "failed_episodes": 4096,
+        "fallen_episodes": 15,
+        "unreachable_episodes": 0
+      },
+      "contract": {
+        "version": 1,
+        "mode": "fingertip_force",
+        "input_size": 235,
+        "history_frames": 5,
+        "finger_joints": 16,
+        "actions": 17,
+        "layout": "q_history[5,16], q_minus_qcmd_history[5,16], force_history[5,5,3]",
+        "force": {
+          "fingers": [
+            "th",
+            "ff",
+            "mf",
+            "rf",
+            "lf"
+          ],
+          "axes": [
+            "x",
+            "y",
+            "z"
+          ],
+          "frame": "each named fingertip site local frame",
+          "units_before_scaling": "N",
+          "scale_n": 10.0,
+          "normalization": "divide by scale; no clipping",
+          "source": "native solver contact resultant on each complete distal link",
+          "contacts": "all contacts, including table and self; no object filter",
+          "sampling": "latest policy-boundary solved state, every 84 ms",
+          "noise": "none; ideal simulated contact force, not calibrated hardware"
+        }
+      },
+      "parameters": 102673,
+      "last_mse": 0.10871182382106781,
+      "last_score_mse": 0.037907056510448456,
+      "force_abs_max_n": 176.28790283203125,
+      "adam_step": 64,
+      "replay_samples": 262144,
+      "all_237_variants_completed": true,
+      "wrist_angle_overrun_substep_max_deg": 0,
+      "teacher_unchanged": true,
+      "checkpoint_sha256": "c21bfcea546801ffcdd2bb83696fd9d41945b152d4599b235745d8170e5038b7",
+      "clips": [
+        {
+          "path": "runs/student_fingertip_force_4096_pilot_gpu0_20261102_v1/monitor/clips/1793551931471335766_periodic_u000000/video.mp4",
+          "sha256": "4c3d8b5cd4bda09e59188d47e4137c0d8b108a16bc3c0e2f5715215a082bd0e3",
+          "duration_s": 10.08
+        }
+      ],
+      "video_metadata_fix": {
+        "change": {
+          "data_root": "/mnt/public/datasets/BoyaBlindGrasp"
+        },
+        "original_protocol_sha256": "a5e15013bca06b2fe615fc10920f41786f819acb95fb48f515931152d1a76a34",
+        "training_config_or_checkpoint_changed": false
+      }
+    }
+  },
+  "formal_training_started": false,
+  "original_57_runtime_sources_unchanged": true,
+  "validation": {
+    "cpu_cuda_tests_passed": 59,
+    "seconds": 22.81,
+    "ruff": "passed",
+    "javascript_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "planned_formal": {
+    "worlds_per_student": 4096,
+    "updates_per_student": 2000,
+    "transitions_per_student": 262144000,
+    "seed": 0,
+    "ports": {
+      "proprio": 8772,
+      "fingertip_force": 8773
+    },
+    "time_cap": null,
+    "teacher_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4"
+  }
+}

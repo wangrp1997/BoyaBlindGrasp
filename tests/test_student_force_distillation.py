@@ -241,3 +241,29 @@ def test_resume_rejects_cross_condition_or_provenance_changes(student_setup, tmp
     write_student_checkpoint(path, payload)
     with pytest.raises(ValueError):
         trainer.resume(path)
+
+
+@pytest.mark.skipif(os.environ.get("BOYA_TEST_CUDA") != "1", reason="Explicit CUDA check")
+def test_cuda_dagger_force_checkpoint_restores_adam_replay_and_next_update(object_bank, tmp_path):
+    from boya_blind_grasp.warp_task import WarpTask
+
+    torch.set_num_threads(2)
+    object_bank.config["task"]["episode_seconds"] = .168
+    object_bank.config["dagger"].update(rollout_steps=3, updates_per_rollout=2,
+                                       batch_size=4, buffer_capacity=16)
+    env = WarpTask(object_bank, worlds=2)
+    teacher = TeacherPPO(env, allow_no_prior=True)
+    path = tmp_path / "teacher.pt"
+    teacher.save(path)
+    original = StudentDAgger(env, path, "fingertip_force", seed=7)
+    original.collect()
+    original.update()
+    checkpoint = tmp_path / "student.pt"
+    original.save(checkpoint)
+    restored = StudentDAgger(env, path, "fingertip_force", seed=7)
+    restored.resume(checkpoint)
+    assert restored.progress == original.progress
+    assert not restored.actor_hidden.count_nonzero()
+    assert original.update() == restored.update()
+    for key, value in original.student.state_dict().items():
+        torch.testing.assert_close(value, restored.student.state_dict()[key], rtol=0, atol=0)
