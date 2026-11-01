@@ -1,0 +1,85 @@
+{
+  "stage": "accepted_before_formal_launch",
+  "checkpoint": "single support teacher, update 2000",
+  "checkpoint_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+  "dataset_manifest_sha256": "089f31ce5e9edc9a00cb16e8c6e47013e245189379bc6a9f70b801058ed3f255",
+  "fixed_selection": {
+    "count": 3028,
+    "seed": 0,
+    "group": "all"
+  },
+  "size_groups": {
+    "small": 542,
+    "medium": 1180,
+    "large": 1306
+  },
+  "all_source_meshes_verified_in": "runs/ycb_evaluation_preflight_20261101.json",
+  "protocol": {
+    "trials": 3028,
+    "repeats": 1,
+    "mesh_scale": 1,
+    "workers": 24,
+    "backend": "CPU MuJoCo reference",
+    "seconds": 30,
+    "goal_tolerance_m": 0.1,
+    "hold_seconds": 2,
+    "nominal_mass_gain_speed": true,
+    "no_action_or_engagement_override": true,
+    "coacd_version": "1.0.7",
+    "coacd_threshold": 0.05,
+    "coacd_timeout_seconds": 900,
+    "support_orientations": 7,
+    "support_window_seconds": 4,
+    "strict_production_reset_max_seconds": 5,
+    "invalid_initializations": "preserve object slot and report error; no silent replacement"
+  },
+  "pilots": [
+    {
+      "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_eval_pilot_20261101_v1",
+      "protocol_sha256": "5c2699cd820cd68015dd760079d2a2c8c62090ccd270d11ab20015c0b5072c53",
+      "planned": 6,
+      "valid": 6,
+      "successes": 6,
+      "errors": 0,
+      "wall_seconds": 194.17602918797638,
+      "valid_assets_checked": 6,
+      "frozen_parameters_unchanged": true,
+      "actor_replay_max_error": 0.0,
+      "independent_action_decode_max_error": 2.384185791015625e-07,
+      "audit_sha256": "77d17a9e585038e9b4323ceb81ceef14bd23668c9cc032623c655064efbaa8e4",
+      "maximum_collision_pieces": 137,
+      "minimum_support_seconds": 4.0
+    },
+    {
+      "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_eval_pilot_20261101_v2",
+      "protocol_sha256": "7c4ed0372ad4d2c0c0249561af07ef1d0e42fcc2508324504707e18583437283",
+      "planned": 7,
+      "valid": 7,
+      "successes": 7,
+      "errors": 0,
+      "wall_seconds": 95.52409629197791,
+      "valid_assets_checked": 7,
+      "frozen_parameters_unchanged": true,
+      "actor_replay_max_error": 0.0,
+      "independent_action_decode_max_error": 2.384185791015625e-07,
+      "audit_sha256": "6e826226fa4bd0ebe43b5ddb71761f56067c349069e028dc74bee7787d6c55c1",
+      "maximum_collision_pieces": 137,
+      "minimum_support_seconds": 4.0
+    }
+  ],
+  "verification": {
+    "tests": 23,
+    "ruff": "passed",
+    "runtime_files": 57,
+    "runtime_mismatches": []
+  },
+  "formal_output": "/home/wangrenpeng/BoyaBlindGrasp/runs/graspxl_frozen_teacher_2000_20261101_v1",
+  "formal_dashboard_port": 8769,
+  "does_not_evaluate_unfinished_multistable_teacher": true,
+  "limitations": [
+    "Local fixed GraspXL list, author precise split unpublished",
+    "Frozen teacher CPU reference, not distilled blind student",
+    "Collision assets reconstructed using original CoACD representation and parameters",
+    "Initialization errors are separate from valid grasp failures"
+  ]
+}
