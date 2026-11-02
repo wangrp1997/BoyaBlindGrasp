@@ -151,7 +151,39 @@ def test_paired_models_start_with_same_proprioceptive_function():
     assert not b.actor[0].weight[:, 160:].count_nonzero()
 
 
-@pytest.mark.parametrize("mode", ["proprio", "fingertip_force"])
+def test_force_only_excludes_joint_errors_teacher_privilege_and_uses_force_history(student_setup):
+    env, _ = student_setup
+    wrapper = StudentObservations(env, "force_only")
+    obs = wrapper.reset()
+    wrapper.force_history.copy_(torch.arange(150).reshape(2, 5, 15) / 100)
+    feature = wrapper.augment(obs)["student_policy"].clone()
+    assert feature.shape == (2, 75)
+    for key in ("student", "teacher", "critic"):
+        obs[key] = torch.full_like(obs[key], 12345)
+    torch.testing.assert_close(wrapper.augment(obs)["student_policy"], feature, rtol=0, atol=0)
+    wrapper.force_history[0, -1, 0] += 1
+    assert wrapper.augment(obs)["student_policy"][0, 60] == feature[0, 60] + 1
+    torch.testing.assert_close(wrapper.augment(obs)["student_policy"][1], feature[1],
+                               rtol=0, atol=0)
+    # Same downstream initialization and zero force columns as B at q=0.
+    c = initialize_student(75, 0)
+    b = initialize_student(235, 0)
+    torch.testing.assert_close(c(feature), b(torch.cat((torch.zeros(2, 160), feature), -1)),
+                               atol=2e-7, rtol=2e-6)
+
+
+def test_force_only_rejects_mixed_student_checkpoint(student_setup, tmp_path):
+    env, teacher = student_setup
+    mixed = StudentDAgger(env, teacher, "fingertip_force")
+    mixed.collect()
+    checkpoint = tmp_path / "mixed.pt"
+    mixed.save(checkpoint)
+    pure = StudentDAgger(env, teacher, "force_only")
+    with pytest.raises(ValueError, match="observation contract"):
+        pure.resume(checkpoint)
+
+
+@pytest.mark.parametrize("mode", ["proprio", "fingertip_force", "force_only"])
 def test_student_drives_rollout_teacher_frozen_and_replay_supervises_score(student_setup, mode):
     env, teacher = student_setup
     trainer = StudentDAgger(env, teacher, mode, seed=9)
@@ -163,7 +195,7 @@ def test_student_drives_rollout_teacher_frozen_and_replay_supervises_score(stude
         expected = decode_action(trainer.student(feature), trainer.env.finger_limits)
         torch.testing.assert_close(action, expected)
         steps.append(action.clone())
-        assert feature.shape[-1] == (160 if mode == "proprio" else 235)
+        assert feature.shape[-1] == {"proprio": 160, "fingertip_force": 235, "force_only": 75}[mode]
 
     collection = trainer.collect(before_step=inspect)
     assert len(steps) == 3
@@ -178,7 +210,7 @@ def test_student_drives_rollout_teacher_frozen_and_replay_supervises_score(stude
     assert state_fingerprint(trainer.student) != before
 
 
-@pytest.mark.parametrize("width", [160, 235])
+@pytest.mark.parametrize("width", [75, 160, 235])
 def test_replay_wrap_and_sampling_continuation(width):
     replay = StudentReplay(5, width, "cpu", 7)
     for offset, count in ((0, 3), (3, 4)):
@@ -192,7 +224,7 @@ def test_replay_wrap_and_sampling_continuation(width):
     torch.testing.assert_close(a[1], b[1], rtol=0, atol=0)
 
 
-@pytest.mark.parametrize("mode", ["proprio", "fingertip_force"])
+@pytest.mark.parametrize("mode", ["proprio", "fingertip_force", "force_only"])
 def test_resume_preserves_optimizer_replay_rng_progress_and_next_update(
     student_setup, tmp_path, mode
 ):
@@ -244,7 +276,10 @@ def test_resume_rejects_cross_condition_or_provenance_changes(student_setup, tmp
 
 
 @pytest.mark.skipif(os.environ.get("BOYA_TEST_CUDA") != "1", reason="Explicit CUDA check")
-def test_cuda_dagger_force_checkpoint_restores_adam_replay_and_next_update(object_bank, tmp_path):
+@pytest.mark.parametrize("mode", ["fingertip_force", "force_only"])
+def test_cuda_dagger_force_checkpoint_restores_adam_replay_and_next_update(
+    object_bank, tmp_path, mode
+):
     from boya_blind_grasp.warp_task import WarpTask
 
     torch.set_num_threads(2)
@@ -255,12 +290,12 @@ def test_cuda_dagger_force_checkpoint_restores_adam_replay_and_next_update(objec
     teacher = TeacherPPO(env, allow_no_prior=True)
     path = tmp_path / "teacher.pt"
     teacher.save(path)
-    original = StudentDAgger(env, path, "fingertip_force", seed=7)
+    original = StudentDAgger(env, path, mode, seed=7)
     original.collect()
     original.update()
     checkpoint = tmp_path / "student.pt"
     original.save(checkpoint)
-    restored = StudentDAgger(env, path, "fingertip_force", seed=7)
+    restored = StudentDAgger(env, path, mode, seed=7)
     restored.resume(checkpoint)
     assert restored.progress == original.progress
     assert not restored.actor_hidden.count_nonzero()

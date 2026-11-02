@@ -80,7 +80,9 @@ class DistilledStudent(nn.Module):
 
 
 def initialize_student(input_size, seed):
-    """Same initial proprioceptive function; extra force columns start at zero."""
+    """Shared downstream parameters; force columns start at zero in both B/C."""
+    if input_size not in (75, 160, 235):
+        raise ValueError("Unknown student input size")
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
         base = Student()
@@ -90,7 +92,8 @@ def initialize_student(input_size, seed):
             for key, parameter in result.state_dict().items():
                 if key == "actor.0.weight":
                     parameter.zero_()
-                    parameter[:, :160].copy_(state[key])
+                    if input_size != 75:
+                        parameter[:, :160].copy_(state[key])
                 else:
                     parameter.copy_(state[key])
     return result
@@ -98,7 +101,7 @@ def initialize_student(input_size, seed):
 
 class StudentReplay:
     def __init__(self, capacity, width, device, seed):
-        if capacity < 1 or width not in (160, 235):
+        if capacity < 1 or width not in (75, 160, 235):
             raise ValueError("Invalid student replay capacity or width")
         self.capacity, self.width, self.cursor, self.size = capacity, width, 0, 0
         self.history = torch.empty((capacity, width), device=device)
@@ -319,7 +322,7 @@ def validate_student_payload(saved):
     if saved.get("kind") != "student" or saved.get("format_version") != 2:
         raise ValueError("Version-2 student checkpoint required")
     width = saved["observation_contract"]["input_size"]
-    if saved["interface"]["student_input"] != width or width not in (160, 235):
+    if saved["interface"]["student_input"] != width or width not in (75, 160, 235):
         raise ValueError("Student checkpoint observation dimensions differ")
     if saved["model"]["actor.0.weight"].shape != (256, width):
         raise ValueError("Student checkpoint model width differs")

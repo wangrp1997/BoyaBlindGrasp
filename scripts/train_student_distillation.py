@@ -88,7 +88,8 @@ def main():
     parser.add_argument("--teacher", type=Path, required=True)
     parser.add_argument("--prior", type=Path, required=True)
     parser.add_argument("--data-root", type=Path, required=True)
-    parser.add_argument("--mode", choices=("proprio", "fingertip_force"), required=True)
+    parser.add_argument("--mode", choices=("proprio", "fingertip_force", "force_only"),
+                        required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--worlds", type=int, default=4096)
     parser.add_argument("--iterations", type=int, default=2000)
@@ -170,7 +171,10 @@ def main():
                 "source_sha256": source_hashes,
                 "source_commit": subprocess.check_output(
                     ["git", "rev-parse", "HEAD"], cwd=repository_root(), text=True).strip(),
-                "initialization": "same seed and common proprio weights; extra force columns zero",
+                "initialization": (
+                    "same seed and downstream weights; force weights zero; no proprio input"
+                    if args.mode == "force_only" else
+                    "same seed and common proprio weights; extra force columns zero"),
                 "no_new_reward_or_physics_or_controller": True,
                 "reset_execution": "same-world-count fresh strict prepared buffer; no sample reuse",
             }

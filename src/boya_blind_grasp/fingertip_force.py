@@ -73,15 +73,17 @@ class DeviceFingertipForce:
 
 
 def observation_contract(mode, force_scale_n=FORCE_SCALE_N):
-    if mode not in ("proprio", "fingertip_force"):
+    if mode not in ("proprio", "fingertip_force", "force_only"):
         raise ValueError("Unknown student observation mode")
     if not np.isfinite(force_scale_n) or force_scale_n <= 0:
         raise ValueError("Positive finite force scale required")
     return {
-        "version": 1, "mode": mode, "input_size": 160 if mode == "proprio" else 235,
+        "version": 1, "mode": mode,
+        "input_size": {"proprio": 160, "fingertip_force": 235, "force_only": 75}[mode],
         "history_frames": 5, "finger_joints": 16, "actions": 17,
-        "layout": "q_history[5,16], q_minus_qcmd_history[5,16]"
-                  + (", force_history[5,5,3]" if mode == "fingertip_force" else ""),
+        "layout": ("force_history[5,5,3]" if mode == "force_only" else
+                   "q_history[5,16], q_minus_qcmd_history[5,16]"
+                   + (", force_history[5,5,3]" if mode == "fingertip_force" else "")),
         "force": ({
             "fingers": list(FINGERTIPS), "axes": ["x", "y", "z"],
             "frame": "each named fingertip site local frame", "units_before_scaling": "N",
@@ -90,7 +92,7 @@ def observation_contract(mode, force_scale_n=FORCE_SCALE_N):
             "contacts": "all contacts, including table and self; no object filter",
             "sampling": "latest policy-boundary solved state, every 84 ms",
             "noise": "none; ideal simulated contact force, not calibrated hardware",
-        } if mode == "fingertip_force" else None),
+        } if mode != "proprio" else None),
     }
 
 
@@ -103,14 +105,14 @@ class StudentObservations:
         self.force_sensor = None
         self.force_history = torch.zeros((env.worlds, 5, 15), device=env.device)
         self.force_n = torch.zeros((env.worlds, 5, 3), device=env.device)
-        if mode == "fingertip_force" and hasattr(env, "physics"):
+        if mode != "proprio" and hasattr(env, "physics"):
             self.force_sensor = DeviceFingertipForce(env.physics)
 
     def __getattr__(self, name):
         return getattr(self.env, name)
 
     def read_force(self):
-        if self.contract["mode"] != "fingertip_force":
+        if self.contract["mode"] == "proprio":
             return self.force_n
         if self.force_sensor is not None:
             result = self.force_sensor.read()
@@ -124,6 +126,8 @@ class StudentObservations:
         return self.force_n
 
     def augment(self, observation):
+        if self.contract["mode"] == "force_only":
+            return {**observation, "student_policy": self.force_history.flatten(1)}
         feature = observation["student"]
         if feature.shape != (self.worlds, 160):
             raise ValueError("Expected unchanged original 160-dimensional proprioception")
@@ -142,7 +146,7 @@ class StudentObservations:
 
     def step(self, action):
         observation, reward, terminated, truncated, info = self.env.step(action)
-        if self.contract["mode"] == "fingertip_force":
+        if self.contract["mode"] != "proprio":
             current = self.read_force().flatten(1) / self.contract["force"]["scale_n"]
             self.force_history.copy_(torch.roll(self.force_history, -1, dims=1))
             self.force_history[:, -1] = current

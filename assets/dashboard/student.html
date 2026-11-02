@@ -27,14 +27,14 @@ function chart(id,points,keys,log=false){const c=el(id),dpr=devicePixelRatio||1,
  let v=p[key];if(!Number.isFinite(v)){drawing=false;return}v=log?Math.log10(Math.max(v,1e-10)):v;
  const x=42+i/Math.max(points.length-1,1)*(w-54),y=14+(hi-v)/(hi-lo)*(h-34);if(drawing)g.lineTo(x,y);else g.moveTo(x,y);drawing=true});g.stroke()});}
 async function refresh(){try{const r=await fetch('/api/status'),s=await r.json(),p=s.progress,l=s.latest,proto=s.protocol,c=proto.observation_contract||{},mode=proto.mode;
- el('title').textContent=mode==='fingertip_force'?'学生 B：关节历史＋指尖三维力':'学生 A：纯关节历史（盲学生）';
+ el('title').textContent=mode==='force_only'?'学生 C：仅指尖三维力':mode==='fingertip_force'?'学生 B：关节历史＋指尖三维力':'学生 A：纯关节历史（盲学生）';
  el('status').textContent=(s.active?'运行中':'当前未训练')+' · '+(s.status.stage||'初始化')+' · 心跳 '+fmt(s.heartbeat_age_seconds,0)+' 秒前';el('run').textContent=s.run;
  el('updates').textContent=p.iterations+' / '+(proto.iterations_cap||'—');el('transitions').textContent='累计交互 '+p.transitions.toLocaleString();
  el('episodes').textContent=p.episodes.toLocaleString()+' / '+p.successful_episodes.toLocaleString();
  el('loss').textContent=fmt(l.full_action_mse)+' / '+fmt(l.score_mse);el('teacher').textContent='教师参数未变：'+(l.teacher_unchanged===true?'已核验':'等待首个更新');
  chart('mse',s.series,['full_action_mse','finger_target_mse','score_mse'],true);chart('success',s.series,['success_rate']);
  const entries=[['学生输入 / 输出',(c.input_size||'—')+' / 17'],['并行世界',proto.worlds],['教师',String(proto.teacher_sha256||'').slice(0,16)],
- ['指尖力峰值（N）',mode==='fingertip_force'?fmt(l.fingertip_force_abs_max_n,2):'本组不使用力输入'],['采样',mode==='fingertip_force'?'5 帧关节和误差＋5 帧指尖局部 xyz 力':'5 帧关节和误差'],
+ ['指尖力峰值（N）',mode!=='proprio'?fmt(l.fingertip_force_abs_max_n,2):'本组不使用力输入'],['采样',mode==='force_only'?'仅 5 帧指尖局部 xyz 力':mode==='fingertip_force'?'5 帧关节和误差＋5 帧指尖局部 xyz 力':'5 帧关节和误差'],
  ['显存余量（GiB）',fmt((s.status.memory||{}).free_gib,1)]];el('details').replaceChildren();entries.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v??'—';el('details').append(dt,dd)});
  el('failure').textContent=s.status.stage==='failed'?JSON.stringify(s.failure,null,2):'';el('record').disabled=!s.can_record;
  const clip=s.clips.find(x=>x.video_url);if(clip){if(el('video').dataset.clip!==clip.id){el('video').src=clip.video_url;el('video').dataset.clip=clip.id;el('video').poster=clip.poster_url||''}el('clip').textContent='实际采集时长 '+fmt(clip.captured_duration_s,2)+' 秒；'+clip.id}
