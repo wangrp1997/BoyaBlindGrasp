@@ -1,0 +1,407 @@
+{
+  "captured_at": "2026-11-03T00:22:13.684098+08:00",
+  "groups": [
+    {
+      "group": "A",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_proprio_single_teacher_gpu0_20261102_v1",
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_proprio_allocation_recovery_20261102_v1/state.json",
+      "worker_pid": 3488519,
+      "supervisor_pid": 3488467,
+      "attempts": 2,
+      "physical_gpu": 1,
+      "port": 8772,
+      "latest": {
+        "iterations": 434,
+        "transitions": 56885248,
+        "episodes": 471040,
+        "successful_episodes": 44635,
+        "failed_episodes": 426405,
+        "fallen_episodes": 506,
+        "unreachable_episodes": 0,
+        "rollout_reward_mean": 0.003228658577427268,
+        "teacher_score_mean": 0.4903930723667145,
+        "student_score_mean": 0.47715312242507935,
+        "fingertip_force_abs_max_n": 0.0,
+        "full_action_mse": 0.03358592838048935,
+        "finger_target_mse": 0.03511057049036026,
+        "score_mse": 0.009191712364554405,
+        "gradient_norm": 0.05092305317521095,
+        "replay_samples": 262144,
+        "mode": "proprio",
+        "iteration_seconds": 161.25687805801863,
+        "wall_seconds": 70695.20349104301,
+        "session_wall_seconds": 32971.99981311301,
+        "completed_episode_return_count": 0,
+        "episode_return_mean": null,
+        "episode_return_std": null,
+        "episode_return_min": null,
+        "episode_return_max": null,
+        "episode_reward_components_mean": {},
+        "rollout_reward_components_mean": {
+          "coverage": 0.0020798128098249435,
+          "height": 0.001136028440669179,
+          "hold": 1.2817384231311735e-05
+        },
+        "reward_component_sum_max_abs_error": 1.4901161193847656e-08,
+        "memory": {
+          "free_gib": 15.665283203125,
+          "total_gib": 94.97064208984375,
+          "torch_allocated_gib": 0.38161230087280273,
+          "torch_reserved_gib": 1.755859375
+        },
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 0.4951934814453125,
+          "height_mean_m": 0.0027048293695770553,
+          "hold_fraction": 7.62939453125e-05,
+          "wrist_angle_overrun_max_deg": 0.0,
+          "engaged_fraction": 0.7149276733398438,
+          "phase_fraction": 0.037628173828125
+        },
+        "boundary_diagnostics_max": {
+          "coverage_mean": 1.427734375,
+          "height_mean_m": 0.013008909299969673,
+          "hold_fraction": 0.00048828125,
+          "wrist_angle_overrun_max_deg": 0.0,
+          "engaged_fraction": 0.98291015625,
+          "phase_fraction": 0.233642578125
+        },
+        "reset_calls": 0,
+        "reset_wall_seconds": 0,
+        "contact_depth_max_mm": {
+          "object_table": 0.13637542724609375,
+          "hand_table": 0.04544853791594505,
+          "hand_object": 0.12320762872695923,
+          "hand_self": 0.0398724190890789
+        },
+        "teacher_unchanged": true
+      },
+      "recent32": {
+        "first_update": 403,
+        "last_update": 434,
+        "successful_episodes": 5018,
+        "episodes": 36746,
+        "success_rate": 0.13655908126054536,
+        "full_action_mse_mean": 0.048178050899878144
+      },
+      "matched32_at_406": {
+        "first_update": 375,
+        "last_update": 406,
+        "successful_episodes": 5478,
+        "episodes": 36864,
+        "success_rate": 0.14860026041666666,
+        "full_action_mse_mean": 0.05013252981007099
+      }
+    },
+    {
+      "group": "B",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_single_teacher_gpu0_20261102_v1",
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_allocation_recovery_20261103_v1/state.json",
+      "worker_pid": 404108,
+      "supervisor_pid": 404051,
+      "attempts": 2,
+      "physical_gpu": 0,
+      "port": 8773,
+      "latest": {
+        "iterations": 409,
+        "transitions": 53608448,
+        "episodes": 442369,
+        "successful_episodes": 88661,
+        "failed_episodes": 353708,
+        "fallen_episodes": 628,
+        "unreachable_episodes": 0,
+        "rollout_reward_mean": 0.06067018210887909,
+        "teacher_score_mean": 0.6944952011108398,
+        "student_score_mean": 0.6983690857887268,
+        "fingertip_force_abs_max_n": 463.0201416015625,
+        "full_action_mse": 0.05551135167479515,
+        "finger_target_mse": 0.058152925223112106,
+        "score_mse": 0.0132461441680789,
+        "gradient_norm": 0.049453433603048325,
+        "replay_samples": 262144,
+        "mode": "fingertip_force",
+        "iteration_seconds": 117.57210470200516,
+        "wall_seconds": 60460.59244987101,
+        "session_wall_seconds": 295.30459558498114,
+        "completed_episode_return_count": 1,
+        "episode_return_mean": 0.0003381586229806999,
+        "episode_return_std": 0.0,
+        "episode_return_min": 0.0003381586229806999,
+        "episode_return_max": 0.0003381586229806999,
+        "episode_reward_components_mean": {
+          "coverage": 0.0,
+          "height": 0.00033815862116171047,
+          "hold": 0.0
+        },
+        "rollout_reward_components_mean": {
+          "coverage": 0.008533366024494171,
+          "height": 0.046554841101169586,
+          "hold": 0.005581971257925034
+        },
+        "reward_component_sum_max_abs_error": 2.9802322387695312e-08,
+        "memory": {
+          "free_gib": 60.0487060546875,
+          "total_gib": 94.97064208984375,
+          "torch_allocated_gib": 0.4599738121032715,
+          "torch_reserved_gib": 1.828125
+        },
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 2.0317535400390625,
+          "height_mean_m": 0.1108448572922498,
+          "hold_fraction": 0.03322601318359375,
+          "wrist_angle_overrun_max_deg": 0.0,
+          "engaged_fraction": 0.8517074584960938,
+          "phase_fraction": 0.6840057373046875
+        },
+        "boundary_diagnostics_max": {
+          "coverage_mean": 2.165283203125,
+          "height_mean_m": 0.12080389261245728,
+          "hold_fraction": 0.23828125,
+          "wrist_angle_overrun_max_deg": 0.0,
+          "engaged_fraction": 0.89599609375,
+          "phase_fraction": 0.72998046875
+        },
+        "reset_calls": 1,
+        "reset_wall_seconds": 32.44063265505247,
+        "contact_depth_max_mm": {
+          "object_table": 0.07146596908569336,
+          "hand_table": 0.03895163536071777,
+          "hand_object": 0.09630908071994781,
+          "hand_self": 0.05133334547281265
+        },
+        "teacher_unchanged": true
+      },
+      "recent32": {
+        "first_update": 378,
+        "last_update": 409,
+        "successful_episodes": 7416,
+        "episodes": 32763,
+        "success_rate": 0.22635289808625583,
+        "full_action_mse_mean": 0.03992460077279247
+      },
+      "matched32_at_406": {
+        "first_update": 375,
+        "last_update": 406,
+        "successful_episodes": 8345,
+        "episodes": 36824,
+        "success_rate": 0.22661850966760808,
+        "full_action_mse_mean": 0.04066891159163788
+      }
+    },
+    {
+      "group": "C",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_single_teacher_gpu1_20261102_v1",
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_allocation_recovery_20261103_v1/state.json",
+      "worker_pid": 2847403,
+      "supervisor_pid": 411846,
+      "attempts": 1,
+      "physical_gpu": 1,
+      "port": 8774,
+      "latest": {
+        "iterations": 409,
+        "transitions": 53608448,
+        "episodes": 446464,
+        "successful_episodes": 58940,
+        "failed_episodes": 387524,
+        "fallen_episodes": 772,
+        "unreachable_episodes": 0,
+        "rollout_reward_mean": 0.06035121530294418,
+        "teacher_score_mean": 0.5838592052459717,
+        "student_score_mean": 0.562357485294342,
+        "fingertip_force_abs_max_n": 303.77947998046875,
+        "full_action_mse": 0.07410635054111481,
+        "finger_target_mse": 0.0778689980506897,
+        "score_mse": 0.013904044404625893,
+        "gradient_norm": 0.04485391080379486,
+        "replay_samples": 262144,
+        "mode": "force_only",
+        "iteration_seconds": 195.6284879979794,
+        "wall_seconds": 50864.14708327502,
+        "session_wall_seconds": 50864.147083936026,
+        "completed_episode_return_count": 3889,
+        "episode_return_mean": 3.736075112581072,
+        "episode_return_std": 4.523689750160859,
+        "episode_return_min": 0.0,
+        "episode_return_max": 13.40898527763784,
+        "episode_reward_components_mean": {
+          "coverage": 0.3724678603557601,
+          "height": 1.9583245301455725,
+          "hold": 1.4052826975498374
+        },
+        "rollout_reward_components_mean": {
+          "coverage": 0.003586319275200367,
+          "height": 0.02199566550552845,
+          "hold": 0.03476922959089279
+        },
+        "reward_component_sum_max_abs_error": 2.9802322387695312e-08,
+        "memory": {
+          "free_gib": 15.665283203125,
+          "total_gib": 94.97064208984375,
+          "torch_allocated_gib": 0.29921865463256836,
+          "torch_reserved_gib": 1.671875
+        },
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 0.8905792236328125,
+          "height_mean_m": 0.05470756239265029,
+          "hold_fraction": 0.21651458740234375,
+          "wrist_angle_overrun_max_deg": 0.0,
+          "engaged_fraction": 0.6139068603515625,
+          "phase_fraction": 0.45721435546875
+        },
+        "boundary_diagnostics_max": {
+          "coverage_mean": 1.215576171875,
+          "height_mean_m": 0.07443903386592865,
+          "hold_fraction": 0.308837890625,
+          "wrist_angle_overrun_max_deg": 0.0,
+          "engaged_fraction": 0.828857421875,
+          "phase_fraction": 0.6123046875
+        },
+        "reset_calls": 24,
+        "reset_wall_seconds": 2.6802694350481033,
+        "contact_depth_max_mm": {
+          "object_table": 0.057697296142578125,
+          "hand_table": 0.037729740142822266,
+          "hand_object": 0.08268250524997711,
+          "hand_self": 0.017704617232084274
+        },
+        "teacher_unchanged": true
+      },
+      "recent32": {
+        "first_update": 378,
+        "last_update": 409,
+        "successful_episodes": 5919,
+        "episodes": 36819,
+        "success_rate": 0.16075939053206226,
+        "full_action_mse_mean": 0.06839080795180053
+      },
+      "matched32_at_406": {
+        "first_update": 375,
+        "last_update": 406,
+        "successful_episodes": 5839,
+        "episodes": 36719,
+        "success_rate": 0.15901849178899208,
+        "full_action_mse_mean": 0.06795543094631284
+      }
+    }
+  ],
+  "B_failure": {
+    "type": "RuntimeError",
+    "message": "Failed to allocate 100663296 bytes on device 'cuda:0'",
+    "time_unix_s": 1793613082.2485561,
+    "recoverable_cuda_allocation": false
+  },
+  "B_checkpoint_before": {
+    "progress": {
+      "iterations": 406,
+      "transitions": 53215232,
+      "episodes": 442368,
+      "successful_episodes": 88661,
+      "failed_episodes": 353707,
+      "fallen_episodes": 627,
+      "unreachable_episodes": 0
+    },
+    "adam_steps": [
+      6496.0
+    ],
+    "sha256": "3a9a97a9f58db5f72ee613c5502a486e9287a2a30025ae85566ad5b97dea2298"
+  },
+  "B_checkpoint_after": {
+    "progress": {
+      "iterations": 409,
+      "transitions": 53608448,
+      "episodes": 442369,
+      "successful_episodes": 88661,
+      "failed_episodes": 353708,
+      "fallen_episodes": 628,
+      "unreachable_episodes": 0
+    },
+    "adam_steps": [
+      6544.0
+    ],
+    "changed_model_tensors": [
+      "actor.0.weight",
+      "actor.0.bias",
+      "actor.2.weight",
+      "actor.2.bias",
+      "actor.4.weight",
+      "actor.4.bias",
+      "actor.6.weight",
+      "actor.6.bias"
+    ],
+    "replay_shape": [
+      262144,
+      235
+    ],
+    "replay_sampling_rng_advanced": true
+  },
+  "B_resume_record": {
+    "source": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_single_teacher_gpu0_20261102_v1/latest.pt",
+    "sha256": "3a9a97a9f58db5f72ee613c5502a486e9287a2a30025ae85566ad5b97dea2298",
+    "progress": {
+      "iterations": 406,
+      "transitions": 53215232,
+      "episodes": 442368,
+      "successful_episodes": 88661,
+      "failed_episodes": 353707,
+      "fallen_episodes": 627,
+      "unreachable_episodes": 0
+    },
+    "semantics": "student/Adam/replay/sampling RNG/progress preserved; fresh strict physics/environment RNG and zero teacher GRUs"
+  },
+  "B_reset_profile": {
+    "implementation": "prepared_reset_v1",
+    "selected_worlds": 4096,
+    "buffer_worlds": 4096,
+    "buffer_samples_consumed": 4096,
+    "buffer_remaining": 0,
+    "refills": 1,
+    "refill_profiles": [
+      {
+        "seed": 5570871133820801371,
+        "implementation": "cuda_graph_v1",
+        "capture_wall_seconds": 0.3033798440010287,
+        "settling_wall_seconds": 34.19429614505498,
+        "substeps_submitted": 7310,
+        "completion_check_interval": 10,
+        "acceptance_check_interval": 1
+      }
+    ],
+    "capture_wall_seconds": 0.3033798440010287,
+    "reset_wall_seconds": 36.239661664003506,
+    "acceptance_check_interval": 1,
+    "samples_reused": 0
+  },
+  "C_handover": {
+    "pid": 411846,
+    "command": [
+      "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+      "-u",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_workspace_20261102/scripts/supervise_student_allocation_recovery.py",
+      "--plan",
+      "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_allocation_recovery_20261103_v1/plan.json"
+    ],
+    "time_unix_s": 1793636356.2268531,
+    "worker_pid_unchanged": 2847403,
+    "worker_proc_start_time": "40438269",
+    "old_supervisor_pid": 2847393,
+    "source_commit": "29e3f19d2225b6415d61b62ba24fe7b3e63e94d5",
+    "semantics": "only supervisor replaced; existing worker, physics, Adam, replay, RNN and GPU continue untouched"
+  },
+  "source_manifest_checks": [
+    {
+      "original_plan": "/home/wangrenpeng/BoyaBlindGrasp/runs/paired_students_single_teacher_20261102_v1/plan.json",
+      "files": 64,
+      "changed": []
+    },
+    {
+      "original_plan": "/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_supervisor_20261102_v1/plan.json",
+      "files": 64,
+      "changed": []
+    }
+  ],
+  "tests": {
+    "passed": 17,
+    "seconds": 1.21,
+    "scope": "native Warp failure retry, memory admission, retry cap, source guards, log repair, live-worker adoption"
+  },
+  "semantics": "B resumes learned model/full Adam/replay/RNG with fresh strict physical reset and zero teacher RNN; A/C learners never restarted. All three supervisors now use existing verified allocation-recovery entry point. No new reward, physics, observation or budget."
+}

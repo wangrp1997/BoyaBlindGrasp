@@ -90,3 +90,19 @@ def test_manager_requires_its_own_hash_and_frozen_supervisor_source(tmp_path):
     plan["allocation_recovery_manager"]["sha256"] = "0" * 64
     with pytest.raises(ValueError, match="manager source differs"):
         manager.load_frozen_supervisor(plan)
+
+
+def test_adopting_live_training_keeps_pid_and_attempt_count_without_gpu_admission(monkeypatch):
+    supervisor = script("supervise_students")
+    script("supervise_student_allocation_recovery").extend_recovery(supervisor)
+    job = {"state": "running", "pid": 123, "attempts": 1, "run": "/unused/live/run"}
+    plan = {"jobs": [job], "gpu_uuid": "already_allocated", "minimum_free_gib": 40}
+    monkeypatch.setattr(supervisor, "process_alive", lambda pid: pid == 123)
+
+    def unexpected(*args):
+        pytest.fail("Adopting an existing live worker must not launch or allocate again")
+
+    monkeypatch.setattr(supervisor, "launch", unexpected)
+    monkeypatch.setattr(supervisor, "free_gpu", unexpected)
+    supervisor.tick(plan)
+    assert job == {"state": "running", "pid": 123, "attempts": 1, "run": "/unused/live/run"}

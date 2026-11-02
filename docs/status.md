@@ -1,5 +1,16 @@
 # 当前阶段与下一步
 
+<!-- STUDENT_ALL_SUPERVISORS_FIXED_20261103 -->
+**2026-11-03：发现B于11月2日17:51显存分配失败停在406更新，已在GPU0完整恢复；C仅换守护，训练未重启。**
+此前修复只部署到A，B旧守护漏识别同类Warp RuntimeError。本次B接入已有修复入口，从406接续并已保存409更新，Adam6496→6544、模型/回放/RNG连续。
+A训练3488519不变；C仅向旧守护2847393发SIGTERM，训练2847403及/proc启动时间不变，attempt仍1。三组现均使用修复入口，17项恢复/日志/接管回归通过，两份各64运行文件未变。
+当前更新A434、B409、C409/2000；A/C物理GPU1、B物理GPU0，网页8772/8773/8774。
+A权威`runs/student_proprio_allocation_recovery_20261102_v1/state.json`；B权威`runs/student_fingertip_force_allocation_recovery_20261103_v1/state.json`；C权威`runs/student_force_only_allocation_recovery_20261103_v1/state.json`。
+监督PID分别3488467/404051/411846，训练PID分别3488519/404108/2847403；旧paired error与旧C守护状态仅为历史。
+学习器/奖励/物理/观测/预算均未改，无独立学生评测。B物理严格重置/GRU归零，不称精确轨迹恢复；原故障与完整前驱保留。
+详见`docs/student_recovery_2026-11-03.md`及同名references JSON。
+<!-- END_STUDENT_ALL_SUPERVISORS_FIXED_20261103 -->
+
 <!-- STUDENT_PROGRESS_RECOVERY_20261102 -->
 **2026-11-02：A第256更新后显存分配失败已从完整检查点迁至GPU1续训；B/C原进程继续。**
 同第192–223更新训练成功率A11.531%、B23.048%、C13.709%，B目前最好；不是冻结学生独立30s成绩。
