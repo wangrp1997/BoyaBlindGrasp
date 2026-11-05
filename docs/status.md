@@ -1,5 +1,16 @@
 # 当前阶段与下一步
 
+<!-- MIXED_STUDENT_FINISHED_20261105 -->
+**2026-11-05：B关节＋三维力学生于09:35:28正常完成2000更新/262144000交互；A/C继续。**
+B累计2176002回合/515471训练成功；末32更新成功率24.808%、末64更新25.136%，不是冻结学生独立30s成绩。
+B最终latest SHA8651365f…已回读校验，Adam32000、回放262144×235，最终编号权重收据也通过。B训练和守护均正常结束，8773保留。
+A/C于今日01:31各显存故障一次并由守护自动恢复，分别从1156/1149接续；现A1322、C1320/2000，PID1810797/1810841，attempt A3/B5/C2。
+A近期32更新约22.6%、C约16.7%；三组教师不变、日志连续、两份各64运行源码哈希一致。
+A/B/C权威仍为student_proprio_allocation_recovery_20261102_v1、student_fingertip_force_allocation_recovery_20261103_v1、student_force_only_allocation_recovery_20261103_v1下state.json。
+旧failure.json会保留历史错误；应结合新stage及守护状态，不能把B完成后的进程退出/心跳停止当成停训故障。未启动独立学生评测。
+详见`docs/mixed_student_finished_2026-11-05.md`及同名references JSON；A/C原预算与输入/物理/奖励均不改。
+<!-- END_MIXED_STUDENT_FINISHED_20261105 -->
+
 <!-- STUDENT_ALL_SUPERVISORS_FIXED_20261103 -->
 **2026-11-03：发现B于11月2日17:51显存分配失败停在406更新，已在GPU0完整恢复；C仅换守护，训练未重启。**
 此前修复只部署到A，B旧守护漏识别同类Warp RuntimeError。本次B接入已有修复入口，从406接续并已保存409更新，Adam6496→6544、模型/回放/RNG连续。

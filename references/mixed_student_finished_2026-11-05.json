@@ -1,0 +1,183 @@
+{
+  "captured_at": "2026-11-05T13:24:57.918387+08:00",
+  "B_finished_at": "2026-11-05T09:35:28.195592+08:00",
+  "B_final_summary": {
+    "stage": "finished",
+    "progress": {
+      "iterations": 2000,
+      "transitions": 262144000,
+      "episodes": 2176002,
+      "successful_episodes": 515471,
+      "failed_episodes": 1660531,
+      "fallen_episodes": 3452,
+      "unreachable_episodes": 0
+    },
+    "mode": "fingertip_force",
+    "teacher_unchanged": true,
+    "training_success_is_not_independent_30s_evaluation": true
+  },
+  "B_final_checkpoint_receipt": {
+    "sha256": "8651365f24c3e9e5f0771acfa64f2b64a6d5b265ded993a0d3a22474d115b883",
+    "bytes": 265548794,
+    "progress": {
+      "iterations": 2000,
+      "transitions": 262144000,
+      "episodes": 2176002,
+      "successful_episodes": 515471,
+      "failed_episodes": 1660531,
+      "fallen_episodes": 3452,
+      "unreachable_episodes": 0
+    }
+  },
+  "B_numbered_evaluation_checkpoint_receipt": {
+    "sha256": "ccf7bea4126beb1b5363d3138154c0586186d2d8c06954d81ec7c57370da83a0",
+    "bytes": 1290243,
+    "progress": {
+      "iterations": 2000,
+      "transitions": 262144000,
+      "episodes": 2176002,
+      "successful_episodes": 515471,
+      "failed_episodes": 1660531,
+      "fallen_episodes": 3452,
+      "unreachable_episodes": 0
+    }
+  },
+  "B_verified_payload": {
+    "adam_steps": [
+      32000.0
+    ],
+    "replay_shape": [
+      262144,
+      235
+    ],
+    "replay_size": 262144,
+    "teacher_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+    "validation": "read_student_checkpoint verified receipt, payload and finite tensors before this record"
+  },
+  "groups": [
+    {
+      "group": "A",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_proprio_single_teacher_gpu0_20261102_v1",
+      "latest_progress": {
+        "iterations": 1322,
+        "transitions": 173277184,
+        "episodes": 1441792,
+        "successful_episodes": 234764,
+        "fallen_episodes": 1592,
+        "unreachable_episodes": 0
+      },
+      "recent32": {
+        "updates_first": 1291,
+        "updates_last": 1322,
+        "successes": 8337,
+        "episodes": 36852,
+        "rate": 0.22622924128948224,
+        "full_action_mse_mean": 0.043681315262801945
+      },
+      "recent64": {
+        "updates_first": 1259,
+        "updates_last": 1322,
+        "successes": 16178,
+        "episodes": 69632,
+        "rate": 0.23233570772058823,
+        "full_action_mse_mean": 0.0433495530160144
+      },
+      "supervisor_state": "running",
+      "attempts": 3,
+      "worker_pid": 1810797,
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_proprio_allocation_recovery_20261102_v1/state.json",
+      "last_failure": {
+        "type": "RuntimeError",
+        "message": "Failed to allocate 37748736 bytes on device 'cuda:0'",
+        "time_unix_s": 1793813472.5200636
+      }
+    },
+    {
+      "group": "B",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_single_teacher_gpu0_20261102_v1",
+      "latest_progress": {
+        "iterations": 2000,
+        "transitions": 262144000,
+        "episodes": 2176002,
+        "successful_episodes": 515471,
+        "fallen_episodes": 3452,
+        "unreachable_episodes": 0
+      },
+      "recent32": {
+        "updates_first": 1969,
+        "updates_last": 2000,
+        "successes": 8189,
+        "episodes": 33010,
+        "rate": 0.2480763405028779,
+        "full_action_mse_mean": 0.03315102215856314
+      },
+      "recent64": {
+        "updates_first": 1937,
+        "updates_last": 2000,
+        "successes": 17524,
+        "episodes": 69718,
+        "rate": 0.25135546056972374,
+        "full_action_mse_mean": 0.033535566239152104
+      },
+      "supervisor_state": "complete",
+      "attempts": 5,
+      "worker_pid": 1561486,
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_allocation_recovery_20261103_v1/state.json",
+      "last_failure": {
+        "type": "RuntimeError",
+        "message": "Failed to allocate 33554432 bytes on device 'cuda:0'",
+        "time_unix_s": 1793787734.1647494
+      }
+    },
+    {
+      "group": "C",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_single_teacher_gpu1_20261102_v1",
+      "latest_progress": {
+        "iterations": 1320,
+        "transitions": 173015040,
+        "episodes": 1437832,
+        "successful_episodes": 221416,
+        "fallen_episodes": 2865,
+        "unreachable_episodes": 0
+      },
+      "recent32": {
+        "updates_first": 1289,
+        "updates_last": 1320,
+        "successes": 5473,
+        "episodes": 32829,
+        "rate": 0.1667123579761796,
+        "full_action_mse_mean": 0.06145711033605039
+      },
+      "recent64": {
+        "updates_first": 1257,
+        "updates_last": 1320,
+        "successes": 11788,
+        "episodes": 69672,
+        "rate": 0.16919278906877944,
+        "full_action_mse_mean": 0.0622385207680054
+      },
+      "supervisor_state": "running",
+      "attempts": 2,
+      "worker_pid": 1810841,
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_allocation_recovery_20261103_v1/state.json",
+      "last_failure": {
+        "type": "RuntimeError",
+        "message": "Failed to allocate 33554432 bytes on device 'cuda:0'",
+        "time_unix_s": 1793813480.7798407
+      }
+    }
+  ],
+  "frozen_source_checks": [
+    {
+      "plan": "paired_students_single_teacher_20261102_v1",
+      "checked_files": 64,
+      "changed": []
+    },
+    {
+      "plan": "force_only_student_supervisor_20261102_v1",
+      "checked_files": 64,
+      "changed": []
+    }
+  ],
+  "semantics": "B reached its 2000-update engineering budget; training statistics do not prove convergence or independent 30s success. A/C continue. No learner, environment, reward, input or budget changes; no student benchmark launched."
+}
