@@ -1,6 +1,6 @@
 # BoyaBlindGrasp 当前交接
 
-更新：2026-11-08。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/force-only-student-20261102`，
+更新：2026-11-08。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/workspace-hygiene-20261108`，
 远端 <https://github.com/wangrp1997/BoyaBlindGrasp>。本文件替代之前累积的交接说明；
 `docs/status.md` 为当前状态摘要，带日期的实验文档和 JSON 为历史证据。
 

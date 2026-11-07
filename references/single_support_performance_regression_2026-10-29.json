@@ -1,0 +1,500 @@
+{
+  "created_local": "2026-10-29T21:47:39.137864+08:00",
+  "diagnostic_report": "/home/wangrenpeng/BoyaBlindGrasp/runs/frozen_single_support_regression_20261029_v3/report.json",
+  "scope": "One fixed reset seed; 79 objects / 237 variants / 4 randomized placements each; training 10-second horizon; common epsilon stochastic frozen-policy diagnostic.",
+  "branches": [
+    {
+      "iteration": 550,
+      "mode": "stochastic",
+      "successes": 291,
+      "episodes": 948,
+      "success_rate": 0.3069620132446289,
+      "failure_terminated_count": 1,
+      "return_mean": 5.640028476715088,
+      "weighted_components_mean": {
+        "coverage": 0.5686766505241394,
+        "height": 2.8138949871063232,
+        "hold": 2.257460117340088
+      },
+      "component_sum_error_max": 1.239776611328125e-05,
+      "boundary_hold_max_mean_seconds": 1.1049150228500366,
+      "reached_goal_but_not_success_count": 233,
+      "height_max_mean_m": 0.3456234633922577,
+      "phase_changes_mean": 3.26265811920166,
+      "lift_starts_mean": 1.968354344367981,
+      "score_noise_std": 0.3207741975784302,
+      "wall_seconds": 137.77808666799683
+    },
+    {
+      "iteration": 900,
+      "mode": "stochastic",
+      "successes": 131,
+      "episodes": 948,
+      "success_rate": 0.13818565011024475,
+      "failure_terminated_count": 3,
+      "return_mean": 5.0772624015808105,
+      "weighted_components_mean": {
+        "coverage": 0.5348008871078491,
+        "height": 2.7192652225494385,
+        "hold": 1.8231983184814453
+      },
+      "component_sum_error_max": 1.1444091796875e-05,
+      "boundary_hold_max_mean_seconds": 0.8877478837966919,
+      "reached_goal_but_not_success_count": 424,
+      "height_max_mean_m": 0.3636268377304077,
+      "phase_changes_mean": 3.605484962463379,
+      "lift_starts_mean": 2.1434597969055176,
+      "score_noise_std": 0.3409976661205292,
+      "wall_seconds": 138.03507414500928
+    }
+  ],
+  "paired_counts": {
+    "both_success": 117,
+    "only_550_success": 174,
+    "only_900_success": 14,
+    "neither_success": 643
+  },
+  "relative_success_drop": 0.5498281786941581,
+  "relative_return_drop": 0.09978071519632614,
+  "old_success_new_failure_but_new_return_at_least_old": 0,
+  "reward_counterexamples": [],
+  "largest_variant_losses": [
+    {
+      "object_id": "018_plum",
+      "scale": 1.0,
+      "successes_550": 4,
+      "successes_900": 0,
+      "difference": -4
+    },
+    {
+      "object_id": "061_foam_brick",
+      "scale": 1.0,
+      "successes_550": 4,
+      "successes_900": 0,
+      "difference": -4
+    },
+    {
+      "object_id": "065-d_cups",
+      "scale": 1.0,
+      "successes_550": 4,
+      "successes_900": 0,
+      "difference": -4
+    },
+    {
+      "object_id": "005_tomato_soup_can",
+      "scale": 1.0,
+      "successes_550": 4,
+      "successes_900": 1,
+      "difference": -3
+    },
+    {
+      "object_id": "007_tuna_fish_can",
+      "scale": 0.8,
+      "successes_550": 4,
+      "successes_900": 1,
+      "difference": -3
+    },
+    {
+      "object_id": "015_peach",
+      "scale": 1.2,
+      "successes_550": 4,
+      "successes_900": 1,
+      "difference": -3
+    },
+    {
+      "object_id": "055_baseball",
+      "scale": 0.8,
+      "successes_550": 4,
+      "successes_900": 1,
+      "difference": -3
+    },
+    {
+      "object_id": "057_racquetball",
+      "scale": 1.0,
+      "successes_550": 3,
+      "successes_900": 0,
+      "difference": -3
+    },
+    {
+      "object_id": "065-a_cups",
+      "scale": 1.2,
+      "successes_550": 3,
+      "successes_900": 0,
+      "difference": -3
+    },
+    {
+      "object_id": "065-c_cups",
+      "scale": 0.8,
+      "successes_550": 3,
+      "successes_900": 0,
+      "difference": -3
+    },
+    {
+      "object_id": "065-c_cups",
+      "scale": 1.2,
+      "successes_550": 3,
+      "successes_900": 0,
+      "difference": -3
+    },
+    {
+      "object_id": "065-d_cups",
+      "scale": 0.8,
+      "successes_550": 3,
+      "successes_900": 0,
+      "difference": -3
+    }
+  ],
+  "changed_variant_counts": {
+    "lower_successes": 104,
+    "higher_successes": 8
+  },
+  "training_window_audit": {
+    "created_local": "2026-10-29T21:42:38.631667+08:00",
+    "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_memory_fixed_20261029_v3",
+    "source_metrics_sha256_at_read": "eddb1218a5f031f944ec8b3ebefee173c55615bd72a75bfd3124c3eb808a9d52",
+    "completed_at_read": 914,
+    "windows": [
+      {
+        "updates": [
+          449,
+          512
+        ],
+        "episodes": 69676,
+        "successes": 19851,
+        "training_success_rate": 0.28490441471955913,
+        "fallen": 64,
+        "rollout_reward_mean": 0.046113318341667764,
+        "value_loss": 1.914307489991188,
+        "gradient_norm": 7.50490378588438,
+        "approx_kl": 0.017233410064363852,
+        "entropy": 11.556928545236588,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.1486576795578003,
+          "height_mean_m": 0.056399978481636026,
+          "hold_fraction": 0.1118544340133667,
+          "score_mean": 0.5253839874785626,
+          "score_high_fraction": 0.22555339336395264,
+          "engaged_fraction": 0.6379610300064087,
+          "lift_phase_fraction": 0.3558744192123413,
+          "lift_starts_per_policy_step": 56.32958984375
+        }
+      },
+      {
+        "updates": [
+          513,
+          576
+        ],
+        "episodes": 69721,
+        "successes": 21684,
+        "training_success_rate": 0.3110110296754206,
+        "fallen": 74,
+        "rollout_reward_mean": 0.047142680145043414,
+        "value_loss": 1.9151238575577736,
+        "gradient_norm": 7.271714076399803,
+        "approx_kl": 0.01746290721348487,
+        "entropy": 11.659157142043114,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.1587986946105957,
+          "height_mean_m": 0.057189309925718135,
+          "hold_fraction": 0.1157459020614624,
+          "score_mean": 0.5339920265541878,
+          "score_high_fraction": 0.24654996395111084,
+          "engaged_fraction": 0.6346187591552734,
+          "lift_phase_fraction": 0.36535489559173584,
+          "lift_starts_per_policy_step": 64.28125
+        }
+      },
+      {
+        "updates": [
+          577,
+          640
+        ],
+        "episodes": 69778,
+        "successes": 18087,
+        "training_success_rate": 0.2592077732236521,
+        "fallen": 63,
+        "rollout_reward_mean": 0.04705503752848017,
+        "value_loss": 2.2051139008253813,
+        "gradient_norm": 7.681665688753128,
+        "approx_kl": 0.01883461294346489,
+        "entropy": 11.619123727083206,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.1930760145187378,
+          "height_mean_m": 0.05771163778712207,
+          "hold_fraction": 0.1133110523223877,
+          "score_mean": 0.5382309091364732,
+          "score_high_fraction": 0.23495745658874512,
+          "engaged_fraction": 0.6378178596496582,
+          "lift_phase_fraction": 0.36419200897216797,
+          "lift_starts_per_policy_step": 60.45263671875
+        }
+      },
+      {
+        "updates": [
+          641,
+          704
+        ],
+        "episodes": 69810,
+        "successes": 13337,
+        "training_success_rate": 0.1910471279186363,
+        "fallen": 63,
+        "rollout_reward_mean": 0.04499530204338953,
+        "value_loss": 1.7353433668613434,
+        "gradient_norm": 6.455073595046997,
+        "approx_kl": 0.018165317684179172,
+        "entropy": 11.7901581376791,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.1554516553878784,
+          "height_mean_m": 0.0563503975539561,
+          "hold_fraction": 0.10544037818908691,
+          "score_mean": 0.5332141553371912,
+          "score_high_fraction": 0.21345126628875732,
+          "engaged_fraction": 0.640702486038208,
+          "lift_phase_fraction": 0.35856199264526367,
+          "lift_starts_per_policy_step": 66.71484375
+        }
+      },
+      {
+        "updates": [
+          705,
+          768
+        ],
+        "episodes": 69138,
+        "successes": 14363,
+        "training_success_rate": 0.20774393242500505,
+        "fallen": 48,
+        "rollout_reward_mean": 0.044811942774586555,
+        "value_loss": 1.6226272283820435,
+        "gradient_norm": 6.16384993493557,
+        "approx_kl": 0.017308422553469427,
+        "entropy": 11.730733945965767,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.1285938024520874,
+          "height_mean_m": 0.05594985930698648,
+          "hold_fraction": 0.10603761672973633,
+          "score_mean": 0.5329255827091401,
+          "score_high_fraction": 0.20169603824615479,
+          "engaged_fraction": 0.6293001174926758,
+          "lift_phase_fraction": 0.3590989112854004,
+          "lift_starts_per_policy_step": 69.77880859375
+        }
+      },
+      {
+        "updates": [
+          769,
+          832
+        ],
+        "episodes": 69634,
+        "successes": 12113,
+        "training_success_rate": 0.17395237958468565,
+        "fallen": 53,
+        "rollout_reward_mean": 0.043580901366851776,
+        "value_loss": 1.6169213611865416,
+        "gradient_norm": 5.7970794551074505,
+        "approx_kl": 0.01720216325338697,
+        "entropy": 11.73925344645977,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.099894404411316,
+          "height_mean_m": 0.0550716694733584,
+          "hold_fraction": 0.10163271427154541,
+          "score_mean": 0.5416529056383297,
+          "score_high_fraction": 0.2227933406829834,
+          "engaged_fraction": 0.6317049264907837,
+          "lift_phase_fraction": 0.3555964231491089,
+          "lift_starts_per_policy_step": 74.4248046875
+        }
+      },
+      {
+        "updates": [
+          833,
+          896
+        ],
+        "episodes": 69632,
+        "successes": 9004,
+        "training_success_rate": 0.12930836397058823,
+        "fallen": 71,
+        "rollout_reward_mean": 0.04236809541595221,
+        "value_loss": 1.3552118695806712,
+        "gradient_norm": 5.195958115160465,
+        "approx_kl": 0.0176258453502669,
+        "entropy": 11.795600667595863,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.0969810485839844,
+          "height_mean_m": 0.05489819092959003,
+          "hold_fraction": 0.09505176544189453,
+          "score_mean": 0.542687039487646,
+          "score_high_fraction": 0.2557353973388672,
+          "engaged_fraction": 0.638967752456665,
+          "lift_phase_fraction": 0.3562062978744507,
+          "lift_starts_per_policy_step": 73.22998046875
+        }
+      },
+      {
+        "updates": [
+          846,
+          909
+        ],
+        "episodes": 69642,
+        "successes": 9061,
+        "training_success_rate": 0.1301082679991959,
+        "fallen": 66,
+        "rollout_reward_mean": 0.0424802845971044,
+        "value_loss": 1.2420074029359967,
+        "gradient_norm": 4.909606559202075,
+        "approx_kl": 0.017541597699164413,
+        "entropy": 11.78525786101818,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.098630666732788,
+          "height_mean_m": 0.05530666291871533,
+          "hold_fraction": 0.0946730375289917,
+          "score_mean": 0.5433493196469499,
+          "score_high_fraction": 0.2602502107620239,
+          "engaged_fraction": 0.6421679258346558,
+          "lift_phase_fraction": 0.35921037197113037,
+          "lift_starts_per_policy_step": 74.197265625
+        }
+      },
+      {
+        "updates": [
+          514,
+          573
+        ],
+        "episodes": 65550,
+        "successes": 20452,
+        "training_success_rate": 0.3120061022120519,
+        "fallen": 71,
+        "rollout_reward_mean": 0.04709723003519078,
+        "value_loss": 1.8937088668346405,
+        "gradient_norm": 7.233979312578837,
+        "approx_kl": 0.01739064557477832,
+        "entropy": 11.660755999883015,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.1544784545898437,
+          "height_mean_m": 0.057010727002913576,
+          "hold_fraction": 0.11604868570963542,
+          "score_mean": 0.5333350727334618,
+          "score_high_fraction": 0.24503211975097655,
+          "engaged_fraction": 0.6337791442871094,
+          "lift_phase_fraction": 0.3644940694173177,
+          "lift_starts_per_policy_step": 64.4671875
+        }
+      },
+      {
+        "updates": [
+          645,
+          704
+        ],
+        "episodes": 65556,
+        "successes": 12449,
+        "training_success_rate": 0.18989871255110136,
+        "fallen": 61,
+        "rollout_reward_mean": 0.04487875265379747,
+        "value_loss": 1.7451743175586065,
+        "gradient_norm": 6.50077143907547,
+        "approx_kl": 0.018150081268201272,
+        "entropy": 11.795361789067586,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.1509946187337239,
+          "height_mean_m": 0.05614540680968882,
+          "hold_fraction": 0.10538457234700521,
+          "score_mean": 0.5331575972183297,
+          "score_high_fraction": 0.21258557637532552,
+          "engaged_fraction": 0.6399523417154948,
+          "lift_phase_fraction": 0.35773340861002606,
+          "lift_starts_per_policy_step": 66.99791666666667
+        }
+      },
+      {
+        "updates": [
+          765,
+          824
+        ],
+        "episodes": 65538,
+        "successes": 11757,
+        "training_success_rate": 0.17939210839512953,
+        "fallen": 50,
+        "rollout_reward_mean": 0.0440510998301761,
+        "value_loss": 1.6395510965337357,
+        "gradient_norm": 5.914350056648255,
+        "approx_kl": 0.017256673596178492,
+        "entropy": 11.724468199412028,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.1089065551757813,
+          "height_mean_m": 0.05572851652317278,
+          "hold_fraction": 0.10256945292154948,
+          "score_mean": 0.5423242296092212,
+          "score_high_fraction": 0.2235521952311198,
+          "engaged_fraction": 0.6369665781656901,
+          "lift_phase_fraction": 0.3596094767252604,
+          "lift_starts_per_policy_step": 75.50833333333334
+        }
+      },
+      {
+        "updates": [
+          847,
+          906
+        ],
+        "episodes": 65561,
+        "successes": 8497,
+        "training_success_rate": 0.1296044904745199,
+        "fallen": 66,
+        "rollout_reward_mean": 0.042448684002495914,
+        "value_loss": 1.2418690813084443,
+        "gradient_norm": 4.915820143620173,
+        "approx_kl": 0.0175239614987125,
+        "entropy": 11.783571688334147,
+        "boundary_diagnostics_mean": {
+          "coverage_mean": 1.0956095377604167,
+          "height_mean_m": 0.05511979371668948,
+          "hold_fraction": 0.09505894978841146,
+          "score_mean": 0.5430274891977509,
+          "score_high_fraction": 0.2596783955891927,
+          "engaged_fraction": 0.6416837056477864,
+          "lift_phase_fraction": 0.357995859781901,
+          "lift_starts_per_policy_step": 74.19114583333334
+        }
+      }
+    ],
+    "meaning": "Changing-policy training counts; not frozen policy performance. Windows of 60 updates span four full 15-update phase periods."
+  },
+  "causal_limit": "This establishes regression on this paired frozen diagnostic, but does not isolate reward design from optimizer updates, changing exploration or recurrent-policy learning.",
+  "no_live_training_changes": true,
+  "live_verification": {
+    "checked_local": "2026-10-29T21:49:55.799342+08:00",
+    "source_mismatches": [],
+    "jobs": [
+      {
+        "name": "single_support_teacher",
+        "pid": 1561286,
+        "alive": true,
+        "stage": "collecting",
+        "progress": {
+          "iterations": 916,
+          "transitions": 120135680,
+          "episodes": 995356,
+          "successful_episodes": 198466,
+          "failed_episodes": 796890,
+          "fallen_episodes": 2138,
+          "unreachable_episodes": 0
+        },
+        "failure_file_exists": false
+      },
+      {
+        "name": "multistable_teacher",
+        "pid": 1564675,
+        "alive": true,
+        "stage": "collecting",
+        "progress": {
+          "iterations": 115,
+          "transitions": 15155200,
+          "episodes": 122938,
+          "successful_episodes": 2964,
+          "failed_episodes": 119974,
+          "fallen_episodes": 1462,
+          "unreachable_episodes": 0
+        },
+        "failure_file_exists": false
+      }
+    ]
+  }
+}

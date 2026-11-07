@@ -1,0 +1,4046 @@
+{
+  "checked_local": "2026-11-01T09:34:41.786021+08:00",
+  "paper": {
+    "arxiv": "2609.31323v1",
+    "cached_pdf_sha256": "87d802ff1e95e39a6b589eb04e0ffd4139f69c2cf9e75671491744164830dbd5",
+    "expected_sha256": "87d802ff1e95e39a6b589eb04e0ffd4139f69c2cf9e75671491744164830dbd5",
+    "url": "https://arxiv.org/html/2609.31323v1",
+    "protocol": "30-second window with regrasp; object within 10cm of elevated goal continuously for 2 seconds; training episodes 10seconds.",
+    "table_ii": "YCB n=78, 96%; GraspXL n=3028, 95%; per-attempt 85%. No separate own-teacher per-object table. Directly evaluating teacher sentence is about RobustDexGrasp baseline."
+  },
+  "training_outcomes_are_not_frozen_evaluation": true,
+  "jobs": [
+    {
+      "name": "single_support_teacher",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_single_support_gpu0_20261031_v4_auto01",
+      "latest_metric_update_at_read": 2000,
+      "outcome_episodes": 2175694,
+      "zero_variants": 25,
+      "zero_all_scales_objects": [
+        "024_bowl",
+        "029_plate",
+        "030_fork"
+      ],
+      "examples": {
+        "019_pitcher_base": {
+          "episodes": 27403,
+          "successes": 706,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 9031,
+              "successes": 706
+            },
+            {
+              "scale": 1.0,
+              "episodes": 9280,
+              "successes": 0
+            },
+            {
+              "scale": 1.2,
+              "episodes": 9092,
+              "successes": 0
+            }
+          ]
+        },
+        "024_bowl": {
+          "episodes": 27516,
+          "successes": 0,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 9075,
+              "successes": 0
+            },
+            {
+              "scale": 1.0,
+              "episodes": 9066,
+              "successes": 0
+            },
+            {
+              "scale": 1.2,
+              "episodes": 9375,
+              "successes": 0
+            }
+          ]
+        },
+        "029_plate": {
+          "episodes": 27554,
+          "successes": 0,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 9214,
+              "successes": 0
+            },
+            {
+              "scale": 1.0,
+              "episodes": 9234,
+              "successes": 0
+            },
+            {
+              "scale": 1.2,
+              "episodes": 9106,
+              "successes": 0
+            }
+          ]
+        },
+        "030_fork": {
+          "episodes": 27233,
+          "successes": 0,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 9161,
+              "successes": 0
+            },
+            {
+              "scale": 1.0,
+              "episodes": 8940,
+              "successes": 0
+            },
+            {
+              "scale": 1.2,
+              "episodes": 9132,
+              "successes": 0
+            }
+          ]
+        },
+        "053_mini_soccer_ball": {
+          "episodes": 27380,
+          "successes": 3650,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 9022,
+              "successes": 3650
+            },
+            {
+              "scale": 1.0,
+              "episodes": 9133,
+              "successes": 0
+            },
+            {
+              "scale": 1.2,
+              "episodes": 9225,
+              "successes": 0
+            }
+          ]
+        }
+      },
+      "per_variant_snapshot": [
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 0.8,
+          "episodes": 9118,
+          "successful_episodes": 7239,
+          "fallen_episodes": 31,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.0,
+          "episodes": 9273,
+          "successful_episodes": 2782,
+          "fallen_episodes": 106,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.2,
+          "episodes": 9207,
+          "successful_episodes": 80,
+          "fallen_episodes": 40,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 0.8,
+          "episodes": 9038,
+          "successful_episodes": 3180,
+          "fallen_episodes": 20,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.0,
+          "episodes": 9094,
+          "successful_episodes": 2820,
+          "fallen_episodes": 43,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.2,
+          "episodes": 9060,
+          "successful_episodes": 1358,
+          "fallen_episodes": 31,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 0.8,
+          "episodes": 8965,
+          "successful_episodes": 1561,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "episodes": 9384,
+          "successful_episodes": 2510,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.2,
+          "episodes": 9145,
+          "successful_episodes": 2857,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 0.8,
+          "episodes": 9250,
+          "successful_episodes": 4096,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.0,
+          "episodes": 9066,
+          "successful_episodes": 6482,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.2,
+          "episodes": 9231,
+          "successful_episodes": 7311,
+          "fallen_episodes": 8,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 0.8,
+          "episodes": 9221,
+          "successful_episodes": 1596,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.0,
+          "episodes": 9112,
+          "successful_episodes": 1312,
+          "fallen_episodes": 6,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.2,
+          "episodes": 9152,
+          "successful_episodes": 186,
+          "fallen_episodes": 32,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 0.8,
+          "episodes": 9232,
+          "successful_episodes": 2538,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.0,
+          "episodes": 9193,
+          "successful_episodes": 4209,
+          "fallen_episodes": 8,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.2,
+          "episodes": 9160,
+          "successful_episodes": 2225,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 0.8,
+          "episodes": 9322,
+          "successful_episodes": 2923,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.0,
+          "episodes": 9237,
+          "successful_episodes": 3718,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.2,
+          "episodes": 9230,
+          "successful_episodes": 3337,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 0.8,
+          "episodes": 9173,
+          "successful_episodes": 1513,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.0,
+          "episodes": 9067,
+          "successful_episodes": 2167,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.2,
+          "episodes": 9055,
+          "successful_episodes": 1226,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 0.8,
+          "episodes": 9102,
+          "successful_episodes": 3534,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.0,
+          "episodes": 9237,
+          "successful_episodes": 3778,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.2,
+          "episodes": 9096,
+          "successful_episodes": 3231,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 0.8,
+          "episodes": 9302,
+          "successful_episodes": 292,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.0,
+          "episodes": 9249,
+          "successful_episodes": 644,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.2,
+          "episodes": 9117,
+          "successful_episodes": 1067,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 0.8,
+          "episodes": 9073,
+          "successful_episodes": 260,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.0,
+          "episodes": 9262,
+          "successful_episodes": 1066,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.2,
+          "episodes": 9199,
+          "successful_episodes": 2442,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 0.8,
+          "episodes": 9130,
+          "successful_episodes": 4304,
+          "fallen_episodes": 5,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.0,
+          "episodes": 9110,
+          "successful_episodes": 7005,
+          "fallen_episodes": 17,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.2,
+          "episodes": 9045,
+          "successful_episodes": 7502,
+          "fallen_episodes": 74,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 0.8,
+          "episodes": 9118,
+          "successful_episodes": 1178,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.0,
+          "episodes": 9146,
+          "successful_episodes": 2919,
+          "fallen_episodes": 15,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.2,
+          "episodes": 9163,
+          "successful_episodes": 5315,
+          "fallen_episodes": 33,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 0.8,
+          "episodes": 9029,
+          "successful_episodes": 1704,
+          "fallen_episodes": 8,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.0,
+          "episodes": 9175,
+          "successful_episodes": 3933,
+          "fallen_episodes": 15,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.2,
+          "episodes": 9103,
+          "successful_episodes": 6413,
+          "fallen_episodes": 10,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 0.8,
+          "episodes": 9239,
+          "successful_episodes": 2137,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.0,
+          "episodes": 9240,
+          "successful_episodes": 4137,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.2,
+          "episodes": 9304,
+          "successful_episodes": 5167,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 0.8,
+          "episodes": 9115,
+          "successful_episodes": 3658,
+          "fallen_episodes": 45,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.0,
+          "episodes": 9140,
+          "successful_episodes": 6666,
+          "fallen_episodes": 24,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.2,
+          "episodes": 9354,
+          "successful_episodes": 7623,
+          "fallen_episodes": 77,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 0.8,
+          "episodes": 9322,
+          "successful_episodes": 1126,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.0,
+          "episodes": 9216,
+          "successful_episodes": 2881,
+          "fallen_episodes": 6,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.2,
+          "episodes": 8982,
+          "successful_episodes": 5031,
+          "fallen_episodes": 8,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 0.8,
+          "episodes": 9031,
+          "successful_episodes": 706,
+          "fallen_episodes": 11,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.0,
+          "episodes": 9280,
+          "successful_episodes": 0,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.2,
+          "episodes": 9092,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 0.8,
+          "episodes": 9200,
+          "successful_episodes": 2387,
+          "fallen_episodes": 18,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 1.0,
+          "episodes": 9218,
+          "successful_episodes": 1252,
+          "fallen_episodes": 92,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 1.2,
+          "episodes": 9138,
+          "successful_episodes": 61,
+          "fallen_episodes": 52,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 0.8,
+          "episodes": 9249,
+          "successful_episodes": 2552,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.0,
+          "episodes": 9386,
+          "successful_episodes": 941,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "episodes": 9165,
+          "successful_episodes": 306,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 0.8,
+          "episodes": 9075,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.0,
+          "episodes": 9066,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.2,
+          "episodes": 9375,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 0.8,
+          "episodes": 9148,
+          "successful_episodes": 5855,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.0,
+          "episodes": 9236,
+          "successful_episodes": 4239,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.2,
+          "episodes": 9204,
+          "successful_episodes": 5297,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 0.8,
+          "episodes": 9032,
+          "successful_episodes": 9,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.0,
+          "episodes": 9360,
+          "successful_episodes": 47,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.2,
+          "episodes": 9279,
+          "successful_episodes": 44,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 0.8,
+          "episodes": 9353,
+          "successful_episodes": 1010,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.0,
+          "episodes": 9138,
+          "successful_episodes": 1502,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.2,
+          "episodes": 9204,
+          "successful_episodes": 232,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 0.8,
+          "episodes": 9281,
+          "successful_episodes": 20,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.0,
+          "episodes": 9157,
+          "successful_episodes": 53,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.2,
+          "episodes": 9212,
+          "successful_episodes": 210,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 0.8,
+          "episodes": 9214,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.0,
+          "episodes": 9234,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.2,
+          "episodes": 9106,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 0.8,
+          "episodes": 9161,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.0,
+          "episodes": 8940,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.2,
+          "episodes": 9132,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 0.8,
+          "episodes": 9252,
+          "successful_episodes": 1,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.0,
+          "episodes": 9030,
+          "successful_episodes": 8,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.2,
+          "episodes": 9158,
+          "successful_episodes": 17,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 0.8,
+          "episodes": 9271,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.0,
+          "episodes": 9087,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.2,
+          "episodes": 9187,
+          "successful_episodes": 1,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 0.8,
+          "episodes": 9153,
+          "successful_episodes": 18,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.0,
+          "episodes": 9069,
+          "successful_episodes": 17,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.2,
+          "episodes": 9208,
+          "successful_episodes": 29,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 0.8,
+          "episodes": 9251,
+          "successful_episodes": 573,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.0,
+          "episodes": 9112,
+          "successful_episodes": 532,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.2,
+          "episodes": 9166,
+          "successful_episodes": 308,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 0.8,
+          "episodes": 9238,
+          "successful_episodes": 2620,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.0,
+          "episodes": 9189,
+          "successful_episodes": 2042,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.2,
+          "episodes": 9166,
+          "successful_episodes": 691,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 0.8,
+          "episodes": 9069,
+          "successful_episodes": 2,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.0,
+          "episodes": 9332,
+          "successful_episodes": 11,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.2,
+          "episodes": 9332,
+          "successful_episodes": 10,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 0.8,
+          "episodes": 9353,
+          "successful_episodes": 92,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.0,
+          "episodes": 9335,
+          "successful_episodes": 430,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.2,
+          "episodes": 9278,
+          "successful_episodes": 1293,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 0.8,
+          "episodes": 9164,
+          "successful_episodes": 1,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.0,
+          "episodes": 9113,
+          "successful_episodes": 20,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.2,
+          "episodes": 9194,
+          "successful_episodes": 41,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 0.8,
+          "episodes": 9219,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.0,
+          "episodes": 9256,
+          "successful_episodes": 1,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.2,
+          "episodes": 9134,
+          "successful_episodes": 4,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 0.8,
+          "episodes": 9170,
+          "successful_episodes": 193,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.0,
+          "episodes": 9301,
+          "successful_episodes": 465,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.2,
+          "episodes": 9180,
+          "successful_episodes": 828,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 0.8,
+          "episodes": 9055,
+          "successful_episodes": 173,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 1.0,
+          "episodes": 9245,
+          "successful_episodes": 435,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 1.2,
+          "episodes": 9121,
+          "successful_episodes": 858,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 0.8,
+          "episodes": 9144,
+          "successful_episodes": 167,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 1.0,
+          "episodes": 9162,
+          "successful_episodes": 436,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 1.2,
+          "episodes": 9110,
+          "successful_episodes": 739,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 0.8,
+          "episodes": 9194,
+          "successful_episodes": 63,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.0,
+          "episodes": 9197,
+          "successful_episodes": 191,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.2,
+          "episodes": 9192,
+          "successful_episodes": 379,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 0.8,
+          "episodes": 9062,
+          "successful_episodes": 700,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.0,
+          "episodes": 9144,
+          "successful_episodes": 929,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.2,
+          "episodes": 9179,
+          "successful_episodes": 801,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 0.8,
+          "episodes": 9049,
+          "successful_episodes": 453,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.0,
+          "episodes": 9177,
+          "successful_episodes": 514,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.2,
+          "episodes": 9131,
+          "successful_episodes": 225,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 0.8,
+          "episodes": 9022,
+          "successful_episodes": 3650,
+          "fallen_episodes": 330,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.0,
+          "episodes": 9133,
+          "successful_episodes": 0,
+          "fallen_episodes": 495,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.2,
+          "episodes": 9225,
+          "successful_episodes": 0,
+          "fallen_episodes": 510,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 0.8,
+          "episodes": 8890,
+          "successful_episodes": 6321,
+          "fallen_episodes": 39,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.0,
+          "episodes": 9328,
+          "successful_episodes": 4774,
+          "fallen_episodes": 257,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.2,
+          "episodes": 9076,
+          "successful_episodes": 14,
+          "fallen_episodes": 725,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 0.8,
+          "episodes": 9154,
+          "successful_episodes": 3730,
+          "fallen_episodes": 25,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.0,
+          "episodes": 9236,
+          "successful_episodes": 6757,
+          "fallen_episodes": 20,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.2,
+          "episodes": 9218,
+          "successful_episodes": 6036,
+          "fallen_episodes": 123,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 0.8,
+          "episodes": 9171,
+          "successful_episodes": 2620,
+          "fallen_episodes": 12,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.0,
+          "episodes": 9213,
+          "successful_episodes": 5389,
+          "fallen_episodes": 22,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.2,
+          "episodes": 9100,
+          "successful_episodes": 7140,
+          "fallen_episodes": 43,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 0.8,
+          "episodes": 9340,
+          "successful_episodes": 1214,
+          "fallen_episodes": 27,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.0,
+          "episodes": 9299,
+          "successful_episodes": 3031,
+          "fallen_episodes": 47,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.2,
+          "episodes": 9179,
+          "successful_episodes": 5439,
+          "fallen_episodes": 42,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 0.8,
+          "episodes": 9096,
+          "successful_episodes": 232,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.0,
+          "episodes": 9346,
+          "successful_episodes": 859,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.2,
+          "episodes": 9131,
+          "successful_episodes": 2078,
+          "fallen_episodes": 9,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 0.8,
+          "episodes": 8967,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.0,
+          "episodes": 9302,
+          "successful_episodes": 4,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.2,
+          "episodes": 9365,
+          "successful_episodes": 16,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 0.8,
+          "episodes": 9106,
+          "successful_episodes": 2046,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.0,
+          "episodes": 9144,
+          "successful_episodes": 4275,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.2,
+          "episodes": 8954,
+          "successful_episodes": 3984,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 0.8,
+          "episodes": 9139,
+          "successful_episodes": 0,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.0,
+          "episodes": 9141,
+          "successful_episodes": 0,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.2,
+          "episodes": 9223,
+          "successful_episodes": 1,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 0.8,
+          "episodes": 9248,
+          "successful_episodes": 2334,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.0,
+          "episodes": 9201,
+          "successful_episodes": 4277,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.2,
+          "episodes": 9101,
+          "successful_episodes": 4530,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 0.8,
+          "episodes": 8960,
+          "successful_episodes": 20,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.0,
+          "episodes": 9159,
+          "successful_episodes": 202,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.2,
+          "episodes": 8853,
+          "successful_episodes": 682,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 0.8,
+          "episodes": 8960,
+          "successful_episodes": 972,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.0,
+          "episodes": 9085,
+          "successful_episodes": 2445,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.2,
+          "episodes": 9242,
+          "successful_episodes": 4560,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 0.8,
+          "episodes": 9298,
+          "successful_episodes": 1260,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.0,
+          "episodes": 9201,
+          "successful_episodes": 3216,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.2,
+          "episodes": 9081,
+          "successful_episodes": 5173,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 0.8,
+          "episodes": 9181,
+          "successful_episodes": 1695,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.0,
+          "episodes": 8993,
+          "successful_episodes": 3874,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.2,
+          "episodes": 9234,
+          "successful_episodes": 5902,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 0.8,
+          "episodes": 9248,
+          "successful_episodes": 2373,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.0,
+          "episodes": 9327,
+          "successful_episodes": 5257,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.2,
+          "episodes": 9331,
+          "successful_episodes": 7249,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 0.8,
+          "episodes": 9261,
+          "successful_episodes": 3178,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.0,
+          "episodes": 9140,
+          "successful_episodes": 6085,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.2,
+          "episodes": 9270,
+          "successful_episodes": 7678,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 0.8,
+          "episodes": 9247,
+          "successful_episodes": 3533,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.0,
+          "episodes": 9088,
+          "successful_episodes": 5910,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.2,
+          "episodes": 9201,
+          "successful_episodes": 4798,
+          "fallen_episodes": 13,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 0.8,
+          "episodes": 9169,
+          "successful_episodes": 4744,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.0,
+          "episodes": 9150,
+          "successful_episodes": 7246,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.2,
+          "episodes": 9173,
+          "successful_episodes": 7617,
+          "fallen_episodes": 6,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 0.8,
+          "episodes": 8924,
+          "successful_episodes": 4706,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.0,
+          "episodes": 9426,
+          "successful_episodes": 5584,
+          "fallen_episodes": 9,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.2,
+          "episodes": 9084,
+          "successful_episodes": 1708,
+          "fallen_episodes": 20,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 0.8,
+          "episodes": 9264,
+          "successful_episodes": 5429,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.0,
+          "episodes": 9120,
+          "successful_episodes": 4087,
+          "fallen_episodes": 9,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.2,
+          "episodes": 9286,
+          "successful_episodes": 850,
+          "fallen_episodes": 22,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 0.8,
+          "episodes": 9204,
+          "successful_episodes": 5529,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.0,
+          "episodes": 9164,
+          "successful_episodes": 2916,
+          "fallen_episodes": 8,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.2,
+          "episodes": 9051,
+          "successful_episodes": 547,
+          "fallen_episodes": 10,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 0.8,
+          "episodes": 9279,
+          "successful_episodes": 554,
+          "fallen_episodes": 30,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.0,
+          "episodes": 9208,
+          "successful_episodes": 3,
+          "fallen_episodes": 9,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.2,
+          "episodes": 9298,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 0.8,
+          "episodes": 9229,
+          "successful_episodes": 2,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.0,
+          "episodes": 9309,
+          "successful_episodes": 27,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.2,
+          "episodes": 9234,
+          "successful_episodes": 145,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 0.8,
+          "episodes": 9244,
+          "successful_episodes": 324,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.0,
+          "episodes": 9110,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.2,
+          "episodes": 9096,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 0.8,
+          "episodes": 8975,
+          "successful_episodes": 101,
+          "fallen_episodes": 8,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.0,
+          "episodes": 9193,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.2,
+          "episodes": 9121,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 0.8,
+          "episodes": 9169,
+          "successful_episodes": 937,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.0,
+          "episodes": 9225,
+          "successful_episodes": 1187,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.2,
+          "episodes": 9146,
+          "successful_episodes": 732,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 0.8,
+          "episodes": 9310,
+          "successful_episodes": 131,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.0,
+          "episodes": 9315,
+          "successful_episodes": 490,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.2,
+          "episodes": 9098,
+          "successful_episodes": 770,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 0.8,
+          "episodes": 9198,
+          "successful_episodes": 4,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.0,
+          "episodes": 9139,
+          "successful_episodes": 27,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.2,
+          "episodes": 9401,
+          "successful_episodes": 243,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 0.8,
+          "episodes": 9284,
+          "successful_episodes": 3,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.0,
+          "episodes": 9373,
+          "successful_episodes": 35,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.2,
+          "episodes": 9134,
+          "successful_episodes": 126,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 0.8,
+          "episodes": 9208,
+          "successful_episodes": 29,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 1.0,
+          "episodes": 9327,
+          "successful_episodes": 156,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 1.2,
+          "episodes": 9314,
+          "successful_episodes": 321,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 0.8,
+          "episodes": 9235,
+          "successful_episodes": 56,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.0,
+          "episodes": 9339,
+          "successful_episodes": 393,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.2,
+          "episodes": 9237,
+          "successful_episodes": 1136,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 0.8,
+          "episodes": 9074,
+          "successful_episodes": 46,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.0,
+          "episodes": 9155,
+          "successful_episodes": 331,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.2,
+          "episodes": 9085,
+          "successful_episodes": 856,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 0.8,
+          "episodes": 9279,
+          "successful_episodes": 142,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.0,
+          "episodes": 9306,
+          "successful_episodes": 727,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.2,
+          "episodes": 9128,
+          "successful_episodes": 1762,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 0.8,
+          "episodes": 9384,
+          "successful_episodes": 1006,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.0,
+          "episodes": 9287,
+          "successful_episodes": 1540,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.2,
+          "episodes": 9170,
+          "successful_episodes": 1242,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 0.8,
+          "episodes": 9129,
+          "successful_episodes": 73,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.0,
+          "episodes": 9069,
+          "successful_episodes": 335,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.2,
+          "episodes": 9172,
+          "successful_episodes": 1196,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "episodes": 9264,
+          "successful_episodes": 530,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.0,
+          "episodes": 9103,
+          "successful_episodes": 77,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.2,
+          "episodes": 9008,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 0.8,
+          "episodes": 9195,
+          "successful_episodes": 2159,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.0,
+          "episodes": 9261,
+          "successful_episodes": 4903,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.2,
+          "episodes": 9106,
+          "successful_episodes": 5924,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        }
+      ]
+    },
+    {
+      "name": "multistable_teacher",
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/warp_teacher_multistable_gpu0_20261031_v3_auto01",
+      "latest_metric_update_at_read": 1422,
+      "outcome_episodes": 1546685,
+      "zero_variants": 14,
+      "zero_all_scales_objects": [
+        "029_plate"
+      ],
+      "examples": {
+        "019_pitcher_base": {
+          "episodes": 19560,
+          "successes": 853,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 6448,
+              "successes": 853
+            },
+            {
+              "scale": 1.0,
+              "episodes": 6652,
+              "successes": 0
+            },
+            {
+              "scale": 1.2,
+              "episodes": 6460,
+              "successes": 0
+            }
+          ]
+        },
+        "024_bowl": {
+          "episodes": 19258,
+          "successes": 66,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 6336,
+              "successes": 65
+            },
+            {
+              "scale": 1.0,
+              "episodes": 6425,
+              "successes": 1
+            },
+            {
+              "scale": 1.2,
+              "episodes": 6497,
+              "successes": 0
+            }
+          ]
+        },
+        "029_plate": {
+          "episodes": 19324,
+          "successes": 0,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 6444,
+              "successes": 0
+            },
+            {
+              "scale": 1.0,
+              "episodes": 6379,
+              "successes": 0
+            },
+            {
+              "scale": 1.2,
+              "episodes": 6501,
+              "successes": 0
+            }
+          ]
+        },
+        "030_fork": {
+          "episodes": 19517,
+          "successes": 9,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 6710,
+              "successes": 0
+            },
+            {
+              "scale": 1.0,
+              "episodes": 6353,
+              "successes": 1
+            },
+            {
+              "scale": 1.2,
+              "episodes": 6454,
+              "successes": 8
+            }
+          ]
+        },
+        "053_mini_soccer_ball": {
+          "episodes": 19669,
+          "successes": 2118,
+          "scales": [
+            {
+              "scale": 0.8,
+              "episodes": 6445,
+              "successes": 2118
+            },
+            {
+              "scale": 1.0,
+              "episodes": 6633,
+              "successes": 0
+            },
+            {
+              "scale": 1.2,
+              "episodes": 6591,
+              "successes": 0
+            }
+          ]
+        }
+      },
+      "per_variant_snapshot": [
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 0.8,
+          "episodes": 6521,
+          "successful_episodes": 2557,
+          "fallen_episodes": 445,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.0,
+          "episodes": 6613,
+          "successful_episodes": 605,
+          "fallen_episodes": 355,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "002_master_chef_can",
+          "scale": 1.2,
+          "episodes": 6545,
+          "successful_episodes": 0,
+          "fallen_episodes": 105,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 0.8,
+          "episodes": 6635,
+          "successful_episodes": 1159,
+          "fallen_episodes": 20,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.0,
+          "episodes": 6628,
+          "successful_episodes": 894,
+          "fallen_episodes": 22,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "003_cracker_box",
+          "scale": 1.2,
+          "episodes": 6532,
+          "successful_episodes": 340,
+          "fallen_episodes": 8,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 0.8,
+          "episodes": 6295,
+          "successful_episodes": 1428,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.0,
+          "episodes": 6639,
+          "successful_episodes": 1454,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "004_sugar_box",
+          "scale": 1.2,
+          "episodes": 6411,
+          "successful_episodes": 1037,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 0.8,
+          "episodes": 6576,
+          "successful_episodes": 3322,
+          "fallen_episodes": 22,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.0,
+          "episodes": 6441,
+          "successful_episodes": 3357,
+          "fallen_episodes": 29,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "005_tomato_soup_can",
+          "scale": 1.2,
+          "episodes": 6520,
+          "successful_episodes": 3134,
+          "fallen_episodes": 60,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 0.8,
+          "episodes": 6540,
+          "successful_episodes": 1710,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.0,
+          "episodes": 6404,
+          "successful_episodes": 1594,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "006_mustard_bottle",
+          "scale": 1.2,
+          "episodes": 6623,
+          "successful_episodes": 996,
+          "fallen_episodes": 6,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 0.8,
+          "episodes": 6598,
+          "successful_episodes": 1947,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.0,
+          "episodes": 6373,
+          "successful_episodes": 2885,
+          "fallen_episodes": 8,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "007_tuna_fish_can",
+          "scale": 1.2,
+          "episodes": 6484,
+          "successful_episodes": 2457,
+          "fallen_episodes": 11,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 0.8,
+          "episodes": 6708,
+          "successful_episodes": 2087,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.0,
+          "episodes": 6508,
+          "successful_episodes": 2237,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "008_pudding_box",
+          "scale": 1.2,
+          "episodes": 6507,
+          "successful_episodes": 1859,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 0.8,
+          "episodes": 6538,
+          "successful_episodes": 1147,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.0,
+          "episodes": 6444,
+          "successful_episodes": 1780,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "009_gelatin_box",
+          "scale": 1.2,
+          "episodes": 6591,
+          "successful_episodes": 2041,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 0.8,
+          "episodes": 6494,
+          "successful_episodes": 3035,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.0,
+          "episodes": 6601,
+          "successful_episodes": 2568,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "010_potted_meat_can",
+          "scale": 1.2,
+          "episodes": 6337,
+          "successful_episodes": 1449,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 0.8,
+          "episodes": 6618,
+          "successful_episodes": 542,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.0,
+          "episodes": 6611,
+          "successful_episodes": 984,
+          "fallen_episodes": 5,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "011_banana",
+          "scale": 1.2,
+          "episodes": 6512,
+          "successful_episodes": 1330,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 0.8,
+          "episodes": 6496,
+          "successful_episodes": 525,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.0,
+          "episodes": 6482,
+          "successful_episodes": 1452,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "012_strawberry",
+          "scale": 1.2,
+          "episodes": 6523,
+          "successful_episodes": 2704,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 0.8,
+          "episodes": 6347,
+          "successful_episodes": 3970,
+          "fallen_episodes": 5,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.0,
+          "episodes": 6575,
+          "successful_episodes": 4914,
+          "fallen_episodes": 23,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "013_apple",
+          "scale": 1.2,
+          "episodes": 6455,
+          "successful_episodes": 4066,
+          "fallen_episodes": 85,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 0.8,
+          "episodes": 6579,
+          "successful_episodes": 1514,
+          "fallen_episodes": 7,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.0,
+          "episodes": 6511,
+          "successful_episodes": 3084,
+          "fallen_episodes": 12,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "014_lemon",
+          "scale": 1.2,
+          "episodes": 6489,
+          "successful_episodes": 4534,
+          "fallen_episodes": 25,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 0.8,
+          "episodes": 6238,
+          "successful_episodes": 1950,
+          "fallen_episodes": 9,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.0,
+          "episodes": 6386,
+          "successful_episodes": 3608,
+          "fallen_episodes": 10,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "015_peach",
+          "scale": 1.2,
+          "episodes": 6339,
+          "successful_episodes": 4756,
+          "fallen_episodes": 16,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 0.8,
+          "episodes": 6489,
+          "successful_episodes": 2359,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.0,
+          "episodes": 6593,
+          "successful_episodes": 3584,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "016_pear",
+          "scale": 1.2,
+          "episodes": 6528,
+          "successful_episodes": 3740,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 0.8,
+          "episodes": 6586,
+          "successful_episodes": 3635,
+          "fallen_episodes": 54,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.0,
+          "episodes": 6677,
+          "successful_episodes": 5313,
+          "fallen_episodes": 38,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "017_orange",
+          "scale": 1.2,
+          "episodes": 6676,
+          "successful_episodes": 4943,
+          "fallen_episodes": 79,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 0.8,
+          "episodes": 6524,
+          "successful_episodes": 1551,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.0,
+          "episodes": 6563,
+          "successful_episodes": 2990,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "018_plum",
+          "scale": 1.2,
+          "episodes": 6389,
+          "successful_episodes": 4305,
+          "fallen_episodes": 5,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 0.8,
+          "episodes": 6448,
+          "successful_episodes": 853,
+          "fallen_episodes": 12,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.0,
+          "episodes": 6652,
+          "successful_episodes": 0,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "019_pitcher_base",
+          "scale": 1.2,
+          "episodes": 6460,
+          "successful_episodes": 0,
+          "fallen_episodes": 32,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 0.8,
+          "episodes": 6442,
+          "successful_episodes": 1767,
+          "fallen_episodes": 17,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 1.0,
+          "episodes": 6538,
+          "successful_episodes": 553,
+          "fallen_episodes": 63,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "021_bleach_cleanser",
+          "scale": 1.2,
+          "episodes": 6643,
+          "successful_episodes": 16,
+          "fallen_episodes": 13,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 0.8,
+          "episodes": 6430,
+          "successful_episodes": 1815,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.0,
+          "episodes": 6600,
+          "successful_episodes": 1375,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "022_windex_bottle",
+          "scale": 1.2,
+          "episodes": 6527,
+          "successful_episodes": 617,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 0.8,
+          "episodes": 6336,
+          "successful_episodes": 65,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.0,
+          "episodes": 6425,
+          "successful_episodes": 1,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "024_bowl",
+          "scale": 1.2,
+          "episodes": 6497,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 0.8,
+          "episodes": 6447,
+          "successful_episodes": 3600,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.0,
+          "episodes": 6521,
+          "successful_episodes": 2984,
+          "fallen_episodes": 4,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "025_mug",
+          "scale": 1.2,
+          "episodes": 6609,
+          "successful_episodes": 1457,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 0.8,
+          "episodes": 6248,
+          "successful_episodes": 30,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.0,
+          "episodes": 6420,
+          "successful_episodes": 40,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "026_sponge",
+          "scale": 1.2,
+          "episodes": 6478,
+          "successful_episodes": 54,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 0.8,
+          "episodes": 6627,
+          "successful_episodes": 465,
+          "fallen_episodes": 12,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.0,
+          "episodes": 6333,
+          "successful_episodes": 302,
+          "fallen_episodes": 108,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "027_skillet",
+          "scale": 1.2,
+          "episodes": 6529,
+          "successful_episodes": 103,
+          "fallen_episodes": 452,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 0.8,
+          "episodes": 6534,
+          "successful_episodes": 34,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.0,
+          "episodes": 6438,
+          "successful_episodes": 62,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "028_skillet_lid",
+          "scale": 1.2,
+          "episodes": 6620,
+          "successful_episodes": 197,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 0.8,
+          "episodes": 6444,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.0,
+          "episodes": 6379,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "029_plate",
+          "scale": 1.2,
+          "episodes": 6501,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 0.8,
+          "episodes": 6710,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.0,
+          "episodes": 6353,
+          "successful_episodes": 1,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "030_fork",
+          "scale": 1.2,
+          "episodes": 6454,
+          "successful_episodes": 8,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 0.8,
+          "episodes": 6506,
+          "successful_episodes": 14,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.0,
+          "episodes": 6528,
+          "successful_episodes": 31,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "031_spoon",
+          "scale": 1.2,
+          "episodes": 6426,
+          "successful_episodes": 39,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 0.8,
+          "episodes": 6518,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.0,
+          "episodes": 6457,
+          "successful_episodes": 2,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "032_knife",
+          "scale": 1.2,
+          "episodes": 6697,
+          "successful_episodes": 18,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 0.8,
+          "episodes": 6492,
+          "successful_episodes": 33,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.0,
+          "episodes": 6477,
+          "successful_episodes": 57,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "033_spatula",
+          "scale": 1.2,
+          "episodes": 6579,
+          "successful_episodes": 113,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 0.8,
+          "episodes": 6682,
+          "successful_episodes": 391,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.0,
+          "episodes": 6528,
+          "successful_episodes": 1208,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "035_power_drill",
+          "scale": 1.2,
+          "episodes": 6656,
+          "successful_episodes": 1164,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 0.8,
+          "episodes": 6466,
+          "successful_episodes": 1530,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.0,
+          "episodes": 6692,
+          "successful_episodes": 1218,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "036_wood_block",
+          "scale": 1.2,
+          "episodes": 6376,
+          "successful_episodes": 412,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 0.8,
+          "episodes": 6567,
+          "successful_episodes": 5,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.0,
+          "episodes": 6746,
+          "successful_episodes": 20,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "037_scissors",
+          "scale": 1.2,
+          "episodes": 6466,
+          "successful_episodes": 16,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 0.8,
+          "episodes": 6418,
+          "successful_episodes": 251,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.0,
+          "episodes": 6591,
+          "successful_episodes": 823,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "038_padlock",
+          "scale": 1.2,
+          "episodes": 6659,
+          "successful_episodes": 1526,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 0.8,
+          "episodes": 6421,
+          "successful_episodes": 10,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.0,
+          "episodes": 6618,
+          "successful_episodes": 284,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "040_large_marker",
+          "scale": 1.2,
+          "episodes": 6672,
+          "successful_episodes": 180,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 0.8,
+          "episodes": 6417,
+          "successful_episodes": 6,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.0,
+          "episodes": 6612,
+          "successful_episodes": 6,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "042_adjustable_wrench",
+          "scale": 1.2,
+          "episodes": 6502,
+          "successful_episodes": 5,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 0.8,
+          "episodes": 6473,
+          "successful_episodes": 465,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.0,
+          "episodes": 6716,
+          "successful_episodes": 1012,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "043_phillips_screwdriver",
+          "scale": 1.2,
+          "episodes": 6454,
+          "successful_episodes": 1280,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 0.8,
+          "episodes": 6440,
+          "successful_episodes": 447,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 1.0,
+          "episodes": 6626,
+          "successful_episodes": 911,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "044_flat_screwdriver",
+          "scale": 1.2,
+          "episodes": 6618,
+          "successful_episodes": 1294,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 0.8,
+          "episodes": 6687,
+          "successful_episodes": 446,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 1.0,
+          "episodes": 6588,
+          "successful_episodes": 824,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "048_hammer",
+          "scale": 1.2,
+          "episodes": 6591,
+          "successful_episodes": 1097,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 0.8,
+          "episodes": 6611,
+          "successful_episodes": 123,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.0,
+          "episodes": 6735,
+          "successful_episodes": 292,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "050_medium_clamp",
+          "scale": 1.2,
+          "episodes": 6410,
+          "successful_episodes": 463,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 0.8,
+          "episodes": 6511,
+          "successful_episodes": 505,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.0,
+          "episodes": 6659,
+          "successful_episodes": 596,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "051_large_clamp",
+          "scale": 1.2,
+          "episodes": 6601,
+          "successful_episodes": 833,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 0.8,
+          "episodes": 6442,
+          "successful_episodes": 323,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.0,
+          "episodes": 6537,
+          "successful_episodes": 404,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "052_extra_large_clamp",
+          "scale": 1.2,
+          "episodes": 6686,
+          "successful_episodes": 267,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 0.8,
+          "episodes": 6445,
+          "successful_episodes": 2118,
+          "fallen_episodes": 217,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.0,
+          "episodes": 6633,
+          "successful_episodes": 0,
+          "fallen_episodes": 443,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "053_mini_soccer_ball",
+          "scale": 1.2,
+          "episodes": 6591,
+          "successful_episodes": 0,
+          "fallen_episodes": 448,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 0.8,
+          "episodes": 6380,
+          "successful_episodes": 4866,
+          "fallen_episodes": 45,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.0,
+          "episodes": 6458,
+          "successful_episodes": 3379,
+          "fallen_episodes": 184,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "054_softball",
+          "scale": 1.2,
+          "episodes": 6531,
+          "successful_episodes": 26,
+          "fallen_episodes": 510,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 0.8,
+          "episodes": 6474,
+          "successful_episodes": 3605,
+          "fallen_episodes": 25,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.0,
+          "episodes": 6587,
+          "successful_episodes": 5243,
+          "fallen_episodes": 33,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "055_baseball",
+          "scale": 1.2,
+          "episodes": 6486,
+          "successful_episodes": 4470,
+          "fallen_episodes": 89,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 0.8,
+          "episodes": 6702,
+          "successful_episodes": 2974,
+          "fallen_episodes": 12,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.0,
+          "episodes": 6645,
+          "successful_episodes": 4740,
+          "fallen_episodes": 26,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "056_tennis_ball",
+          "scale": 1.2,
+          "episodes": 6368,
+          "successful_episodes": 4730,
+          "fallen_episodes": 45,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 0.8,
+          "episodes": 6817,
+          "successful_episodes": 1678,
+          "fallen_episodes": 38,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.0,
+          "episodes": 6633,
+          "successful_episodes": 3170,
+          "fallen_episodes": 47,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "057_racquetball",
+          "scale": 1.2,
+          "episodes": 6327,
+          "successful_episodes": 4509,
+          "fallen_episodes": 53,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 0.8,
+          "episodes": 6565,
+          "successful_episodes": 427,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.0,
+          "episodes": 6572,
+          "successful_episodes": 1278,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "058_golf_ball",
+          "scale": 1.2,
+          "episodes": 6587,
+          "successful_episodes": 2449,
+          "fallen_episodes": 6,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 0.8,
+          "episodes": 6370,
+          "successful_episodes": 26,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.0,
+          "episodes": 6440,
+          "successful_episodes": 64,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "059_chain",
+          "scale": 1.2,
+          "episodes": 6631,
+          "successful_episodes": 163,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 0.8,
+          "episodes": 6354,
+          "successful_episodes": 1867,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.0,
+          "episodes": 6520,
+          "successful_episodes": 3464,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "061_foam_brick",
+          "scale": 1.2,
+          "episodes": 6170,
+          "successful_episodes": 3494,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 0.8,
+          "episodes": 6540,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.0,
+          "episodes": 6367,
+          "successful_episodes": 0,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "062_dice",
+          "scale": 1.2,
+          "episodes": 6631,
+          "successful_episodes": 5,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 0.8,
+          "episodes": 6638,
+          "successful_episodes": 2284,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.0,
+          "episodes": 6584,
+          "successful_episodes": 3108,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-a_marbles",
+          "scale": 1.2,
+          "episodes": 6554,
+          "successful_episodes": 2636,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 0.8,
+          "episodes": 6502,
+          "successful_episodes": 77,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.0,
+          "episodes": 6582,
+          "successful_episodes": 422,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "063-b_marbles",
+          "scale": 1.2,
+          "episodes": 6412,
+          "successful_episodes": 1063,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 0.8,
+          "episodes": 6414,
+          "successful_episodes": 1301,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.0,
+          "episodes": 6460,
+          "successful_episodes": 2480,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-a_cups",
+          "scale": 1.2,
+          "episodes": 6664,
+          "successful_episodes": 3348,
+          "fallen_episodes": 5,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 0.8,
+          "episodes": 6568,
+          "successful_episodes": 1688,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.0,
+          "episodes": 6712,
+          "successful_episodes": 3092,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-b_cups",
+          "scale": 1.2,
+          "episodes": 6493,
+          "successful_episodes": 3359,
+          "fallen_episodes": 12,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 0.8,
+          "episodes": 6579,
+          "successful_episodes": 2176,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.0,
+          "episodes": 6343,
+          "successful_episodes": 3244,
+          "fallen_episodes": 6,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-c_cups",
+          "scale": 1.2,
+          "episodes": 6714,
+          "successful_episodes": 3762,
+          "fallen_episodes": 7,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 0.8,
+          "episodes": 6434,
+          "successful_episodes": 2487,
+          "fallen_episodes": 3,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.0,
+          "episodes": 6678,
+          "successful_episodes": 3641,
+          "fallen_episodes": 5,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-d_cups",
+          "scale": 1.2,
+          "episodes": 6490,
+          "successful_episodes": 3337,
+          "fallen_episodes": 22,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 0.8,
+          "episodes": 6521,
+          "successful_episodes": 2992,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.0,
+          "episodes": 6344,
+          "successful_episodes": 3517,
+          "fallen_episodes": 10,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-e_cups",
+          "scale": 1.2,
+          "episodes": 6655,
+          "successful_episodes": 3398,
+          "fallen_episodes": 15,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 0.8,
+          "episodes": 6379,
+          "successful_episodes": 3102,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.0,
+          "episodes": 6340,
+          "successful_episodes": 3487,
+          "fallen_episodes": 13,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-f_cups",
+          "scale": 1.2,
+          "episodes": 6477,
+          "successful_episodes": 3117,
+          "fallen_episodes": 24,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 0.8,
+          "episodes": 6516,
+          "successful_episodes": 3440,
+          "fallen_episodes": 6,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.0,
+          "episodes": 6456,
+          "successful_episodes": 3360,
+          "fallen_episodes": 39,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-g_cups",
+          "scale": 1.2,
+          "episodes": 6600,
+          "successful_episodes": 2535,
+          "fallen_episodes": 36,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 0.8,
+          "episodes": 6470,
+          "successful_episodes": 3471,
+          "fallen_episodes": 5,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.0,
+          "episodes": 6649,
+          "successful_episodes": 3310,
+          "fallen_episodes": 47,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-h_cups",
+          "scale": 1.2,
+          "episodes": 6446,
+          "successful_episodes": 2113,
+          "fallen_episodes": 54,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 0.8,
+          "episodes": 6523,
+          "successful_episodes": 3512,
+          "fallen_episodes": 17,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.0,
+          "episodes": 6547,
+          "successful_episodes": 3096,
+          "fallen_episodes": 62,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-i_cups",
+          "scale": 1.2,
+          "episodes": 6462,
+          "successful_episodes": 1635,
+          "fallen_episodes": 61,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 0.8,
+          "episodes": 6369,
+          "successful_episodes": 3254,
+          "fallen_episodes": 11,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.0,
+          "episodes": 6353,
+          "successful_episodes": 2816,
+          "fallen_episodes": 55,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "065-j_cups",
+          "scale": 1.2,
+          "episodes": 6496,
+          "successful_episodes": 1567,
+          "fallen_episodes": 50,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 0.8,
+          "episodes": 6598,
+          "successful_episodes": 508,
+          "fallen_episodes": 25,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.0,
+          "episodes": 6669,
+          "successful_episodes": 7,
+          "fallen_episodes": 14,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-a_colored_wood_blocks",
+          "scale": 1.2,
+          "episodes": 6485,
+          "successful_episodes": 0,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 0.8,
+          "episodes": 6519,
+          "successful_episodes": 11,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.0,
+          "episodes": 6724,
+          "successful_episodes": 84,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "070-b_colored_wood_blocks",
+          "scale": 1.2,
+          "episodes": 6487,
+          "successful_episodes": 269,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 0.8,
+          "episodes": 6714,
+          "successful_episodes": 2055,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.0,
+          "episodes": 6384,
+          "successful_episodes": 1766,
+          "fallen_episodes": 2,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "071_nine_hole_peg_test",
+          "scale": 1.2,
+          "episodes": 6428,
+          "successful_episodes": 1641,
+          "fallen_episodes": 1,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 0.8,
+          "episodes": 6395,
+          "successful_episodes": 704,
+          "fallen_episodes": 11,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.0,
+          "episodes": 6539,
+          "successful_episodes": 149,
+          "fallen_episodes": 11,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-a_toy_airplane",
+          "scale": 1.2,
+          "episodes": 6584,
+          "successful_episodes": 10,
+          "fallen_episodes": 6,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 0.8,
+          "episodes": 6369,
+          "successful_episodes": 993,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.0,
+          "episodes": 6530,
+          "successful_episodes": 1267,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-b_toy_airplane",
+          "scale": 1.2,
+          "episodes": 6426,
+          "successful_episodes": 660,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 0.8,
+          "episodes": 6645,
+          "successful_episodes": 205,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.0,
+          "episodes": 6537,
+          "successful_episodes": 607,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-c_toy_airplane",
+          "scale": 1.2,
+          "episodes": 6517,
+          "successful_episodes": 811,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 0.8,
+          "episodes": 6572,
+          "successful_episodes": 28,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.0,
+          "episodes": 6431,
+          "successful_episodes": 167,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-d_toy_airplane",
+          "scale": 1.2,
+          "episodes": 6554,
+          "successful_episodes": 502,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 0.8,
+          "episodes": 6608,
+          "successful_episodes": 19,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.0,
+          "episodes": 6701,
+          "successful_episodes": 143,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "072-e_toy_airplane",
+          "scale": 1.2,
+          "episodes": 6510,
+          "successful_episodes": 422,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 0.8,
+          "episodes": 6558,
+          "successful_episodes": 75,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 1.0,
+          "episodes": 6810,
+          "successful_episodes": 286,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-a_lego_duplo",
+          "scale": 1.2,
+          "episodes": 6536,
+          "successful_episodes": 601,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 0.8,
+          "episodes": 6713,
+          "successful_episodes": 165,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.0,
+          "episodes": 6572,
+          "successful_episodes": 692,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-b_lego_duplo",
+          "scale": 1.2,
+          "episodes": 6579,
+          "successful_episodes": 1493,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 0.8,
+          "episodes": 6457,
+          "successful_episodes": 218,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.0,
+          "episodes": 6412,
+          "successful_episodes": 704,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-c_lego_duplo",
+          "scale": 1.2,
+          "episodes": 6454,
+          "successful_episodes": 1263,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 0.8,
+          "episodes": 6493,
+          "successful_episodes": 349,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.0,
+          "episodes": 6656,
+          "successful_episodes": 1000,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-d_lego_duplo",
+          "scale": 1.2,
+          "episodes": 6473,
+          "successful_episodes": 1992,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 0.8,
+          "episodes": 6746,
+          "successful_episodes": 598,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.0,
+          "episodes": 6505,
+          "successful_episodes": 954,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-e_lego_duplo",
+          "scale": 1.2,
+          "episodes": 6546,
+          "successful_episodes": 1175,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 0.8,
+          "episodes": 6483,
+          "successful_episodes": 165,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.0,
+          "episodes": 6481,
+          "successful_episodes": 700,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-f_lego_duplo",
+          "scale": 1.2,
+          "episodes": 6557,
+          "successful_episodes": 1637,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 0.8,
+          "episodes": 6516,
+          "successful_episodes": 665,
+          "fallen_episodes": 10,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.0,
+          "episodes": 6607,
+          "successful_episodes": 942,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "073-g_lego_duplo",
+          "scale": 1.2,
+          "episodes": 6609,
+          "successful_episodes": 704,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 0.8,
+          "episodes": 6639,
+          "successful_episodes": 2486,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.0,
+          "episodes": 6496,
+          "successful_episodes": 3875,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        },
+        {
+          "object_id": "077_rubiks_cube",
+          "scale": 1.2,
+          "episodes": 6524,
+          "successful_episodes": 4240,
+          "fallen_episodes": 0,
+          "unreachable_episodes": 0
+        }
+      ]
+    }
+  ]
+}

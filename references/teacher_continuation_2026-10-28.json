@@ -1,6 +1,6 @@
 {
   "date": "2026-10-28",
-  "status": "running_formal_continuation",
+  "status": "interrupted_by_host_reboot",
   "request": "Continue the remaining formal teacher update budget without frozen evaluation or reward/control changes",
   "source_checkpoint": "runs/warp_teacher_lift_reward_formal_gpu1_20261028_v1/latest.pt",
   "source_checkpoint_sha256": "632d687fa623383b293f64dfa6af704e138cf065697f13ff4f25afa2adc9d592",
@@ -100,5 +100,16 @@
     "initial_reset_worlds": 4096,
     "initial_reset_samples_reused": 0,
     "local_startup_summary_sha256": "a26ee6541997cc91eb699a1c0fe43e12e87c80f8e46814dffe8bc008b7d59f39"
-  }
+  },
+  "last_complete_progress": {
+    "iterations": 136,
+    "transitions": 17825792,
+    "episodes": 147474,
+    "successful_episodes": 611,
+    "failed_episodes": 146863,
+    "fallen_episodes": 1311,
+    "unreachable_episodes": 0
+  },
+  "last_status_local": "2026-10-28T17:43:59.598790+08:00",
+  "next_run": "runs/warp_teacher_lift_reward_resume_gpu1_20261028_v2"
 }

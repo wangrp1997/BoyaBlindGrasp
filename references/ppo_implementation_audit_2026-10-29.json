@@ -1,0 +1,106 @@
+{
+  "created_local": "2026-10-29T22:09:23.729731+08:00",
+  "runtime_workspace": "/home/wangrenpeng/BoyaBlindGrasp/runs/collision_memory_workspace_20261029",
+  "result": "No concrete defect found in the audited PPO math, termination/bootstrap, recurrent replay or single Adam-step objective. This is bounded evidence, not proof of convergence or absence of all bugs.",
+  "new_oracle_tests": 8,
+  "total_targeted_tests_passed": 23,
+  "test_seconds": 5.6,
+  "actual_source_imports_verified": true,
+  "regression_log": "/home/wangrenpeng/BoyaBlindGrasp/runs/ppo_implementation_audit_20261029_v1/regression.log",
+  "source_mismatches": [],
+  "main_vs_runtime_core_AST_identical": {
+    "generalized_advantage": true,
+    "_sequences": true,
+    "TeacherPPO.collect": true,
+    "TeacherPPO.update": true,
+    "Teacher.forward": true,
+    "Teacher.masked_sequence": true,
+    "Teacher.distribution": true
+  },
+  "test_sha256": "267889c91fdcb46eb828d4d447ecf3ee246eb0b62e639976eaf10db5f0631592",
+  "official_sources": [
+    {
+      "name": "sb3_recurrent_ppo",
+      "url": "https://sb3-contrib.readthedocs.io/en/master/_modules/sb3_contrib/ppo_recurrent/ppo_recurrent.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "sb3_recurrent_policies",
+      "url": "https://sb3-contrib.readthedocs.io/en/master/_modules/sb3_contrib/common/recurrent/policies.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "cleanrl_ppo_lstm",
+      "url": "https://api.github.com/repos/vwxyzjn/cleanrl/contents/cleanrl/ppo_atari_lstm.py",
+      "sha256": "c7d8c1fd4fbe4181f1394f9a006d13c3063db6de48f76b43b402f2b2478b6f4d",
+      "bytes": 15606
+    }
+  ],
+  "checked": [
+    "GAE vs independent explicit finite sum; mixed termination/timeouts and gamma/lambda boundaries.",
+    "Time/world feature alignment in recurrent chunks.",
+    "Unchanged policy action log-probability, ratio approximately 1 and critic value replay.",
+    "Real terminal observations and full per-episode critic histories used for bootstrap; no cross-reset GAE.",
+    "Latent sampled actions retained for log probability, decoded actions used for environment.",
+    "Independent clipped surrogate objective, gradient norm and single Adam parameter update.",
+    "Existing recurrent memory clearing, teacher optimizer/progress resume, checkpoint compatibility."
+  ],
+  "risk_not_proven_bug": [
+    "Fixed 3e-4 learning rate, no KL stop or adaptive schedule.",
+    "Stored hidden states at truncated sequence boundaries; a standard recurrent PPO approximation.",
+    "Sequence length 8 (0.672 seconds), shorter than 2-second goal hold; does not prove inability to learn.",
+    "Instantaneous goal reward differs from continuous success; task objective design, not PPO math.",
+    "Reported KL is mean over intermediate minibatches/epochs; not final full-policy KL."
+  ],
+  "not_tested": [
+    "No new long learning run or optimizer ablation.",
+    "No GPU full-rollout numeric oracle in this audit; runtime source was verified and CPU scripted tests used.",
+    "No isolated causal attribution of the measured 550-to-900 regression."
+  ],
+  "preliminary_checks": [
+    "Initial root-src oracle run 7 passed/1 single-parameter Adam difference ~1.5e-6; independent oracle and tested update had different randomized batch order. Kept original tolerance and aligned batch order, then 8 passed.",
+    "pytest pythonpath default is root/src; final run explicitly overrides it, preimports runtime learning/networks and records both hashes. Preliminary root-src results are not used as the actual-source 23-pass result."
+  ],
+  "live_jobs": [
+    {
+      "name": "single_support_teacher",
+      "pid": 1561286,
+      "alive": true,
+      "stage": "collecting",
+      "progress": {
+        "iterations": 923,
+        "transitions": 121004032,
+        "episodes": 1003535,
+        "successful_episodes": 199654,
+        "failed_episodes": 803881,
+        "fallen_episodes": 2148,
+        "unreachable_episodes": 0
+      },
+      "failure_file_exists": false
+    },
+    {
+      "name": "multistable_teacher",
+      "pid": 1564675,
+      "alive": true,
+      "stage": "settling_reset",
+      "progress": {
+        "iterations": 121,
+        "transitions": 15990784,
+        "episodes": 131102,
+        "successful_episodes": 4004,
+        "failed_episodes": 127098,
+        "fallen_episodes": 1536,
+        "unreachable_episodes": 0
+      },
+      "failure_file_exists": false
+    }
+  ],
+  "production_source_or_training_changes": false,
+  "reward_interpretation_clarification": {
+    "recorded_local": "2026-10-29T22:39:37.925389+08:00",
+    "statement": "Dense per-step reward and strict continuous 2-second success can reasonably differ; that difference alone is not a reward bug. Keep current reward pending controlled evidence.",
+    "evidence": "Both average return and success declined; in 174 paired old-success/new-failure scenes none had larger new return.",
+    "theory_source": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+    "theory_scope": "RL optimizes cumulative/discounted rewards; this is background, not proof that this particular reward is optimal."
+  }
+}

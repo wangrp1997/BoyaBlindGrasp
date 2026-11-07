@@ -1,0 +1,158 @@
+{
+  "kind": "Read-only source mesh extent measurement; nominal stable support from original catalog; axis-aligned extents are yaw dependent, not local rim or handle thickness.",
+  "rows": [
+    {
+      "object_id": "024_bowl",
+      "scale": 0.8,
+      "stable_world_aabb_mm": [
+        128.44072843750018,
+        128.84052204283452,
+        43.73559030734088
+      ],
+      "raw_source_aabb_mm": [
+        129.17040000000003,
+        128.9312,
+        44.007200000000005
+      ]
+    },
+    {
+      "object_id": "024_bowl",
+      "scale": 1.0,
+      "stable_world_aabb_mm": [
+        161.52277747608142,
+        161.46331378983365,
+        54.670449117560516
+      ],
+      "raw_source_aabb_mm": [
+        161.46300000000002,
+        161.16400000000002,
+        55.009
+      ]
+    },
+    {
+      "object_id": "024_bowl",
+      "scale": 1.2,
+      "stable_world_aabb_mm": [
+        193.94369315965042,
+        193.5018725933995,
+        65.60527021055037
+      ],
+      "raw_source_aabb_mm": [
+        193.75560000000002,
+        193.3968,
+        66.01079999999999
+      ]
+    },
+    {
+      "object_id": "029_plate",
+      "scale": 0.8,
+      "stable_world_aabb_mm": [
+        208.29941602363127,
+        208.78931386543104,
+        21.310700209467768
+      ],
+      "raw_source_aabb_mm": [
+        208.12,
+        208.8816,
+        21.378400000000003
+      ]
+    },
+    {
+      "object_id": "029_plate",
+      "scale": 1.0,
+      "stable_world_aabb_mm": [
+        259.47615833429444,
+        260.68592681586705,
+        26.63549436977204
+      ],
+      "raw_source_aabb_mm": [
+        260.15,
+        261.102,
+        26.723
+      ]
+    },
+    {
+      "object_id": "029_plate",
+      "scale": 1.2,
+      "stable_world_aabb_mm": [
+        311.99200465873156,
+        312.3587058697445,
+        31.960478147263036
+      ],
+      "raw_source_aabb_mm": [
+        312.17999999999995,
+        313.3224,
+        32.0676
+      ]
+    },
+    {
+      "object_id": "030_fork",
+      "scale": 0.8,
+      "stable_world_aabb_mm": [
+        23.001923079448073,
+        158.2701888012321,
+        12.319100042159466
+      ],
+      "raw_source_aabb_mm": [
+        158.0448,
+        21.688000000000002,
+        12.707200000000002
+      ]
+    },
+    {
+      "object_id": "030_fork",
+      "scale": 1.0,
+      "stable_world_aabb_mm": [
+        165.99297286850523,
+        126.91347269486242,
+        15.398886095527475
+      ],
+      "raw_source_aabb_mm": [
+        197.556,
+        27.110000000000003,
+        15.884000000000002
+      ]
+    },
+    {
+      "object_id": "030_fork",
+      "scale": 1.2,
+      "stable_world_aabb_mm": [
+        237.3515467840831,
+        40.32311485559602,
+        18.4786718954674
+      ],
+      "raw_source_aabb_mm": [
+        237.0672,
+        32.532,
+        19.060800000000004
+      ]
+    }
+  ],
+  "measured_local": "2026-11-01T09:44:27.953730+08:00",
+  "robot_local_collision_aabb_mm": {
+    "palm": [
+      104.03943992553533,
+      55.924000735856936,
+      107.32015950864509
+    ],
+    "thdistal": [
+      17.309408709669434,
+      18.04367137573239,
+      40.05030526931052
+    ],
+    "ffdistal": [
+      17.29251866964983,
+      18.00323128812729,
+      39.991883916074116
+    ]
+  },
+  "interpretation": [
+    "Plate at scale1 spans about260mm; bowl about161mm; these motivate testing local rim grasps.",
+    "Fork source maximum length about198mm and maximum width27mm; local grasp width and tabletop clearance matter more than overall length.",
+    "Finger collider transverse dimensions about17-18mm; these numbers alone do not prove a pinch is impossible.",
+    "Fork overall z extent includes curvature and is not material thickness.",
+    "Current live arm uses fixed palm rotation and center-relative offset. No live source or training changed.",
+    "Existing independent GraspGeometry.fit seeks five fingertip gaps and its candidate gate requires thumb plus two other fingertips. It is not sufficient evidence against a two-finger pinch.",
+    "Rim targets and two-finger pinches still require collision, IK and actual dynamics validation."
+  ]
+}
