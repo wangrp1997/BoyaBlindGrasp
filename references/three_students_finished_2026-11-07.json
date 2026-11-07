@@ -1,0 +1,315 @@
+{
+  "captured_at": "2026-11-07T21:13:30.330076+08:00",
+  "groups": [
+    {
+      "group": "A",
+      "mode": "proprio",
+      "input_width": 160,
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_proprio_single_teacher_gpu0_20261102_v1",
+      "finished_at": "2026-11-07T00:57:25.088255+08:00",
+      "final_summary": {
+        "stage": "finished",
+        "progress": {
+          "iterations": 2000,
+          "transitions": 262144000,
+          "episodes": 2183168,
+          "successful_episodes": 411703,
+          "failed_episodes": 1771465,
+          "fallen_episodes": 2331,
+          "unreachable_episodes": 0
+        },
+        "mode": "proprio",
+        "teacher_unchanged": true,
+        "training_success_is_not_independent_30s_evaluation": true
+      },
+      "recent32": {
+        "first_update": 1969,
+        "last_update": 2000,
+        "successes": 8859,
+        "episodes": 36855,
+        "rate": 0.24037444037444036,
+        "full_action_mse_mean": 0.04172731045400724
+      },
+      "recent64": {
+        "first_update": 1937,
+        "last_update": 2000,
+        "successes": 16681,
+        "episodes": 69632,
+        "rate": 0.23955939797794118,
+        "full_action_mse_mean": 0.040921750594861805
+      },
+      "recent128": {
+        "first_update": 1873,
+        "last_update": 2000,
+        "successes": 34153,
+        "episodes": 142886,
+        "rate": 0.23902271741108297,
+        "full_action_mse_mean": 0.04107738226593938
+      },
+      "checkpoints": [
+        {
+          "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_proprio_single_teacher_gpu0_20261102_v1/latest.pt",
+          "receipt": {
+            "sha256": "a7bbe29fb62c4ca82a5aaca7eb811e2bc7bfb434e29132bd26be521fdcd90f32",
+            "bytes": 186674490,
+            "progress": {
+              "iterations": 2000,
+              "transitions": 262144000,
+              "episodes": 2183168,
+              "successful_episodes": 411703,
+              "failed_episodes": 1771465,
+              "fallen_episodes": 2331,
+              "unreachable_episodes": 0
+            }
+          }
+        },
+        {
+          "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_proprio_single_teacher_gpu0_20261102_v1/student_002000.pt",
+          "receipt": {
+            "sha256": "2c8cb12d502a2f9828de7698c0ffe788f999a18f6e1951a13544fa8b6ca37bf8",
+            "bytes": 1059139,
+            "progress": {
+              "iterations": 2000,
+              "transitions": 262144000,
+              "episodes": 2183168,
+              "successful_episodes": 411703,
+              "failed_episodes": 1771465,
+              "fallen_episodes": 2331,
+              "unreachable_episodes": 0
+            }
+          }
+        }
+      ],
+      "adam_steps": [
+        32000.0
+      ],
+      "replay_shape": [
+        262144,
+        160
+      ],
+      "replay_size": 262144,
+      "attempts": 3,
+      "worker_pid": 1810797,
+      "supervisor_pid": 3488467,
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_proprio_allocation_recovery_20261102_v1/state.json",
+      "max_recorded_substep_wrist_overrun_deg": 0.0
+    },
+    {
+      "group": "B",
+      "mode": "fingertip_force",
+      "input_width": 235,
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_single_teacher_gpu0_20261102_v1",
+      "finished_at": "2026-11-05T09:35:28.195592+08:00",
+      "final_summary": {
+        "stage": "finished",
+        "progress": {
+          "iterations": 2000,
+          "transitions": 262144000,
+          "episodes": 2176002,
+          "successful_episodes": 515471,
+          "failed_episodes": 1660531,
+          "fallen_episodes": 3452,
+          "unreachable_episodes": 0
+        },
+        "mode": "fingertip_force",
+        "teacher_unchanged": true,
+        "training_success_is_not_independent_30s_evaluation": true
+      },
+      "recent32": {
+        "first_update": 1969,
+        "last_update": 2000,
+        "successes": 8189,
+        "episodes": 33010,
+        "rate": 0.2480763405028779,
+        "full_action_mse_mean": 0.03315102215856314
+      },
+      "recent64": {
+        "first_update": 1937,
+        "last_update": 2000,
+        "successes": 17524,
+        "episodes": 69718,
+        "rate": 0.25135546056972374,
+        "full_action_mse_mean": 0.033535566239152104
+      },
+      "recent128": {
+        "first_update": 1873,
+        "last_update": 2000,
+        "successes": 35721,
+        "episodes": 139428,
+        "rate": 0.2561967467079783,
+        "full_action_mse_mean": 0.03350257758575026
+      },
+      "checkpoints": [
+        {
+          "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_single_teacher_gpu0_20261102_v1/latest.pt",
+          "receipt": {
+            "sha256": "8651365f24c3e9e5f0771acfa64f2b64a6d5b265ded993a0d3a22474d115b883",
+            "bytes": 265548794,
+            "progress": {
+              "iterations": 2000,
+              "transitions": 262144000,
+              "episodes": 2176002,
+              "successful_episodes": 515471,
+              "failed_episodes": 1660531,
+              "fallen_episodes": 3452,
+              "unreachable_episodes": 0
+            }
+          }
+        },
+        {
+          "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_single_teacher_gpu0_20261102_v1/student_002000.pt",
+          "receipt": {
+            "sha256": "ccf7bea4126beb1b5363d3138154c0586186d2d8c06954d81ec7c57370da83a0",
+            "bytes": 1290243,
+            "progress": {
+              "iterations": 2000,
+              "transitions": 262144000,
+              "episodes": 2176002,
+              "successful_episodes": 515471,
+              "failed_episodes": 1660531,
+              "fallen_episodes": 3452,
+              "unreachable_episodes": 0
+            }
+          }
+        }
+      ],
+      "adam_steps": [
+        32000.0
+      ],
+      "replay_shape": [
+        262144,
+        235
+      ],
+      "replay_size": 262144,
+      "attempts": 5,
+      "worker_pid": 1561486,
+      "supervisor_pid": 404051,
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_fingertip_force_allocation_recovery_20261103_v1/state.json",
+      "max_recorded_substep_wrist_overrun_deg": 0.0
+    },
+    {
+      "group": "C",
+      "mode": "force_only",
+      "input_width": 75,
+      "run": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_single_teacher_gpu1_20261102_v1",
+      "finished_at": "2026-11-07T00:38:28.009172+08:00",
+      "final_summary": {
+        "stage": "finished",
+        "progress": {
+          "iterations": 2000,
+          "transitions": 262144000,
+          "episodes": 2180348,
+          "successful_episodes": 349458,
+          "failed_episodes": 1830890,
+          "fallen_episodes": 4489,
+          "unreachable_episodes": 0
+        },
+        "mode": "force_only",
+        "teacher_unchanged": true,
+        "training_success_is_not_independent_30s_evaluation": true
+      },
+      "recent32": {
+        "first_update": 1969,
+        "last_update": 2000,
+        "successes": 5717,
+        "episodes": 33913,
+        "rate": 0.1685784212543862,
+        "full_action_mse_mean": 0.060355593799613416
+      },
+      "recent64": {
+        "first_update": 1937,
+        "last_update": 2000,
+        "successes": 12001,
+        "episodes": 69989,
+        "rate": 0.1714698023975196,
+        "full_action_mse_mean": 0.06000255758408457
+      },
+      "recent128": {
+        "first_update": 1873,
+        "last_update": 2000,
+        "successes": 24115,
+        "episodes": 139869,
+        "rate": 0.17241132774238752,
+        "full_action_mse_mean": 0.06007484387373552
+      },
+      "checkpoints": [
+        {
+          "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_single_teacher_gpu1_20261102_v1/latest.pt",
+          "receipt": {
+            "sha256": "6fce0b96e1f2c0cf5145dda998c247447d30a22e13a24223b2a360af60a3de1b",
+            "bytes": 97285050,
+            "progress": {
+              "iterations": 2000,
+              "transitions": 262144000,
+              "episodes": 2180348,
+              "successful_episodes": 349458,
+              "failed_episodes": 1830890,
+              "fallen_episodes": 4489,
+              "unreachable_episodes": 0
+            }
+          }
+        },
+        {
+          "path": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_single_teacher_gpu1_20261102_v1/student_002000.pt",
+          "receipt": {
+            "sha256": "fa046551d8a5b401db5680aa8ef9f815dd4071e75dde98f2978116772affedf2",
+            "bytes": 798659,
+            "progress": {
+              "iterations": 2000,
+              "transitions": 262144000,
+              "episodes": 2180348,
+              "successful_episodes": 349458,
+              "failed_episodes": 1830890,
+              "fallen_episodes": 4489,
+              "unreachable_episodes": 0
+            }
+          }
+        }
+      ],
+      "adam_steps": [
+        32000.0
+      ],
+      "replay_shape": [
+        262144,
+        75
+      ],
+      "replay_size": 262144,
+      "attempts": 2,
+      "worker_pid": 1810841,
+      "supervisor_pid": 411846,
+      "authority": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_force_only_allocation_recovery_20261103_v1/state.json",
+      "max_recorded_substep_wrist_overrun_deg": 0.0
+    }
+  ],
+  "source_manifest_checks": [
+    {
+      "plan": "/home/wangrenpeng/BoyaBlindGrasp/runs/paired_students_single_teacher_20261102_v1/plan.json",
+      "checked_files": 64,
+      "changed": []
+    },
+    {
+      "plan": "/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_supervisor_20261102_v1/plan.json",
+      "checked_files": 64,
+      "changed": []
+    }
+  ],
+  "checkpoint_validation": "read_student_checkpoint passed for all six final latest/numbered payloads; model/optimizer/replay finite validation, Adam 32000 and replay widths checked",
+  "resource_validation": {
+    "worker_processes_alive": false,
+    "supervisor_processes_alive": false,
+    "remaining_student_gpu_processes": [],
+    "dashboards_http_200": [
+      8772,
+      8773,
+      8774
+    ],
+    "invalid_metric_rows": [
+      0,
+      0,
+      0
+    ]
+  },
+  "teacher_sha256": "14d5fb018ab2065881718ab87991a2e526f7af04da7873c31d91d5b9037e6ad4",
+  "interpretation": "All reached identical 2000-update budgets; recent train rates do not replace fixed frozen-policy evaluation. A/B end training rates close; force-only C lower. Different induced states and parameter counts limit attribution.",
+  "no_new_evaluation_started": true
+}

@@ -1,10 +1,21 @@
 # BoyaBlindGrasp 当前交接
 
-更新：2026-11-05。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/force-only-student-20261102`，
+更新：2026-11-07。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/force-only-student-20261102`，
 远端 <https://github.com/wangrp1997/BoyaBlindGrasp>。本文件替代之前累积的交接说明；
 `docs/status.md` 为当前状态摘要，带日期的实验文档和 JSON 为历史证据。
 
 ## 目标与当前结论
+
+<!-- THREE_STUDENTS_FINISHED_20261107 -->
+**2026-11-07：A/B/C三组均正常完成2000更新/262144000交互，六份最终检查点已校验；无学生独立评测。**
+A于今日00:57:25、C于00:38:28完成；B已于11月5日09:35:28完成。三组训练与守护均正常退出，无残留学生GPU进程，8772/8773/8774保留。
+末32更新训练成功率A24.037%、B24.808%、C16.858%；末64更新A23.956%、B25.136%、C17.147%。
+A/B训练末段已接近，C较低；这是10.08s训练统计，不是30s冻结独立成绩，也不是严格参数量匹配或多种子结论。
+三组latest与student_002000共六检查点经官方读取器/收据/SHA校验，Adam32000、回放262144×各输入宽度，教师固定。
+A latest SHA a7bbe29f…、B8651365f…、C6fce0b96…；三组2000日志连续、两份各64运行源码哈希未变，历史错误保留。
+全部原训练预算已完成，不自动续训或切换输入/奖励/物理；下一阶段应统一冻结评测，本次尚未启动。
+详见`docs/three_students_finished_2026-11-07.md`及同名references JSON。
+<!-- END_THREE_STUDENTS_FINISHED_20261107 -->
 
 <!-- MIXED_STUDENT_FINISHED_20261105 -->
 **2026-11-05：B关节＋三维力学生于09:35:28正常完成2000更新/262144000交互；A/C继续。**
