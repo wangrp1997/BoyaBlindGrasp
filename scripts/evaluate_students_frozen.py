@@ -6,6 +6,7 @@ or queried. Training modules and their frozen source manifests stay unchanged.
 """
 
 import argparse
+import concurrent.futures
 import copy
 import json
 import math
@@ -444,7 +445,7 @@ def prepare(args):
     (root / "phases").mkdir()
     reused_valid = reused_errors = 0
     if original["dataset"] == "graspxl":
-        for trial in trials:
+        def reuse(trial):
             result = references[trial["trial_id"]]
             if result["status"] != "valid":
                 inherited = dict(
@@ -456,8 +457,7 @@ def prepare(args):
                 durable_json(root / "completed" / (trial["trial_id"] + ".json"), inherited)
                 durable_json(root / "episodes" / trial["trial_id"] / "result.json", inherited)
                 graspxl.phase(root, trial, "asset_error", reused=True)
-                reused_errors += 1
-                continue
+                return 0, 1
             previous = baseline / "assets" / trial["object_id"]
             receipt_path = previous / "prepared.json"
             if core.digest(receipt_path) != result["asset_receipt_sha256"]:
@@ -475,7 +475,13 @@ def prepare(args):
             receipt.update(protocol_sha256=protocol["identity_sha256"], reused_from=dict(
                 run=str(baseline), receipt_sha256=core.digest(receipt_path)))
             durable_json(destination / "prepared.json", receipt)
-            reused_valid += 1
+            return 1, 0
+        if len({t["object_id"] for t in trials}) != len(trials):
+            raise ValueError("GraspXL asset reuse requires one predeclared slot per object")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
+            reused = list(pool.map(reuse, trials))
+        reused_valid = sum(pair[0] for pair in reused)
+        reused_errors = sum(pair[1] for pair in reused)
     validate(root)
     records = [json.loads(p.read_text()) for p in (root / "completed").glob("*.json")]
     publisher = graspxl.publish if original["dataset"] == "graspxl" else core.publish
