@@ -1,0 +1,584 @@
+{
+  "recorded_local": "2026-11-07T21:54:21.043658+08:00",
+  "purpose": "User-authorized three frozen students, matched YCB and GraspXL benchmarks",
+  "suite": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2",
+  "source_commit": "7792dbd4f6c9ccf697a3d48231955ff304d941f6",
+  "branch": "codex/force-only-student-20261102",
+  "dashboard_port": 8775,
+  "dashboard_pid": 2659723,
+  "runs": [
+    {
+      "key": "ycb_A",
+      "group": "A",
+      "label": "A 纯关节",
+      "dataset": "ycb",
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_A",
+      "workers": 12,
+      "protocol_sha256": "bbf1e287b525885782070640cff8a352f1e96359effa859442050572f9140062",
+      "checkpoint_sha256": "2c8cb12d502a2f9828de7698c0ffe788f999a18f6e1951a13544fa8b6ca37bf8",
+      "driver_pid": 2659717,
+      "driver_command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-u",
+        "-m",
+        "scripts.evaluate_students_frozen",
+        "driver",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_A"
+      ],
+      "execution_pythonpath": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_A/run_source:/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_workspace_20261102/src",
+      "launched_local": "2026-11-07T21:52:08.645343+08:00",
+      "preflight": {
+        "trials": 1185,
+        "reused_valid_assets": 0,
+        "reused_asset_errors": 0,
+        "checkpoint_sha256": "2c8cb12d502a2f9828de7698c0ffe788f999a18f6e1951a13544fa8b6ca37bf8",
+        "trials_byte_identical": true
+      },
+      "observation_contract": {
+        "version": 1,
+        "mode": "proprio",
+        "input_size": 160,
+        "history_frames": 5,
+        "finger_joints": 16,
+        "actions": 17,
+        "layout": "q_history[5,16], q_minus_qcmd_history[5,16]",
+        "force": null
+      },
+      "compiled_model_equivalence": {
+        "fields_checked": 586,
+        "solver_options_equal": true,
+        "workspace_normalized_xml_sha256": "a5f7831b32a45c3da74e07fb92e7e668071b1b4b6ec9a21964122570bbf3df50",
+        "fingerprints": [
+          "79627535b657ffa1bb23edc68cbbbba2eb51c66130900788ef92c94c6776ccd2",
+          "de3bedad29a96e478672c5abfd857b094802135240418578fac8c0d5b958906c",
+          "ecad9d40d05a58bb4185879252556c0b93414b8aa273d83e3de9e3b038e5a6b0"
+        ]
+      },
+      "status": {
+        "state": "running",
+        "pid": 2659845,
+        "updated_local": "2026-11-07 21:54:11",
+        "completed": 39,
+        "planned": 1185,
+        "valid": 39,
+        "successes": 29,
+        "errors": 0,
+        "window_success_rate": 0.7435897435897436,
+        "trajectory_audit": null,
+        "fatal_error": null
+      },
+      "protocol_file_sha256": "8bc2f6b8009f1b9013628657de4e7bac2731931d629945efe2f7a2d1a8746ae8"
+    },
+    {
+      "key": "graspxl_A",
+      "group": "A",
+      "label": "A 纯关节",
+      "dataset": "graspxl",
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_A",
+      "workers": 12,
+      "protocol_sha256": "0821a1ace99028a0431ae57eb4e76e4101361e1b05673237a243ffd48c0a6ed3",
+      "checkpoint_sha256": "2c8cb12d502a2f9828de7698c0ffe788f999a18f6e1951a13544fa8b6ca37bf8",
+      "driver_pid": 2659718,
+      "driver_command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-u",
+        "-m",
+        "scripts.evaluate_students_frozen",
+        "driver",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_A"
+      ],
+      "execution_pythonpath": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_A/run_source:/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_workspace_20261102/src",
+      "launched_local": "2026-11-07T21:52:08.646214+08:00",
+      "preflight": {
+        "trials": 3028,
+        "reused_valid_assets": 3005,
+        "reused_asset_errors": 23,
+        "checkpoint_sha256": "2c8cb12d502a2f9828de7698c0ffe788f999a18f6e1951a13544fa8b6ca37bf8",
+        "trials_byte_identical": true
+      },
+      "observation_contract": {
+        "version": 1,
+        "mode": "proprio",
+        "input_size": 160,
+        "history_frames": 5,
+        "finger_joints": 16,
+        "actions": 17,
+        "layout": "q_history[5,16], q_minus_qcmd_history[5,16]",
+        "force": null
+      },
+      "compiled_model_equivalence": {
+        "fields_checked": 586,
+        "solver_options_equal": true,
+        "workspace_normalized_xml_sha256": "a5f7831b32a45c3da74e07fb92e7e668071b1b4b6ec9a21964122570bbf3df50",
+        "fingerprints": [
+          "79627535b657ffa1bb23edc68cbbbba2eb51c66130900788ef92c94c6776ccd2",
+          "de3bedad29a96e478672c5abfd857b094802135240418578fac8c0d5b958906c",
+          "ecad9d40d05a58bb4185879252556c0b93414b8aa273d83e3de9e3b038e5a6b0"
+        ]
+      },
+      "status": {
+        "state": "running",
+        "pid": 2659846,
+        "updated_local": "2026-11-07 21:54:14",
+        "completed": 74,
+        "planned": 3028,
+        "valid": 51,
+        "successes": 27,
+        "errors": 23,
+        "window_success_rate": 0.5294117647058824,
+        "trajectory_audit": null,
+        "fatal_error": null
+      },
+      "protocol_file_sha256": "535747f482ff91377b3e64d04e4803fcedf87eb5b2a4cffe11f587536ed11094"
+    },
+    {
+      "key": "ycb_B",
+      "group": "B",
+      "label": "B 关节＋指尖三维力",
+      "dataset": "ycb",
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_B",
+      "workers": 12,
+      "protocol_sha256": "dd1edecb5dadad80311bcc2a1f6d4973a81f31bd4d75961dc12d35820b0a1712",
+      "checkpoint_sha256": "ccf7bea4126beb1b5363d3138154c0586186d2d8c06954d81ec7c57370da83a0",
+      "driver_pid": 2659719,
+      "driver_command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-u",
+        "-m",
+        "scripts.evaluate_students_frozen",
+        "driver",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_B"
+      ],
+      "execution_pythonpath": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_B/run_source:/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_workspace_20261102/src",
+      "launched_local": "2026-11-07T21:52:08.647236+08:00",
+      "preflight": {
+        "trials": 1185,
+        "reused_valid_assets": 0,
+        "reused_asset_errors": 0,
+        "checkpoint_sha256": "ccf7bea4126beb1b5363d3138154c0586186d2d8c06954d81ec7c57370da83a0",
+        "trials_byte_identical": true
+      },
+      "observation_contract": {
+        "version": 1,
+        "mode": "fingertip_force",
+        "input_size": 235,
+        "history_frames": 5,
+        "finger_joints": 16,
+        "actions": 17,
+        "layout": "q_history[5,16], q_minus_qcmd_history[5,16], force_history[5,5,3]",
+        "force": {
+          "fingers": [
+            "th",
+            "ff",
+            "mf",
+            "rf",
+            "lf"
+          ],
+          "axes": [
+            "x",
+            "y",
+            "z"
+          ],
+          "frame": "each named fingertip site local frame",
+          "units_before_scaling": "N",
+          "scale_n": 10.0,
+          "normalization": "divide by scale; no clipping",
+          "source": "native solver contact resultant on each complete distal link",
+          "contacts": "all contacts, including table and self; no object filter",
+          "sampling": "latest policy-boundary solved state, every 84 ms",
+          "noise": "none; ideal simulated contact force, not calibrated hardware"
+        }
+      },
+      "compiled_model_equivalence": {
+        "fields_checked": 586,
+        "solver_options_equal": true,
+        "workspace_normalized_xml_sha256": "a5f7831b32a45c3da74e07fb92e7e668071b1b4b6ec9a21964122570bbf3df50",
+        "fingerprints": [
+          "79627535b657ffa1bb23edc68cbbbba2eb51c66130900788ef92c94c6776ccd2",
+          "de3bedad29a96e478672c5abfd857b094802135240418578fac8c0d5b958906c",
+          "ecad9d40d05a58bb4185879252556c0b93414b8aa273d83e3de9e3b038e5a6b0"
+        ]
+      },
+      "status": {
+        "state": "running",
+        "pid": 2659841,
+        "updated_local": "2026-11-07 21:54:20",
+        "completed": 39,
+        "planned": 1185,
+        "valid": 39,
+        "successes": 33,
+        "errors": 0,
+        "window_success_rate": 0.8461538461538461,
+        "trajectory_audit": null,
+        "fatal_error": null
+      },
+      "protocol_file_sha256": "dad2982f8179d0ce813ec172be1638c80a8c9fde1266b918c2956cc746fd2d87"
+    },
+    {
+      "key": "graspxl_B",
+      "group": "B",
+      "label": "B 关节＋指尖三维力",
+      "dataset": "graspxl",
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_B",
+      "workers": 12,
+      "protocol_sha256": "d823012392de2ac0ea68d72fb552801275a7dd870f2a7c6c5ab15a6172672182",
+      "checkpoint_sha256": "ccf7bea4126beb1b5363d3138154c0586186d2d8c06954d81ec7c57370da83a0",
+      "driver_pid": 2659720,
+      "driver_command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-u",
+        "-m",
+        "scripts.evaluate_students_frozen",
+        "driver",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_B"
+      ],
+      "execution_pythonpath": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_B/run_source:/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_workspace_20261102/src",
+      "launched_local": "2026-11-07T21:52:08.648051+08:00",
+      "preflight": {
+        "trials": 3028,
+        "reused_valid_assets": 3005,
+        "reused_asset_errors": 23,
+        "checkpoint_sha256": "ccf7bea4126beb1b5363d3138154c0586186d2d8c06954d81ec7c57370da83a0",
+        "trials_byte_identical": true
+      },
+      "observation_contract": {
+        "version": 1,
+        "mode": "fingertip_force",
+        "input_size": 235,
+        "history_frames": 5,
+        "finger_joints": 16,
+        "actions": 17,
+        "layout": "q_history[5,16], q_minus_qcmd_history[5,16], force_history[5,5,3]",
+        "force": {
+          "fingers": [
+            "th",
+            "ff",
+            "mf",
+            "rf",
+            "lf"
+          ],
+          "axes": [
+            "x",
+            "y",
+            "z"
+          ],
+          "frame": "each named fingertip site local frame",
+          "units_before_scaling": "N",
+          "scale_n": 10.0,
+          "normalization": "divide by scale; no clipping",
+          "source": "native solver contact resultant on each complete distal link",
+          "contacts": "all contacts, including table and self; no object filter",
+          "sampling": "latest policy-boundary solved state, every 84 ms",
+          "noise": "none; ideal simulated contact force, not calibrated hardware"
+        }
+      },
+      "compiled_model_equivalence": {
+        "fields_checked": 586,
+        "solver_options_equal": true,
+        "workspace_normalized_xml_sha256": "a5f7831b32a45c3da74e07fb92e7e668071b1b4b6ec9a21964122570bbf3df50",
+        "fingerprints": [
+          "79627535b657ffa1bb23edc68cbbbba2eb51c66130900788ef92c94c6776ccd2",
+          "de3bedad29a96e478672c5abfd857b094802135240418578fac8c0d5b958906c",
+          "ecad9d40d05a58bb4185879252556c0b93414b8aa273d83e3de9e3b038e5a6b0"
+        ]
+      },
+      "status": {
+        "state": "running",
+        "pid": 2659843,
+        "updated_local": "2026-11-07 21:54:13",
+        "completed": 72,
+        "planned": 3028,
+        "valid": 49,
+        "successes": 29,
+        "errors": 23,
+        "window_success_rate": 0.5918367346938775,
+        "trajectory_audit": null,
+        "fatal_error": null
+      },
+      "protocol_file_sha256": "0f2bfe436604420965667a3ada134bbbd640e109dcaaf7d586e46bd0a58d959d"
+    },
+    {
+      "key": "ycb_C",
+      "group": "C",
+      "label": "C 纯指尖三维力",
+      "dataset": "ycb",
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_C",
+      "workers": 12,
+      "protocol_sha256": "874176a890c00799e663c8a7812d61080b5bec8bc552cfeb438277e3fdfedfa7",
+      "checkpoint_sha256": "fa046551d8a5b401db5680aa8ef9f815dd4071e75dde98f2978116772affedf2",
+      "driver_pid": 2659721,
+      "driver_command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-u",
+        "-m",
+        "scripts.evaluate_students_frozen",
+        "driver",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_C"
+      ],
+      "execution_pythonpath": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_C/run_source:/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_workspace_20261102/src",
+      "launched_local": "2026-11-07T21:52:08.649128+08:00",
+      "preflight": {
+        "trials": 1185,
+        "reused_valid_assets": 0,
+        "reused_asset_errors": 0,
+        "checkpoint_sha256": "fa046551d8a5b401db5680aa8ef9f815dd4071e75dde98f2978116772affedf2",
+        "trials_byte_identical": true
+      },
+      "observation_contract": {
+        "version": 1,
+        "mode": "force_only",
+        "input_size": 75,
+        "history_frames": 5,
+        "finger_joints": 16,
+        "actions": 17,
+        "layout": "force_history[5,5,3]",
+        "force": {
+          "fingers": [
+            "th",
+            "ff",
+            "mf",
+            "rf",
+            "lf"
+          ],
+          "axes": [
+            "x",
+            "y",
+            "z"
+          ],
+          "frame": "each named fingertip site local frame",
+          "units_before_scaling": "N",
+          "scale_n": 10.0,
+          "normalization": "divide by scale; no clipping",
+          "source": "native solver contact resultant on each complete distal link",
+          "contacts": "all contacts, including table and self; no object filter",
+          "sampling": "latest policy-boundary solved state, every 84 ms",
+          "noise": "none; ideal simulated contact force, not calibrated hardware"
+        }
+      },
+      "compiled_model_equivalence": {
+        "fields_checked": 586,
+        "solver_options_equal": true,
+        "workspace_normalized_xml_sha256": "a5f7831b32a45c3da74e07fb92e7e668071b1b4b6ec9a21964122570bbf3df50",
+        "fingerprints": [
+          "79627535b657ffa1bb23edc68cbbbba2eb51c66130900788ef92c94c6776ccd2",
+          "de3bedad29a96e478672c5abfd857b094802135240418578fac8c0d5b958906c",
+          "ecad9d40d05a58bb4185879252556c0b93414b8aa273d83e3de9e3b038e5a6b0"
+        ]
+      },
+      "status": {
+        "state": "running",
+        "pid": 2659844,
+        "updated_local": "2026-11-07 21:54:20",
+        "completed": 41,
+        "planned": 1185,
+        "valid": 41,
+        "successes": 23,
+        "errors": 0,
+        "window_success_rate": 0.5609756097560976,
+        "trajectory_audit": null,
+        "fatal_error": null
+      },
+      "protocol_file_sha256": "035867e841c14b54d65acd48f64ab88e64d354d54bfc5dc335d491e8854bbb6a"
+    },
+    {
+      "key": "graspxl_C",
+      "group": "C",
+      "label": "C 纯指尖三维力",
+      "dataset": "graspxl",
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_C",
+      "workers": 12,
+      "protocol_sha256": "ee9f41e4a3622c1e5cf3e7176410648b0953de4c511610f2fc1458632cdd3ef9",
+      "checkpoint_sha256": "fa046551d8a5b401db5680aa8ef9f815dd4071e75dde98f2978116772affedf2",
+      "driver_pid": 2659722,
+      "driver_command": [
+        "/home/wangrenpeng/BoyaBlindGrasp/.venv/bin/python",
+        "-u",
+        "-m",
+        "scripts.evaluate_students_frozen",
+        "driver",
+        "--output",
+        "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_C"
+      ],
+      "execution_pythonpath": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_C/run_source:/home/wangrenpeng/BoyaBlindGrasp/runs/force_only_student_workspace_20261102/src",
+      "launched_local": "2026-11-07T21:52:08.650118+08:00",
+      "preflight": {
+        "trials": 3028,
+        "reused_valid_assets": 3005,
+        "reused_asset_errors": 23,
+        "checkpoint_sha256": "fa046551d8a5b401db5680aa8ef9f815dd4071e75dde98f2978116772affedf2",
+        "trials_byte_identical": true
+      },
+      "observation_contract": {
+        "version": 1,
+        "mode": "force_only",
+        "input_size": 75,
+        "history_frames": 5,
+        "finger_joints": 16,
+        "actions": 17,
+        "layout": "force_history[5,5,3]",
+        "force": {
+          "fingers": [
+            "th",
+            "ff",
+            "mf",
+            "rf",
+            "lf"
+          ],
+          "axes": [
+            "x",
+            "y",
+            "z"
+          ],
+          "frame": "each named fingertip site local frame",
+          "units_before_scaling": "N",
+          "scale_n": 10.0,
+          "normalization": "divide by scale; no clipping",
+          "source": "native solver contact resultant on each complete distal link",
+          "contacts": "all contacts, including table and self; no object filter",
+          "sampling": "latest policy-boundary solved state, every 84 ms",
+          "noise": "none; ideal simulated contact force, not calibrated hardware"
+        }
+      },
+      "compiled_model_equivalence": {
+        "fields_checked": 586,
+        "solver_options_equal": true,
+        "workspace_normalized_xml_sha256": "a5f7831b32a45c3da74e07fb92e7e668071b1b4b6ec9a21964122570bbf3df50",
+        "fingerprints": [
+          "79627535b657ffa1bb23edc68cbbbba2eb51c66130900788ef92c94c6776ccd2",
+          "de3bedad29a96e478672c5abfd857b094802135240418578fac8c0d5b958906c",
+          "ecad9d40d05a58bb4185879252556c0b93414b8aa273d83e3de9e3b038e5a6b0"
+        ]
+      },
+      "status": {
+        "state": "running",
+        "pid": 2659847,
+        "updated_local": "2026-11-07 21:54:11",
+        "completed": 75,
+        "planned": 3028,
+        "valid": 52,
+        "successes": 28,
+        "errors": 23,
+        "window_success_rate": 0.5384615384615384,
+        "trajectory_audit": null,
+        "fatal_error": null
+      },
+      "protocol_file_sha256": "e82699b9fd76ef66bae958d73c135a0bb48821f306675112f6d3255d7b72bf07"
+    }
+  ],
+  "pilot_acceptance": [
+    {
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_evaluation_preflight_20261107_v1/graspxl_student_A_snapshot_pilot",
+      "state": "complete",
+      "planned": 3,
+      "valid": 3,
+      "errors": 0,
+      "trajectory_audit": "passed",
+      "valid_traces_replayed": 3,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "decode_max_error": 2.384185791015625e-07
+    },
+    {
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_evaluation_preflight_20261107_v1/graspxl_student_B_snapshot_pilot",
+      "state": "complete",
+      "planned": 3,
+      "valid": 3,
+      "errors": 0,
+      "trajectory_audit": "passed",
+      "valid_traces_replayed": 3,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "decode_max_error": 2.384185791015625e-07
+    },
+    {
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_evaluation_preflight_20261107_v1/graspxl_student_C_snapshot_pilot",
+      "state": "complete",
+      "planned": 3,
+      "valid": 3,
+      "errors": 0,
+      "trajectory_audit": "passed",
+      "valid_traces_replayed": 3,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "decode_max_error": 2.384185791015625e-07
+    },
+    {
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_evaluation_preflight_20261107_v1/ycb_student_A_snapshot_pilot",
+      "state": "complete",
+      "planned": 4,
+      "valid": 4,
+      "errors": 0,
+      "trajectory_audit": "passed",
+      "valid_traces_replayed": 4,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "decode_max_error": 2.384185791015625e-07
+    },
+    {
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_evaluation_preflight_20261107_v1/ycb_student_B_snapshot_pilot",
+      "state": "complete",
+      "planned": 4,
+      "valid": 4,
+      "errors": 0,
+      "trajectory_audit": "passed",
+      "valid_traces_replayed": 4,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "decode_max_error": 2.384185791015625e-07
+    },
+    {
+      "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_evaluation_preflight_20261107_v1/ycb_student_C_snapshot_pilot",
+      "state": "complete",
+      "planned": 4,
+      "valid": 4,
+      "errors": 0,
+      "trajectory_audit": "passed",
+      "valid_traces_replayed": 4,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "decode_max_error": 2.384185791015625e-07
+    }
+  ],
+  "parallel_asset_smoke": {
+    "output": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_evaluation_preflight_20261107_v1/graspxl_parallel_assets_smoke_A",
+    "valid": 3,
+    "errors": 1,
+    "original_asset_errors_preserved": 1,
+    "trajectory_audit": "passed"
+  },
+  "tests": {
+    "passed": 52,
+    "seconds": 1.34,
+    "ruff": "passed",
+    "dashboard_javascript_syntax": "passed"
+  },
+  "teacher_reference": {
+    "ycb": {
+      "successes": 902,
+      "valid": 1185
+    },
+    "graspxl": {
+      "successes": 2106,
+      "valid": 3005,
+      "asset_errors": 23
+    }
+  },
+  "total_predeclared_slots": 12639,
+  "original_asset_error_slots": 69,
+  "expected_valid_scenes": 12570,
+  "actual_actions": "only selected student MLP; no teacher network constructed or queried",
+  "unfinished_rates_are_provisional": true,
+  "no_new_training": true,
+  "final_students_and_training_manifests_unchanged": true,
+  "previous_prepare": {
+    "suite": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v1",
+    "stage": "superseded during serial preparation, no evaluation workers were started",
+    "reason": "~2.4 asset receipts/s under serial fsync; replaced with verified 16-thread asset reuse",
+    "evidence_retained": true
+  }
+}
