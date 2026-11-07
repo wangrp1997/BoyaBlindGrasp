@@ -1,10 +1,22 @@
 # BoyaBlindGrasp 当前交接
 
-更新：2026-11-07。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/force-only-student-20261102`，
+更新：2026-11-08。仓库 `/home/wangrenpeng/BoyaBlindGrasp`，分支 `codex/force-only-student-20261102`，
 远端 <https://github.com/wangrp1997/BoyaBlindGrasp>。本文件替代之前累积的交接说明；
 `docs/status.md` 为当前状态摘要，带日期的实验文档和 JSON 为历史证据。
 
 ## 目标与当前结论
+
+<!-- STUDENT_FROZEN_FINAL_20261108 -->
+**2026-11-08：三组学生相同场景两套评测全部完成，全量12570条有效轨迹审计通过，B最好。**
+YCB A757/1185=63.882%、B880/1185=74.262%、C699/1185=58.987%；教师902/1185=76.118%。
+GraspXL A1740/3005=57.903%、B1897/3005=63.128%、C1439/3005=47.887%；教师2106/3005=70.083%。
+B相对A提高10.380／5.225个百分点，与教师仍差1.857／6.955；本轮建议优先B，单种子／参数量不同限制保留。
+11月7日23:20:35最后一组抓取结束，23:22:09守卫完成；六driver与守卫均退出，8775保留最终结果。
+11月8日再次核对全部轨迹SHA、12639对结果字节一致、完整审计逐场结果、两份各64训练源码和六份评测输入哈希。
+YCB错误0，GraspXL每组仅原23资产错误；累计58份NUL副本经完好镜像＋原冻结单场审计后恢复，坏字节与证据保留，无仿真重跑或改计数。
+B在YCB仍0/15：碗、盘、刀、剪刀。没有新训练或额外评测，不能称真实传感器表现已验证。
+最终记录`docs/student_frozen_final_2026-11-08.md`及同名references JSON；权威运行目录仍为`runs/student_frozen_suite_20261107_v2`。
+<!-- END_STUDENT_FROZEN_FINAL_20261108 -->
 
 <!-- STUDENT_FROZEN_EVALUATION_20261107 -->
 **2026-11-07：按用户授权，三组2000更新学生已启动相同场景YCB／GraspXL冻结评测，汇总页8775。**
