@@ -1,5 +1,5 @@
 {
-  "recorded_local": "2026-11-07T21:54:21.043658+08:00",
+  "recorded_local": "2026-11-07T22:05:49.179025+08:00",
   "purpose": "User-authorized three frozen students, matched YCB and GraspXL benchmarks",
   "suite": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2",
   "source_commit": "7792dbd4f6c9ccf697a3d48231955ff304d941f6",
@@ -580,5 +580,338 @@
     "stage": "superseded during serial preparation, no evaluation workers were started",
     "reason": "~2.4 asset receipts/s under serial fsync; replaced with verified 16-thread asset reuse",
     "evidence_retained": true
+  },
+  "formal_startup_audits": [
+    {
+      "key": "ycb_A",
+      "report": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_A/startup_trajectory_audit.json",
+      "protocol_sha256": "bbf1e287b525885782070640cff8a352f1e96359effa859442050572f9140062",
+      "completed": 240,
+      "planned": 1185,
+      "valid_traces_replayed": 240,
+      "valid_assets_checked": 0,
+      "all_trials_complete": false,
+      "paired_initial_poses_and_goals_equal": 240,
+      "model_unchanged": true,
+      "teacher_network_never_constructed": true,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "independently_decoded_action_max_error": 2.384185791015625e-07
+    },
+    {
+      "key": "graspxl_A",
+      "report": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_A/startup_trajectory_audit.json",
+      "protocol_sha256": "0821a1ace99028a0431ae57eb4e76e4101361e1b05673237a243ffd48c0a6ed3",
+      "completed": 67,
+      "planned": 3028,
+      "valid_traces_replayed": 44,
+      "valid_assets_checked": 44,
+      "all_trials_complete": false,
+      "paired_initial_poses_and_goals_equal": 44,
+      "model_unchanged": true,
+      "teacher_network_never_constructed": true,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "independently_decoded_action_max_error": 2.384185791015625e-07
+    },
+    {
+      "key": "ycb_B",
+      "report": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_B/startup_trajectory_audit.json",
+      "protocol_sha256": "dd1edecb5dadad80311bcc2a1f6d4973a81f31bd4d75961dc12d35820b0a1712",
+      "completed": 29,
+      "planned": 1185,
+      "valid_traces_replayed": 29,
+      "valid_assets_checked": 0,
+      "all_trials_complete": false,
+      "paired_initial_poses_and_goals_equal": 29,
+      "model_unchanged": true,
+      "teacher_network_never_constructed": true,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "independently_decoded_action_max_error": 2.384185791015625e-07
+    },
+    {
+      "key": "graspxl_B",
+      "report": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_B/startup_trajectory_audit.json",
+      "protocol_sha256": "d823012392de2ac0ea68d72fb552801275a7dd870f2a7c6c5ab15a6172672182",
+      "completed": 67,
+      "planned": 3028,
+      "valid_traces_replayed": 44,
+      "valid_assets_checked": 44,
+      "all_trials_complete": false,
+      "paired_initial_poses_and_goals_equal": 44,
+      "model_unchanged": true,
+      "teacher_network_never_constructed": true,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "independently_decoded_action_max_error": 2.384185791015625e-07
+    },
+    {
+      "key": "ycb_C",
+      "report": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_C/startup_trajectory_audit.json",
+      "protocol_sha256": "874176a890c00799e663c8a7812d61080b5bec8bc552cfeb438277e3fdfedfa7",
+      "completed": 34,
+      "planned": 1185,
+      "valid_traces_replayed": 34,
+      "valid_assets_checked": 0,
+      "all_trials_complete": false,
+      "paired_initial_poses_and_goals_equal": 34,
+      "model_unchanged": true,
+      "teacher_network_never_constructed": true,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "independently_decoded_action_max_error": 2.384185791015625e-07
+    },
+    {
+      "key": "graspxl_C",
+      "report": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_C/startup_trajectory_audit.json",
+      "protocol_sha256": "ee9f41e4a3622c1e5cf3e7176410648b0953de4c511610f2fc1458632cdd3ef9",
+      "completed": 69,
+      "planned": 3028,
+      "valid_traces_replayed": 46,
+      "valid_assets_checked": 46,
+      "all_trials_complete": false,
+      "paired_initial_poses_and_goals_equal": 46,
+      "model_unchanged": true,
+      "teacher_network_never_constructed": true,
+      "online_student_max_error": 0.0,
+      "input_history_max_error": 0.0,
+      "independently_decoded_action_max_error": 2.384185791015625e-07
+    }
+  ],
+  "formal_startup_traces": 437,
+  "host_verified_jobs": [
+    {
+      "key": "ycb_A",
+      "driver_pid": 2659717,
+      "driver_alive": true,
+      "status": {
+        "state": "running",
+        "completed": 276,
+        "planned": 1185,
+        "valid": 276,
+        "successes": 184,
+        "errors": 0,
+        "window_success_rate": 0.6666666666666666,
+        "updated_local": "2026-11-07 22:05:45"
+      }
+    },
+    {
+      "key": "graspxl_A",
+      "driver_pid": 2659718,
+      "driver_alive": true,
+      "status": {
+        "state": "running",
+        "completed": 418,
+        "planned": 3028,
+        "valid": 395,
+        "successes": 218,
+        "errors": 23,
+        "window_success_rate": 0.5518987341772152,
+        "updated_local": "2026-11-07 22:05:40"
+      }
+    },
+    {
+      "key": "ycb_B",
+      "driver_pid": 2659719,
+      "driver_alive": true,
+      "status": {
+        "state": "running",
+        "completed": 274,
+        "planned": 1185,
+        "valid": 274,
+        "successes": 210,
+        "errors": 0,
+        "window_success_rate": 0.7664233576642335,
+        "updated_local": "2026-11-07 22:05:41"
+      }
+    },
+    {
+      "key": "graspxl_B",
+      "driver_pid": 2659720,
+      "driver_alive": true,
+      "status": {
+        "state": "running",
+        "completed": 427,
+        "planned": 3028,
+        "valid": 404,
+        "successes": 246,
+        "errors": 23,
+        "window_success_rate": 0.6089108910891089,
+        "updated_local": "2026-11-07 22:05:42"
+      }
+    },
+    {
+      "key": "ycb_C",
+      "driver_pid": 2659721,
+      "driver_alive": true,
+      "status": {
+        "state": "running",
+        "completed": 299,
+        "planned": 1185,
+        "valid": 299,
+        "successes": 170,
+        "errors": 0,
+        "window_success_rate": 0.568561872909699,
+        "updated_local": "2026-11-07 22:05:44"
+      }
+    },
+    {
+      "key": "graspxl_C",
+      "driver_pid": 2659722,
+      "driver_alive": true,
+      "status": {
+        "state": "running",
+        "completed": 421,
+        "planned": 3028,
+        "valid": 398,
+        "successes": 179,
+        "errors": 23,
+        "window_success_rate": 0.44974874371859297,
+        "updated_local": "2026-11-07 22:05:45"
+      }
+    }
+  ],
+  "http_checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 4185
+    },
+    {
+      "path": "/api/status",
+      "status": 200,
+      "bytes": 1830357
+    },
+    {
+      "path": "/runs/ycb_A/protocol.json",
+      "status": 200,
+      "bytes": 14447
+    },
+    {
+      "path": "/runs/graspxl_B/per_object_scale.csv",
+      "status": 200,
+      "bytes": 168993
+    },
+    {
+      "path": "/runs/ycb_A/student.pt",
+      "status": 404
+    }
+  ],
+  "training_source_manifests": [
+    {
+      "manifest": "paired_students_single_teacher_20261102_v1",
+      "files": 64,
+      "mismatches": []
+    },
+    {
+      "manifest": "force_only_student_supervisor_20261102_v1",
+      "files": 64,
+      "mismatches": []
+    }
+  ],
+  "record_guard": {
+    "pid": 2796051,
+    "stage": "watching",
+    "source_commit": "58bb796",
+    "source_sha256": "616e21d94b1bfddf90926d63f62f8c6397b8b53a2ca50686f5e704a44d9e31fe",
+    "repairs": [
+      {
+        "repaired_unix_s": 1794059980.779782,
+        "run": "ycb_A",
+        "trial_id": "r00_o003_s1.2",
+        "damaged": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_A/completed/r00_o003_s1.2.json",
+        "intact_mirror": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_A/episodes/r00_o003_s1.2/result.json",
+        "original_sha256": "53a13942bd25414237f40d2228c26571fb029410791bf9490a22af958453a2e2",
+        "original_bytes": 3150,
+        "restored_sha256": "84b6c6b6c2fb0af1192ac3be85de5e88bd06e1afd3af0adb81af8a8b3439685a",
+        "evidence": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/record_repairs/ycb_A_r00_o003_s1.2_f840859f70ec4865aef760540c52e423",
+        "exact_mirror_bytes_restored": true,
+        "no_simulation_rerun": true
+      },
+      {
+        "repaired_unix_s": 1794059983.3219502,
+        "run": "graspxl_A",
+        "trial_id": "r00_o071_s1",
+        "damaged": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_A/completed/r00_o071_s1.json",
+        "intact_mirror": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_A/episodes/r00_o071_s1/result.json",
+        "original_sha256": "b6b7b1e94b207eaa4f044747e4061af655a623f05e4300f1c3dc844f28932628",
+        "original_bytes": 3887,
+        "restored_sha256": "30087c5cc9d56ce2d74d9f5535f196b394b1ed15005ab5f9bf4ca0158c06d177",
+        "evidence": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/record_repairs/graspxl_A_r00_o071_s1_a17320925d2e443f99a0aec4ff9cceed",
+        "exact_mirror_bytes_restored": true,
+        "no_simulation_rerun": true
+      },
+      {
+        "repaired_unix_s": 1794059986.1962142,
+        "run": "graspxl_A",
+        "trial_id": "r00_o182_s1",
+        "damaged": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_A/completed/r00_o182_s1.json",
+        "intact_mirror": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_A/episodes/r00_o182_s1/result.json",
+        "original_sha256": "6b8a135c91ffcf91f640d49fcb51ec742e5ee0d79fee3afac5bd8c38e71ebbce",
+        "original_bytes": 3898,
+        "restored_sha256": "fc7b9de695b84b5b88ec16d475f371275a7230aa737a0d1958cbc2950e509ae5",
+        "evidence": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/record_repairs/graspxl_A_r00_o182_s1_5950ee8949eb4f11b3bb76ddf1fb6031",
+        "exact_mirror_bytes_restored": true,
+        "no_simulation_rerun": true
+      },
+      {
+        "repaired_unix_s": 1794060220.385936,
+        "run": "graspxl_B",
+        "trial_id": "r00_o231_s1",
+        "damaged": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_B/completed/r00_o231_s1.json",
+        "intact_mirror": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_B/episodes/r00_o231_s1/result.json",
+        "original_sha256": "4183edae732506a18b5c802cbf0a471a77c3f1e4336a32ccb4958671e404493c",
+        "original_bytes": 3894,
+        "restored_sha256": "826fca1ada4698741237019b1577b702e34c231aeb4f3f3b3b5948a6a9c62435",
+        "evidence": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/record_repairs/graspxl_B_r00_o231_s1_d4372f181f2142c7accafa5418d467af",
+        "exact_mirror_bytes_restored": true,
+        "no_simulation_rerun": true
+      },
+      {
+        "repaired_unix_s": 1794060223.9186335,
+        "run": "graspxl_C",
+        "trial_id": "r00_o332_s1",
+        "damaged": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_C/completed/r00_o332_s1.json",
+        "intact_mirror": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_C/episodes/r00_o332_s1/result.json",
+        "original_sha256": "930ad0fd21d5aea673cbb42fae8c1e819a9b1a4599c5757e15a4318a6fb50671",
+        "original_bytes": 3885,
+        "restored_sha256": "24dbe85acbc918dfc35610420810e9e6104a9e9ce792f9cff19c0d300e3a4734",
+        "evidence": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/record_repairs/graspxl_C_r00_o332_s1_125c8bd2ebe24718873b3fc2cb2e3d6d",
+        "exact_mirror_bytes_restored": true,
+        "no_simulation_rerun": true
+      },
+      {
+        "repaired_unix_s": 1794060286.5300858,
+        "run": "graspxl_B",
+        "trial_id": "r00_o373_s1",
+        "damaged": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_B/completed/r00_o373_s1.json",
+        "intact_mirror": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/graspxl_B/episodes/r00_o373_s1/result.json",
+        "original_sha256": "8c5295d846d4f42e4220bc0aa596ffba4556199e54739c5fee995c58e0f0167d",
+        "original_bytes": 3900,
+        "restored_sha256": "7a43ecb47bb425ab2e03a688c2f3da3b122018c7598e8eb95171d407903065b3",
+        "evidence": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/record_repairs/graspxl_B_r00_o373_s1_6f3c05ad8fe441caa58eca79671c1a2e",
+        "exact_mirror_bytes_restored": true,
+        "no_simulation_rerun": true
+      },
+      {
+        "repaired_unix_s": 1794060318.9903817,
+        "run": "ycb_B",
+        "trial_id": "r01_o008_s0.8",
+        "damaged": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_B/episodes/r01_o008_s0.8/result.json",
+        "intact_mirror": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/ycb_B/completed/r01_o008_s0.8.json",
+        "original_sha256": "7a9e190115b6bf127ed50a9e5baf2777b1a7224fde213e87133929aa5c6eb1aa",
+        "original_bytes": 3165,
+        "restored_sha256": "7017b4adf3dd0bf6840f70a3e322c836b38e1011df5c6f59362176f99c3a6abe",
+        "evidence": "/home/wangrenpeng/BoyaBlindGrasp/runs/student_frozen_suite_20261107_v2/record_repairs/ycb_B_r01_o008_s0.8_30fa3b836ee24c9289c86eb7501cf755",
+        "exact_mirror_bytes_restored": true,
+        "no_simulation_rerun": true
+      }
+    ],
+    "tests": {
+      "passed": 5,
+      "seconds": 0.2
+    },
+    "all_repairs_verified_by_original_frozen_trace_auditor": true
   }
 }

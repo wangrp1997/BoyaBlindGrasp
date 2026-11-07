@@ -16,6 +16,7 @@ A纯关节160维、B关节＋三维力235维、C纯三维力75维；每组YCB118
 六run的`status.json`与`completed`为当前进度；全部完成后各driver自动全量审计，运行中比例不是最终成绩。未改变三组检查点或训练64文件。
 初次v1串行资产准备在任何评测启动前被替换，部分输入保留；当前权威为v2，不把准备中断算策略错误。
 详见`docs/student_frozen_evaluation_2026-11-07.md`、同名references JSON及v2的`plan.json`。
+正式六组首批437段轨迹审计通过；截至2026-11-07 22:05累计7份全NUL完成副本经完好镜像和轨迹独立重放后逐字恢复，未重跑仿真或改计数。独立记录守卫PID2796051运行中，5项专项通过；证据在v2的record_repairs及record_guard_state.json。
 <!-- END_STUDENT_FROZEN_EVALUATION_20261107 -->
 
 <!-- THREE_STUDENTS_FINISHED_20261107 -->
