@@ -1,8 +1,14 @@
+# Root paths match both directories and worktree symlinks.
 # Local Python environments and build/cache files
-/.venv*/
-/venv/
-/env/
+/.venv*
+/venv
+/env
 __pycache__/
+*.py[cod]
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
@@ -20,19 +26,30 @@ dist/
 .DS_Store
 *~
 *.swp
+*.swo
+
+# Local scratch space and incomplete generated files
+/tmp
+/temp
+/scratch
+*.tmp
+*.tmp.*
+*.part
+*.partial
+*.pid
 
 # Generated runs, training data and artifacts
-/runs/
+/runs
 /datasets
-/data/
-/checkpoints/
-/outputs/
-/results/
-/artifacts/
-/logs/
-/wandb/
-/tensorboard/
-/downloads/
+/data
+/checkpoints
+/outputs
+/results
+/artifacts
+/logs
+/wandb
+/tensorboard
+/downloads
 MUJOCO_LOG.TXT
 *.log
 events.out.tfevents*
@@ -54,6 +71,7 @@ events.out.tfevents*
 *.pth
 *.ckpt
 *.safetensors
+*.torchscript
 *.onnx
 *.zip
 *.tar
